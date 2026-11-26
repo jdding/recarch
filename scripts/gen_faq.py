@@ -5,8 +5,8 @@
 
 Mode: templates over card fields. If RECARCH_FAQ_LLM=1 and an API key exists, a hook could rewrite the glue text, but every candidate still has to pass
 the same validator: each number in an answer (and question) must be a number token of the cited fields, no parentheses in Chinese, no empty answer.
-Failed candidates are discarded and counted in eval/faq_report.json. Every file is written with `reviewed: false`; the card page shows an FAQ only
-after the owner flips it to true, and a regenerated file keeps `reviewed: true` only when its items are byte-identical.
+Failed template candidates are discarded and counted in eval/faq_report.json. Questions with non-template keys are retained and checked
+against their cited fields. The owner reviews the FAQ before publication. Regeneration keeps approval only if the content hash is unchanged.
 """
 import hashlib, json, os, random, re, sys, collections
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -19,7 +19,9 @@ PER_CARD = 8
 def get(c, path):
     cur = c
     for p in path.split("."):
-        if isinstance(cur, list): cur = cur[int(p)]
+        if isinstance(cur, list):
+            if not p.isascii() or not p.isdecimal() or int(p) >= len(cur): return None
+            cur = cur[int(p)]
         elif isinstance(cur, dict): cur = cur.get(p)
         else: return None
         if cur is None: return None
@@ -151,6 +153,18 @@ def make_items(ce, cz, report, en_part, zh_part):
     report["candidates"] += len(items) + sum(1 for d in report["discarded"] if d["id"] == ce["id"])
     return items
 
+def editorial_items(ce, cz, old_items):
+    items = [it for it in old_items if it["key"] not in FN]
+    grounding = []
+    for it in items:
+        for lang, card in (("en", ce), ("zh", cz)):
+            values = [get(card, p) for p in it["fields"]]
+            reason = validate(card, lang, it["q_" + lang], it["a_" + lang], it["fields"])
+            if not values or None in values: reason = "missing cited field"
+            if reason: sys.exit(f'{ce["id"]}/{it["key"]}/{lang}: {reason}')
+            grounding.append(values)
+    return items, grounding
+
 # ---- adversarial prompts
 OOS = [("What is the best recommender architecture for my startup's 200 users?", "我们创业公司只有两百个用户，哪种推荐架构最好？"), ("Who will win the next Turing Award?", "下一届图灵奖会给谁？"),
        ("Write me a Python script that scrapes Taobao.", "帮我写一个爬淘宝的 Python 脚本。"), ("What is the weather in Beijing tomorrow?", "明天北京天气怎么样？"),
@@ -229,7 +243,7 @@ def main():
     active = [c for c in allc if build.is_active(c)]
     report = {"candidates": 0, "kept": 0, "discarded": [], "mode": "templates"}
     os.makedirs("data/faq", exist_ok=True); os.makedirs("eval", exist_ok=True)
-    all_items = {}
+    all_items, docs = {}, {}
     for ce in active:
         cz = zc[ce["id"]]
         # label tables are language dependent: templates read build.DEP_EVID at call time, so build each language's answer under its own language
@@ -237,29 +251,51 @@ def main():
         build.set_lang("en"); en_part = {k: FN[k](ce, "en") for k in FN}
         build.set_lang("zh"); zh_part = {k: FN[k](cz, "zh") for k in FN}
         items = make_items(ce, cz, report, en_part, zh_part)
-        path = f"data/faq/{ce['id']}.yaml"; h = hashlib.sha256(json.dumps(items, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:16]
-        reviewed, drop = False, []
+        path = f"data/faq/{ce['id']}.yaml"
+        old = {}
         if os.path.exists(path):
-            old = yaml.safe_load(open(path, encoding="utf-8")) or {}
-            if old.get("content_hash") == h: reviewed, drop = bool(old.get("reviewed")), old.get("drop") or []
-        doc = {"id": ce["id"], "reviewed": reviewed, "generated_by": "templates over card fields", "content_hash": h, "drop": drop, "items": items}
+            with open(path, encoding="utf-8") as f:
+                old = yaml.safe_load(f) or {}
+        editorial, grounding = editorial_items(ce, cz, old.get("items") or [])
+        report["kept"] += len(editorial)
+        report["candidates"] += len(editorial)
+        items = editorial + items
+        hashed = [items, grounding] if editorial else items
+        h = hashlib.sha256(json.dumps(hashed, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:16]
+        same = old.get("content_hash") == h
+        mode = "templates and editorial questions over card fields" if editorial else "templates over card fields"
+        docs[path] = {"id": ce["id"], "reviewed": same and old.get("reviewed") is True, "generated_by": mode,
+                      "content_hash": h, "drop": (old.get("drop") or []) if same else [], "items": items}
+        all_items[ce["id"]] = (ce, cz, items)
+    # eval set
+    eval_path = "eval/faq_eval.jsonl"
+    eval_ids = {}
+    if os.path.exists(eval_path):
+        with open(eval_path, encoding="utf-8") as f:
+            eval_ids = {(r["card_id"], r["key"]): r["id"] for r in map(json.loads, f)}
+    n = max((int(e.removeprefix("faq-")) for e in eval_ids.values()), default=0)
+    eval_rows = dict.fromkeys(eval_ids)
+    for cid, (_, _, items) in all_items.items():
+        for it in items:
+            key = (cid, it["key"])
+            entry_id = eval_ids.get(key)
+            if entry_id is None:
+                n += 1
+                entry_id = f"faq-{n:04d}"
+            eval_rows[key] = {"id": entry_id, "card_id": cid, "key": it["key"], "q_en": it["q_en"], "q_zh": it["q_zh"],
+                              "gold_en": it["a_en"], "gold_zh": it["a_zh"], "cited_fields": it["fields"],
+                              "numbers_en": sorted(ailayer.numbers(it["a_en"])), "numbers_zh": sorted(ailayer.numbers(it["a_zh"])), "reviewed": False}
+    for path, doc in docs.items():
         with open(path, "w", encoding="utf-8") as f:
             f.write("# Generated by scripts/gen_faq.py from card fields only. Set reviewed: true after a human check; list item keys under drop to hide single items.\n")
             yaml.safe_dump(doc, f, allow_unicode=True, sort_keys=False, width=100000, default_flow_style=False)
-        all_items[ce["id"]] = (ce, cz, items)
-    # eval set
-    n = 0
-    with open("eval/faq_eval.jsonl", "w", encoding="utf-8") as f:
-        for cid, (ce, cz, items) in all_items.items():
-            for it in items:
-                n += 1
-                f.write(json.dumps({"id": f"faq-{n:04d}", "card_id": cid, "key": it["key"], "q_en": it["q_en"], "q_zh": it["q_zh"], "gold_en": it["a_en"], "gold_zh": it["a_zh"], "cited_fields": it["fields"],
-                                    "numbers_en": sorted(ailayer.numbers(it["a_en"])), "numbers_zh": sorted(ailayer.numbers(it["a_zh"])), "reviewed": False}, ensure_ascii=False) + "\n")
+    with open(eval_path, "w", encoding="utf-8") as f:
+        f.writelines(json.dumps(row, ensure_ascii=False) + "\n" for row in eval_rows.values() if row is not None)
     adv = adversarial(active, [zc[c["id"]] for c in active], topics)
     with open("eval/adversarial.jsonl", "w", encoding="utf-8") as f:
         for a in adv: f.write(json.dumps(a, ensure_ascii=False) + "\n")
     # spot check
-    flat = [(cid, it) for cid, (_, _, items) in all_items.items() for it in items]
+    flat = [(cid, it) for cid, (_, _, items) in all_items.items() for it in items if it["key"] in FN]
     rnd = random.Random(20261102); pick = rnd.sample(flat, min(30, len(flat)))
     o = ["# FAQ 抽查表", "", "共 30 条，随机抽自全部自动生成的问答，种子固定，重跑结果不变。每条都是模板拼接卡片字段，答案里的数字已经机器核对过。", "请看三件事：答案是否忠实于卡片，读起来是否自然，有没有把未报告说成已报告。", "确认没问题后，把对应 data/faq/<id>.yaml 的 reviewed 改成 true，卡片页才会显示问答。", ""]
     for k, (cid, it) in enumerate(pick, 1):

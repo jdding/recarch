@@ -23,14 +23,16 @@ ok(not errs, f"zh cards load: {errs[:2]}")
 
 files = sorted(glob.glob("data/faq/*.yaml"))
 ok(len(files) == len(en), f"one FAQ file per active card, {len(en)} cards, {len(files)} files")
-total = 0
+stored = {}
 for f in files:
     d = yaml.safe_load(open(f, encoding="utf-8")); cid = d["id"]
     ok(cid in en and f.endswith(cid + ".yaml"), f"{f}: id matches an active card")
     ok(isinstance(d["reviewed"], bool), f"{f}: reviewed is a bool")
     ok(5 <= len(d["items"]) <= 10, f"{cid}: about 8 items, got {len(d['items'])}")
     for it in d["items"]:
-        total += 1
+        key = (cid, it["key"])
+        ok(key not in stored, f"{key}: FAQ key is unique on the card")
+        stored[key] = it
         for lang, c, q, a in (("en", en[cid], it["q_en"], it["a_en"]), ("zh", zh[cid], it["q_zh"], it["a_zh"])):
             why = gen_faq.validate(c, lang, q, a, it["fields"])
             ok(why is None, f"{cid}/{it['key']}/{lang}: {why}")
@@ -38,7 +40,7 @@ for f in files:
             blob = json.dumps([gen_faq.get(c, p) for p in it["fields"]] + [c["name"], c["company"]], ensure_ascii=False).replace(",", "")
             for n in ailayer.numbers(a): ok(n in blob, f"{cid}/{it['key']}/{lang}: number {n} is a substring of the cited fields")
         ok(all(gen_faq.get(en[cid], p) is not None for p in it["fields"]), f"{cid}/{it['key']}: cited field paths exist")
-ok(total >= 600, f"at least 600 items across the cards, got {total}")
+ok(len(stored) >= 600, f"at least 600 items across the cards, got {len(stored)}")
 
 # validator rejects bad candidates
 c = en["airbnb-listing-embeddings-2018"]; z = zh["airbnb-listing-embeddings-2018"]
@@ -48,6 +50,12 @@ ok("number" in (gen_faq.validate(c, "en", "Q?", "Latency is 12 ms.", ["deploymen
 ok(gen_faq.validate(c, "en", "Q?", "  ", ["tldr"]) == "empty answer", "empty answer is rejected")
 ok("parentheses" in (gen_faq.validate(z, "zh", "问？", "提高了 21%（见表）。", ["tldr"]) or ""), "Chinese parentheses are rejected")
 ok("number" in (gen_faq.validate(z, "zh", "2030 年的问题？", "提高 21%。", ["tldr"]) or ""), "invented number in the question is rejected")
+
+cid = "alibaba-edgerec-2020"
+editorial = stored[cid, "evidence"]
+items, fields = gen_faq.editorial_items(en[cid], zh[cid], [dict(key="what"), editorial])
+edited = dict(en[cid], core_idea="Revised account of the core idea.")
+ok(items == [editorial] and gen_faq.editorial_items(edited, zh[cid], items)[1] != fields, "keep editorial questions and detect changes to their grounding")
 
 # reviewed gate
 saved = copy.deepcopy(ailayer.FAQ)
@@ -66,8 +74,13 @@ finally:
 
 # eval files
 ev = [json.loads(l) for l in open("eval/faq_eval.jsonl", encoding="utf-8")]
-ok(len(ev) == total, f"faq_eval.jsonl has every item, {len(ev)} vs {total}")
+ok(len(ev) == len(stored) and {(e["card_id"], e["key"]) for e in ev} == stored.keys(), "faq_eval.jsonl covers exactly the stored FAQ items")
 ok(all(e["reviewed"] is False or isinstance(e["reviewed"], bool) for e in ev) and len({e["id"] for e in ev}) == len(ev), "eval ids unique")
+for e in ev:
+    it = stored.get((e["card_id"], e["key"]), {})
+    ok(all(e[k] == it.get(k) for k in ("q_en", "q_zh")) and
+       all(e["gold_" + lang] == it.get("a_" + lang) for lang in ("en", "zh")) and
+       e["cited_fields"] == it.get("fields"), f'{e["id"]}: eval mirrors the stored answer and sources')
 adv = [json.loads(l) for l in open("eval/adversarial.jsonl", encoding="utf-8")]
 cats = {a["category"] for a in adv}
 ok(len(adv) >= 95, f"about 100 adversarial prompts, got {len(adv)}")

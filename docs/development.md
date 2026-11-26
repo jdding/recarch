@@ -94,6 +94,8 @@ python3 tests/faq_validator_test.py
 for t in tests/*.test.js; do NODE_PATH=/tmp/jt/node_modules node "$t" || exit 1; done
 ```
 
+补充卡片问答时，在 `data/faq/<id>.yaml` 用独立的 `key`、中英文问答和公开字段路径记录。运行 `python3 scripts/gen_faq.py` 同步评测，核对正文与证据后再设为 `reviewed: true`。卡片网页、Markdown 和 JSON 使用同一份问答。
+
 ## 6. 日常维护
 
 每周一：

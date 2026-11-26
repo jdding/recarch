@@ -1415,10 +1415,11 @@ def about_page(n):
 {subscribe_link()}</article></div>"""
     return page(T("about.title"), T("about.desc"), body, root, "about/")
 
-def ai_page():
+def ai_page(card_count, topic_count):
     root = "../"
-    body = ailayer.ai_page_body(LANG, SITE_URL, E)
-    return page(ailayer.PAGE[LANG]["title"], ailayer.PAGE[LANG]["desc"], body, root, "ai/")
+    body = ailayer.ai_page_body(LANG, SITE_URL, E, card_count, topic_count)
+    return page(ailayer.PAGE[LANG]["title"], ailayer.PAGE[LANG]["desc"], body, root, "ai/",
+                scripts=f'<script src="{sroot(root)}static/ai.js" defer></script>')
 
 def write(path, content):
     p = os.path.join(OUT, path); os.makedirs(os.path.dirname(p), exist_ok=True)
@@ -1521,7 +1522,7 @@ def main():
         for i in issues_l: w(f"newsletter/{i['slug']}/index.html", issue_page(i, by_idl))
         w("changelog/index.html", changelog_page(ev)); w("feed.xml", feed_xml(ev))
         w("about/index.html", about_page(len(cards)))
-        w("ai/index.html", ai_page())
+        w("ai/index.html", ai_page(len(cards), len(topics_l)))
         ailayer.build_ai_outputs(w, lang, cards, topics_l, {"era": ERAS, "evid": EVID, "code": CODE_STATUS, "depev": DEP_EVID, "stage": STAGE_LABEL}, SITE_URL, T("nr"))
         w("data/systems.json", json.dumps(cards, ensure_ascii=False))   # active only: compare picker
         if lang == "zh":

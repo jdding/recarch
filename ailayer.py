@@ -59,7 +59,7 @@ def published_faq(card_id, lang):
     return [{"key": it["key"], "q": it["q_" + sfx], "a": it["a_" + sfx], "fields": it["fields"]} for it in e["items"] if it["key"] not in e["drop"]]
 
 FAQ_HEAD = {"zh": "常见问题", "en": "Frequently asked questions"}
-FAQ_NOTE = {"zh": "这些问答由卡片字段整理而成，答案里的数字都来自上面的卡片内容。", "en": "These answers are assembled from the card fields above; every number comes from the card."}
+FAQ_NOTE = {"zh": "问答依据本卡编写。引用结果时，请一并核对测试场景、对照和来源。", "en": "These answers are based on this card. Check the setting, comparison, and source when citing a result."}
 def faq_section(card_id, lang, E):
     items = published_faq(card_id, lang)
     if not items: return ""
@@ -230,9 +230,9 @@ def topic_md(t, lang, site_url):
 
 HEAD = {
  "zh": {"title": "RecArch", "blurb": "RecArch 是工业推荐、搜索和排序系统的结构化架构库，每张卡片依据公开来源的全文整理，未报告的信息一律写作未报告。以下内容只含我们自己的解读，不含论文原文。RecArch 问答与论文作者无关，也不代表作者。",
-        "cards": "系统卡片", "topics": "专题", "optional": "可选", "full": "全部卡片的 Markdown 合集，只含我们的解读", "json": "结构化数据，每个数字字段带来源字段路径或未报告", "mcp": "只读 MCP 服务，工具为 search_cards、get_card、compare_topic", "ai": "在你的 AI 里用 RecArch", "skill": "Agent Skill 包", "maintainer": "维护者研究主页与专题索引", "en": "English version"},
+        "cards": "系统卡片", "topics": "专题", "optional": "可选", "full": "全部卡片的 Markdown 合集，只含我们的解读", "json": "结构化数据，每个数字字段带来源字段路径或未报告", "mcp": "只读 MCP 服务，工具为 search_cards、get_card、compare_topic", "ai": "用 AI 查阅 RecArch", "skill": "Agent Skill 包", "maintainer": "维护者研究主页与专题索引", "en": "English version"},
  "en": {"title": "RecArch", "blurb": "RecArch is a structured database of industrial recommender, search and ranking architectures. Every card is written from the full text of its public sources and anything unreported is marked not reported. This content holds our own interpretation only, never text from the papers. The RecArch Q&A is not affiliated with the paper authors and does not speak for them.",
-        "cards": "System cards", "topics": "Topics", "optional": "Optional", "full": "All cards as one Markdown file, our interpretation only", "json": "Structured data; every numeric field carries its source field path or not reported", "mcp": "Read-only MCP server with the tools search_cards, get_card and compare_topic", "ai": "Use RecArch in your AI", "skill": "Agent Skill pack", "maintainer": "Maintainer research index", "en": "中文版"},
+        "cards": "System cards", "topics": "Topics", "optional": "Optional", "full": "All cards as one Markdown file, our interpretation only", "json": "Structured data; every numeric field carries its source field path or not reported", "mcp": "Read-only MCP server with the tools search_cards, get_card and compare_topic", "ai": "Use RecArch with your AI", "skill": "Agent Skill pack", "maintainer": "Maintainer research index", "en": "中文版"},
 }
 
 def oneline(s): return " ".join(str(s).split())
@@ -298,69 +298,80 @@ def analytics_snippet():
     if not re.fullmatch(r"[A-Za-z0-9]{16,64}", tok): raise SystemExit("RECARCH_CF_BEACON_TOKEN must be the 32-character token from Cloudflare Web Analytics")
     return f'<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{{"token": "{tok}"}}\'></script>'
 
+
 PAGE = {
  "zh": {
-  "title": "在你的 AI 里用 RecArch", "desc": "把 RecArch 的静态索引、结构化 JSON、Agent Skill 或 MCP 接进 Claude、Cursor、Codex 或 ChatGPT，直接查询卡片与对比专题。",
-  "lead": "RecArch 的每张卡片都可以被你自己的 AI 助手直接查询。静态文件与 Agent Skill 现已开放，无需账号或服务端；推理费用由你自己的模型承担。",
+  "title": HEAD["zh"]["ai"],
+  "desc": "用你常用的 AI 助手查找工业推荐、搜索和排序系统，对比架构与上线证据。立即试用示例提示词，或读取公开数据和 Agent Skill。",
+  "lead": "用你常用的 AI 助手查找工业推荐、搜索和排序系统，对比方案，再沿系统卡核对上线证据和原始来源。",
+  "coverage": "{cards} 张系统卡 · {topics} 个专题 · 中英双语", "index": "打开索引", "skill_jump": "安装 Skill",
+  "prompt_h": "试一次方案对比", "prompt_help": "复制提示词，粘贴到你常用的 AI 助手。",
+  "prompt": "请读这两张 RecArch 卡片，比较 EdgeRec 和 RecGPT-Mobile。候选从哪里来？手机和云端各负责什么？请分开说明 A/B 结果和上线覆盖，注明对照、测试场景及未报告项，附上卡片和原始来源链接。",
+  "copy": "复制提示词", "copied": "已复制", "copy_failed": "已选中提示词，请手动复制。",
+  "data_h": "按需读取数据", "card_md": "单卡 Markdown",
+  "ls": "查找系统卡和专题，按链接继续阅读。", "lm": "只问一个系统时，打开对应卡片的 Markdown。此链接以 EdgeRec 为例。",
+  "lj": "批量筛选或对比，数字可追溯到卡片字段。", "lf": "一次读取全部系统卡和专题。",
+  "skill_h": "安装 Agent Skill", "skill": "让支持 Agent Skills 的工具按同一套规则查卡、引用来源，保留未报告项。把文件放进工具的 skills 目录。",
+  "skill_cmd_h": "查看 Claude Code 安装命令", "skill_link": "下载 SKILL.md",
+  "faq_h": "常见问题", "feedback": "提交纠错",
+  "access_q": "我的 AI 打不开链接怎么办？", "access_a": "先在浏览器打开单卡 Markdown，把正文粘贴到对话，或上传文件。直接用链接时，你的工具需要能读取网页。",
+  "sources_q": "怎样核对 AI 回答里的数字？", "sources_a": "先打开它引用的卡片，核对场景、对照和测试条件，再沿来源链接读论文或官方工程资料。用 JSON 时，可通过 facts 里的 source 找到数字所在的字段。原文未报告的结果保留为未报告。",
+  "coverage_q": "为什么有些卡片没有常见问题？", "coverage_a": "每张卡都有 Markdown 和 JSON 条目。经复核的卡片问答会同时出现在网页、单卡 Markdown 和 JSON 里。",
+  "privacy_q": "RecArch 会收到我的提示词吗？", "privacy_a": "使用本页的静态文件时，提示词发给你选择的 AI 助手。RecArch 通过 GitHub Pages 提供文件，接收不到你的提示词。",
   "what_h": "远程 MCP 服务", "what": "只读 MCP 服务提供三个工具：search_cards 按关键词搜卡片，get_card 取一张卡片的完整内容，compare_topic 按专题或按卡片对比。它读到的只有我们自己的解读，不含论文原文。",
-  "mcp_soon_h": "远程 MCP 服务即将上线", "mcp_soon": "只读远程 MCP 服务已完成本地验证，提供 search_cards、get_card 与 compare_topic 三个工具，待独立域名与 Worker 上线后开放接入。在此之前，上面的静态入口和 Agent Skill 已可完整使用全部卡片与专题。",
-  "notice_h": "关于 RecArch 问答", "notice": "RecArch 问答是依据卡片内容回答问题的卡片助手，与论文作者无关，也不代表作者。它不能替代原文。答案里的数字只来自卡片字段，卡片写作未报告的内容它也只会回答未报告。发现错误请到反馈页面提交纠错。",
   "mcp_h": "接入远程 MCP", "mcp_note": "选择以下任意客户端配置只读 MCP 连接。",
   "claude_h": "Claude", "claude_a": "Claude 网页版或桌面版：设置，连接器，添加自定义连接器，名称填 RecArch，地址填下面这一行。", "claude_b": "Claude Code 命令行：",
   "cursor_h": "Cursor", "cursor_a": "把下面的内容加入 ~/.cursor/mcp.json，项目级配置放在 .cursor/mcp.json：",
   "chatgpt_h": "ChatGPT", "chatgpt_a": "ChatGPT 网页版：Plugins，加号，Add custom MCP server，名称填 RecArch，连接地址填下面这一行，认证选 No authentication，勾选风险提示后创建。是否可用取决于你的套餐和工作区策略。",
-  "nomcp_h": "立即可用：静态数据入口", "nomcp": "把下面任意一个链接发给你的 AI，或让支持联网与文件抓取的 Agent 直接读取。llms.txt 是索引，单卡 Markdown 适合按需拉取，llms-full.txt 包含全部卡片，cards.json 是带来源字段路径的结构化数据。",
-  "prompt_h": "快速试用提示词", "prompt": "请先读取 {llms}，找到与生成式召回相关的系统卡片链接，再拉取对应卡片的 Markdown 文件做对比。只使用卡片里报告的数字，未报告的字段明确写未报告，并附上卡片链接。",
-  "skill_h": "安装 Agent Skill", "skill": "Skill 包告诉你的 AI 怎样读取 RecArch、怎样引用卡片、遇到未报告的数字怎么办。下载 SKILL.md 放进 ~/.claude/skills/recarch/ 目录即可，其他支持 Agent Skills 的工具放进各自的 skills 目录。",
-  "skill_cmd_h": "命令行一键安装：", "skill_link": "下载 SKILL.md",
-  "privacy_h": "数据与隐私", "privacy": "静态文件直接由 GitHub Pages 提供，不收集查询内容。远程 MCP 服务上线后只读且无需登录，仅记录每日调用次数、工具次数、由 IP 与日期单向哈希生成的匿名会话标识，以及零结果关键词，不保存 IP 原文。",
-  "links": "数据入口", "ls": "全站卡片与专题索引", "lf": "全部卡片 Markdown 合集", "lj": "结构化 JSON，含来源字段路径"},
+  "mcp_privacy": "远程 MCP 只读且无需登录。它记录每日调用次数、分工具调用次数、由 IP 与日期单向哈希生成的匿名会话标识，以及零结果关键词，不保存 IP 原文。"},
  "en": {
-  "title": "Use RecArch in your AI", "desc": "Use RecArch static feeds, structured JSON, Agent Skill or MCP in Claude, Cursor, Codex or ChatGPT to query cards and compare topics.",
-  "lead": "Every RecArch card can be queried directly by your own AI assistant. Static feeds and the Agent Skill are live today with no sign-in or server required; inference runs on your own model and bill.",
+  "title": HEAD["en"]["ai"],
+  "desc": "Find and compare industrial recommender, search, and ranking systems with your AI assistant. Try the example prompt or use the open data and Agent Skill.",
+  "lead": "Find and compare industrial recommender, search, and ranking systems with your AI assistant. Follow each system card back to its deployment evidence and original sources.",
+  "coverage": "{cards} system cards · {topics} topics · Chinese and English", "index": "Open the index", "skill_jump": "Install the skill",
+  "prompt_h": "Try a system comparison", "prompt_help": "Copy this prompt into your AI assistant.",
+  "prompt": "Read these two RecArch cards and compare EdgeRec with RecGPT-Mobile. Where do candidates come from, and what runs on the phone and in the cloud? Keep A/B results and serving coverage separate. Include the baseline, test setting, and any unreported details, and link to the cards and original sources.",
+  "copy": "Copy prompt", "copied": "Copied", "copy_failed": "Prompt selected. Copy it manually.",
+  "data_h": "Choose what to read", "card_md": "Single-card Markdown",
+  "ls": "Find a system card or topic and follow its link.", "lm": "Read one system card. This link opens the EdgeRec example.",
+  "lj": "Filter and compare cards in code, with field paths for reported numbers.", "lf": "Read all system cards and topics in one file.",
+  "skill_h": "Install the Agent Skill", "skill": "Give tools that support Agent Skills instructions for finding cards, citing sources, and keeping unreported details explicit. Put the file in your tool’s skills directory.",
+  "skill_cmd_h": "Show the Claude Code install command", "skill_link": "Download SKILL.md",
+  "faq_h": "Frequently asked questions", "feedback": "Report a correction",
+  "access_q": "What if my AI can’t open links?", "access_a": "Open a card’s Markdown in your browser, then paste the text into the chat or upload the file. Reading a link directly requires web access in your AI tool.",
+  "sources_q": "How do I check a number in an AI answer?", "sources_a": "Open the cited card to check the setting, baseline, and test conditions, then follow its links to the paper or official engineering write-up. In JSON, the source field in facts tells you where the number is recorded. Keep anything the source leaves out marked as not reported.",
+  "coverage_q": "Why don’t all cards have an FAQ?", "coverage_a": "Every card has a Markdown file and a JSON entry. Reviewed Q&A appears on the card page, in the Markdown, and in JSON.",
+  "privacy_q": "Does RecArch receive my prompts?", "privacy_a": "When you use the static files on this page, your prompts go to the AI assistant you choose. RecArch serves the files through GitHub Pages and does not receive your prompts.",
   "what_h": "Remote MCP server", "what": "A read-only MCP server with three tools: search_cards finds cards by keyword, get_card returns one full card, compare_topic compares a topic or a set of cards. It reads only our own interpretation, never text from the papers.",
-  "mcp_soon_h": "Remote MCP server coming soon", "mcp_soon": "A read-only remote MCP server with search_cards, get_card and compare_topic is built and tested, and will open once a custom domain is attached. Until then, the static feeds and Agent Skill above expose every card and topic.",
-  "notice_h": "About the RecArch Q&A", "notice": "The RecArch Q&A is a card assistant that answers from card content. It is not affiliated with the paper authors and does not speak for them, and it is no substitute for the paper. Numbers in its answers come only from card fields; what a card marks as not reported stays not reported. Please report mistakes through the feedback link.",
   "mcp_h": "Connect over MCP", "mcp_note": "Configure the read-only MCP endpoint in any supported client below.",
   "claude_h": "Claude", "claude_a": "Claude on web or desktop: Settings, Connectors, Add custom connector, name it RecArch and paste the URL below.", "claude_b": "Claude Code in the terminal:",
   "cursor_h": "Cursor", "cursor_a": "Add this to ~/.cursor/mcp.json, or to .cursor/mcp.json for one project:",
   "chatgpt_h": "ChatGPT", "chatgpt_a": "ChatGPT on the web: Plugins, the plus button, Add custom MCP server, name it RecArch, paste the URL below, choose No authentication, accept the risk notice and create it. Availability depends on your plan and workspace policy.",
-  "nomcp_h": "Available now: static data entry points", "nomcp": "Send any of these URLs to your AI or let a web-capable agent fetch them directly. llms.txt is the compact index linking each card's Markdown file, llms-full.txt holds all cards, and cards.json provides structured data with field-level provenance.",
-  "prompt_h": "Quick-start prompt", "prompt": "Read {llms} first, find cards relevant to generative retrieval, then fetch their Markdown card files to compare them. Use only numbers reported on the cards, state not reported for missing fields, and cite each card URL.",
-  "skill_h": "Install the Agent Skill", "skill": "The skill tells your AI how to query RecArch, how to cite cards and what to do with numbers a card marks as not reported. Download SKILL.md into ~/.claude/skills/recarch/; other tools that support Agent Skills use their own skills folder.",
-  "skill_cmd_h": "Install from the terminal:", "skill_link": "Download SKILL.md",
-  "privacy_h": "Data and privacy", "privacy": "Static files are served directly from GitHub Pages with no query logging. When the remote MCP server is enabled, it is read-only with no sign-in and only logs daily call counts, per-tool counts, an anonymous one-way hashed session id, and zero-result queries; raw IPs are never stored.",
-  "links": "Data entry points", "ls": "Compact index of all cards and topics", "lf": "All cards as one Markdown file", "lj": "Structured JSON with source field paths"},
+  "mcp_privacy": "Remote MCP is read-only and requires no sign-in. It records daily and per-tool call counts, anonymous session IDs derived from a one-way hash of IP and date, and zero-result queries. Raw IP addresses are never stored."},
 }
 
-def ai_page_body(lang, site_url, E):
-    p = PAGE[lang]; pre = "" if lang == "zh" else "en/"; url = mcp_url()
+def ai_page_body(lang, site_url, E, cards, topics):
+    p = PAGE[lang]; pre = "" if lang == "zh" else "en/"
     if lang == "zh":
         for k, v in p.items():
-            txt = re.sub(r"[A-Za-z_~./\-{}]+", "", v)
-            if PARENS.search(txt) or PARENS.search(v): raise SystemExit(f"ai page zh copy has parentheses: {k}")
+            if PARENS.search(v): raise SystemExit(f"ai page zh copy has parentheses: {k}")
     code = lambda s: f'<pre class="code"><code>{E(s)}</code></pre>'
-    llms_url = f"{site_url}/{pre}llms.txt"
-    skill_url = f"{site_url}/skill/recarch/SKILL.md"
-    install_cmd = f"mkdir -p ~/.claude/skills/recarch && curl -fsSL {skill_url} -o ~/.claude/skills/recarch/SKILL.md"
-    static_blk = (
-        f'<section class="blk" id="nomcp"><h2>{E(p["nomcp_h"])}</h2><p>{E(p["nomcp"])}</p>'
-        f'<ul class="clean"><li><a href="{E(llms_url)}">llms.txt</a> — {E(p["ls"])}</li>'
-        f'<li><a href="{E(site_url)}/{pre}llms-full.txt">llms-full.txt</a> — {E(p["lf"])}</li>'
-        f'<li><a href="{E(site_url)}/{pre}cards.json">cards.json</a> — {E(p["lj"])}</li></ul>'
-        f'<h3>{E(p["prompt_h"])}</h3>{code(p["prompt"].format(llms=llms_url))}</section>'
+    site_files = f"{site_url}/{pre}"
+    edge_md = "cards/alibaba-edgerec-2020.md"
+    mobile_md = "cards/taobao-recgpt-mobile.md"
+    prompt = f'{p["prompt"]}\n\n{site_files}{edge_md}\n{site_files}{mobile_md}'
+    skill = "skill/recarch/SKILL.md"
+    install_cmd = f"mkdir -p ~/.claude/skills/recarch && curl -fsSL {site_url}/{skill} -o ~/.claude/skills/recarch/SKILL.md"
+    files = (("llms.txt", "llms.txt", "ls"), (edge_md, p["card_md"], "lm"),
+             ("cards.json", "cards.json", "lj"), ("llms-full.txt", "llms-full.txt", "lf"))
+    links = "".join(f'<li><a href="../{path}">{E(label)}</a><span>{E(p[key])}</span></li>' for path, label, key in files)
+    faq = "".join(
+        f'<details class="faq-i" id="{k}"><summary>{E(p[k + "_q"])}</summary><p>{E(p[k + "_a"])}</p></details>'
+        for k in ("access", "sources", "coverage", "privacy")
     )
-    skill_blk = (
-        f'<section class="blk" id="skill"><h2>{E(p["skill_h"])}</h2><p>{E(p["skill"])}</p>'
-        f'<p><a class="btn" href="{E(skill_url)}">{E(p["skill_link"])}</a></p>'
-        f'<p>{E(p["skill_cmd_h"])}</p>{code(install_cmd)}</section>'
-    )
-    notice_blk = f'<section class="blk" id="notice"><h2>{E(p["notice_h"])}</h2><p>{E(p["notice"])}</p></section>'
-    privacy_blk = f'<section class="blk" id="privacy"><h2>{E(p["privacy_h"])}</h2><p>{E(p["privacy"])}</p></section>'
-    if mcp_is_placeholder():
-        mcp_blk = f'<section class="blk" id="mcp"><h2>{E(p["mcp_soon_h"])}</h2><p>{E(p["mcp_soon"])}</p></section>'
-        sections = static_blk + "\n" + skill_blk + "\n" + notice_blk + "\n" + mcp_blk + "\n" + privacy_blk
-    else:
+    mcp_blk = ""
+    if not mcp_is_placeholder():
+        url = mcp_url()
         cj = json.dumps({"mcpServers": {"recarch": {"url": url}}}, indent=2)
         what_blk = f'<section class="blk" id="what"><h2>{E(p["what_h"])}</h2><p>{E(p["what"])}</p></section>'
         mcp_blk = (
@@ -369,5 +380,33 @@ def ai_page_body(lang, site_url, E):
             f'<h3>{E(p["cursor_h"])}</h3><p>{E(p["cursor_a"])}</p>{code(cj)}'
             f'<h3>{E(p["chatgpt_h"])}</h3><p>{E(p["chatgpt_a"])}</p>{code(url)}</section>'
         )
-        sections = what_blk + "\n" + mcp_blk + "\n" + static_blk + "\n" + skill_blk + "\n" + notice_blk + "\n" + privacy_blk
-    return f'<div class="wrap"><article class="sys ai"><h1>{E(p["title"])}</h1><p class="lead">{E(p["lead"])}</p>\n{sections}</article></div>'
+        mcp_blk = what_blk + mcp_blk + f'<p>{E(p["mcp_privacy"])}</p>'
+    return f"""<div class="wrap"><article class="sys ai">
+<div class="ai-start">
+  <div>
+    <h1>{E(p["title"])}</h1>
+    <p class="lead">{E(p["lead"])}</p>
+    <p class="ai-coverage">{E(p["coverage"].format(cards=cards, topics=topics))}</p>
+    <div class="ai-actions"><a class="btn btn-alt" href="../llms.txt">{E(p["index"])}</a><a href="#skill">{E(p["skill_jump"])}</a></div>
+  </div>
+  <section class="ai-example" aria-labelledby="ai-example-title">
+    <h2 id="ai-example-title">{E(p["prompt_h"])}</h2>
+    <p>{E(p["prompt_help"])}</p>
+    <pre id="ai-prompt">{E(prompt)}</pre>
+    <div class="ai-actions">
+      <button class="btn" type="button" data-copy-prompt data-copied="{E(p["copied"])}" data-copy-failed="{E(p["copy_failed"])}" aria-controls="ai-prompt" hidden>{E(p["copy"])}</button>
+      <span id="ai-copy-status" role="status"></span>
+    </div>
+  </section>
+</div>
+<div class="ai-access">
+  <section class="blk" id="nomcp"><h2>{E(p["data_h"])}</h2><ul class="ai-files">{links}</ul></section>
+  <section class="blk ai-skill" id="skill">
+    <h2>{E(p["skill_h"])}</h2><p>{E(p["skill"])}</p>
+    <p><a class="btn btn-alt" href="../{'../' if pre else ''}{skill}" download>{E(p["skill_link"])}</a></p>
+    <details><summary>{E(p["skill_cmd_h"])}</summary>{code(install_cmd)}</details>
+  </section>
+</div>
+<section class="blk ai-faq" id="notice"><h2>{E(p["faq_h"])}</h2>{faq}<p><a href="../about/#feedback">{E(p["feedback"])}</a></p></section>
+{mcp_blk}
+</article></div>"""

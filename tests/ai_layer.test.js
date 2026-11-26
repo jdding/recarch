@@ -90,14 +90,16 @@ for (const lang of ["zh", "en"]) {
   }
   // --- /ai/ page
   const ai = fs.readFileSync(`${d}/ai/index.html`, "utf8");
-  ok(/<h1>(在你的 AI 里用 RecArch|Use RecArch in your AI)<\/h1>/.test(ai), L("/ai/ page title"));
-  ok(ai.includes(`/${pre}llms.txt`) && ai.includes(`/${pre}cards.json`) && ai.includes("/skill/recarch/SKILL.md"), L("/ai/ page exposes live static feeds and Agent Skill"));
+  ok(/<h1>(用 AI 查阅 RecArch|Use RecArch with your AI)<\/h1>/.test(ai), L("/ai/ page title"));
+  const aiLinks = ["../llms.txt", "../cards/alibaba-edgerec-2020.md", "../cards.json", "../llms-full.txt",
+    `../${pre ? "../" : ""}skill/recarch/SKILL.md`];
+  ok(aiLinks.every((href) => ai.includes(`href="${href}"`) && fs.existsSync(path.resolve(d, "ai", href))), L("/ai/ page links to localized data files and the Agent Skill"));
   if (process.env.RECARCH_MCP_URL) {
     ok(/claude mcp add --transport http recarch https?:\/\//.test(ai) && /mcpServers/.test(ai) && /Add custom MCP server|添加自定义连接器|Add custom connector/.test(ai), L("/ai/ page has Claude, Cursor and ChatGPT setup when MCP is live"));
     ok(!/mcp\.recarch\.example/.test(ai), L("/ai/ page has no placeholder MCP URL when live"));
   } else {
     ok(!/mcp\.recarch\.example/.test(ai), L("/ai/ page hides placeholder MCP URL by default"));
-    ok(/即将上线|coming soon/i.test(ai), L("/ai/ page marks remote MCP as coming soon by default"));
+    ok(!ai.includes('id="mcp"'), L("/ai/ page shows no MCP instructions until configured"));
   }
   ok(!/虚拟通讯作者|virtual corresponding author/i.test(ai + full), L("no impersonation framing"));
 }
