@@ -11,11 +11,13 @@ venue_year: 2026
 published_version_checked: false
 primary_source: "https://doi.org/10.1145/3770855.3818486"
 added_on: "2026-10-30"
-last_verified: "2026-10-30"
-updates: []
+last_verified: "2026-12-03"
+updates:
+- date: "2026-12-03"
+  note: Specified the treatment-group size and the first 48 hours used to define the two cold-start retrieval cohorts in Table 4.
 system_type: recommendation
 evidence_level: production_described
-tldr: "Kuaishou's QuaSID learns semantic IDs that repel only genuinely colliding items; 5% traffic, 5-day A/B on e-commerce: ranking GMV-S2 +2.38%, cold-start retrieval completed orders up to +6.42%."
+tldr: "Kuaishou’s QuaSID tokenizer raised ranking GMV-S2 by 2.38% in a five-day test. Retrieval orders rose 6.42% for videos with fewer than 100 views in their first 48 hours."
 summary: 'QuaSID is a semantic-ID tokenizer trained end to end on top of a residual-quantization autoencoder. Hamming-guided Margin Repulsion turns low Hamming distances between the SIDs of different items into a cosine-distance margin in the encoder space, scaled by how severe the collision is. Conflict-Aware Valid Pair Masking removes pairs that overlap for benign reasons, such as the same item sampled twice or positives built for the contrastive loss. A dual-tower contrastive objective on trigger-target item pairs injects collaborative signals. Multimodal item embeddings from text, speech transcripts and key frames feed the encoder. The resulting SIDs serve a generative retrieval model, and also a conventional retrieval stage and a ranking stage.'
 paradigms:
 - semantic-id
@@ -23,10 +25,10 @@ paradigms:
 stages:
 - stage: retrieval
   model_family: 'QuaSID tokenizer feeding a generative retrieval model and a conventional retrieval stage'
-  details: 'Generative retrieval generates the SID of the next item; cold-start items gain most.'
+  details: 'The generative retriever predicts the next item’s SID. Table 4 also evaluates conventional retrieval and its cold-start cohorts.'
 - stage: rank
   model_family: 'Discriminative ranking model using QuaSID semantic IDs as item identifiers'
-  details: 'Gains are smaller than in retrieval but positive across scenarios.'
+  details: 'The discriminative ranker consumes the learned SIDs. Table 4 reports completed orders and both scenario-specific GMV metrics.'
 id_tokenization:
   approach: 'Residual quantization with collision-qualified repulsion, 4 codebook layers of 1024 codes online and 3 layers of 256 offline'
   details: 'The Hamming radius is 2 online and 1 offline, with full and partial collision margins of 0.8 and 0.5.'
@@ -46,17 +48,17 @@ training:
 serving_infra: 'A trained tokenizer is deployed as an inference service that maps item IDs to SIDs for the retrieval and ranking stacks.'
 scale:
 - metric: Online A/B
-  value: About 5% of traffic, over 20 million users, 5 days
+  value: About 5% of traffic randomized to treatment, covering over 20 million users for 5 days
   note: Kuaishou e-commerce recommendation
 - metric: Public benchmarks
   value: Amazon Beauty with 22,363 users and Amazon Toys with 19,412 users
   note: About 1 million interactions each
-results_reported: 'In a 5-day A/B on about 5% of Kuaishou e-commerce traffic, over 20 million users, all results significant, replacing the tokenizer with QuaSID gives in generative retrieval completed orders +0.21%, GMV-S1 +1.03% and GMV-S2 +0.55%, and in ranking GMV-S2 +2.38%, GMV-S1 +1.44% and completed orders +0.20%. On cold-start retrieval, completed orders rise +6.42% for videos under 100 views and +4.69% under 600 views, and retrieval overall gains +1.09% completed orders and +1.69% GMV. Offline on Amazon Beauty with the TIGER backbone, HR@10 is 0.0392 against 0.0379 for RQ-Kmeans and 0.0300 for RQ-VAE, and NDCG@10 is 0.0230 against 0.0211; the paper reports 5.9% better top-K ranking quality than the best baseline. Adding the repulsion loss to other tokenizers lifts NDCG@10 by up to 15.3% on Beauty and 20.1% on Toys.'
+results_reported: 'Kuaishou randomly assigned about 5% of e-commerce traffic (over 20 million users) to treatment for five days. Table 4 reports relative gains against the previous tokenizer. In generative retrieval, completed orders rose 0.21%, GMV-S1 1.03% and GMV-S2 0.55%. In ranking, the corresponding gains were 0.20%, 1.44% and 2.38%. For conventional retrieval, completed orders rose 1.09% overall, 6.42% for videos with fewer than 100 views in their first 48 hours and 4.69% for videos with fewer than 600 views in that window. Overall retrieval GMV rose 1.69%. The authors report that all online results were statistically significant. Offline on Amazon Beauty with the TIGER backbone, HR@10 is 0.0392 against 0.0379 for RQ-Kmeans and 0.0300 for RQ-VAE, and NDCG@10 is 0.0230 against 0.0211; the paper reports 5.9% better top-K ranking quality than the best baseline. Adding the repulsion loss to other tokenizers lifts NDCG@10 by up to 15.3% on Beauty and 20.1% on Toys.'
 caveats:
-- 'The online control is the same stack with its previous tokenizer, which the paper does not name.'
+- 'The paper describes replacing the production tokenizer. It gives no name or configuration for the control tokenizer.'
 - 'The arXiv v1 PDF used here carries a template conference placeholder, so it is not confirmed as the camera-ready KDD text; the DOI is registered.'
 - 'Public offline tests use small Amazon datasets and a TIGER backbone, not the industrial setup.'
-- 'Gains in ranking are small in absolute terms, and the paper does not give absolute metric values.'
+- 'Table 4 gives relative changes for orders and GMV. The control-group levels and the number of additional orders are undisclosed.'
 - 'The system is a tokenizer, so the online lifts mix tokenizer quality with the downstream model that consumes it.'
 unknown_fields:
 - online control tokenizer
@@ -69,6 +71,9 @@ sources:
   type: paper
 - title: "QuaSID, arXiv 2603.00632"
   url: https://arxiv.org/abs/2603.00632
+  type: paper
+- title: QuaSID arXiv v1, Table 4 and Section 5.4, online test and cold-start cohorts
+  url: https://arxiv.org/html/2603.00632v1#S5.T4
   type: paper
 version_note: 'Numbers checked against arXiv v1 of 28 February 2026, which still has a template conference line. The KDD 2026 DOI 10.1145/3770855.3818486 comes from the paper record and is registered per a doi.org redirect check; the camera-ready PDF was not retrievable, so the published version was not checked.'
 needs_fulltext: false
@@ -85,25 +90,25 @@ code:
   note: 'No code link in the paper; GitHub searches on 2026-10-30 for QuaSID and the paper title found no repository.'
 core_idea: A semantic-ID tokenizer pushes apart only the item pairs whose code collisions are real conflicts, scaled by severity.
 deployed_in: Kuaishou e-commerce recommendation, in generative retrieval, discriminative retrieval and ranking
-scale_short: 5% of traffic, over 20 million users, 5-day A/B
-key_result: Ranking GMV-S2 +2.38% and cold-start retrieval completed orders up to +6.42% in a 5-day A/B on 5% of traffic
+scale_short: The five-day A/B test assigned about 5% of traffic to treatment, covering over 20 million users
+key_result: Ranking GMV-S2 rose 2.38%. Retrieval orders rose 6.42% for videos with fewer than 100 views in their first 48 hours.
 results_table:
   online:
   - setting: Kuaishou e-commerce ranking, 5-day A/B
     method: QuaSID semantic IDs
     metric: GMV-S2
     result: +2.38%
-    versus: Same stack with the previous tokenizer
+    versus: Previous production tokenizer, configuration undisclosed
   - setting: Kuaishou e-commerce generative retrieval, 5-day A/B
     method: QuaSID semantic IDs
     metric: GMV-S1
     result: +1.03%
-    versus: Same stack with the previous tokenizer
-  - setting: Cold-start retrieval, videos under 100 views
+    versus: Previous production tokenizer, configuration undisclosed
+  - setting: Cold-start retrieval, fewer than 100 views in the first 48 hours
     method: QuaSID semantic IDs
     metric: Completed orders
     result: +6.42%
-    versus: Same stack with the previous tokenizer
+    versus: Previous production tokenizer, configuration undisclosed
   offline:
   - setting: Amazon Beauty, TIGER backbone
     method: QuaSID
@@ -118,20 +123,24 @@ results_table:
 deployment:
   online_evidence: online_numbers
   scenario: Kuaishou e-commerce recommendation, retrieval and ranking
-  ab_traffic: About 5% of traffic, over 20 million users
+  ab_traffic: About 5% of traffic was randomly assigned to treatment, covering over 20 million users
   ab_duration: 5 days
-  baseline: Same stack with the previous tokenizer
+  baseline: Previous production tokenizer, configuration undisclosed
   online_lifts:
   - metric: Ranking GMV-S2
     value: +2.38%
   - metric: Generative retrieval GMV-S1
     value: +1.03%
-  - metric: Cold-start retrieval completed orders, videos under 100 views
+  - metric: Cold-start retrieval orders, fewer than 100 views in the first 48 hours
     value: +6.42%
+  - metric: Cold-start retrieval orders, fewer than 600 views in the first 48 hours
+    value: +4.69%
   training_compute: not_reported
   serving_latency: not_reported
   serving_qps: not_reported
   inference_cost: not_reported
   hardware: not_reported
+  fulltext_refs:
+  - 'arXiv v1, Table 4 and Section 5.4. The generative retrieval row and the two cold-start retrieval rows cover different settings.'
   basis: full_text
-  checked_on: '2026-10-31'
+  checked_on: '2026-12-03'

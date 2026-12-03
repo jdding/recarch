@@ -287,3 +287,47 @@ LSC4Rec、Shaver 和 OD-LLM 提供数据集实验或推理测量，适合对照�
 已对 126 张活跃系统卡和 6 个专题集中复审。逐卡证据、修订理由和还需重读全文的字段记录在[全库复审记录](content-review-2026-11-26.md)。本次本地修订 22 张卡和 2 个专题，上一轮 8 张卡的更新并入同一个预览。下次接续时优先找 Unity、DPGR 和 NextGen 的可访问定稿，按复审记录核完余下字段。
 
 中英文各构建 126 张活跃卡。准入审计为 107 张达标、19 张豁免通过。FAQ 校验、轮播和 15 套 JavaScript 测试通过。通过本机 HTTP 核对 270 条双语页面地址和两套对比数据。受影响的 15 份 FAQ 已同步到新内容，7 份此前已审的 FAQ 回到待审，评测条目继续沿用原编号。
+
+#### 每周复审 · 2026-12-03
+
+完成上轮排定的 10 张，又从上次逐篇核对较早的卡中选了 10 张，优先检查读者会拿来横向比较的数字，包括线上收益、样本量和服务成本。20 张均有实质更新，活跃卡仍为 126 张。11 月 30 日的 RecHarness 更新单独计入上轮。
+
+**原定 10 张**
+
+| 系统 | 这次改了什么 | 原文依据 |
+|---|---|---|
+| SARM | 两周试验中，快手主端和极速版的观看时长分别提高 0.092% 和 0.962%。吞吐表另列单机数据，SARM 为 271.30 QPS，HoME 为 280.71 QPS。 | [表 3](https://arxiv.org/html/2602.09401v1#S4.T3) · [表 5](https://arxiv.org/html/2602.09401v1#S4.T5) |
+| HiGR | 同样四项线上收益，作者稿 v1、v2 记为 2% 流量，v3 至 v5 记为 5%。离线有效观看的 0.2145 对 0.1945 应标为 Hit@5。 | [v1 §4.7](https://arxiv.org/html/2512.24787v1#S4.SS7) · [v5 §5.6](https://arxiv.org/html/2512.24787v5#S5.SS6) · [表 1](https://arxiv.org/html/2512.24787v5#S3.T1) |
+| LEMUR | 抖音搜索的 0.843% 在作者稿正文写作改写率，在会议作者摘要写作降幅。卡片注明这处分歧，补入会议摘要报告的停留时长 +0.558%，并注明表 4 的 2439G FLOPs 对应部署所用采样配置下每批 2048 个训练样本。 | [作者稿 §4.3](https://arxiv.org/html/2511.10962v2#S4.SS3) · [表 4](https://arxiv.org/html/2511.10962v2#S4.T4) · [CIKM 议程](https://cikm2026.diag.uniroma1.it/cikm-program/program.html#:~:text=LEMUR%3A%20Large%20scale) |
+| GWhere | 对比线上级联系统，滑动率 +2.18%、留存率 +2.60%。约 30 ms 的 P99 来自上线前在两张 H20、50 QPS 下的压测。 | [表 6](https://arxiv.org/html/2607.26073v1#S4.T6) · [图 4](https://arxiv.org/html/2607.26073v1#S4.F4) |
+| QuaSID | 随机进入实验组的流量约为 5%。召回订单 +6.42% 和 +4.69% 分别对应发布后 48 小时内观看少于 100 次和 600 次的视频。 | [§5.4、表 4](https://arxiv.org/html/2603.00632v1#S5.T4) |
+| SiDec | 从 v2 补入新用户场景与各自的置信区间。观看页排序的满意互动 +0.80%，区间为 0.74% 至 0.86%。同页召回为 +0.09%，区间为 0.0% 至 0.17%。 | [v2 表 1](https://arxiv.org/html/2607.24865v2#S3.T1) |
+| AIGQ | 约 100 万 PV 涵盖全部 32 天，前 30 天训练、后 2 天测试。作者分别给出异步大模型推理的秒级耗时和在线服务的亚秒预算，未报告端到端实测延迟。 | [数据划分](https://arxiv.org/html/2603.19710v1#S5.SS1.SSS1) · [部署](https://arxiv.org/html/2603.19710v1#S4.SS1) |
+| BAR | 30 亿会话包含 7 天训练和 1 天测试。相同 40 ms 预算下，BAR 和现网系统分别为 500 和 600 QPS。P99.9 不超过 0.5 ms 衡量索引写入。 | [线上实验](https://arxiv.org/html/2508.05206v2#S4.SS3) · [索引更新](https://arxiv.org/html/2508.05206v2#S3.SS5) |
+| IntSR | 随机抽取的 10% 用户进入对照组。GMV +9.34%、CTR +2.76%、ACC +7.04% 均为相对变化。训练每步采 20 个负例，评估使用交互时可用的全部数字资产。 | [实验设置](https://arxiv.org/html/2509.21179v2#S4.SS3) · [线上实验](https://arxiv.org/html/2509.21179v2#S4.SS5) |
+| GenPage | 14 天线上实验从已有候选行和实体中生成页面。五个 WBC 变体中最佳者的核心互动 +0.24%，95% 置信区间为 0.17% 至 0.30%。强化学习实验只在离线报告。分别标明三位作者的录用稿和四位作者的 v3。 | [录用稿 v2](https://arxiv.org/abs/2606.31031v2) · [v3 §8、图 6](https://arxiv.org/html/2606.31031v3#S8) |
+
+**加查 10 张**
+
+| 系统 | 这次改了什么 | 原文依据 |
+|---|---|---|
+| Google DCN-V2 | 将 AUCLoss 降低 0.6% 归到生产日志的离线评估，对照为现网 ReLU MLP。作者称线上业务指标显著改善，未披露指标名称和幅度。 | [§8](https://arxiv.org/pdf/2008.13535v2#page=11) |
+| LinkedIn LiGNN | 广告 CTR 线上约 +2%，表 8 的 +0.39% 是离线 AUC。招聘任务的 7 天是观察正向回复的窗口。 | [§6.5、表 5 和表 8](https://arxiv.org/pdf/2402.11139v1#page=8) |
+| Meta RankGraph 2 | 14 天实验里，增加 U2U2I 召回后，两个场景的转化率分别 +1.01% 和 +0.17%。基础设施成本下降 83% 来自另一项对照，基线为线上近似近邻检索。 | [§5.4](https://arxiv.org/pdf/2606.18379v4#page=10) |
+| 腾讯 S-GRec | 补全表 1 的离线检索得分。GMV-Normal 统计以点击或转化为优化目标的广告。线上实验使用 5% 广告流量，附录 E 中的 5% 是训练时抽样调用评判模型的比例。 | [§4.7](https://arxiv.org/pdf/2602.10606v3#page=8) · [附录 E](https://arxiv.org/pdf/2602.10606v3#page=11) |
+| YouTube PLUM | 补入等候选配额的线上对照。给既有最强召回通路同样的新增名额时，PLUM 在长视频和 Shorts 的面板 CTR 分别高 0.76% 和 4.96%。 | [表 3](https://arxiv.org/html/2510.07784v1#S3.T3) |
+| 字节 RankMixer | 补入 8 个月反向 A/B 的分端读数。抖音主端总时长 +1.0836%。部署对照中，11 亿参数模型以 FP16 运行，延迟 14.3 ms，1580 万参数的线上基线以 FP32 运行，延迟 14.5 ms。 | [§4.6、表 4 至表 6](https://arxiv.org/html/2507.15551v3#S4.SS6) |
+| LinkedIn LiRank | 更正表 1 的行对应。相对硬参数共享，按任务分组、MMoE、PLE 的离线互动指标分别提升 0.75%、1.19%、1.34%。补入 Feed 加入 TransAct 后 P90 延迟 +52% 的结果，并标明本次核对的是作者稿。 | [表 1](https://arxiv.org/html/2402.06859v2#S3.SS10) · [§5.2、表 6](https://arxiv.org/html/2402.06859v2#S5.SS2) |
+| 阿里 DIN | 21.4 亿条样本中，20 亿训练、1.4 亿测试。小于 10 ms 是单次访问为数百条广告打分的服务预算。明确表 5 对照 DeepFM 的 DIN 配置。 | [§6、表 5](https://arxiv.org/pdf/1706.06978#page=8) |
+| 淘宝 DIEN | 70 亿指整份数据。补充公开数据集五次运行的 AUC 均值和标准差，写明线上 DIEN、DIN 都以相同 BaseModel 为对照。 | [AAAI 正式版，表 2、表 5](https://ojs.aaai.org/index.php/AAAI/article/download/4545/4423#page=6) |
+| Meta HSTU | 表 7 的排序实验对照生产 DLRM，主互动指标 +12.4%、主消费指标 +4.4%。表 6 单列增加和替换召回通路的实验。吞吐比较注明候选数，分别为 1024 和 16384。 | [ICML 正式版，表 6、表 7](https://raw.githubusercontent.com/mlresearch/v235/main/assets/zhai24a/zhai24a.pdf#page=7) |
+
+生成式召回专题同步更新了 PLUM 和 GenPage 的实验说明。20 张卡的中英文 FAQ 和评测已同步，保留已有编号，为 BAR 新增一问，解释服务预算、吞吐和索引写延迟。20 份 FAQ 待人工复核，其中 14 份在旧版已审。读者和 Agent 均可读取新版卡片正文及来源。
+
+另查上轮的三篇待补全文。当前只读索引按出版 DOI 都能查到记录，未返回可核对的全文段落，本次访问 ACM PDF 均返回 403。Unity 的两项 Pollen 观看时长读数仍待核表。DPGR 的分流、对照与表 5 峰时延迟，以及 NextGen 的具体对照、分流、CTR 和延迟也未独立复核。DPGR 和 NextGen 的会议作者摘要可核对主要业务收益。这三项未计入本轮 20 张。 [Unity 官方实现](https://github.com/facebookresearch/unity) · [DPGR 会议摘要](https://recsys.acm.org/recsys26/session-2/) · [NextGen 会议摘要](https://recsys.acm.org/recsys26/posters-2/)
+
+本地构建中英文各 126 张活跃卡、6 个专题。准入审计 107 张达标、19 张按既有规则豁免。FAQ 校验 11,709 项、轮播校验和 15 套 JavaScript 测试全部通过。逐张从网页、Markdown、整库文本、结构化数据和更新日志核对本轮结果。两组三卡在双语对比页读回一致，50 个本地预览地址均返回 HTTP 200。
+
+构建另报三处中译数字提示。已逐项对读，分别是“二月七日”对应 7 Feb、“1000 万”对应 10,000,000、“六层”对应 6 层，数值一致。
+
+下轮 10 张先查 LinkedIn Semantic Search 的出版版本、URM 的候选规模与延迟条件、X For You 的官方代码版本，再查 DeGRe、LUM、UNIQUE、LONGER、MixFormer、Kunlun、MTGR 的线上对照和成本口径。Unity、DPGR、NextGen 在可读出版全文到位时接续核表。

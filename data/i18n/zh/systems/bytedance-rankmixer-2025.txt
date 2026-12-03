@@ -1,42 +1,53 @@
 surface|推荐和广告的排序模型
 era_reason|判别式排序骨干 RankMixer，即 token mixing 的扩展；主导范式是扩展判别式的排序模型，不是生成式或 Semantic ID 建模
-tldr|排序骨干用无参数的 token mixing 和每个 token 独立的 FFN，取代 self-attention；抖音信息流全量上线后，活跃天数 +0.3%，应用内时长 +1.08%。
+tldr|RankMixer 混合特征 token，每个 token 有独立的前馈网络。抖音信息流八个月的对照观察中，人均活跃天数增加 0.2908%，应用内总时长增加 1.0836%。
 summary|面向硬件设计的排序架构：把特征组变成 token，用无参数的多头 token mixing 取代二次复杂度的 self-attention，并给每个 token 配一个独立的 FFN，可选带动态路由的 Sparse-MoE。已部署在抖音信息流推荐的全量流量排序中。
 core_idea|把特征组变成 token，不用 self-attention 来混合它们，并给每个 token 配独立的 FFN。
 deployed_in|抖音信息流排序，全量流量
 scale_short|1B 稠密参数模型，已用于全量流量的在线服务
-key_result|抖音信息流排序全量上线后，应用内总时长 +1.08%
-results_reported|抖音信息流排序全量上线：活跃天数 +0.3%，应用内总时长 +1.08%，来自摘要；广告场景中也做了 A/B 测试。参数量扩大约两个数量级，推理延迟大致不变。
-serving_infra|面向硬件的设计；参数量扩大 100x，推理延迟保持不变
+key_result|与原排序模型对照观察八个月，抖音信息流的应用内总时长增加 1.0836%。
+results_reported|表 4 给出了信息流实验八个月的观察结果。抖音全体用户的人均活跃天数和应用内总时长分别增加 0.2908% 和 1.0836%，极速版分别增加 0.1968% 和 0.9869%。表 5 单列广告实验，广告主价值增加 3.90%。两项实验的对照都是原有的 DLRM/DCN 排序器。表 6 比较部署成本，RankMixer-1B 有 11 亿个参数，推理延迟为 14.3 ms。OnlineBase-16M 有 1580 万个参数，延迟为 14.5 ms。
+serving_infra|表 6 比较两套部署配置。OnlineBase-16M 使用 FP32，推理延迟为 14.5 ms。RankMixer-1B 使用 FP16，延迟为 14.3 ms。
 stages.0.model_family|RankMixer：多头 token mixing 加每个 token 的 FFN 堆叠成的 block，SMoE 变体用于约 1B 参数
 stages.0.details|每个 block：S = LN[TokenMixing[X] + X]；X' = LN[PFFN[S] + S]。特征 token 的构造方式是把拼接后的 embedding 切成 T 个等宽的特征组 token。
 features_signals.0|万亿规模的线上数据集
 training.mode|先离线，再在线
 scale.0.metric|模型规模
-scale.0.value|1B 稠密参数的 RankMixer 已用于全量流量的在线服务；论文在贡献部分称参数扩大 70x 而推理成本不增加，其他地方称「over 100x」或「two orders of magnitude」
-scale.1.value|通过替换人工设计的模块，从 4.5% 提高到 45%
+scale.0.value|表 6 中，线上 RankMixer 有 11 亿个参数，对照模型 OnlineBase-16M 有 1580 万个参数，规模约为原来的 70 倍。
+scale.1.value|两套部署配置的模型 FLOPs 利用率分别为 4.47% 和 44.57%。
 scale.2.metric|训练数据
 scale.2.value|「万亿规模」的线上数据集
-results_table.online.0.setting|抖音信息流排序，全量上线
-results_table.online.1.setting|抖音信息流排序，全量上线
-results_table.online.0.versus|此前的排序模型
-results_table.online.1.versus|此前的排序模型
-results_table.online.0.metric|活跃天数
+results_table.online.0.setting|抖音信息流，全体用户
+results_table.online.1.setting|抖音信息流，全体用户
+results_table.online.0.versus|原有 DLRM/DCN 排序器
+results_table.online.1.versus|原有 DLRM/DCN 排序器
+results_table.online.0.metric|人均活跃天数
 results_table.online.1.metric|应用内总时长
-results_table.offline.0.metric|推理延迟
-results_table.offline.0.result|大致不变
-results_table.offline.0.versus|参数量扩大约两个数量级
-caveats.0|论文给出了不同的扩大倍数，即 70x、over 100x 和两个数量级；在所读章节中没有确定具体使用的基线。
-caveats.1|全量上线说明的是抖音；第二个 A/B 场景是广告，这里没有复现细节。
-caveats.2|在所读章节中没有重述绝对延迟、QPS 和 GPU 数量。
-unknown_fields.0|绝对延迟和 QPS
+caveats.0|信息流反向 A/B 的观察期为八个月。论文未披露广告实验的观察时长。
+caveats.1|表 6 同时更换了架构和计算精度，从 FP32 切换到 FP16。实测延迟包含两项变化的影响。
+caveats.2|论文未说明延迟分位数、A/B 分流比例和服务的绝对 QPS。
+unknown_fields.0|绝对服务吞吐量及延迟分位数
 unknown_fields.1|GPU 型号和数量
-unknown_fields.2|基线的确切参数量
+unknown_fields.2|A/B 分流比例
 updates.0.note|按编辑决定，时代从生成式改为深度模型：主导范式是扩展判别式的排序和序列模型，不是生成式或 Semantic ID 建模。
 code.note|没有找到官方代码：论文和博客文本中没有代码链接，公司的 GitHub 组织下没有匹配的仓库，2026-10-30 通过 GitHub 搜索和网页搜索也没有找到。这只是记录了一次搜索结果，不能证明代码不存在。
-deployment.scenario|抖音信息流排序，全量流量
-deployment.baseline|此前的排序模型
-deployment.serving_latency|参数量增长约两个数量级，延迟大致不变；没有给出绝对数字
-deployment.notes.0|替换人工设计的模块之后，模型 FLOPs 利用率从 4.5% 提高到 45%。
-deployment.online_lifts.0.metric|活跃天数
-deployment.online_lifts.1.metric|应用内总时长
+deployment.scenario|抖音与抖音极速版的信息流排序，另有独立的广告排序实验。作者报告抖音信息流已全量部署。
+deployment.baseline|原有 DLRM/DCN 排序模型有 1580 万个参数。实验用 RankMixer 替换其稠密计算部分。
+deployment.serving_latency|表 6 的部署实测中，采用 FP16 的 RankMixer-1B 为 14.3 ms，采用 FP32 的 OnlineBase-16M 为 14.5 ms。
+deployment.notes.0|表 6 中 RankMixer 的模型 FLOPs 利用率为 44.57%，原排序器为 4.47%。
+deployment.online_lifts.0.metric|抖音人均活跃天数
+deployment.online_lifts.1.metric|抖音应用内总时长
+deployment.ab_duration|信息流反向 A/B 持续观察了八个月，广告实验时长未披露
+results_table.online.2.setting|抖音极速版信息流，全体用户
+results_table.online.2.metric|人均活跃天数
+results_table.online.2.versus|原有 DLRM/DCN 排序器
+deployment.online_lifts.2.metric|抖音极速版人均活跃天数
+results_table.online.3.setting|抖音极速版信息流，全体用户
+results_table.online.3.metric|应用内总时长
+results_table.online.3.versus|原有 DLRM/DCN 排序器
+deployment.online_lifts.3.metric|抖音极速版应用内总时长
+results_table.online.4.setting|广告，表 5
+results_table.online.4.metric|广告主价值
+results_table.online.4.versus|原有 DLRM/DCN 排序器
+deployment.online_lifts.4.metric|广告主价值
+updates.1.note|补齐生产对照、信息流八个月的实验结果，以及两套部署配置的实测延迟和计算精度。

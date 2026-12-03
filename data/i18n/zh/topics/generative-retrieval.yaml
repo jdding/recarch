@@ -25,7 +25,7 @@ members:
 - id: tiger-google-2023
   approach: 用 RQ-VAE 把 item 的内容 embedding 量化为 Semantic ID，由 Transformer 解码下一个 item 的 ID。
 - id: youtube-plum-2025
-  approach: 用 Semantic ID token、继续预训练和微调来适配预训练的 LLM。据称优于基于 embedding 表的线上模型。
+  approach: 语言模型生成视频的 Semantic ID，作为一路新增召回。线上实验给对照组现有最强的召回通路增加了同样的候选配额。
 - id: snap-snaplgr-2026
   approach: 基于多模态 Semantic ID 的 Qwen3-0.6B decoder。服务是离线的，每天批量做 beam search。
 - id: meituan-dpgr-2026
@@ -41,7 +41,7 @@ members:
 - id: alibaba-urm-2025
   approach: Qwen-7B LLM 读取用户特征和对目标的文字描述，然后生成一组 item。异步提供服务。
 - id: netflix-genpage-2026
-  approach: decoder-only 的 Transformer 生成整个首页。行和实体都是单个 token，不是 Semantic ID。
+  approach: 仅含解码器的 Transformer 逐个生成行或实体的 token，构建整个首页。线上实验的候选行和实体仍由原有召回系统提供。
 - id: onerec-kuaishou
   approach: 一个生成器作用在 3 级 Semantic ID 上，用来自真实用户反馈的奖励做后训练。
 - id: tencent-gpr-2025

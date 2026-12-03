@@ -11,11 +11,13 @@ venue_year: 2026
 published_version_checked: false
 primary_source: "https://doi.org/10.1145/3773078.3831843"
 added_on: "2026-10-30"
-last_verified: "2026-10-30"
-updates: []
+last_verified: "2026-12-03"
+updates:
+- date: '2026-12-03'
+  note: Completed both surfaces’ conversion results and identified the U2U2I serving baseline for the 83% cost reduction in Section 5.4.
 system_type: recommendation
 evidence_level: production_described
-tldr: "Meta graph retrieval co-designing graph construction, GNN training and a learned cluster index; up to +0.96% CTR and +2.75% CVR in 14-day A/B tests, serving cost -83%, 20+ retrieval launches."
+tldr: "In a 14-day test, adding RankGraph-2 raised Surface 1 U2I2I CTR by 0.96% and CVR by 2.75%. In a separate U2U2I test, its learned index cut serving cost by 83% against online approximate KNN."
 summary: 'RankGraph-2 builds a heterogeneous co-engagement graph with user-user, item-item and user-item edges from engagement data every 3 hours, subsamples hundreds of trillions of edges to hundreds of billions with popularity bias correction, and pre-computes multi-hop neighbors with personalized PageRank so training needs no online graph infrastructure. A multi-head heterogeneous aggregator is trained with margin plus InfoNCE contrastive link prediction while co-learning a two-layer residual-quantization cluster index. At serving, U2U2I reads items from the user cluster queue instead of doing online KNN, and U2I2I uses offline pre-computed item KNN. The embeddings are added as a retrieval source next to the existing production pipeline.'
 paradigms:
 - graph-neural-network
@@ -46,7 +48,7 @@ scale:
 - metric: Cluster index
   value: 250,000 clusters
   note: 5,000 x 50 two-layer codebook
-results_reported: 'Online, from a 14-day A/B on two surfaces with RankGraph-2 added as a retrieval source and all results significant at p < 0.05: U2I2I CTR +0.96% / +0.33% and CVR +2.75% / +0.76% on Surface 1 / Surface 2; U2U2I CTR +0.40% / +0.20% and CVR +1.01% / +0.17%. Cluster index serving cost -83% vs online KNN at comparable CTR and CVR; 20+ retrieval launches. Offline (100K users, Table 2) Recall@5 0.143 vs 0.038 for GAT-DGI (3.8x) and 0.013 for HSTU; item embeddings per Table 3 Recall@100 0.775 vs 0.374 for PBG (2.1x) and 0.434 for HSTU. Index hitrate@1 0.846 vs 0.871 for original embeddings, 0.717 without regularization.'
+results_reported: 'Online, from a 14-day A/B on two surfaces with RankGraph-2 added as a retrieval source and all results significant at p < 0.05: U2I2I CTR +0.96% / +0.33% and CVR +2.75% / +0.76% on Surface 1 / Surface 2; U2U2I CTR +0.40% / +0.20% and CVR +1.01% / +0.17%. In a separate U2U2I comparison in Section 5.4, the learned index reduced serving infrastructure cost by 83% against online approximate KNN at comparable CTR and CVR. RankGraph-2 powered 20+ retrieval launches. Table 2 tests next-day engagement for 100K sampled users. Recall@5 was 0.143, or 3.8x GAT-DGI at 0.038. HSTU scored 0.013. Table 3 tests item embeddings on 1,000 next-day edges. Recall@100 was 0.775, or 2.1x PBG at 0.374. HSTU scored 0.434. Index hitrate@1 0.846 vs 0.871 for original embeddings, 0.717 without regularization.'
 caveats:
 - 'Surfaces are anonymized as Surface 1 and Surface 2; absolute metric values are not given.'
 - 'Offline baselines are GAT-DGI, PyTorch-BigGraph and HSTU, evaluated on Meta internal data with samples of 100K users or 1,000 edges.'
@@ -62,23 +64,23 @@ sources:
 - title: "RankGraph-2: Lifecycle Co-Design for Billion-Node Graph Learning in Recommendation, RecSys 2026"
   url: https://doi.org/10.1145/3773078.3831843
   type: paper
-- title: RankGraph-2, arXiv 2606.18379
+- title: RankGraph-2, arXiv v4, Section 5.4 and Table 8
   url: https://arxiv.org/abs/2606.18379
   type: paper
 version_note: 'RecSys 2026 DOI confirmed via Crossref but the ACM version was not read. Numbers are from the full-text PDF (arXiv v2, 26 Jun 2026, Meta format) and were compared against the latest arXiv versions v3 of 11 Jul and v4 of 24 Jul 2026: all headline numbers and Tables 2, 3 and 8 are identical. v3 and v4 only change affiliation footnotes naming Meta MRS, Meta Training Data Infra and FB Monetization.'
 needs_fulltext: false
 fulltext:
-  pdf_url: https://arxiv.org/pdf/2606.18379
+  pdf_url: https://arxiv.org/pdf/2606.18379v4
   local_pdf: full text read, file not redistributed
   sections_read: 'Abstract, introduction, related work, problem setup, method (construction, training, learned index), experiments 5.1-5.4 with Tables 2-8, discussion, limitations, conclusion'
-  verified_on: '2026-10-30'
+  verified_on: '2026-12-03'
   published_pdf: null
 code:
   status: none
   checked_on: '2026-10-30'
   repos: []
   note: 'No official code found; a community reproduction exists in daiwk/auto-research but was not verified here and is not listed as a repo.'
-core_idea: A heterogeneous co-engagement graph with a co-learned cluster index replaces online KNN.
+core_idea: Learn graph embeddings for both retrieval paths. U2I2I uses offline item neighbors, while U2U2I uses a co-learned user index at serving time.
 deployed_in: U2I2I and U2U2I retrieval sources on two unnamed content recommendation surfaces
 scale_short: Billions of nodes, hundreds of billions of edges, 250,000 clusters
 key_result: U2I2I CVR +2.75% on Surface 1 in a 14-day A/B with RankGraph-2 added as a retrieval source
@@ -104,28 +106,29 @@ results_table:
     metric: CVR
     result: +1.01% / +0.17%
     versus: Production without it
-  - setting: Cluster index serving
-    method: RankGraph-2
-    metric: Serving cost
-    result: -83%
-    versus: Online KNN
   offline:
-  - setting: 100K users, Table 2
+  - setting: Next-day engagement for 100K sampled users, Table 2
     method: RankGraph-2
     metric: Recall@5
     result: '0.143'
     versus: GAT-DGI 0.038, HSTU 0.013
-  - setting: Item embeddings, Table 3
+  - setting: Item embeddings tested on 1,000 next-day edges, Table 3
     method: RankGraph-2
     metric: Recall@100
     result: '0.775'
     versus: PBG 0.374, HSTU 0.434
+  other:
+  - setting: U2U2I serving infrastructure, Section 5.4
+    method: Learned user cluster index
+    metric: Serving infrastructure cost
+    result: 83% lower at comparable CTR and CVR
+    versus: Online approximate KNN for U2U2I
 deployment:
   online_evidence: online_numbers
   scenario: Retrieval sources on two unnamed content recommendation surfaces
   ab_traffic: not_reported
   ab_duration: 14 days
-  baseline: Production without RankGraph-2 as a retrieval source
+  baseline: Existing production retrieval pipeline with collaborative filtering, content-based and other embedding sources
   online_lifts:
   - metric: U2I2I CTR, Surface 1 / Surface 2
     value: +0.96% / +0.33%
@@ -133,12 +136,16 @@ deployment:
     value: +2.75% / +0.76%
   - metric: U2U2I CTR, Surface 1 / Surface 2
     value: +0.40% / +0.20%
+  - metric: U2U2I CVR, Surface 1 / Surface 2
+    value: +1.01% / +0.17%
   training_compute: not_reported
   serving_latency: not_reported
   serving_qps: not_reported
-  inference_cost: Cluster index cuts serving cost by 83% against online KNN at comparable CTR and CVR
+  inference_cost: For U2U2I retrieval, the learned user index reduced serving infrastructure cost by 83% against online approximate KNN at comparable CTR and CVR
   hardware: not_reported
   notes:
   - Graph rebuild takes about 1 hour on a 3-hour cycle, and embeddings refresh about 2 hours after engagement.
+  fulltext_refs:
+  - 'Section 5.4, Table 8 for the additional retrieval source and the following paragraph for the U2U2I index comparison: https://arxiv.org/pdf/2606.18379v4#page=10'
   basis: full_text
-  checked_on: '2026-10-31'
+  checked_on: '2026-12-03'

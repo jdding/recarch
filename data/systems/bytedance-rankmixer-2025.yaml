@@ -11,13 +11,16 @@ venue_year: 2025
 published_version_checked: false
 primary_source: "https://doi.org/10.1145/3746252.3761507"
 added_on: "2026-10-29"
-last_verified: "2026-10-30"
+last_verified: "2026-12-03"
 updates:
-- date: "2026-10-30"
-  note: "Era moved from generative to deep by editorial decision: dominant paradigm is scaling of discriminative ranking/sequence models, not generative or semantic-ID modeling."
+- date: '2026-10-30'
+  note: 'Era moved from generative to deep by editorial decision: dominant paradigm is scaling of discriminative ranking/sequence models,
+    not generative or semantic-ID modeling.'
+- date: '2026-12-03'
+  note: Identified the production control, eight-month Feed results, and measured latency and precision for both deployment configurations.
 system_type: recommendation
 evidence_level: production_described
-tldr: "Ranking backbone with parameter-free token mixing and per-token FFNs instead of self-attention; Douyin Feed full launch gave active days +0.3%, in-app duration +1.08%."
+tldr: "RankMixer mixes feature tokens and gives each one a feed-forward network. Over eight months on Douyin Feed, active days per user rose 0.2908% and total in-app time rose 1.0836%."
 summary: Hardware-aware ranking architecture that turns feature groups into tokens, replaces quadratic self-attention with a parameter-free
   multi-head token mixing, and gives each token its own FFN, optionally Sparse-MoE with dynamic routing. Deployed for full-traffic
   ranking in Douyin feed recommendation.
@@ -38,41 +41,38 @@ training:
   mode: Offline then online
   objectives: null
   notes: null
-serving_infra: Hardware-aware design; same inference latency with 100x parameters
+serving_infra: "In the deployment comparison, OnlineBase-16M used FP32 and RankMixer-1B used FP16. Table 6 reports inference latency of 14.5 ms and 14.3 ms respectively."
 scale:
 - metric: Model size
-  value: 1B dense-parameter RankMixer launched for full-traffic serving; paper states a 70x parameter scale-up without increasing inference
-    cost (contributions) and 'over 100x' / 'two orders of magnitude' elsewhere
+  value: "The deployed RankMixer has 1.1B parameters versus 15.8M for OnlineBase-16M, a 70x increase in Table 6."
   note: paper
 - metric: MFU
-  value: 4.5% -> 45% by replacing handcrafted modules
+  value: "Model FLOPs utilization rose from 4.47% to 44.57% in the deployment comparison."
   note: paper
 - metric: Training data
   value: '''trillion-scale'' production dataset'
   note: paper
-results_reported: 'Full-traffic launch on Douyin Feed ranking: active days +0.3%, total in-app duration +1.08% (abstract); A/B tests
-  also in an advertisement scenario. Inference latency roughly unchanged while parameters scale by about two orders of magnitude.'
+results_reported: "Table 4 reports eight months of follow-up on the Feed experiment. Across all users, active days and total in-app time rose 0.2908% and 1.0836% on Douyin, and 0.1968% and 0.9869% on Douyin Lite. In the separate advertising experiment in Table 5, advertiser value rose 3.90%. Both surfaces used a production DLRM/DCN ranker as the control. Table 6 compares deployment costs: RankMixer-1B ran in 14.3 ms at 1.1B parameters, versus 14.5 ms at 15.8M parameters for OnlineBase-16M."
 caveats:
-- The paper gives different scale-up factors, namely 70x, over 100x and two orders of magnitude; the exact baseline used is not pinned in the
-  sections read.
-- Douyin is stated for the full-traffic launch; the second A/B scenario is advertising, details not reproduced here.
-- Absolute latency, QPS and GPU counts are not restated in the sections read.
+- "The eight-month observation window belongs to the Feed reverse A/B. The paper gives no observation window for the advertising result."
+- "Table 6 changes both the architecture and the numerical precision, from FP32 to FP16. The measured latency reflects both changes."
+- "The paper does not specify the latency percentile, traffic split or absolute serving QPS."
 unknown_fields:
-- absolute latency / QPS
+- "Absolute serving throughput and latency percentile"
 - GPU types and counts
-- exact baseline parameter count
+- "A/B traffic allocation"
 sources:
 - title: "RankMixer: Scaling Up Ranking Models in Industrial Recommenders, CIKM 2025"
   url: https://doi.org/10.1145/3746252.3761507
   type: paper
-- title: RankMixer, arXiv 2507.15551
-  url: https://arxiv.org/abs/2507.15551
+- title: "RankMixer, author version v3, Tables 4–6 and Sections 4.6–4.7"
+  url: "https://arxiv.org/html/2507.15551v3#S4.SS6"
   type: paper
 needs_fulltext: false
 fulltext:
-  pdf_url: https://arxiv.org/pdf/2507.15551
-  sections_read: Abstract, intro, related work, architecture (token mixing, per-token FFN, Sparse-MoE), deployment claims
-  verified_on: '2026-10-30'
+  pdf_url: "https://arxiv.org/pdf/2507.15551v3"
+  sections_read: "Architecture and scaling, Sections 4.6–4.7 and Tables 4–6 on production serving, recommendation and advertising"
+  verified_on: "2026-12-03"
 code:
   status: none
   checked_on: '2026-10-30'
@@ -83,42 +83,57 @@ code:
 core_idea: Turn feature groups into tokens, mix them without self-attention, and give each token its own FFN.
 deployed_in: Douyin feed ranking, full traffic
 scale_short: 1B dense parameter model launched for full-traffic serving
-key_result: Total in-app duration +1.08% after the full-traffic launch on Douyin Feed ranking
+key_result: "Douyin Feed total in-app time +1.0836% in the eight-month comparison with the previous ranker"
 results_table:
   online:
-  - setting: Douyin Feed ranking, full-traffic launch
-    method: RankMixer
-    metric: Active days
-    result: +0.3%
-    versus: Previous ranking model
-  - setting: Douyin Feed ranking, full-traffic launch
-    method: RankMixer
+  - setting: Douyin Feed, all users
+    method: RankMixer-1B
+    metric: Active days per user
+    result: +0.2908%
+    versus: Previous DLRM/DCN ranker
+  - setting: Douyin Feed, all users
+    method: RankMixer-1B
     metric: Total in-app duration
-    result: +1.08%
-    versus: Previous ranking model
-  offline:
-  - setting: Serving
-    method: RankMixer
-    metric: Inference latency
-    result: Roughly unchanged
-    versus: Parameters scaled by about two orders of magnitude
+    result: +1.0836%
+    versus: Previous DLRM/DCN ranker
+  - setting: Douyin Lite Feed, all users
+    method: RankMixer-1B
+    metric: Active days per user
+    result: +0.1968%
+    versus: Previous DLRM/DCN ranker
+  - setting: Douyin Lite Feed, all users
+    method: RankMixer-1B
+    metric: Total in-app duration
+    result: +0.9869%
+    versus: Previous DLRM/DCN ranker
+  - setting: Advertising, Table 5
+    method: RankMixer-1B
+    metric: Advertiser value
+    result: +3.90%
+    versus: Previous DLRM/DCN ranker
 deployment:
   online_evidence: online_numbers
-  scenario: Douyin feed ranking, full traffic
+  scenario: "Feed ranking on Douyin and Douyin Lite, and a separate advertising ranking experiment. The authors report full deployment on Douyin Feed."
   ab_traffic: not_reported
-  ab_duration: not_reported
-  baseline: Previous ranking model
+  ab_duration: "Eight months of Feed reverse A/B follow-up, duration of the advertising test undisclosed"
+  baseline: "Production DLRM/DCN model with 15.8M parameters. RankMixer replaces its dense component."
   online_lifts:
-  - metric: Active days
-    value: +0.3%
-  - metric: Total in-app duration
-    value: +1.08%
+  - metric: Douyin Active days per user
+    value: +0.2908%
+  - metric: Douyin Total in-app duration
+    value: +1.0836%
+  - metric: Douyin Lite Active days per user
+    value: +0.1968%
+  - metric: Douyin Lite Total in-app duration
+    value: +0.9869%
+  - metric: Advertiser value
+    value: +3.90%
   training_compute: not_reported
-  serving_latency: Roughly unchanged while parameters grow by about two orders of magnitude; no absolute number
+  serving_latency: "Deployment comparison (Table 6): 14.3 ms for RankMixer-1B in FP16 versus 14.5 ms for OnlineBase-16M in FP32."
   serving_qps: not_reported
   inference_cost: not_reported
   hardware: not_reported
   notes:
-  - Model FLOPs utilization rose from 4.5% to 45% after replacing handcrafted modules.
+  - "Table 6 reports MFU of 44.57% for RankMixer and 4.47% for the previous ranker."
   basis: full_text
-  checked_on: '2026-10-31'
+  checked_on: "2026-12-03"

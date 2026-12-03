@@ -11,7 +11,10 @@ venue_year: 2019
 published_version_checked: true
 primary_source: "https://doi.org/10.1609/aaai.v33i01.33015941"
 added_on: "2026-10-30"
-last_verified: "2026-10-30"
+last_verified: "2026-12-03"
+updates:
+- date: '2026-12-03'
+  note: Specified the dataset denominator, the shared online control, and the five-run variation of the public-dataset AUCs.
 system_type: ads
 evidence_level: production_described
 tldr: "DIEN models how user interest evolves over the behavior sequence with an auxiliary-loss GRU; Taobao display ads A/B: CTR +20.7%, eCPM +17.1% over the base model."
@@ -44,7 +47,7 @@ serving_infra: 'Online system serves more than 1 million users per second at pea
   fusion, request batching across users on GPU, and model compression via Rocket Launching that shrinks the GRU hidden dimension from 108 to 32.
   Reported effect: latency from 38.2 ms to 6.6 ms and 360 QPS per worker.'
 scale:
-- metric: Industrial training samples
+- metric: "Industrial dataset samples"
   value: 7.0 billion
   note: Table 1
 - metric: Peak traffic
@@ -53,11 +56,11 @@ scale:
 results_reported: 'Online A/B in Taobao display advertising from 2018-06-07 to 2018-07-12 (Table 5, vs BaseModel): DIEN CTR +20.7%,
   PPC -3.0%, eCPM +17.1%; DIN in the same table +8.9% CTR, -2.0% PPC, +6.7% eCPM. Offline AUC on the industrial dataset per Table 3: BaseModel
   0.6350, Wide&Deep 0.6362, PNN 0.6353, DIN 0.6428, two-layer GRU attention 0.6457, BaseModel+GRU+AUGRU 0.6493, DIEN 0.6541. Public
-  sets (Table 2, Electronics / Books): DIEN 0.7792 / 0.8453 vs DIN 0.7603 / 0.7880.'
+  sets (Table 2, five runs, mean ± standard deviation): on Electronics, DIEN 0.7792 ± 0.00243 vs DIN 0.7603 ± 0.00028. On Books, DIEN 0.8453 ± 0.00476 vs DIN 0.7880 ± 0.00216.'
 caveats:
-- The online DIN number here (+8.9% CTR) differs from the DIN paper's 'up to 10.0%' because baselines and periods differ.
+- "The +8.9% DIN CTR in Table 5 and the earlier DIN paper's gain of up to 10.0% were measured in different experiments."
 - Alibaba authors; the paper names Taobao display advertising as the deployment.
-- Table rows were read from extracted text; each row's numbers were checked against the paper's discussion.
+- "Table 2 gives the mean and standard deviation of AUC across five runs on the public datasets. Table 5 reports each online model's lift against BaseModel."
 unknown_fields:
 - A/B traffic share
 - hardware per worker
@@ -70,10 +73,9 @@ sources:
   type: paper
 needs_fulltext: false
 fulltext:
-  pdf_url: https://arxiv.org/pdf/1809.03672
-  sections_read: Abstract, intro, model (interest extractor with auxiliary loss, interest evolving layer with AUGRU), datasets, Tables
-    1-5, online serving and A/B text
-  verified_on: '2026-10-30'
+  pdf_url: "https://ojs.aaai.org/index.php/AAAI/article/download/4545/4423"
+  sections_read: "AAAI proceedings pages 5945–5948, Tables 1–5, Compared Methods and Online Serving & A/B testing"
+  verified_on: "2026-12-03"
 code:
   status: official_full
   checked_on: '2026-10-30'
@@ -84,7 +86,7 @@ code:
     note: Source code linked from the paper; runs on public Amazon data. Not the Alibaba production system.
 core_idea: Model how user interest evolves with an auxiliary loss and an attentional GRU.
 deployed_in: Taobao display advertising
-scale_short: 7.0 billion industrial training samples, more than 1 million users per second at peak
+scale_short: "7.0 billion industrial dataset samples, more than 1 million users per second at peak"
 key_result: CTR +20.7% over BaseModel in an online A/B on Taobao display advertising from 2018-06-07 to 2018-07-12
 results_table:
   online:
@@ -114,22 +116,22 @@ results_table:
     metric: AUC
     result: '0.6541'
     versus: BaseModel 0.6350, DIN 0.6428
-  - setting: Electronics, Table 2
+  - setting: "Electronics, five runs, Table 2"
     method: DIEN
     metric: AUC
-    result: '0.7792'
-    versus: DIN 0.7603
-  - setting: Books, Table 2
+    result: "0.7792 ± 0.00243"
+    versus: "DIN 0.7603 ± 0.00028"
+  - setting: "Books, five runs, Table 2"
     method: DIEN
     metric: AUC
-    result: '0.8453'
-    versus: DIN 0.7880
+    result: "0.8453 ± 0.00476"
+    versus: "DIN 0.7880 ± 0.00216"
 deployment:
   online_evidence: online_numbers
   scenario: Taobao display advertising CTR prediction
   ab_traffic: not_reported
   ab_duration: 2018-06-07 to 2018-07-12
-  baseline: BaseModel
+  baseline: "BaseModel uses the same embeddings and MLP setup as DIEN and sums the behavior embeddings."
   online_lifts:
   - metric: CTR
     value: +20.7%
@@ -143,4 +145,4 @@ deployment:
   inference_cost: not_reported
   hardware: GPU serving with request batching across users; GPU type and count not given
   basis: full_text
-  checked_on: '2026-10-31'
+  checked_on: "2026-12-03"

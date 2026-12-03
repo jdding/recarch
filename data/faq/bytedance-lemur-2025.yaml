@@ -2,18 +2,18 @@
 id: bytedance-lemur-2025
 reviewed: false
 generated_by: templates and editorial questions over card fields
-content_hash: 456deb726e83dbac
+content_hash: 6437521e8b6c9642
 drop: []
 items:
 - key: evidence
   q_en: Can I cite the same query-change figure for Douyin and TikTok?
-  a_en: Section 4.3 reports a significant decrease for Douyin Search. It and the abstract describe the 0.843% figure differently, so the Douyin reduction should be cited without a magnitude. The roughly 0.843% decrease stated for TikTok Search is a separate result.
+  a_en: For Douyin Search, the authors describe 0.843% as a decrease in the CIKM program abstract. Section 4.3 of the preprint uses that figure for the rate itself. The preprint reports a separate decrease of about 0.843% for TikTok Search. Cite the product and source version with each figure.
   q_zh: 抖音和 TikTok 搜索能引用同一个查询改写率数字吗？
-  a_zh: 抖音搜索的线上实验报告了显著下降，但摘要和正文对 0.843% 的表述不同，引用抖音结果时只写显著下降。TikTok 搜索约下降 0.843% 是另一项结果。
+  a_zh: 对抖音搜索，CIKM 议程中的作者摘要将 0.843% 写为降幅，预印本第 4.3 节则将它写成改写率本身。预印本另外报告 TikTok 搜索的改写率约下降 0.843%。引用时应注明产品和来源版本。
   fields:
+  - version_note
   - results_table.online
   - deployment.notes
-  - caveats.1
 - key: what
   q_en: What is LEMUR, in one sentence?
   a_en: LEMUR trains multimodal encoders jointly with the Douyin Search ranker and reuses history from a memory bank. A 14-day Douyin test reported fewer query changes.
@@ -56,9 +56,9 @@ items:
   - caveats.1
 - key: unknown
   q_en: What does the source of LEMUR not report?
-  a_en: 'The source does not report: A/B traffic share and bucket counts; Serving latency and QPS; Serving hardware; Exact parameter count of the deployed configuration; CIKM 2026 final text.'
+  a_en: 'The source does not report: A/B traffic share and bucket counts; Serving latency and QPS; Serving hardware; Total parameter count including sparse embeddings; CIKM 2026 final text.'
   q_zh: LEMUR 的原文有哪些没有报告？
-  a_zh: 原文没有报告：A/B 流量占比与桶数；服务延迟与 QPS；服务硬件；部署配置的确切参数量；CIKM 2026 最终文本。
+  a_zh: 原文没有报告：A/B 流量占比与桶数；服务延迟与 QPS；服务硬件；包括稀疏嵌入在内的总参数量；CIKM 2026 最终文本。
   fields:
   - unknown_fields.0
   - unknown_fields.1

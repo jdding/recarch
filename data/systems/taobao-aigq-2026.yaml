@@ -4,18 +4,20 @@ company: Alibaba Taobao & Tmall Group
 surface: Taobao homepage HintQ pre-search query recommendation
 year: 2026
 era: generative
-era_reason: "A fine-tuned Qwen3-30B-A3B LLM generates personalized query lists, trained with list-level SFT and reinforcement learning, and replaces ID matching and co-click heuristics as a recall source."
+era_reason: "A fine-tuned Qwen3-30B-A3B LLM generates personalized query lists for the multi-source recall system after list-level SFT and reinforcement learning."
 first_public: "2026-03"
 venue: "KDD 2026"
 venue_year: 2026
 published_version_checked: false
 primary_source: "https://doi.org/10.1145/3770855.3818317"
 added_on: "2026-10-30"
-last_verified: "2026-10-30"
-updates: []
+last_verified: "2026-12-03"
+updates:
+- date: "2026-12-03"
+  note: Corrected the offline data split and distinguished asynchronous LLM inference time from online serving latency.
 system_type: search
 evidence_level: production_described
-tldr: "Taobao's AIGQ fine-tunes a 30B MoE LLM with list-level SFT and GRPO to generate homepage HintQ queries, served nearline; 30-day A/B: attributed GMV +10.68%, orders +10.31%."
+tldr: "Taobao serves its 30B AIGQ model’s HintQ queries from a user cache and a daily index, with attributed GMV up 10.68% and attributed orders up 10.31% in a 30-day A/B."
 summary: 'AIGQ generates personalized pre-search queries for the HintQ box on the Taobao homepage from the user behavior sequence and profile. A Qwen3-30B-A3B model is trained first with Interest-Aware List SFT on session-aggregated, interest-reranked query lists, then with Interest-aware List GRPO, whose dual reward scores individual query relevance and list-level properties and adds a model-based reward from the online CTR ranker. Two variants are deployed. AIGQ-Direct runs nearline and caches user-to-query lists. AIGQ-Think produces chain-of-thought trigger-to-query mappings that are distilled daily into a compact index for real-time retrieval. Both plug into the existing multi-source recall and ranking stack.'
 paradigms:
 - llm-based
@@ -38,29 +40,30 @@ training:
   objectives:
   - 'IL-SFT: list-level supervised fine-tuning on interest-reranked query lists'
   - 'IL-GRPO: group relative policy optimization with query-level and list-level rewards plus a CTR-model reward'
-  notes: 'Training logs span October to November 2025, about 1 million page views, trained with Megatron and the ROLL reinforcement learning framework; a 10-day A/B showed daily RL updates improve PVR and CTR.'
-serving_infra: 'Deployed on the PPU 810E platform. A request takes several seconds of LLM inference with a few hundred input tokens and dozens of output tokens, so serving is nearline caching plus a daily trigger-to-query index instead of per-request generation.'
+  notes: "The sampled Taobao logs cover 2025-10 to 2025-11. Days 1–30 provide page-view-level training examples and days 31–32 provide test examples aggregated by user and day. Training uses Megatron and the ROLL reinforcement learning framework. A separate 10-day online ablation found higher PVR and CTR with daily RL updates (Figure 3)."
+serving_infra: "On the PPU 810E platform, one LLM call with a few hundred input tokens and dozens of output tokens takes several seconds. The online path has a sub-second latency budget. AIGQ serves queries from a nearline user cache and a daily trigger-to-query index."
 scale:
 - metric: Backbone
   value: Qwen3-30B-A3B
   note: Sparse MoE LLM
-- metric: Training set
+- metric: Sampled dataset
   value: About 1 million page views
-  note: October to November 2025 Taobao logs
+  note: Days 1–30 for training and days 31–32 for testing
 - metric: Online A/B duration
   value: 30 days
   note: HintQ on the Taobao homepage
-results_reported: 'Online 30-day A/B in the HintQ scenario: attributed GMV +10.68%, attributed orders +10.31%, HintQ UCTR +7.42%, 7-day retention +3.73%, search UV +0.20%; 79.3% of queries and 37.3% of leaf categories from AIGQ are not covered by other channels. Offline on a Taobao test set, Cate HR@30 is 0.4704 for the think variant after IL-GRPO against 0.1998 for the production two-tower EBR, and Query HR@30 is 0.0745 against 0.0100.'
+results_reported: "Table 3 gives relative changes in the 30-day Taobao HintQ A/B. Attributed GMV rose 10.68%, attributed orders 10.31%, HintQ UCTR 7.42%, 7-day retention 3.73% and search UV 0.20%. Separately, 79.3% of AIGQ queries and 37.3% of its leaf categories were unique to this channel. In the offline evaluation on days 31–32 (Table 1), AIGQ-Think after IL-GRPO reached 0.4704 on Cate HR@30 and 0.0745 on Query HR@30. The production two-tower EBR scored 0.1998 and 0.0100 on the same test set."
 caveats:
-- 'The paper does not name the A/B control group or traffic share; the gains are described as relative gains in the online HintQ system.'
+- "The 30-day A/B report omits the control configuration, traffic split, confidence intervals and p-values. The two-tower EBR comparison in Table 1 is offline."
 - 'Real-time generation is not used; personalization from the nearline cache lags behind the latest behavior until the next visit.'
 - 'The PDF read is arXiv v1 with ACM template placeholders, not the KDD camera-ready.'
 - 'Query HR@30 values are low in absolute terms for all methods.'
 unknown_fields:
-- A/B control and traffic share
+- A/B control, traffic split, confidence intervals and p-values
 - production QPS
 - PPU hardware count
 - number of cache runs kept per user
+- Measured end-to-end online latency
 sources:
 - title: "AIGQ: An End-to-End Hybrid Generative Architecture for E-commerce Query Recommendation, KDD 2026"
   url: https://doi.org/10.1145/3770855.3818317
@@ -68,13 +71,16 @@ sources:
 - title: AIGQ, arXiv 2603.19710
   url: https://arxiv.org/abs/2603.19710
   type: paper
-version_note: 'Numbers checked against arXiv v1 of 20 Mar 2026, from the full-text PDF with ACM template placeholders, so not the KDD camera-ready; the ACM page was not opened. KDD 2026 and the DOI come from the paper record.'
+- title: "AIGQ, arXiv v1, Table 3 and Section 5.4. Online A/B results"
+  url: https://arxiv.org/html/2603.19710v1#S5.T3
+  type: paper
+version_note: "The original PDF review used the arXiv v1 dated 2026-03-20 with ACM template placeholders. The data split, serving description and results were rechecked in that version. The KDD publication PDF remains unverified."
 needs_fulltext: false
 fulltext:
-  pdf_url: https://arxiv.org/pdf/2603.19710
+  pdf_url: https://arxiv.org/pdf/2603.19710v1
   local_pdf: full text read, file not redistributed
   sections_read: 'Abstract, introduction, method including IL-SFT, IL-GRPO and AIGQ-Think, deployment, experimental settings, offline evaluation, ablation, online A/B, conclusion'
-  verified_on: '2026-10-30'
+  verified_on: '2026-12-03'
   published_pdf: null
 code:
   status: none
@@ -83,7 +89,7 @@ code:
   note: 'No code link in the paper; GitHub searches on 2026-10-30 found no AIGQ repository.'
 core_idea: A fine-tuned LLM generates personalized query lists, run nearline and distilled into a real-time trigger index.
 deployed_in: Taobao homepage HintQ pre-search query box, as a recall source
-scale_short: 30B MoE LLM, 30-day A/B, about 1 million page views of training data
+scale_short: 30B MoE LLM, 30-day A/B, about 1 million page views across training and test data
 key_result: Attributed GMV +10.68% and attributed orders +10.31% in a 30-day online A/B on Taobao HintQ
 results_table:
   online:
@@ -91,22 +97,22 @@ results_table:
     method: AIGQ
     metric: Attributed GMV
     result: +10.68%
-    versus: Existing HintQ stack, control not detailed
+    versus: HintQ A/B control, configuration unreported
   - setting: Taobao HintQ 30-day A/B
     method: AIGQ
     metric: Attributed orders
     result: +10.31%
-    versus: Existing HintQ stack, control not detailed
+    versus: HintQ A/B control, configuration unreported
   - setting: Taobao HintQ 30-day A/B
     method: AIGQ
     metric: HintQ UCTR
     result: +7.42%
-    versus: Existing HintQ stack, control not detailed
+    versus: HintQ A/B control, configuration unreported
   - setting: Taobao HintQ 30-day A/B
     method: AIGQ
     metric: 7-day retention
     result: +3.73%
-    versus: Existing HintQ stack, control not detailed
+    versus: HintQ A/B control, configuration unreported
   offline:
   - setting: Taobao test set
     method: AIGQ-Think after IL-GRPO
@@ -123,7 +129,7 @@ deployment:
   scenario: Taobao homepage HintQ pre-search query box, as a recall source
   ab_traffic: not_reported
   ab_duration: 30 days
-  baseline: Existing HintQ stack, control not detailed
+  baseline: not_reported
   online_lifts:
   - metric: Attributed GMV
     value: +10.68%
@@ -132,10 +138,15 @@ deployment:
   - metric: HintQ UCTR
     value: +7.42%
   training_compute: not_reported
-  serving_latency: A request takes several seconds of LLM inference, so serving uses nearline caching and a daily
-    trigger-to-query index
+  serving_latency: not_reported
   serving_qps: not_reported
   inference_cost: not_reported
   hardware: PPU 810E platform; count not reported
+  notes:
+  - "Section 4.1 describes several seconds for asynchronous LLM inference and a sub-second budget for online serving. The authors give no measured end-to-end latency."
+  fulltext_refs:
+  - "Section 4.1. Asynchronous LLM calls with several hundred input tokens take several seconds. The online budget is sub-second."
+  - "Section 5.1.1 and Table 1. The dataset contains about 1 million page views across training and testing. EBR is the offline comparator."
+  - "Section 5.4, Table 3 and Figure 3. The main HintQ experiment ran for 30 days. The daily RL update ablation ran for 10 days."
   basis: full_text
-  checked_on: '2026-10-31'
+  checked_on: '2026-12-03'

@@ -1,14 +1,14 @@
 surface|微信视频号广告，生成式广告推荐
-era_reason|基于 RQ-VAE Semantic ID 的 Qwen2.5-1.5B 生成器端到端地生成广告；大模型只在训练阶段提供奖励，因此在线服务的核心机制仍是生成。
+era_reason|在线模型生成广告的语义 ID 序列。离线语言模型在训练时提供语义奖励。
 tldr|腾讯 S-GRec 用离线大模型评审和以业务为锚点的 RL，训练轻量的 Semantic ID 生成器；微信视频号广告 5% A/B：GMV +1.19%，CTR +1.16%。
-summary|S-GRec 让在线模型保持为基于 Semantic ID 的小型生成式推荐模型，把大模型挪到离线，作为 Personalized Semantic Judge。评审模型是 Qwen3-4B，分两个阶段训练：先在四个语义维度上做维度级打分，用 SFT 和 GRPO；再根据成对反馈做用户条件的聚合。随后用 Asymmetric Advantage Policy Optimization 训练生成器，它把优势锚定在 eCPM 这类业务奖励上，只有当语义优势与业务方向一致、且在一定界限内时才加入。在线服务时不运行任何大模型。
+summary|S-GRec 让在线模型保持为基于 Semantic ID 的小型生成式推荐模型，把大模型挪到离线，作为 Personalized Semantic Judge。评审模型是 Qwen3-4B，分两个阶段训练：先在四个语义维度上做维度级打分，用 SFT 和 GRPO；再根据成对反馈做用户条件的聚合。随后用 Asymmetric Advantage Policy Optimization 训练生成器，它把优势锚定在 eCPM 这类业务奖励上，只有当语义优势与业务方向一致、且在一定界限内时才加入。只有生成器处理线上请求，语义评审模型在训练阶段运行。
 core_idea|离线大模型评审提供语义奖励，业务奖励则引导轻量的 Semantic ID 生成器。
 deployed_in|微信视频号广告，在 5% 广告流量上做过线上测试
 scale_short|离线用 Qwen3-4B 评审模型，公开基准用 Qwen2.5-1.5B 生成器，A/B 流量 5%
 key_result|对比线上基线，在微信视频号 5% 广告流量上做线上 A/B：GMV +1.19%
-results_reported|在微信视频号 5% 广告流量上做线上 A/B，对比线上基线：GMV +1.19%，GMV-Normal +1.55%，CTR +1.16%，不喜欢率 -2.02%；此前在仿真环境中 eCPM +5.5%。在 Amazon Industrial 和 Office 上对比 MiniOneRec 基础模型的离线结果：Industrial 的 HR@10 +2.9%，NDCG@10 +3.0%；Office 的 HR@10 +3.4%，NDCG@10 +5.3%。在 1,000 个留出样本上，GRPO 之后评审模型的维度打分达到 PairAUC 0.8116 和 PointAcc 0.8687。
+results_reported|在微信视频号 5% 广告流量上做线上 A/B，对比线上基线：GMV +1.19%，以点击或转化为优化目标的广告 GMV 即 GMV-Normal 提高 1.55%，CTR +1.16%，不喜欢率 -2.02%；此前在仿真环境中 eCPM +5.5%。表 1 对比了 MiniOneRec 与 S-GRec 在 Amazon 留出测试集上的分数。Industrial 的 HR@10 从 0.1586 升至 0.1632，增幅 2.9%，NDCG@10 从 0.1167 升至 0.1202，增幅 3.0%。Office 的 HR@10 从 0.1634 升至 0.1689，增幅 3.4%，NDCG@10 从 0.1242 升至 0.1308，增幅 5.3%。在 1,000 个留出样本上，GRPO 之后评审模型的维度打分达到 PairAUC 0.8116 和 PointAcc 0.8687。
 version_note|数字已对照 25 Feb 2026 的 arXiv v3 核对，对照的是全文 PDF；其 ACM 模板仍显示 Conference 17，因此不是 KDD 定稿版，也没有打开 ACM 页面。KDD 2026 和 DOI 来自论文记录。
-serving_infra|在线服务时没有大模型推理；论文只说在线生成器是轻量的，没有给出延迟或硬件数字。
+serving_infra|在线推理服务处理请求，将互动日志发送给训练样本服务。计算训练奖励时，业务模型给全部样本打分，语义评审模型给其中 5% 的样本打分。离线训练器定期更新线上模型，见附录 E 图 7。
 stages.0.model_family|基于定长 RQ-VAE Semantic ID 的 Qwen2.5-1.5B 生成器，由公开数据上的 MiniOneRec SFT checkpoint 初始化
 stages.0.details|生成器输入用户画像、行为历史和时空上下文，以 Semantic ID 序列的形式生成广告。论文把线上使用的模型描述为轻量生成器，没有说明线上模型的规模。
 id_tokenization.approach|每个广告对应一条定长 Semantic ID token 序列，使用 RQ-VAE tokenization
@@ -35,11 +35,12 @@ results_table.online.3.setting|微信视频号广告，5% 流量 A/B
 results_table.other.0.setting|A/B 之前的仿真环境
 results_table.online.0.versus|线上基线
 results_table.online.1.versus|线上基线
+results_table.online.1.metric|GMV-Normal，面向点击或转化优化的广告
 results_table.online.2.versus|线上基线
 results_table.online.3.versus|线上基线
 results_table.online.3.metric|不喜欢率
 results_table.other.0.versus|仿真器中的基线
-caveats.0|离线对比使用公开的 Amazon Industrial 和 Office 数据集，不是线上数据；线上 A/B 没有对应的离线结果。
+caveats.0|表 1 在两个 Amazon 留出测试集上与 MiniOneRec 比较。广告 eCPM 来自上线前的仿真，第 4.7 节的线上 GMV 和 CTR 与原有广告系统比较。
 caveats.1|论文没有说明模型在 A/B 之后是否已全量上线。
 caveats.2|A/B 中的生成器被称为轻量；它的规模、tokenizer 和延迟均未给出。
 caveats.3|读取的 PDF 是带有 ACM 模板占位符的 arXiv v3，不是 KDD 定稿版。
@@ -52,5 +53,7 @@ code.note|论文没有给出代码链接；2026-10-30 在 GitHub 上搜索，没
 deployment.scenario|微信视频号广告，生成式广告推荐
 deployment.ab_traffic|5% 广告流量
 deployment.baseline|线上基线
-deployment.serving_latency|在线服务时没有大模型推理；线上生成器是轻量的，没有给出数字
+deployment.online_lifts.1.metric|GMV-Normal，面向点击或转化优化的广告
+deployment.notes.0|线上 A/B 使用了微信视频号 5% 的广告流量。图 7 的 5% 指训练样本中由语义评审模型打分的比例。
 deployment.online_lifts.3.metric|不喜欢率
+updates.0.note|补充 GMV-Normal 统计的广告范围、附录 E 中训练奖励的采样比例，以及表 1 的原始基准分数。

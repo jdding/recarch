@@ -1,13 +1,13 @@
 surface|Netflix 首页，分页展示的 row 和 entity
 era_reason|单个 decoder-only Transformer 根据 token 化的用户上下文，自回归地生成整个由 row 和 entity 构成的首页，先做 next-token 预训练，再做 WBC 或 RL 后训练。
-tldr|Netflix 用一个 decoder-only Transformer 取代多阶段首页链路，直接生成整个页面；对比线上系统的 A/B：核心互动指标 +0.24%，p<0.001，在线服务延迟降低 20%。
-summary|GenPage 把用户历史、画像和请求上下文当作 prompt，自回归地生成整个多 row 首页，每个 row 和每个 entity 在每日更新的词表中各占一个 token。模型先在有正向互动的线上页面上做 next-token 预测预训练，再做后训练：要么是带 token 级价值预测的加权二分类，价值来自 Netflix 的奖励系统，要么是对照学习得到的奖励模型、用 Dr. GRPO 做页面级 RL。生产环境中的补充设计包括：为冷启动做语义 embedding 融合和上下文注入、回退 token、多频率增量训练、满足业务规则的约束解码，以及混合 row 解码。目前只有 WBC 变体做过线上测试。
+tldr|Netflix 在既有候选上用 WBC 生成首页，14 天 A/B 中最佳变体较生产基线的核心互动指标提升 0.24%，端到端服务延迟降低 20%。
+summary|GenPage 把用户历史、画像和请求上下文当作 prompt，自回归地生成整个多 row 首页，每个 row 和每个 entity 在每日更新的词表中各占一个 token。模型先在有正向互动的线上页面上做 next-token 预测预训练，再做后训练：要么是带 token 级价值预测的加权二分类，价值来自 Netflix 的奖励系统，要么是对照学习得到的奖励模型、用 Dr. GRPO 做页面级 RL。生产环境中的补充设计包括：为冷启动做语义 embedding 融合和上下文注入、回退 token、多频率增量训练、满足业务规则的约束解码，以及混合 row 解码。线上测试使用 WBC 变体，在既有候选行和实体上生成页面。RL 变体只做了离线评估。
 core_idea|自回归地生成整个多 row 首页，每个 row 和 entity 各占一个 token。
 deployed_in|Netflix 首页，WBC 变体已做线上测试，未说明是否全量上线
 scale_short|线上约 200M 参数
-key_result|对比成熟的多阶段线上首页推荐系统，14 天线上 A/B：核心互动指标 +0.24%
-results_reported|线上 A/B，对比成熟的多阶段线上首页推荐系统，14 天，五个 WBC 变体，全部显著，p < 0.001：最佳变体在用于上线决策的核心互动指标上 +0.24%，95% 置信区间 [0.17%, 0.30%]；端到端在线服务延迟 -20%。离线结果见表 1，WBC 有预训练对比无预训练：loss 为 0.321 对 0.333，Row AUC 为 0.884 对 0.879，Entity AUC 为 0.920 对 0.910。模型规模从 120M 扩到 900M，WBC loss 约降低 1.3%，而累积加入上下文信息可降低约 6.9%。RL 后训练在离线提升了页面奖励和首页多样性。
-version_note|数字已对照全文 PDF 核对，为 1 Aug 2026 的 arXiv v2，采用 RecSys 2026 定稿版格式，ACM DOI 为 10.1145/3773078.3831915。16 Oct 2026 的 arXiv v3 对核心数字做了比对，即 +0.24%、置信区间、20% 延迟、表 1、6.9% 和 1.3%，均未变化；v3 新增了阿尔伯塔大学的作者 Fengdi Che。没有打开 ACM DL 页面。
+key_result|14 天线上 A/B 中，五个 WBC 变体中最佳者比原生产首页的核心互动指标高 0.24%，95% 置信区间为 0.17% 至 0.30%。
+results_reported|第 8 节和图 6 比较了五个 WBC 变体与原有多阶段首页系统，为期 14 天。五组在用于上线决策的核心互动指标上均有提升，各组 p < 0.001。最佳变体提升 0.24%，95% 置信区间为 0.17% 至 0.30%。五个变体的区别是训练数据配置，线上都使用原有候选行和实体。端到端服务延迟降低 20%。表 1 比较 WBC 后训练前是否先进行下一 token 预训练。有、无预训练时的损失分别为 0.321 和 0.333，行 AUC 为 0.884 和 0.879，实体 AUC 为 0.920 和 0.910。在各自的离线实验中，模型参数从 120M 增至 900M 后 WBC 损失减少约 1.3%，增加上下文信息后损失减少约 6.9%。RL 后训练在离线评估中提高了页面奖励和首页多样性。
+version_note|2026-10-30核读的是三位作者署名的 arXiv v2。作者将其标为 RecSys 接受稿，首页载有 ACM DOI。本次复核的第 8 节、图 6 与表 1 中，卡片引用的数字与四位作者署名的 arXiv v3 一致。ACM 出版全文仍待核对。
 serving_infra|用单个 Transformer 实时生成页面；自定义 tokenization 和混合 row 解码减少了解码步数；推理引擎针对每个请求动态的 token 掩码做了定制；分页请求会把之前的 row 和会话内最新的互动追加到 prompt 中。
 stages.0.model_family|输入和输出 embedding 不共享的 decoder-only Transformer；线上测试约 200M 参数；离线在约 120M 到 900M 之间扫描。
 stages.0.details|解码按 token 值做贪心；混合 row 解码只自回归地生成一个 row 的前几个 entity，其余通过一次前向计算补齐；约束解码按每个请求的业务规则屏蔽 token。A/B 测试中，模型在现有线上的 row 和 entity 候选集上解码。
@@ -28,11 +28,12 @@ scale.1.metric|离线规模扫描
 scale.1.value|约 120M 到 900M 参数
 results_table.online.0.setting|Netflix 首页，14 天 A/B，最佳 WBC 变体
 results_table.online.1.setting|Netflix 首页，14 天 A/B
-results_table.offline.0.setting|WBC 预训练，表 1
-results_table.offline.1.setting|WBC 预训练，表 1
-results_table.offline.2.setting|WBC 预训练，表 1
+results_table.offline.0.setting|WBC 后训练，对比有无下一 token 预训练，见表 1
+results_table.offline.1.setting|WBC 后训练，对比有无下一 token 预训练，见表 1
+results_table.offline.2.setting|WBC 后训练，对比有无下一 token 预训练，见表 1
 results_table.online.0.metric|核心互动指标
-results_table.online.0.versus|线上首页推荐系统，95% 置信区间 0.17% 到 0.30%
+results_table.online.0.versus|原有多阶段首页推荐系统
+results_table.online.0.result|+0.24%，95% 置信区间 0.17% 至 0.30%
 results_table.online.1.metric|端到端在线服务延迟
 results_table.online.1.versus|线上首页推荐系统
 results_table.offline.0.method|有预训练
@@ -47,14 +48,17 @@ unknown_fields.0|核心互动指标的名称和绝对值
 unknown_fields.1|模型确切的深度和宽度
 unknown_fields.2|训练数据量
 unknown_fields.3|系统是否已全量上线
+unknown_fields.4|A/B 流量分配、服务延迟的绝对值以及延迟分位数
 code.note|Netflix 没有提供官方代码。
 code.repos.0.owner|daiwk，第三方
 code.repos.0.note|自动化的第三方复现；复现页面称截至 24 Aug 2026 没有官方代码。忠实度未经核实。
-deployment.scenario|Netflix 首页，WBC 变体已做线上测试
+deployment.scenario|Netflix 首页的 WBC 变体根据原有候选行和实体生成页面。
 deployment.ab_duration|14 天
 deployment.baseline|成熟的多阶段线上首页推荐系统
 deployment.serving_latency|端到端在线服务延迟比多阶段链路低 20%
 deployment.notes.0|线上模型约 200M 参数，这个规模是为了满足在线服务的延迟预算。
-deployment.notes.1|未说明是否全量上线。
+deployment.notes.1|论文未披露各组流量占比和全量上线情况。
 deployment.online_lifts.0.metric|核心互动指标，五个变体中的最佳
 deployment.online_lifts.1.metric|端到端在线服务延迟
+deployment.notes.2|置信区间和显著性检验针对互动指标。第 8 节报告端到端服务延迟的相对变化。
+updates.0.note|明确线上 WBC 在既有候选上生成首页，并区分已核读的作者接受稿与 ACM 出版版。

@@ -8,15 +8,17 @@ era_reason: "A single decoder-only Transformer autoregressively generates the wh
 first_public: "2026-06"
 venue: "RecSys 2026"
 venue_year: 2026
-published_version_checked: true
+published_version_checked: false
 primary_source: "https://doi.org/10.1145/3773078.3831915"
 added_on: "2026-10-30"
-last_verified: "2026-10-30"
-updates: []
+last_verified: "2026-12-03"
+updates:
+- date: "2026-12-03"
+  note: Scoped the online result to homepage construction from existing candidates and identified the accepted manuscript used for verification.
 system_type: recommendation
 evidence_level: production_described
-tldr: "Netflix replaces the multi-stage homepage stack with one decoder-only Transformer that generates the whole page; A/B vs production: +0.24% core engagement at p<0.001 and 20% lower serving latency."
-summary: 'GenPage treats user history, profile and request context as a prompt and autoregressively generates the entire multi-row homepage, with each row and each entity as a single token in a daily-updated vocabulary. It is pretrained with next-token prediction on positively engaged production pages, then post-trained either with weighted binary classification with token-level value prediction from the Netflix reward system or with page-level RL using Dr. GRPO against a learned reward model. Production additions are semantic embedding fusion and context injection for cold start, fallback tokens, multi-cadence incremental training, constrained decoding for business rules and hybrid row decoding. Only the WBC variant has been tested online.'
+tldr: "In a 14-day Netflix homepage A/B using existing candidates, the best WBC variant lifted core engagement 0.24% and end-to-end serving latency was 20% lower than in production."
+summary: 'GenPage treats user history, profile and request context as a prompt and autoregressively generates the entire multi-row homepage, with each row and each entity as a single token in a daily-updated vocabulary. It is pretrained with next-token prediction on positively engaged production pages, then post-trained either with weighted binary classification with token-level value prediction from the Netflix reward system or with page-level RL using Dr. GRPO against a learned reward model. Production additions are semantic embedding fusion and context injection for cold start, fallback tokens, multi-cadence incremental training, constrained decoding for business rules and hybrid row decoding. Netflix tested the WBC variant online using the existing production row and entity candidates. The RL variant was evaluated offline.'
 paradigms:
 - generative-retrieval
 - sequential-transformer
@@ -48,7 +50,7 @@ scale:
 - metric: Offline scaling sweep
   value: about 120M to 900M parameters
   note: Figure 3
-results_reported: 'Online A/B vs mature multi-stage production homepage recommender (14 days, five WBC variants, all significant with p < 0.001): best variant +0.24% on the core engagement metric used for launch decisions (95% CI [0.17%, 0.30%]); end-to-end serving latency -20%. Offline per Table 1 pretraining vs none for WBC: loss 0.321 vs 0.333, Row AUC 0.884 vs 0.879, Entity AUC 0.920 vs 0.910. Scaling 120M to 900M reduces WBC loss by about 1.3%, while cumulative context enrichment reduces it by about 6.9%. RL post-training raises page reward and homepage diversity offline.'
+results_reported: "Section 8 and Figure 6 compare five WBC variants with the existing multi-stage homepage system over 14 days. All five improved the core engagement metric used for launch decisions (p < 0.001). The best gain was +0.24% (95% CI 0.17% to 0.30%). The variants differed in training data and used the existing row and entity candidate sets. End-to-end serving latency was 20% lower. Table 1 compares WBC models with and without next-token pretraining. Loss was 0.321 versus 0.333, row AUC 0.884 versus 0.879 and entity AUC 0.920 versus 0.910. In separate offline studies, scaling from 120M to 900M parameters reduced WBC loss by about 1.3% and adding context features reduced it by about 6.9%. RL post-training increased page reward and homepage diversity offline."
 caveats:
 - 'Only the WBC variant is online; the RL variant has not shipped and its offline evaluation is circular, since the reward model is also the training signal.'
 - 'The A/B test decoded over the existing production row and entity candidate sets, so candidate generation was not replaced.'
@@ -60,24 +62,28 @@ unknown_fields:
 - exact model depth and width
 - training data volume
 - whether the system has fully launched
+- A/B traffic allocation, absolute serving latency and latency percentile
 sources:
 - title: "GenPage: Towards End-to-End Generative Homepage Construction at Netflix, RecSys 2026"
   url: https://doi.org/10.1145/3773078.3831915
   type: paper
-- title: GenPage, arXiv 2606.31031
-  url: https://arxiv.org/abs/2606.31031
+- title: "GenPage, author-accepted RecSys manuscript, arXiv v2"
+  url: https://arxiv.org/abs/2606.31031v2
+  type: paper
+- title: "GenPage, arXiv v3, Section 8 and Figure 6. Online WBC evaluation"
+  url: https://arxiv.org/html/2606.31031v3#S8
   type: paper
 - title: daiwk/auto-research GenPage reproduction, third-party
   url: https://github.com/daiwk/auto-research/tree/main/src/auto_research/reproductions/genpage/
   type: source_code
-version_note: 'Numbers checked against the full-text PDF, arXiv v2 of 1 Aug 2026, in the RecSys 2026 camera-ready format with the ACM DOI 10.1145/3773078.3831915. arXiv v3 of 16 Oct 2026 was compared on the headline numbers, namely +0.24%, CI, 20% latency, Table 1, 6.9% and 1.3%, which are unchanged; v3 adds University of Alberta author Fengdi Che. The ACM DL page was not opened.'
+version_note: "The 2026-10-30 check used the three-author arXiv v2, which the authors identify as their accepted RecSys manuscript. Its first page carries the ACM DOI. Section 8, Figure 6 and Table 1 agree with the four-author arXiv v3 on the figures quoted here. The ACM version of record remains unverified."
 needs_fulltext: false
 fulltext:
-  pdf_url: https://arxiv.org/pdf/2606.31031
+  pdf_url: https://arxiv.org/pdf/2606.31031v2
   local_pdf: full text read, file not redistributed
   sections_read: 'Abstract, introduction, data and tokenization, reward system, architecture, training recipe (pretraining, WBC, RL), production challenges, offline experiments 7.1-7.4, online evaluation, conclusion'
-  verified_on: '2026-10-30'
-  published_pdf: 'RecSys 2026-format PDF (arXiv v2 with ACM DOI) read 2026-10-30'
+  verified_on: '2026-12-03'
+  published_pdf: "Author-accepted arXiv v2 PDF checked on 2026-10-30 and compared with arXiv v3 on 2026-12-03. The ACM version of record has not been checked."
 code:
   status: third_party_only
   checked_on: '2026-10-30'
@@ -90,38 +96,38 @@ code:
 core_idea: Generate the whole multi-row homepage autoregressively, with each row and entity as one token.
 deployed_in: Netflix homepage, the WBC variant tested online, full launch not stated
 scale_short: About 200M parameters online
-key_result: Core engagement metric +0.24% in a 14-day online A/B against the mature multi-stage production homepage recommender
+key_result: "Over 14 days, the best of five WBC variants lifted core engagement 0.24% versus the production homepage, with a 95% confidence interval of 0.17% to 0.30%."
 results_table:
   online:
   - setting: Netflix homepage, 14-day A/B, best WBC variant
     method: GenPage
     metric: Core engagement metric
-    result: +0.24%
-    versus: Production homepage recommender, 95% CI 0.17% to 0.30%
+    result: "+0.24% (95% CI 0.17% to 0.30%)"
+    versus: Mature multi-stage production homepage recommender
   - setting: Netflix homepage, 14-day A/B
     method: GenPage
     metric: End-to-end serving latency
     result: -20%
     versus: Production homepage recommender
   offline:
-  - setting: WBC pretraining, Table 1
+  - setting: WBC post-training with or without next-token pretraining, Table 1
     method: With pretraining
     metric: Loss
     result: '0.321'
     versus: Without 0.333
-  - setting: WBC pretraining, Table 1
+  - setting: WBC post-training with or without next-token pretraining, Table 1
     method: With pretraining
     metric: Row AUC
     result: '0.884'
     versus: Without 0.879
-  - setting: WBC pretraining, Table 1
+  - setting: WBC post-training with or without next-token pretraining, Table 1
     method: With pretraining
     metric: Entity AUC
     result: '0.920'
     versus: Without 0.910
 deployment:
   online_evidence: online_numbers
-  scenario: Netflix homepage, WBC variant tested online
+  scenario: Netflix homepage construction with WBC over production row and entity candidates
   ab_traffic: not_reported
   ab_duration: 14 days
   baseline: Mature multi-stage production homepage recommender
@@ -137,6 +143,7 @@ deployment:
   hardware: not_reported
   notes:
   - The online model has about 200M parameters, chosen to fit the serving latency budget.
-  - Full launch is not stated.
+  - The authors leave the traffic allocation and full rollout status undisclosed.
+  - The reported confidence interval and significance tests apply to engagement. Section 8 gives a relative change for end-to-end serving latency.
   basis: full_text
-  checked_on: '2026-10-31'
+  checked_on: '2026-12-03'

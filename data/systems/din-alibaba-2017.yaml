@@ -11,10 +11,12 @@ venue_year: 2018
 published_version_checked: true
 primary_source: "https://doi.org/10.1145/3219819.3219823"
 added_on: "2026-10-29"
-last_verified: "2026-10-30"
+last_verified: "2026-12-03"
 updates:
-- date: "2026-10-30"
-  note: "Checked against the published KDD 2018 PDF; all numbers confirmed."
+- date: '2026-10-30'
+  note: Checked against the published KDD 2018 PDF; all numbers confirmed.
+- date: '2026-12-03'
+  note: Separated training and test counts, identified the sub-10 ms serving budget, and specified the DIN variant compared with DeepFM.
 system_type: ads
 evidence_level: production_described
 tldr: "DIN weights each past behavior by its relevance to the candidate ad through a local activation unit; deployed in Alibaba display ads with up to +10.0% CTR in an online A/B."
@@ -23,7 +25,7 @@ summary: 'KDD 2018 paper from Alibaba: Deep Interest Network replaces fixed-leng
   a data-adaptive activation. Deployed on the main traffic of Alibaba''s online display advertising system.'
 core_idea: Weight each past behavior by its relevance to the candidate ad.
 deployed_in: Alibaba online display advertising, main traffic
-scale_short: More than 1 million users per second at serving
+scale_short: "Display advertising service peak above 1 million users per second"
 key_result: Up to +10.0% CTR over BaseModel, the previous online model, in an online A/B from 2017-05 to 2017-06
 results_table:
   online:
@@ -49,10 +51,10 @@ results_table:
     result: "0.6083"
     versus: "+11.65% RelaImpr over BaseModel, +0.0113 absolute AUC"
   - setting: "Alibaba dataset"
-    method: "DIN"
+    method: "DIN with MBA regularization and Dice"
     metric: "Absolute AUC gain"
     result: "about 0.009"
-    versus: "DeepFM"
+    versus: "DeepFM, AUC 0.5993"
   - setting: "Amazon Electro per Table 3"
     method: "DIN"
     metric: "AUC"
@@ -89,23 +91,23 @@ serving_infra: 'CPU-GPU serving architecture: request batching, GPU memory acces
   they roughly double single-machine QPS. The system serves more than 1 million users per second and must predict hundreds of ads per
   visitor in under 10 ms.'
 scale:
-- metric: Training samples
-  value: about 2.14 billion, Alibaba dataset per Table 2
+- metric: "Alibaba dataset samples"
+  value: "About 2.14 billion total in Table 2: 2 billion training samples and 0.14 billion test samples."
   note: paper
 - metric: Goods ids
   value: about 0.6 billion
   note: paper
-- metric: Serving throughput
+- metric: "Display advertising service peak"
   value: more than 1 million users per second
   note: paper
 results_reported: 'Online A/B in Alibaba display advertising from 2017-05 to 2017-06 (about a month): DIN with the proposed regularizer
   and activation contributes up to +10.0% CTR and +3.8% RPM over BaseModel, the previous online model; DIN now serves the main traffic.
   Offline on Alibaba dataset per Table 5: DIN 0.6029 AUC (+6.08% RelaImpr over BaseModel); with MBA regularization and Dice 0.6083 (+11.65%,
-  +0.0113 absolute AUC); about 0.009 absolute AUC over DeepFM. Amazon Electro per Table 3: DIN 0.8818, with Dice 0.8871 vs BaseModel 0.8624.'
+  +0.0113 absolute AUC); about 0.009 absolute AUC over DeepFM at 0.5993. Amazon Electro per Table 3: DIN 0.8818, with Dice 0.8871 vs BaseModel 0.8624.'
 caveats:
 - '''Up to 10.0% CTR'' is the paper''s phrasing; the paper''s footnote says ads are ranked by CTR^alpha x bid price with alpha > 1.0.'
 - Absolute AUCs on the Alibaba dataset are low (about 0.60) because the metric is user-weighted over many near-identical impressions.
-- Offline tables were read from extracted text; row alignment was checked against the text of the analysis.
+- "Table 5 reports RelaImpr relative to the baseline AUC above 0.5. The 11.65% value corresponds to an absolute AUC gain of 0.0113."
 unknown_fields:
 - A/B traffic share
 - number of GPUs
@@ -113,8 +115,8 @@ sources:
 - title: "Deep Interest Network for Click-Through Rate Prediction, KDD 2018"
   url: https://doi.org/10.1145/3219819.3219823
   type: paper
-- title: Deep Interest Network for Click-Through Rate Prediction, arXiv 1706.06978
-  url: https://arxiv.org/abs/1706.06978
+- title: "DIN author manuscript, Table 5 and Section 6.7"
+  url: "https://arxiv.org/pdf/1706.06978#page=8"
   type: paper
 needs_fulltext: false
 fulltext:
@@ -122,7 +124,7 @@ fulltext:
   local_pdf: full text read, file not redistributed
   sections_read: Abstract, intro, model design (local activation unit), mini-batch aware regularization, Dice, datasets, Tables 2-5,
     Sec 6.7 online A/B, Sec 6.7 serving optimizations
-  verified_on: '2026-10-30'
+  verified_on: "2026-12-03"
   published_pdf: "Verified 2026-10-30 against the published PDF"
 code:
   status: official_full
@@ -145,9 +147,9 @@ deployment:
   - metric: RPM
     value: up to +3.8%
   training_compute: not_reported
-  serving_latency: Hundreds of ads per visitor predicted in under 10 ms
-  serving_qps: More than 1 million users per second at peak; serving techniques roughly double single-machine QPS
+  serving_latency: "Serving requirement: score hundreds of ads per visitor in under 10 ms. The paper gives no measured DIN latency percentile."
+  serving_qps: "The serving optimizations roughly doubled single-machine QPS. The display advertising service handled over 1 million users per second at peak."
   inference_cost: not_reported
   hardware: CPU-GPU serving architecture; GPU type and count not given
   basis: full_text
-  checked_on: '2026-10-31'
+  checked_on: "2026-12-03"

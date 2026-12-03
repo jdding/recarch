@@ -11,11 +11,13 @@ venue_year: 2026
 published_version_checked: false
 primary_source: "https://doi.org/10.1145/3799682.3840166"
 added_on: "2026-11-02"
-last_verified: "2026-11-02"
-updates: []
+last_verified: "2026-12-03"
+updates:
+- date: "2026-12-03"
+  note: Corrected the Hit@5 table label and recorded that early and later arXiv versions give different A/B traffic shares for the same four lifts.
 system_type: recommendation
 evidence_level: production_described
-tldr: "Tencent's HiGR generates a slate with a coarse planner and a shared item decoder, aligned by ORPO; a 5% live-traffic A/B gives Watch Time +1.22% and Video Views +1.73%."
+tldr: "Tencent’s HiGR generates a slate with a coarse planner and a shared item decoder. Its A/B against the incumbent multi-stage system raised average watch time by 1.22% and average video views by 1.73%."
 summary: 'HiGR is a generative slate recommender that produces a list of items as one structured output, in three stages. PCRQ-VAE tokenizes each item into a 3-layer semantic ID with a codebook size of 1024, using global quantization plus a prefix-level contrastive loss over the first D-1 layers, so that items sharing a SID prefix are semantically close. The Hierarchical Slate Decoder splits generation into a coarse planner and a fine item generator. The planner, with 14 layers, produces one preference embedding for each slate position and is regularized by an intra-list diversity term. A shared lightweight item generator, with 2 layers, then decodes the SID tokens of each item from its slate-position embedding. The model uses d_model 512 and d_ffn 2048. Post-training is a listwise ORPO alignment with a combined loss weighted by alpha 0.1, optimizing ranking fidelity, genuine interest and diversity without a reference model. Pretraining uses 1 billion samples and post-training 3% of them. In deployment, an online feature assembler fetches real-time user features, HiGR generates slate SIDs with KV caching, an SID-to-item index maps them back to items, and deduplication, availability, safety and business-rule filters run before results are returned. Exposure and feedback logs flow back for continuous updates.'
 paradigms:
 - generative-retrieval
@@ -49,12 +51,12 @@ scale:
 - metric: Model sizes studied
   value: 25M and 100M parameters in the main table, 0.05B to 2B parameters in the scaling study
   note: paper, Table 1 and Fig 4
-results_reported: 'On the industrial dataset, HiGR-100M reaches Impressions hit@5 0.3163 and recall@5 0.0760 and Effective View hit@5 0.2145, recall@5 0.0495 and NDCG@5 0.0831. HiGR-25M scores 0.2825 and 0.0692, with Effective View hit@5 0.1945, against 0.2438 and 0.0577 for OneRec-25M, 0.2281 and 0.0506 for HSTU and 0.1812 and 0.0383 for TIGER. In SID quality, prefix-contrastive variants lower collision to 0.0264, 0.0237 and 0.0873 and raise consistency to 0.6205, 0.6647 and 0.6932, against 0.2126 and 0.4533 for RQ-Kmeans and 0.0298 and 0.5577 for RQ-VAE. Intra-list diversity is 0.38 for TIGER, 0.42 for HSTU, 0.48 for OneRec, 0.52 for HiGR without alignment, 0.57 with DPO and 0.62 with ORPO. In the layer-allocation ablation, a 14 to 2 layer split gives NDCG@5 0.0631 at the reference latency, a 15 to 1 split gives 0.0623 at 0.932 times, and 8 to 8 gives 0.0605 at 2.065 times. Without KV caching, HiGR has over 5% higher Recall@5 than OneRec-Beam at more than 5 times the speed. In a 5% live-traffic A/B against the incumbent multi-stage system, Average Stay Time is +1.03%, Watch Time +1.22%, Video Views +1.73% and Request Count +1.57%.'
+results_reported: 'On the industrial dataset, HiGR-100M reaches Impressions hit@5 0.3163 and recall@5 0.0760 and Effective View hit@5 0.2145, recall@5 0.0495 and NDCG@5 0.0831. HiGR-25M scores 0.2825 and 0.0692, with Effective View hit@5 0.1945, against 0.2438 and 0.0577 for OneRec-25M, 0.2281 and 0.0506 for HSTU and 0.1812 and 0.0383 for TIGER. Table 2 reports collision rates of 0.0264, 0.0237 and 0.0873 for prefix depths one, two and three, compared with 0.2126 for RQ-Kmeans and 0.0298 for RQ-VAE. Extending the constraint from two to three prefixes raises the collision rate. The corresponding consistency scores are 0.6205, 0.6647 and 0.6932, compared with 0.4533 and 0.5577 for the two baselines. Intra-list diversity is 0.38 for TIGER, 0.42 for HSTU, 0.48 for OneRec, 0.52 for HiGR without alignment, 0.57 with DPO and 0.62 with ORPO. In the layer-allocation ablation, a 14 to 2 layer split gives NDCG@5 0.0631 at the reference latency, a 15 to 1 split gives 0.0623 at 0.932 times, and 8 to 8 gives 0.0605 at 2.065 times. Without KV caching, HiGR has over 5% higher Recall@5 than OneRec-Beam at more than 5 times the speed. Against the incumbent multi-stage system, average stay time rose 1.03%, average watch time 1.22%, average video views 1.73% and average request count 1.57%. Versions v1–v2 report 2% live traffic for this comparison and v3–v5 report 5%.'
 caveats:
 - 'The arXiv v5 read is a CIKM-template preprint with placeholder DOI and copyright text, and its title differs from the first version; the final CIKM 2026 text was not read.'
 - 'The online comparison is against an incumbent multi-stage system that the paper does not describe, so the lift cannot be attributed to the slate decoder alone.'
 - 'Online results are relative percentage changes with no confidence intervals or significance tests, and the A/B duration is not given.'
-- 'The offline comparison with OneRec uses models that the authors trained under identical settings, and the main table is on an internal industrial dataset.'
+- 'Table 1 separates the industrial dataset from the public KuaiRec dataset. The Hit@5 rows on this card use the industrial columns.'
 - 'No official code was found.'
 unknown_fields:
 - A/B duration and significance
@@ -68,7 +70,16 @@ sources:
 - title: "HiGR, arXiv 2512.24787"
   url: https://arxiv.org/abs/2512.24787
   type: paper
-version_note: 'Read from arXiv v5 dated 11 Jun 2026, a CIKM-template preprint whose DOI line is still a placeholder, so it may differ from the final CIKM 2026 text. The first arXiv version carried the title HiGR: Efficient Generative Slate Recommendation via Hierarchical Planning and Multi-Objective Preference Alignment. The ACM Digital Library returned 403.'
+- title: HiGR arXiv v1, Section 4.7, first reported traffic share
+  url: https://arxiv.org/html/2512.24787v1#S4.SS7
+  type: paper
+- title: HiGR arXiv v5, Section 5.6, revised traffic share
+  url: https://arxiv.org/html/2512.24787v5#S5.SS6
+  type: paper
+- title: HiGR arXiv v5, Table 1, industrial and KuaiRec results
+  url: https://arxiv.org/html/2512.24787v5#S3.T1
+  type: paper
+version_note: 'arXiv v1 Section 4.7 and v2 Section 4.6 report 2% live traffic. Section 5.6 of v3 through v5 reports 5% for the same four relative lifts. The card uses v5, dated 2026-06-11. The CIKM proceedings full text was unavailable.'
 needs_fulltext: false
 fulltext:
   pdf_url: https://arxiv.org/pdf/2512.24787
@@ -84,22 +95,22 @@ code:
 core_idea: Plan a whole slate coarsely, one embedding per position, then decode each item's semantic IDs with a shared small decoder, and align the result with a listwise ORPO objective.
 deployed_in: Tencent news, video and web novel surfaces, commercial media platform
 scale_short: Hundreds of millions of users
-key_result: 5% live-traffic A/B, Watch Time +1.22% and Video Views +1.73% against the multi-stage system
+key_result: Average watch time rose 1.22% and average video views rose 1.73% against the incumbent multi-stage system. The v5 paper reports 5% live traffic.
 results_table:
   online:
   - setting: Tencent commercial media platform, 5% live traffic
     method: HiGR
-    metric: Watch Time
+    metric: Average Watch Time
     result: +1.22%
     versus: Incumbent multi-stage system
   - setting: Tencent commercial media platform, 5% live traffic
     method: HiGR
-    metric: Video Views
+    metric: Average Video Views
     result: +1.73%
     versus: Incumbent multi-stage system
   - setting: Tencent commercial media platform, 5% live traffic
     method: HiGR
-    metric: Request Count
+    metric: Average Request Count
     result: +1.57%
     versus: Incumbent multi-stage system
   offline:
@@ -108,7 +119,7 @@ results_table:
     metric: Impressions hit@5
     result: '0.2825'
     versus: OneRec-25M 0.2438
-  - setting: Industrial dataset, Effective View NDCG@5
+  - setting: Industrial dataset, Effective View hit@5
     method: HiGR-100M
     metric: Effective View hit@5
     result: '0.2145'
@@ -116,7 +127,7 @@ results_table:
 deployment:
   online_evidence: online_numbers
   scenario: Tencent commercial media platform serving hundreds of millions of users; the paper says HiGR is deployed on news, video and web novel surfaces
-  ab_traffic: 5% of live traffic
+  ab_traffic: 5% of live traffic in arXiv v3–v5 and 2% in v1–v2
   ab_duration: not_reported
   baseline: The incumbent multi-stage recommendation system
   online_lifts:
@@ -136,8 +147,8 @@ deployment:
   notes:
   - 'The latency and GPU comparison is against OneRec at the same throughput, not against the incumbent multi-stage production system.'
   fulltext_refs:
-  - 'Sec 5.6: online A/B with 5% live traffic on the Tencent commercial media platform against the incumbent multi-stage system; Average Stay Time +1.03%, Watch Time +1.22%, Video Views +1.73%, Request Count +1.57%'
+  - 'Sec 5.6: online A/B with 5% live traffic on the Tencent commercial media platform against the incumbent multi-stage system; average stay time +1.03%, average watch time +1.22%, average video views +1.73%, average request count +1.57%'
   - 'Sec 4 System Deployment: tens of NVIDIA H20 and L20 GPUs for training and serving, P99 latency below 50 ms and about 60% less GPU demand than OneRec at the same throughput'
   - 'Sec 5.5 efficiency comparison: over 5% higher Recall@5 than OneRec-Beam with more than 5 times speedup without KV caching'
   basis: full_text
-  checked_on: '2026-11-02'
+  checked_on: '2026-12-03'

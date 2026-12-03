@@ -1,14 +1,14 @@
 surface|YouTube 在 LFV 和 Shorts 中视频推荐的生成式召回
 era_reason|用 Semantic ID 把预训练语言模型适配到生成式召回
-tldr|用 Semantic ID 的 tokenization 和生成式召回，把预训练的 LLM 适配到推荐；已面向数十亿用户上线，优于基于 embedding 表的线上模型。
+tldr|在 YouTube 的线上实验中，PLUM 使长视频面板点击率提高 0.76%，Shorts 提高 4.96%。对照组将同样多的新增候选名额分给了原有最强召回模型。
 summary|把预训练的 LLM 适配到推荐：Semantic ID 的 tokenization，在领域数据上继续预训练，然后微调出解码 Semantic ID 的生成式召回；已面向数十亿用户上线。
 core_idea|用 Semantic ID 的 tokenization、继续预训练和微调，适配预训练的 LLM，做生成式召回。
 deployed_in|YouTube 在 LFV 和 Shorts 中的视频推荐召回
 scale_short|数十亿用户
-key_result|相对经过深度优化的基于 embedding 表的线上模型，召回有明显提升，没有报告具体数字
-results_reported|摘要：相对经过深度优化的基于 embedding 表的线上模型，召回有明显提升。
-serving_infra|论文描述了用于上线的训练和推理方法
-stages.0.model_family|预训练的 LLM，MoE，据 PDF 总计约 4.2B 参数，生成 Semantic ID
+key_result|相对获得同等新增候选名额的 LEM+，长视频面板点击率提高了 0.76%，Shorts 提高了 4.96%。
+results_reported|表 3 的线上实验在候选池中加入 PLUM 召回的视频，对照组 LEM+ 将同样多的名额给原有最强召回模型。按长视频和 Shorts 的顺序，互动用户数分别变化 +0.07% / +0.28%，面板点击率 +0.76% / +4.96%，观看次数 +0.80% / +0.39%，满意度 +0.06% / +0.39%。以上均为相对变化。
+serving_infra|PLUM 用束搜索生成候选语义 ID，再映射到视频。YouTube 在长视频和 Shorts 的多个推荐入口采用在线和离线推理。
+stages.0.model_family|Gemini-1.5 混合专家模型生成语义 ID，召回对比实验使用的模型有 900M 个激活参数，总参数量约为 4.2B。
 stages.0.details|据 PDF，SFT 之后报告的幻觉率 <5%。
 id_tokenization.approach|Semantic ID，含 SIDv2 的改进
 features_signals.0|用户上下文和历史
@@ -16,16 +16,29 @@ features_signals.1|视频内容
 training.mode|继续预训练 + SFT
 training.notes|PDF 中提到约 260B token 的 CPT 配置。
 scale.0.value|数十亿用户
-results_table.online.0.setting|线上生产，摘要
-results_table.online.0.metric|召回质量
-results_table.online.0.result|明显提升，没有数字
-results_table.online.0.versus|经过深度优化的基于 embedding 表的模型
-caveats.0|具体的线上指标变化在论文正文里，但没有被记录。
-unknown_fields.0|线上指标变化
+results_table.online.0.setting|长视频 / Shorts，表 3
+results_table.online.0.metric|互动用户数
+results_table.online.0.versus|获得同等新增候选名额的 LEM+
+results_table.online.1.setting|长视频 / Shorts，表 3
+results_table.online.1.metric|面板点击率
+results_table.online.1.versus|获得同等新增候选名额的 LEM+
+results_table.online.2.setting|长视频 / Shorts，表 3
+results_table.online.2.metric|观看次数
+results_table.online.2.versus|获得同等新增候选名额的 LEM+
+results_table.online.3.setting|长视频 / Shorts，表 3
+results_table.online.3.metric|满意度
+results_table.online.3.versus|获得同等新增候选名额的 LEM+
+caveats.0|表 2 比较两个模型各自召回的视频，长视频和 Shorts 的 CTR 分别为 LEM 的 1.42 倍和 1.33 倍。表 3 以 LEM+ 为对照，衡量加入候选后的整体变化。
+unknown_fields.0|线上实验的流量分配和时长
 unknown_fields.1|延迟
 code.note|没有找到官方代码：论文和博客文本中没有代码链接，公司的 GitHub 组织下没有匹配的仓库，2026-10-30 通过 GitHub 搜索和网页搜索也没有找到。这只是记录了一次搜索结果，不能证明代码不存在。
 deployment.scenario|YouTube 在 LFV 和 Shorts 中的视频推荐召回
-deployment.baseline|经过深度优化的基于 embedding 表的线上模型
-deployment.training_compute|实验在 1,024 块 TPU v6e 芯片上运行，分成四个并行训练器，每个 256 块 TPU。整体的召回训练成本与 embedding 模型相当，尽管稠密参数多 100x，原因是收敛更快
+deployment.baseline|LEM+ 将与 PLUM 相同的新增候选名额分配给原有最强召回模型
+deployment.online_lifts.0.metric|互动用户数，长视频 / Shorts
+deployment.online_lifts.1.metric|面板点击率，长视频 / Shorts
+deployment.online_lifts.2.metric|观看次数，长视频 / Shorts
+deployment.online_lifts.3.metric|满意度，长视频 / Shorts
+deployment.training_compute|单独的扩展性实验在 1,024 块 TPU v6e 芯片上运行，分为四个并行训练器。第 3.1.2 节的召回模型有 900M 个激活参数，训练计算量低于 LEM 的 0.55 倍。
 deployment.hardware|Google TPU v6e，每块芯片 32GB HBM，用于训练实验
-deployment.notes.0|报告召回质量有明显提升，没有数字。
+deployment.notes.0|作者分别给出长视频和 Shorts 的线上结果，未披露流量分配、实验时长和置信区间。
+updates.0.note|据表 3 补入长视频和 Shorts 在同等新增候选名额下的线上对照结果。

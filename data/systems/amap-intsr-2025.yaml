@@ -11,8 +11,10 @@ venue_year: 2026
 published_version_checked: false
 primary_source: "https://doi.org/10.1145/3799682.3840093"
 added_on: "2026-11-03"
-last_verified: "2026-11-03"
-updates: []
+last_verified: "2026-12-03"
+updates:
+- date: "2026-12-03"
+  note: Clarified the three relative online gains and how training and evaluation candidates were selected on Amap Digital Assets.
 system_type: recommendation
 evidence_level: production_described
 tldr: "IntSR unifies search and recommendation in one autoregressive generative model with query placeholders and temporal candidate alignment; Amap A/B: GMV +9.34%, CTR +2.76%, ACC +7.04%."
@@ -38,7 +40,7 @@ training:
   objectives:
   - "Conditional generation for the four tasks: recommendation retrieval and ranking, search retrieval and ranking"
   - "InfoNCE loss with temporal candidate alignment, restricting negatives to items available at the interaction timestamp"
-  notes: "Public datasets: LR 1e-3, batch 32, 99 random negatives per user, and 30 historical behaviors visible per action; Amazon Kindle Store holds 68223 users and 61934 items and KuaiSAR 22700 users and 673415 items (Table 6). Industrial digital-assets model: Adam at LR 1e-4, batch 64, on 8 NVIDIA H20 GPUs with 96 GB memory, sequence length 500, embedding dimension 128, DSFNet with 2 scenarios and 3 layers (Appendix F). Table 3 uses 20 negatives."
+  notes: "Public datasets: LR 1e-3, batch 32, 99 random negatives per user, and 30 historical behaviors visible per action; Amazon Kindle Store holds 68223 users and 61934 items and KuaiSAR 22700 users and 673415 items (Table 6). Industrial digital-assets model: Adam at LR 1e-4, batch 64, on 8 NVIDIA H20 GPUs with 96 GB memory, sequence length 500, embedding dimension 128, DSFNet with 2 scenarios and 3 layers (Appendix F). In the hard-negative experiment, training selects the 20 highest-scoring negatives per step. Evaluation ranks the items available at each interaction time (Sections 4.1.1 and 4.3)."
 serving_infra: "Deployed in Amap production across POI, digital assets and travel mode scenarios, serving hundreds of millions of daily active users, with core components fully operational at scale for over 6 months. Ranking inference uses a KV-cache two-stage candidate logit computation that the paper states reduces ranking attention complexity from O(c'N^2) to O(c'J(N+1)); no latency or throughput figures are published."
 scale:
 - metric: Deployment
@@ -56,10 +58,10 @@ scale:
 - metric: Industrial training
   value: "8 NVIDIA H20 GPUs with 96 GB memory, Adam at LR 1e-4, batch 64, sequence length 500, embedding dimension 128, 3 QDB layers, DSFNet with 2 scenarios and 3 layers"
   note: "paper, Appendix F"
-results_reported: "Online A/B, Sec 4.5, control group of 10% of users routed to the production baseline model: digital assets GMV +9.34% relative in Amap's Explore Feed, POI recommendation CTR +2.76% relative on the Amap homepage, travel mode suggestion ACC +7.04%. Deployment context, Sec 1: deployed across POIs, digital assets and travel modes, serving hundreds of millions of daily active users, with core components fully operational at scale for over 6 months. Offline, Tables 1 and 2 on Amazon Kindle Store and KuaiSAR with 99 random negatives per user. Search task, Table 1, Amazon: IntSR HR@1 0.5678, HR@5 0.8266, N@5 0.7091, N@10 0.7305 against UniSAR HR@1 0.5343; KuaiSAR: IntSR HR@1 0.5685, HR@5 0.7950, HR@10 0.8516, N@5 0.6945, N@10 0.7128 against UniSAR 0.5282; on Amazon search HR@10, TEM and CoPPS reach 0.9051 and UniSAR 0.8977 ahead of 0.8920 for IntSR. Recommendation task, Table 2: IntSR HR@1 0.3740 on Amazon against HSTU 0.3446 and UniSAR 0.3010, and 0.2179 on KuaiSAR against UniSAR 0.1990 and HSTU 0.1881. Temporal candidate alignment, Table 3, Amap Digital Assets with 20 negatives: aligned sampling lifts HR@1 for every strategy, RNS 0.1426 to 0.1810, PNS best 0.1430 to 0.1760, HNS 0.1569 to 0.1842, with aligned HNS best overall at HR@1 0.1842, HR@5 0.4305, HR@10 0.5601, N@5 0.3112, N@10 0.3533. Ablation, Table 4, Amazon: removing the session-wise mask drops search HR@1 from 0.5678 to 0.2024, the largest drop; removing search queries drops search HR@1 to 0.4023 and recommendation HR@1 to 0.3325; removing DSFNet, relative bias and scenario tokens gives search HR@1 0.5560, 0.5050 and 0.5516."
+results_reported: "Online A/B, Sec 4.5, control group of 10% of users routed to the production baseline model: digital assets GMV +9.34% relative in Amap's Explore Feed, POI recommendation CTR +2.76% relative on the Amap homepage, travel mode suggestion ACC +7.04% relative. The authors label all three gains as relative in the CIKM program. Deployment context, Sec 1: deployed across POIs, digital assets and travel modes, serving hundreds of millions of daily active users, with core components fully operational at scale for over 6 months. Offline, Tables 1 and 2 on Amazon Kindle Store and KuaiSAR with 99 random negatives per user. Search task, Table 1, Amazon: IntSR HR@1 0.5678, HR@5 0.8266, N@5 0.7091, N@10 0.7305 against UniSAR HR@1 0.5343; KuaiSAR: IntSR HR@1 0.5685, HR@5 0.7950, HR@10 0.8516, N@5 0.6945, N@10 0.7128 against UniSAR 0.5282; on Amazon search HR@10, TEM and CoPPS reach 0.9051 and UniSAR 0.8977 ahead of 0.8920 for IntSR. Recommendation task, Table 2: IntSR HR@1 0.3740 on Amazon against HSTU 0.3446 and UniSAR 0.3010, and 0.2179 on KuaiSAR against UniSAR 0.1990 and HSTU 0.1881. Table 3 evaluates ranking over the digital assets available at each interaction time. The hard-negative strategy selects 20 items per training step. Aligned sampling lifts HR@1 for every strategy, RNS 0.1426 to 0.1810, PNS best 0.1430 to 0.1760, HNS 0.1569 to 0.1842, with aligned HNS best overall at HR@1 0.1842, HR@5 0.4305, HR@10 0.5601, N@5 0.3112, N@10 0.3533. Ablation, Table 4, Amazon: removing the session-wise mask drops search HR@1 from 0.5678 to 0.2024, the largest drop; removing search queries drops search HR@1 to 0.4023 and recommendation HR@1 to 0.3325; removing DSFNet, relative bias and scenario tokens gives search HR@1 0.5560, 0.5050 and 0.5516."
 caveats:
 - "The paper claims state-of-the-art on most but not all metrics: on Amazon search HR@10, TEM and CoPPS reach 0.9051 and UniSAR 0.8977 against 0.8920 for IntSR in Table 1."
-- "The online A/B section reports relative lifts only, with a 10% control group; no absolute values, duration or significance levels are given."
+- "The production control group contained 10% of users. The treatment share, test duration and confidence intervals are undisclosed. The six-month figure describes deployment of several core components."
 - "The paper notes that due to preprocessing and filtering, the dataset statistics in Table 6 should not be interpreted as a reflection of the actual user population or the entire item corpora."
 - "Amazon Kindle Store search queries and behaviors are synthesized from the recommendation behaviors following Ai et al. 2017, and the paper applies a mask mechanism against label leakage during training and inference; on KuaiSAR, sparse search behaviors after 5-core filtering lead the paper to train with recommendation loss first and fine-tune with search loss."
 unknown_fields:
@@ -75,16 +77,19 @@ sources:
 - title: "IntSR: An Integrated Generative Framework for Search and Recommendation, arXiv 2509.21179"
   url: https://arxiv.org/abs/2509.21179
   type: paper
-- title: "CIKM 2026 accepted papers program, Applied Research Papers"
-  url: https://cikm2026.diag.uniroma1.it/program
+- title: "IntSR, arXiv v2, Section 4.3. Training negatives and evaluation candidates"
+  url: https://arxiv.org/html/2509.21179v2#S4.SS3
+  type: paper
+- title: "CIKM 2026 program, IntSR author abstract. Units for the three online outcomes"
+  url: https://cikm2026.diag.uniroma1.it/cikm-program/program.html
   type: documentation
-version_note: "Read from arXiv 2509.21179 v2 dated 2025-09-26. The CIKM 2026 camera-ready carries the different title IntSR: A Deployed Generative System for Integrated Search and Recommendation at Amap; its DOI 10.1145/3799682.3840093 was verified against Crossref with pages 8671-8678 on 2026-11-03, but the published full text was not readable at card time. Recheck every number against the ACM version after the conference, then mark the card as checked against the published version."
+version_note: "The full text checked is arXiv v2 of 2025-09-26. The CIKM program lists the paper under its published title, IntSR: A Deployed Generative System for Integrated Search and Recommendation at Amap. Its author abstract explicitly describes the three online percentage changes as relative. The publisher PDF remains unverified."
 needs_fulltext: false
 fulltext:
-  pdf_url: https://arxiv.org/pdf/2509.21179
+  pdf_url: https://arxiv.org/pdf/2509.21179v2
   local_pdf: "full text read via arXiv HTML, file not redistributed"
   sections_read: "Abstract, Sec 1 introduction, Sec 2 preliminaries, Sec 3 methodology with QDB, masks, DSFNet and temporal alignment, Sec 4 experiments with Tables 1 to 4, Sec 5 related works, Sec 6 conclusion, appendices A to F with Tables 5 and 6"
-  verified_on: "2026-11-03"
+  verified_on: "2026-12-03"
 code:
   status: official_partial
   checked_on: "2026-11-03"
@@ -101,17 +106,17 @@ results_table:
   online:
   - setting: "Amap digital assets Explore Feed, online A/B"
     method: IntSR
-    metric: GMV
+    metric: "GMV (relative change)"
     result: "+9.34%"
     versus: "Production baseline model"
   - setting: "Amap homepage, POI recommendation, online A/B"
     method: IntSR
-    metric: CTR
+    metric: "CTR (relative change)"
     result: "+2.76%"
     versus: "Production baseline model"
   - setting: "Travel mode suggestion, online A/B"
     method: IntSR
-    metric: ACC
+    metric: "ACC (relative change)"
     result: "+7.04%"
     versus: "Production baseline model"
   offline:
@@ -135,7 +140,7 @@ results_table:
     metric: "HR@1"
     result: "0.2179"
     versus: "UniSAR 0.1990"
-  - setting: "Amap Digital Assets, HNS negative sampling with temporal candidate alignment"
+  - setting: "Amap Digital Assets, hard-negative training with alignment, evaluated over items available at each interaction"
     method: IntSR
     metric: "HR@1"
     result: "0.1842"
@@ -152,7 +157,7 @@ deployment:
     value: "+9.34%"
   - metric: "POI recommendation CTR, relative"
     value: "+2.76%"
-  - metric: "Travel mode suggestion ACC"
+  - metric: "Travel mode suggestion ACC, relative"
     value: "+7.04%"
   training_compute: "Adam at LR 1e-4, batch 64, on 8 NVIDIA H20 GPUs with 96 GB memory for the industrial digital-assets model; public runs at LR 1e-3 and batch 32"
   serving_latency: not_reported
@@ -160,15 +165,15 @@ deployment:
   inference_cost: not_reported
   hardware: "8 NVIDIA H20 GPUs with 96 GB memory stated for industrial training; serving hardware not described"
   notes:
-  - "Online lifts are relative; only the 10% control share is stated, with no duration and no significance levels."
+  - "The CIKM author abstract labels all three lifts as relative. Section 4.5 of arXiv v2 specifies a 10% control group. The A/B duration and statistical uncertainty remain undisclosed."
   - "Ranking attention is computed separately for query placeholders with a KV cache, cutting complexity from O(c'N^2) to O(c'J(N+1)); the paper gives no absolute latency or cost figures."
   - "Session-wise masking keeps offline training consistent with online serving, letting the system predict purchases on page access without prior browsing or clicks."
   fulltext_refs:
   - "Abstract and Sec 4.5: digital assets GMV +9.34% in Amap's Explore Feed, POI recommendation CTR +2.76% on the homepage, travel mode suggestion ACC +7.04%, control group 10% of users on the production baseline"
   - "Sec 1: deployed across POIs, digital assets and travel modes, hundreds of millions of daily active users, core components fully operational at scale for over 6 months"
   - "Table 1: Amazon search IntSR HR@1 0.5678, N@10 0.7305; KuaiSAR search HR@1 0.5685, N@10 0.7128; Table 2: Amazon rec HR@1 0.3740, KuaiSAR rec HR@1 0.2179"
-  - "Table 3: HNS 0.1569 to aligned 0.1842 HR@1, best aligned row 0.1842, 0.4305, 0.5601, 0.3112, 0.3533, 20 negatives"
+  - "Section 4.3 and Table 3. Hard-negative training selects 20 items per step. With evaluation over the time-valid candidate set, HR@1 rises from 0.1569 to 0.1842 with aligned training."
   - "Appendix F: Adam, LR 1e-4, 8 NVIDIA H20 GPUs with 96 GB memory, h=3, N=500, d=128, batch 64, DSFNet 2 scenarios and 3 layers"
   - "Table 6: Amap Digital Assets 52M users, 819 items, mean 12, median 2"
   basis: full_text
-  checked_on: "2026-11-03"
+  checked_on: "2026-12-03"

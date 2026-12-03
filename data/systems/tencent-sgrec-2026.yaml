@@ -4,19 +4,21 @@ company: Tencent
 surface: WeChat Channels advertising, generative ad recommendation
 year: 2026
 era: generative
-era_reason: "A Qwen2.5-1.5B generator over RQ-VAE semantic IDs produces ads end to end; the LLM only supplies train-time rewards, so generation stays the core serving mechanism."
+era_reason: "The online generator produces an ad as a semantic-ID sequence. An offline language model supplies semantic rewards during training."
 first_public: "2026-02"
 venue: "KDD 2026"
 venue_year: 2026
 published_version_checked: false
 primary_source: "https://doi.org/10.1145/3770855.3818473"
 added_on: "2026-10-30"
-last_verified: "2026-10-30"
-updates: []
+last_verified: "2026-12-03"
+updates:
+- date: '2026-12-03'
+  note: Documented the GMV-Normal population, the training reward sampling in Appendix E and the raw benchmark scores in Table 1.
 system_type: ads
 evidence_level: production_described
 tldr: "Tencent's S-GRec trains a lightweight semantic-ID generator with an offline LLM judge and business-anchored RL; 5% WeChat Channels ad A/B: GMV +1.19%, CTR +1.16%."
-summary: 'S-GRec keeps the online model a small generative recommender over semantic IDs and moves the LLM offline as a Personalized Semantic Judge. The judge is a Qwen3-4B model trained in two stages: aspect-level scoring over four semantic dimensions with SFT and GRPO, then user-conditional aggregation from pairwise feedback. The generator is then trained with Asymmetric Advantage Policy Optimization, which anchors the advantage on a business reward such as eCPM and adds the semantic advantage only when it agrees with the business direction and within a bound. No LLM runs at serving time.'
+summary: 'S-GRec keeps the online model a small generative recommender over semantic IDs and moves the LLM offline as a Personalized Semantic Judge. The judge is a Qwen3-4B model trained in two stages: aspect-level scoring over four semantic dimensions with SFT and GRPO, then user-conditional aggregation from pairwise feedback. The generator is then trained with Asymmetric Advantage Policy Optimization, which anchors the advantage on a business reward such as eCPM and adds the semantic advantage only when it agrees with the business direction and within a bound. Only the generator serves live requests. The semantic judge runs during training.'
 paradigms:
 - semantic-id
 - generative-retrieval
@@ -41,7 +43,7 @@ training:
   - 'Judge stage two: user-conditional aggregation from pairwise preferences'
   - 'Generator: GRPO-style clipped objective with the asymmetric advantage'
   notes: 'About 20k human-verified point-wise samples and 40k pairwise samples from the production ad system train the judge; the generator uses group size 16 and KL coefficient 0.04 in the paper setup.'
-serving_infra: 'No LLM inference at serving time; the paper states only that the online generator is lightweight and gives no latency or hardware figures.'
+serving_infra: 'The online inference server handles requests and sends interaction logs to the training sample server. During reward generation the business model scores all samples and the semantic judge scores a 5% subset. The offline trainer periodically updates the serving model (Appendix E, Figure 7).'
 scale:
 - metric: Judge backbone
   value: Qwen3-4B
@@ -55,9 +57,9 @@ scale:
 - metric: Online A/B traffic
   value: 5%
   note: Advertising traffic in WeChat Channels
-results_reported: 'Online A/B on 5% of WeChat Channels advertising traffic against the production baseline: GMV +1.19%, GMV-Normal +1.55%, CTR +1.16%, dislike rate -2.02%; a simulation environment first showed eCPM +5.5%. Offline on Amazon Industrial and Office against the MiniOneRec base model: Industrial HR@10 +2.9% and NDCG@10 +3.0%, Office HR@10 +3.4% and NDCG@10 +5.3%. Judge aspect scoring after GRPO reaches PairAUC 0.8116 and PointAcc 0.8687 on 1,000 held-out samples.'
+results_reported: 'Online A/B on 5% of WeChat Channels advertising traffic against the production baseline: GMV +1.19%, GMV-Normal +1.55%, CTR +1.16% and dislike rate -2.02%. GMV-Normal covers ads optimized for clicks or conversions. In the earlier simulation eCPM rose 5.5%. Table 1 compares held-out Amazon scores for MiniOneRec and S-GRec. On Industrial, HR@10 rose from 0.1586 to 0.1632, up 2.9%, and NDCG@10 from 0.1167 to 0.1202, up 3.0%. On Office, HR@10 rose from 0.1634 to 0.1689, up 3.4%, and NDCG@10 from 0.1242 to 0.1308, up 5.3%. Judge aspect scoring after GRPO reaches PairAUC 0.8116 and PointAcc 0.8687 on 1,000 held-out samples.'
 caveats:
-- 'The offline comparison uses the public Amazon Industrial and Office sets, not production data; the production A/B has no offline counterpart.'
+- 'Table 1 compares against MiniOneRec on two held-out Amazon test sets. The industrial eCPM result comes from a simulation. Section 4.7 compares live GMV and CTR against the existing ads system.'
 - 'The paper does not say the model was fully launched after the A/B.'
 - 'The generator in the A/B is called lightweight; its size, tokenizer and latency are not given.'
 - 'The PDF read is the arXiv v3 with the ACM template placeholder, not the KDD camera-ready.'
@@ -71,16 +73,16 @@ sources:
 - title: "S-GRec: Personalized Semantic-Aware Generative Recommendation with Asymmetric Advantage, KDD 2026"
   url: https://doi.org/10.1145/3770855.3818473
   type: paper
-- title: S-GRec, arXiv 2602.10606
+- title: S-GRec, arXiv v3, Table 1, Section 4.7 and Appendix E
   url: https://arxiv.org/abs/2602.10606
   type: paper
 version_note: 'Numbers checked against arXiv v3 of 25 Feb 2026, from the full-text PDF; its ACM template still reads Conference 17, so it is not the KDD camera-ready, and the ACM page was not opened. KDD 2026 and the DOI come from the paper record.'
 needs_fulltext: false
 fulltext:
-  pdf_url: https://arxiv.org/pdf/2602.10606
+  pdf_url: https://arxiv.org/pdf/2602.10606v3
   local_pdf: full text read, file not redistributed
-  sections_read: 'Abstract, introduction, related work, methodology 3.1-3.3, experimental setup, RQ1-RQ6 including the online A/B, conclusion'
-  verified_on: '2026-10-30'
+  sections_read: 'Abstract, introduction, related work, methodology 3.1-3.3, experimental setup, RQ1-RQ6 including the online A/B, conclusion and Appendix E (Figure 7)'
+  verified_on: '2026-12-03'
   published_pdf: null
 code:
   status: none
@@ -100,7 +102,7 @@ results_table:
     versus: Production baseline
   - setting: WeChat Channels ads, 5% traffic A/B
     method: S-GRec
-    metric: GMV-Normal
+    metric: GMV-Normal on ads optimized for clicks or conversions
     result: +1.55%
     versus: Production baseline
   - setting: WeChat Channels ads, 5% traffic A/B
@@ -117,23 +119,23 @@ results_table:
   - setting: Amazon Industrial
     method: S-GRec
     metric: HR@10
-    result: +2.9%
-    versus: MiniOneRec
+    result: 0.1632 (+2.9%)
+    versus: MiniOneRec 0.1586
   - setting: Amazon Industrial
     method: S-GRec
     metric: NDCG@10
-    result: +3.0%
-    versus: MiniOneRec
+    result: 0.1202 (+3.0%)
+    versus: MiniOneRec 0.1167
   - setting: Amazon Office
     method: S-GRec
     metric: HR@10
-    result: +3.4%
-    versus: MiniOneRec
+    result: 0.1689 (+3.4%)
+    versus: MiniOneRec 0.1634
   - setting: Amazon Office
     method: S-GRec
     metric: NDCG@10
-    result: +5.3%
-    versus: MiniOneRec
+    result: 0.1308 (+5.3%)
+    versus: MiniOneRec 0.1242
   other:
   - setting: Simulation environment before the A/B
     method: S-GRec
@@ -149,16 +151,21 @@ deployment:
   online_lifts:
   - metric: GMV
     value: +1.19%
-  - metric: GMV-Normal
+  - metric: GMV-Normal on ads optimized for clicks or conversions
     value: +1.55%
   - metric: CTR
     value: +1.16%
   - metric: Dislike rate
     value: -2.02%
   training_compute: not_reported
-  serving_latency: No LLM inference at serving time; the online generator is lightweight, with no figures
+  serving_latency: not_reported
   serving_qps: not_reported
   inference_cost: not_reported
   hardware: not_reported
+  notes:
+  - The A/B used 5% of WeChat Channels advertising traffic. The 5% in Figure 7 is the fraction of training samples scored by the semantic judge.
+  fulltext_refs:
+  - 'Section 4.7, simulated eCPM and online GMV, CTR and dislike rate: https://arxiv.org/pdf/2602.10606v3#page=8'
+  - 'Appendix E, Figure 7, training sample flow: https://arxiv.org/pdf/2602.10606v3#page=11'
   basis: full_text
-  checked_on: '2026-10-31'
+  checked_on: '2026-12-03'

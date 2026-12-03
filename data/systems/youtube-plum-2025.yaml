@@ -11,10 +11,13 @@ venue_year: 2026
 published_version_checked: false
 primary_source: "https://doi.org/10.1145/3774904.3792802"
 added_on: "2026-10-30"
-last_verified: "2026-10-30"
+last_verified: "2026-12-03"
+updates:
+- date: '2026-12-03'
+  note: Added the equal-quota live comparison for long-form videos and Shorts from Table 3.
 system_type: recommendation
 evidence_level: production_described
-tldr: "Adapts pretrained LLMs to recommendation with Semantic-ID tokenization and generative retrieval; launched to billions of users, beating the embedding-table production model."
+tldr: "PLUM raised panel CTR by 0.76% on long-form videos and 4.96% on Shorts in YouTube’s live test. The control gave the strongest existing retrieval model the same extra candidate quota."
 summary: 'Adapts pretrained LLMs to recommendation: Semantic-ID tokenization, continued pretraining on domain data, then fine-tuning
   for generative retrieval that decodes Semantic IDs; launched to billions of users.'
 paradigms:
@@ -23,7 +26,7 @@ paradigms:
 - llm-based
 stages:
 - stage: retrieval
-  model_family: Pretrained LLM (MoE; ~4.2B parameters total per PDF) generating Semantic IDs
+  model_family: Gemini-1.5 MoE generating semantic IDs. The retrieval comparison uses a model with 900M active parameters, approximately 4.2B in total.
   details: Hallucination rate after SFT reported <5% (PDF).
 id_tokenization:
   approach: Semantic IDs (SIDv2 improvements)
@@ -35,24 +38,29 @@ training:
   mode: Continued pretraining + SFT
   objectives: null
   notes: ~260B tokens CPT config mentioned in PDF.
-serving_infra: Paper describes training/inference methods for launch
+serving_infra: Beam search generates candidate semantic IDs, which are mapped back to videos. YouTube uses online and offline inference across long-form video and Shorts surfaces.
 scale:
 - metric: Reach
   value: billions of users
   note: abstract
-results_reported: 'Abstract: substantial improvements for retrieval over a heavily optimised embedding-table production model.'
+results_reported: 'In the live experiment in Table 3, PLUM added candidates to the pool. The control (LEM+) gave the same additional quota to the best existing retrieval model. Relative changes for long-form videos / Shorts were +0.07% / +0.28% in engaged users, +0.76% / +4.96% in panel CTR, +0.80% / +0.39% in views and +0.06% / +0.39% in satisfaction.'
 caveats:
-- Specific online metric deltas are in the paper body but not captured.
+- Table 2 compares recommendations from each model separately. Its CTR ratios of 1.42× for long-form videos and 1.33× for Shorts use LEM as the denominator. Table 3 measures the change across the candidate pool against LEM+.
 unknown_fields:
-- online metric deltas
+- Live experiment traffic allocation and duration
 - latency
 sources:
 - title: "PLUM: Adapting Pre-trained Language Models for Industrial-scale Generative Recommendations, WWW 2026"
   url: https://doi.org/10.1145/3774904.3792802
   type: paper
-- title: PLUM, arXiv 2510.07784
+- title: PLUM, arXiv v1, Section 3.1.2 and Table 3
   url: https://arxiv.org/abs/2510.07784
   type: paper
+needs_fulltext: false
+fulltext:
+  pdf_url: https://arxiv.org/pdf/2510.07784v1
+  sections_read: Sections 2.3 and 3.1 on retrieval and the live experiment (Tables 2–3), and Section 3.4.1 on the scaling study
+  verified_on: '2026-12-03'
 code:
   status: none
   checked_on: '2026-10-30'
@@ -63,32 +71,53 @@ code:
 core_idea: Adapt pretrained LLMs with semantic-ID tokenization, continued pretraining and fine-tuning for generative retrieval.
 deployed_in: YouTube video recommendation retrieval in LFV and Shorts
 scale_short: Billions of users
-key_result: Substantial retrieval improvement over a heavily optimised embedding-table production model, no figures reported
+key_result: At equal additional retrieval quota, panel CTR rose 0.76% for long-form videos and 4.96% for Shorts against LEM+.
 results_table:
   online:
-  - setting: Production, abstract
+  - setting: Long-form videos / Shorts, Table 3
     method: PLUM
-    metric: Retrieval quality
-    result: Substantial improvement, no figure
-    versus: Heavily optimised embedding-table model
+    metric: Engaged users
+    result: +0.07% / +0.28%
+    versus: LEM+ at equal additional quota
+  - setting: Long-form videos / Shorts, Table 3
+    method: PLUM
+    metric: Panel CTR
+    result: +0.76% / +4.96%
+    versus: LEM+ at equal additional quota
+  - setting: Long-form videos / Shorts, Table 3
+    method: PLUM
+    metric: Views
+    result: +0.80% / +0.39%
+    versus: LEM+ at equal additional quota
+  - setting: Long-form videos / Shorts, Table 3
+    method: PLUM
+    metric: Satisfaction
+    result: +0.06% / +0.39%
+    versus: LEM+ at equal additional quota
 deployment:
-  online_evidence: online_qualitative
+  online_evidence: online_numbers
   scenario: YouTube video recommendation retrieval in LFV and Shorts
   ab_traffic: not_reported
   ab_duration: not_reported
-  baseline: Heavily optimised embedding-table production model
-  online_lifts: not_reported
-  training_compute: Experiments ran on 1,024 TPU v6e chips as four parallel trainers of 256 TPUs each. Overall retrieval
-    training cost is comparable to the embedding model despite 100x more dense parameters, due to faster convergence
+  baseline: LEM+, which gives the strongest existing retrieval model the same extra candidate quota as PLUM
+  online_lifts:
+  - metric: Engaged users, long-form videos / Shorts
+    value: +0.07% / +0.28%
+  - metric: Panel CTR, long-form videos / Shorts
+    value: +0.76% / +4.96%
+  - metric: Views, long-form videos / Shorts
+    value: +0.80% / +0.39%
+  - metric: Satisfaction, long-form videos / Shorts
+    value: +0.06% / +0.39%
+  training_compute: The separate scaling study used 1,024 TPU v6e chips across four parallel trainers. In Section 3.1.2 the 900M-active-parameter retrieval model used less than 0.55× the training FLOPs of LEM.
   serving_latency: not_reported
   serving_qps: not_reported
   inference_cost: not_reported
   hardware: Google TPU v6e with 32GB HBM per chip, for training experiments
   notes:
-  - Reports a substantial retrieval quality improvement with no figure.
+  - The authors report the live comparison by surface. Traffic allocation, test duration and confidence intervals are undisclosed.
   fulltext_refs:
-  - Experiments used 1,024 Google v6e TPUs each with 32GB HBM; 4 trainers in parallel each taking 256 TPUs
-  - PLUM retrieval has 100x dense parameters than LEM, the overall training cost for the retrieval task is comparable
-    due to faster convergence
+  - 'Section 3.1.2, Table 3 gives the live percentage changes against LEM+. The adjacent sample-efficiency paragraph gives training FLOPs below 0.55× LEM for the 900M model: https://arxiv.org/pdf/2510.07784v1#page=6'
+  - Section 3.4.1 reports 1,024 TPU v6e chips with 32 GB HBM each, divided among four trainers of 256 chips each for the scaling study.
   basis: full_text
-  checked_on: '2026-10-31'
+  checked_on: '2026-12-03'

@@ -11,9 +11,11 @@ venue_year: 2026
 published_version_checked: false
 primary_source: "https://doi.org/10.1145/3799682.3840091"
 added_on: "2026-11-03"
-last_verified: "2026-11-03"
-updates: []
-version_note: "Read from arXiv 2508.05206 v2 dated 2026-08-22, the accepted version carrying the final CIKM 2026 note and DOI 10.1145/3799682.3840091, which Crossref confirms with pages 8377-8385. The ACM published full text was not readable at card time. Recheck every number against the ACM version after the conference, then mark the card as checked against the published version."
+last_verified: "2026-12-03"
+updates:
+- date: "2026-12-03"
+  note: Corrected the data split for 3 billion sessions and the scope of the throughput and index-write measurements.
+version_note: "The accepted arXiv v2 of 2026-08-22 carries the CIKM DOI. The 2026-12-03 check used its dataset description, ablation tables and production results. The publisher PDF remains unverified."
 system_type: ads
 evidence_level: production_described
 tldr: "BAR brings bid signals into ad retrieval scoring with near-line embedding refreshes; a month-long A/B on Alibaba display advertising lifted platform revenue 4.32%."
@@ -39,19 +41,19 @@ training:
   - "Pairwise learning-to-rank logistic loss over impression and ranking-log pairs"
   - "Bidding-aware objective: logistic monotonicity loss on synthetic bid-feature perturbations"
   - "Distillation auxiliary losses for pCTR and normalized pBid regression on the shared backbone"
-  notes: "AdamW on NVIDIA H20 GPUs in TensorFlow on XDL, features embedded in 32 dimensions; MBR uses learning rate 4.8e-3, weight decay 1e-4, batch size 30,000 and about 1,500 GPU hours at lambda1=0.5 and lambda2=1.0; the SASRec EBR follows its own hyperparameters with about 750 GPU hours at lambda1=0.1 and lambda2=0.5."
+  notes: "The first 7 days of the 8-day production sample were used for training and the final day for testing. Training used AdamW on NVIDIA H20 GPUs in TensorFlow on XDL, features embedded in 32 dimensions; MBR uses learning rate 4.8e-3, weight decay 1e-4, batch size 30,000 and about 1,500 GPU hours at lambda1=0.5 and lambda2=1.0; the SASRec EBR follows its own hyperparameters with about 750 GPU hours at lambda1=0.1 and lambda2=0.5."
 serving_infra: "Online serving answers each request with the User-Side Graph and a dynamic HNSW index with M=64 neighbors per node, traversed with NANN beam retrieval where every visited ad is scored by the eCPM head. The Ad-Side Graph runs separately on a near-line service: when bid events such as budget or constraint changes arrive at about 10^4 QPS it recomputes the affected ad's embedding and neighbors, pushing updates of a 64-256 dimensional embedding plus a 32-128 dimensional neighbor list below 1 MB, swapped in within 0.5 ms at P99.9 under a per-entry readers-writer spinlock, with read QPS in the millions."
 scale:
 - metric: "Deployment"
   value: "Full-scale across Alibaba's display advertising platform, multiple business scenarios serving billions of users"
   note: "paper, Abstract and Sec 4.3"
-- metric: "Training data"
+- metric: "Offline dataset"
   value: "An 8-day sample from June 28 to July 5, 2025: 3 billion sessions, 200 million unique users, 50 million unique ads"
   note: "paper, Sec 4.1"
 - metric: "Serving"
-  value: "500 QPS per instance under a 40 ms latency constraint; bid-change events arrive at about 10^4 QPS"
+  value: "500 QPS for BAR and 600 QPS for the baseline under a 40 ms request latency budget. Bid-change events arrive at about 10^4 QPS."
   note: "paper, Sec 4.3 and Sec 3.5"
-results_reported: "Online, Sec 4.3: a month-long A/B test on 10% of Alibaba display advertising traffic, corroborated over the same horizon by a 50% scaled comparison and a 5% reverse holdout. Platform Revenue +4.32% with 95% CI [3.93%, 4.71%] at p<0.0001; RPM +3.78% with 95% CI [3.37%, 4.15%] at p<0.0001; CTR +0.31% and ROI +0.01%, both stable. Responsiveness, Sec 4.3.2 with h=3 hour windows: in the ad value channel RIR rises from 2.5% to 30.4% and IIR from 42.2% to 83.5%; across all retrieval channels RIR rises from 7.6% to 14.2% and IIR from 64.1% to 86.3%, gains of 6.6 and 22.2 percentage points. Serving cost, Sec 4.3: under a 40 ms latency constraint BAR sustains 500 QPS against 600 QPS for the baseline, a 17% throughput reduction attributable to the 20% GFlops increase of the TAR module. Bid types, Sec 4.3.3: offline Recall improves 6.5% for OCPC, 6.2% for Max Return and 5.9% for Multi-constrained bidding; online cost share gains 1.1 points for OCPC and gives up 0.3 and 0.8 for Max Return and Multi-constrained bidding. Ecosystem, Sec 4.3.4: long-tail ads with fewer than 1k user clicks per day gain 1.6% impression share and 0.7% cost share, with no drift over the month-long horizon. Offline, Tables 2, 3, 4 and 6, on an 8-day production sample from June 28 to July 5, 2025 with 3 billion sessions, 200 million users and 50 million ads: MBR Recall@2000 reaches 54.9% with PairAcc 96.1%, versus 52.6% and 80.2% without the bidding-aware objective, 50.9% and 50.0% without bid features, and 51.5% for the concatenation baseline of Table 4; dropping the distillation objective lowers Recall@2000 from 54.9% to 54.1% on MBR and from 38.7% to 37.9% on the SASRec EBR, which otherwise reaches 38.7% Recall@2000 and 94.3% PairAcc versus 36.5% and 65.6% without the objective and 36.4% and 50.0% without bid features. Cumulative build-up, Table 6: base 37.8%, plus LTR on impression and ranking logs 48.1% at +10.3%, the pre-existing production baseline, plus raw bid features +0.1%, plus the monotonicity objective +2.7%, plus distillation +0.6%, plus TAR +3.4% to 54.9%; replacing the LTR loss with sampled softmax direct value prediction yields 42.3%. TAR efficiency, Table 4: 68.2% Recall-all@2000 at 1.2x GFlops, against 66.8% at 4x GFlops for widening the interaction and ad embeddings from 64 to 1024 dimensions and 64.3% for the concatenation baseline at 1.0x. TAR head correlations, Table 5: the pCTR head correlates 67.2% with pCTR and -32.5% with the bid, the pBid head 70.2% with the bid and -32.7% with pCTR, and the eCPM head sits between them at 36.9% with eCPM, 15.8% with pCTR and 26.7% with the bid."
+results_reported: "Online, Sec 4.3: a month-long A/B test on 10% of Alibaba display advertising traffic, corroborated over the same horizon by a 50% scaled comparison and a 5% reverse holdout. Platform Revenue +4.32% with 95% CI [3.93%, 4.71%] at p<0.0001; RPM +3.78% with 95% CI [3.37%, 4.15%] at p<0.0001; CTR +0.31% and ROI +0.01%, both stable. Responsiveness, Sec 4.3.2 with h=3 hour windows: in the ad value channel RIR rises from 2.5% to 30.4% and IIR from 42.2% to 83.5%; across all retrieval channels RIR rises from 7.6% to 14.2% and IIR from 64.1% to 86.3%, gains of 6.6 and 22.2 percentage points. Serving cost, Sec 4.3: under a 40 ms latency constraint BAR sustains 500 QPS against 600 QPS for the baseline, a 17% throughput reduction attributable to the 20% GFlops increase of the TAR module. Bid types, Sec 4.3.3: offline Recall improves 6.5% for OCPC, 6.2% for Max Return and 5.9% for Multi-constrained bidding; online cost share gains 1.1 points for OCPC and gives up 0.3 and 0.8 for Max Return and Multi-constrained bidding. Ecosystem, Sec 4.3.4: long-tail ads with fewer than 1k user clicks per day gain 1.6% impression share and 0.7% cost share, with no drift over the month-long horizon. Offline, Tables 2, 3, 4 and 6, on an 8-day production sample from June 28 to July 5, 2025 with 3 billion sessions, 200 million users and 50 million ads (first 7 days for training, final day for testing): MBR Recall@2000 reaches 54.9% with PairAcc 96.1%, versus 52.6% and 80.2% without the bidding-aware objective, 50.9% and 50.0% without bid features, and 51.5% for the concatenation baseline of Table 4; dropping the distillation objective lowers Recall@2000 from 54.9% to 54.1% on MBR and from 38.7% to 37.9% on the SASRec EBR, which otherwise reaches 38.7% Recall@2000 and 94.3% PairAcc versus 36.5% and 65.6% without the objective and 36.4% and 50.0% without bid features. Table 6 starts at 37.8% Recall@2000. LTR on impression and ranking logs adds 10.3 percentage points, reaching the production baseline of 48.1%. Raw bid features, the monotonicity objective, distillation and TAR then add 0.1, 2.7, 0.6 and 3.4 percentage points respectively, reaching 54.9%. Replacing the LTR loss with sampled softmax direct value prediction yields 42.3%. TAR efficiency, Table 4: 68.2% Recall-all@2000 at 1.2x GFlops, against 66.8% at 4x GFlops for widening the interaction and ad embeddings from 64 to 1024 dimensions and 64.3% for the concatenation baseline at 1.0x. TAR head correlations, Table 5: the pCTR head correlates 67.2% with pCTR and -32.5% with the bid, the pBid head 70.2% with the bid and -32.7% with pCTR, and the eCPM head sits between them at 36.9% with eCPM, 15.8% with pCTR and 26.7% with the bid."
 caveats:
 - "The paper states the online revenue gain is the joint effect of the three components: a month-long per-component traffic split was not affordable in production, so the attribution of individual components rests on offline evidence and the responsiveness metrics."
 - "Recall is scored against the exposure of the incumbent system and PairAcc against the authors' own monotonicity prior; the paper notes the online results are what ultimately test them, and the perturbation magnitudes are not verified against logged bid-change distributions."
@@ -59,16 +61,19 @@ caveats:
 - "The Task-Attentive Refinement module is inapplicable to the SASRec EBR instantiation by construction, so EBR receives only the bidding-aware and distillation objectives."
 - "The paper notes retrieval stays multi-channel, with parallel multi-modal and LLM-based channels injecting candidates no bid signal would select, and observed no echo-chamber drift over the month-long horizon."
 unknown_fields:
-- "Online test buckets and user counts beyond the 10% traffic split"
+- "Main A/B allocation between the two arms and user counts"
 - "Absolute platform revenue and impression volumes"
-- "Measured serving latency and tail latency figures; the paper gives the 40 ms constraint, not measurements"
-- "Serving fleet size and hardware beyond the NVIDIA H20 training GPUs"
+- "Measured online request latency and request latency percentiles"
+- "Serving fleet size and hardware, including the resources used in the QPS comparison"
 sources:
 - title: "Bidding-Aware Retrieval for Multi-Stage Consistency in Online Advertising, CIKM 2026"
   url: "https://doi.org/10.1145/3799682.3840091"
   type: paper
 - title: "Bidding-Aware Retrieval for Multi-Stage Consistency in Online Advertising, arXiv 2508.05206"
   url: "https://arxiv.org/abs/2508.05206"
+  type: paper
+- title: "BAR, arXiv v2, Section 4.3. Online controls, latency budget and throughput comparison"
+  url: https://arxiv.org/html/2508.05206v2#S4.SS3
   type: paper
 code:
   status: none
@@ -77,14 +82,14 @@ code:
   note: "GitHub and web search on 2026-11-03 found no official or third-party implementation; the paper does not mention a code release."
 needs_fulltext: false
 fulltext:
-  pdf_url: https://arxiv.org/pdf/2508.05206
+  pdf_url: https://arxiv.org/pdf/2508.05206v2
   local_pdf: "full text read from arXiv HTML v2, file not redistributed"
   sections_read: "Abstract, Sec 1 introduction, Sec 2 related work with Table 1, Sec 3 methodology with Figures 3 and 4, Sec 4 experiments with Tables 2-6 and Figures 5-6, Sec 5 conclusion"
-  verified_on: "2026-11-03"
+  verified_on: "2026-12-03"
   published_pdf: "ACM version not opened; DOI and pages 8377-8385 verified via Crossref on 2026-11-03"
 core_idea: "Score retrieval on predicted eCPM and keep ad embeddings fresh so the first funnel stage agrees with bid-driven ranking."
 deployed_in: "Alibaba display advertising platform retrieval stage, full deployment"
-scale_short: "3 billion sessions of training data, 500 QPS per instance under a 40 ms latency constraint"
+scale_short: "3 billion sessions across training and testing, 500 QPS for BAR under a 40 ms latency budget"
 key_result: "Month-long A/B: platform revenue +4.32%, RPM +3.78%, RIR 7.6% to 14.2% and IIR 64.1% to 86.3% across all retrieval channels, CTR stable at +0.31%"
 results_table:
   online:
@@ -134,12 +139,13 @@ deployment:
   - metric: IIR
     value: "64.1% to 86.3% across all retrieval channels"
   training_compute: "About 1,500 GPU hours on NVIDIA H20 GPUs for MBR and about 750 GPU hours for the SASRec instantiation, one epoch each"
-  serving_latency: "Runs under a 40 ms latency constraint; near-line embedding swaps complete within 0.5 ms at P99.9 and ad representations converge within seconds of an advertiser action"
-  serving_qps: "500 QPS sustained against 600 QPS for the baseline, a 17% throughput reduction"
+  serving_latency: "The online retrieval test used a 40 ms latency budget. Measured request latency was not reported."
+  serving_qps: "Under the same 40 ms budget, BAR sustained 500 QPS and the incumbent sustained 600 QPS, a 17% reduction. The authors do not specify the number of serving instances."
   inference_cost: "The 20% GFlops increase of the TAR module drives the throughput reduction; near-line updates stay below 1 MB per event, with events arriving at about 10^4 QPS"
   hardware: "NVIDIA H20 GPUs for training"
   notes:
   - "The revenue gain is the joint effect of the three components; the bidding-aware channel consumes 10% of the retrieval candidate quota while contributing over half of the final impressions."
+  - "Section 3.5 gives a P99.9 time of at most 0.5 ms for writing one updated ad embedding and its neighbors into the live index."
   fulltext_refs:
   - "Sec 4.3: month-long A/B on 10% of traffic, plus a 50% scaled comparison and a 5% reverse holdout"
   - "Sec 4.3.1: Platform Revenue +4.32%, 95% CI [3.93%, 4.71%], p<0.0001; RPM +3.78%, 95% CI [3.37%, 4.15%]; CTR +0.31%; ROI +0.01%"
@@ -148,4 +154,4 @@ deployment:
   - "Sec 3.5: bid events at about 10^4 QPS, updates of a 64-256 D embedding plus 32-128 D neighbor list below 1 MB, writes within 0.5 ms at P99.9"
   - "Sec 4.1: NVIDIA H20 GPUs, one epoch, about 1,500 GPU hours for MBR and 750 for EBR"
   basis: full_text
-  checked_on: "2026-11-03"
+  checked_on: "2026-12-03"

@@ -11,8 +11,10 @@ venue_year: 2026
 published_version_checked: false
 primary_source: "https://doi.org/10.1145/3799682.3840099"
 added_on: "2026-11-02"
-last_verified: "2026-11-02"
-updates: []
+last_verified: "2026-12-03"
+updates:
+- date: "2026-12-03"
+  note: Added the Kuaishou Watch Time row alongside Kuaishou Lite and identified the Table 5 throughput measurements as single-server QPS.
 system_type: recommendation
 evidence_level: production_described
 tldr: "Kuaishou's SARM lets an offline multimodal LLM write semantic anchors for each live stream and trains them end to end inside the ranker; a two-week A/B shows Watch Time +0.962% on Kuaishou Lite."
@@ -50,13 +52,13 @@ scale:
 - metric: Encoder depth
   value: four blocks
   note: paper, Sec 3.2
-results_reported: 'Offline, with the deployed HoME as the base ranker, CTR AUC and GAUC go from 0.8387 and 0.6453 to 0.8411 and 0.6485 with SARM, and LVTR AUC and GAUC from 0.8928 and 0.7542 to 0.8959 and 0.7580. The two-stage baselines with tags, SIDs, or MLLM embeddings from MMBee and SIM reach CTR AUC 0.8390, 0.8389, 0.8385 and 0.8394. Gated fusion after every layer was the best fusion variant, and the stratified analysis shows larger relative gains for low-exposure authors. Replacing the Qwen2.5-VL-7B anchors with Qwen3-VL-8B raises the CTR AUC increment over the base from +0.19% to +0.24%. A two-week online A/B on key pages reports, for Kuaishou, Exposure +0.424%, Watch Count +0.189%, Watch Time +0.092%, Click +0.982%, Gift +0.482%, Effective View +0.070% and Follow +0.805%; for Kuaishou Lite, Exposure +1.190%, Watch Count +0.397%, Watch Time +0.962%, Click +0.562%, Gift +1.287%, Effective View +0.340% and Follow +0.522%. Table 5 puts training CPU at 51.71% against 48.69% for the base, GPU at 80.29% against 77.54%, training time per pass at 1.08x, inference QPS at 271.30 against 280.71 and time per query at 1.02x, with no statistically significant degradation reported.'
+results_reported: 'Offline, with the deployed HoME as the base ranker, CTR AUC and GAUC go from 0.8387 and 0.6453 to 0.8411 and 0.6485 with SARM, and LVTR AUC and GAUC from 0.8928 and 0.7542 to 0.8959 and 0.7580. The two-stage baselines with tags, SIDs, or MLLM embeddings from MMBee and SIM reach CTR AUC 0.8390, 0.8389, 0.8385 and 0.8394. Gated fusion after every layer was the best fusion variant, and the stratified analysis shows larger relative gains for low-exposure authors. Replacing the Qwen2.5-VL-7B anchors with Qwen3-VL-8B raises the CTR AUC increment over the base from +0.19% to +0.24%. A two-week online A/B on key pages reports, for Kuaishou, Exposure +0.424%, Watch Count +0.189%, Watch Time +0.092%, Click +0.982%, Gift +0.482%, Effective View +0.070% and Follow +0.805%; for Kuaishou Lite, Exposure +1.190%, Watch Count +0.397%, Watch Time +0.962%, Click +0.562%, Gift +1.287%, Effective View +0.340% and Follow +0.522%. Table 5 puts training CPU at 51.71% against 48.69% for the base, GPU at 80.29% against 77.54%, training time per pass at 1.08x, single-server inference QPS at 271.30 against 280.71 and time per query at 1.02x, with no statistically significant degradation reported.'
 caveats:
 - 'The arXiv version read is a preprint in a placeholder ACM template, with the conference line still reading Conference acronym XX; the final CIKM 2026 text was not read.'
 - 'Online results are relative percentage changes against the production ranker over two weeks, with no traffic share, user count or confidence intervals given.'
 - 'The offline gains are fractions of a point of AUC and GAUC on an internal dataset, and the paper does not give confidence intervals or repeated runs.'
-- 'Serving cost is reported only relative to the base ranker or as utilization percentages; absolute latency, hardware and the LLM serving setup for the daily anchor job are not given.'
-- 'The paper does not name a track; no code link is given.'
+- 'Table 5 measures throughput on a single server and gives time per query relative to HoME. The paper omits latency in milliseconds, the serving hardware and the cost of daily anchor generation.'
+- 'The CIKM program lists SARM in the Applied Research track. The paper gives no code link.'
 unknown_fields:
 - A/B traffic share
 - Absolute latency and serving hardware
@@ -70,7 +72,16 @@ sources:
 - title: "SARM, arXiv 2602.09401"
   url: https://arxiv.org/abs/2602.09401
   type: paper
-version_note: 'Read from arXiv v1 dated 10 Feb 2026, a preprint that still carries the placeholder ACM header and does not match the final CIKM 2026 layout, so the published version was not checked. The ACM Digital Library returned 403.'
+- title: SARM arXiv v1, Table 3, two-week A/B by app
+  url: https://arxiv.org/html/2602.09401v1#S4.T3
+  type: paper
+- title: SARM arXiv v1, Table 5, per-server inference throughput
+  url: https://arxiv.org/html/2602.09401v1#S4.T5
+  type: paper
+- title: CIKM 2026 Applied Research program, SARM
+  url: https://cikm2026.diag.uniroma1.it/cikm-program/program.html#:~:text=SARM%3A%20LLM-Augmented
+  type: documentation
+version_note: 'The online and serving figures come from arXiv v1 (2026-02-10), Tables 3 and 5. The CIKM program confirms the Applied Research track and deployment. The proceedings full text was unavailable.'
 needs_fulltext: false
 fulltext:
   pdf_url: https://arxiv.org/pdf/2602.09401
@@ -86,7 +97,7 @@ code:
 core_idea: Let an offline multimodal LLM write text anchors for each live stream, and train their encoder end to end inside the ranker, with a memory bank so nothing heavy runs per request.
 deployed_in: Kuaishou and Kuaishou Lite live-streaming ranking, key pages
 scale_short: Serves over 400 million users daily
-key_result: Two-week A/B, Kuaishou Lite Watch Time +0.962% and Gift +1.287%
+key_result: In the two-week A/B, Watch Time rose 0.092% on Kuaishou and 0.962% on Kuaishou Lite. Gift rose 1.287% on Lite.
 results_table:
   online:
   - setting: Kuaishou Lite key pages, two-week A/B
@@ -103,6 +114,11 @@ results_table:
     method: SARM
     metric: Click
     result: +0.982%
+    versus: Production ranker
+  - setting: Kuaishou key pages, two-week A/B
+    method: SARM
+    metric: Watch Time
+    result: +0.092%
     versus: Production ranker
   offline:
   - setting: CTR prediction, HoME base ranker
@@ -130,9 +146,11 @@ deployment:
     value: +1.287%
   - metric: Click, Kuaishou
     value: +0.982%
+  - metric: Watch Time, Kuaishou
+    value: +0.092%
   training_compute: 'Training CPU utilization 51.71% against 48.69% for the base ranker, GPU utilization 80.29% against 77.54%, and training time per pass 1.08x; absolute hardware and training time not reported'
   serving_latency: 'Time per query 1.02x of the base ranker, with no statistically significant degradation reported; absolute latency not reported'
-  serving_qps: 'Inference QPS 271.30 against 280.71 for the base ranker, in the units of Table 5'
+  serving_qps: Single-server inference throughput was 271.30 QPS for SARM and 280.71 QPS for HoME.
   inference_cost: not_reported
   hardware: not_reported
   notes:
@@ -140,7 +158,7 @@ deployment:
   - "The memory bank turns author-side encoding into a constant-time lookup at inference; no LLM runs per request"
   fulltext_refs:
   - 'Table 3 and Sec 4.4: two-week online A/B on key pages of Kuaishou and Kuaishou Lite; Kuaishou Exposure +0.424%, Watch Count +0.189%, Watch Time +0.092%, Click +0.982%, Gift +0.482%, Effective View +0.070%, Follow +0.805%; Kuaishou Lite Exposure +1.190%, Watch Count +0.397%, Watch Time +0.962%, Click +0.562%, Gift +1.287%, Effective View +0.340%, Follow +0.522%'
-  - 'Table 5: training CPU 51.71% against 48.69%, GPU 80.29% against 77.54%, time per pass 1.08x, inference QPS 271.30 against 280.71, time per query 1.02x'
+  - 'Table 5: training CPU 51.71% against 48.69%, GPU 80.29% against 77.54%, time per pass 1.08x, single-server inference QPS 271.30 against 280.71, time per query 1.02x'
   - 'Sec 3.4 and abstract: memory bank lookup at inference, daily anchor generation, serves over 400 million users daily'
   basis: full_text
-  checked_on: '2026-11-02'
+  checked_on: '2026-12-03'

@@ -2,7 +2,7 @@
 id: amap-intsr-2025
 reviewed: false
 generated_by: templates over card fields
-content_hash: 31cfb9d74a8d4321
+content_hash: 47e35fa174faea3e
 drop: []
 items:
 - key: what
@@ -39,9 +39,9 @@ items:
   - deployment.ab_traffic
 - key: caveats
   q_en: What should I keep in mind when reading the results of IntSR?
-  a_en: 'The paper claims state-of-the-art on most but not all metrics: on Amazon search HR@10, TEM and CoPPS reach 0.9051 and UniSAR 0.8977 against 0.8920 for IntSR in Table 1. The online A/B section reports relative lifts only, with a 10% control group; no absolute values, duration or significance levels are given.'
+  a_en: 'The paper claims state-of-the-art on most but not all metrics: on Amazon search HR@10, TEM and CoPPS reach 0.9051 and UniSAR 0.8977 against 0.8920 for IntSR in Table 1. The production control group contained 10% of users. The treatment share, test duration and confidence intervals are undisclosed. The six-month figure describes deployment of several core components.'
   q_zh: 读 IntSR 的结果时要注意什么？
-  a_zh: 论文只主张多数指标上最优而非全部：Amazon 搜索 HR@10 上 TEM 与 CoPPS 达 0.9051、UniSAR 达 0.8977，IntSR 为 0.8920，见表 1。 线上 A/B 只给相对提升与 10% 对照组流量，未给绝对值、持续时间或显著性水平。
+  a_zh: 论文只主张多数指标上最优而非全部：Amazon 搜索 HR@10 上 TEM 与 CoPPS 达 0.9051、UniSAR 达 0.8977，IntSR 为 0.8920，见表 1。 随机选出的 10% 用户进入生产基线对照组。论文未披露实验组流量、A/B 时长和置信区间。超过六个月指若干核心组件的运行期。
   fields:
   - caveats.0
   - caveats.1
