@@ -1,10 +1,10 @@
 surface|阿里巴巴广告平台的检索，以 10 分钟窗口异步生成候选集
 era_reason|由文本目标驱动的 LLM 在完整候选空间上生成检索结果；生成式 LLM 技术栈是核心机制。
 tldr|URM 用微调后的语言模型按文本指定的目标召回物品。广告线上实验报告收入提升 3.01%。
-summary|URM 接收序列化用户特征、文本检索目标和可学习查询 token。系统用包含判别和迁移两部分的映射，从约 10^7 个物品中采样候选。主实验采用 Qwen-7B。系统按 10 分钟窗口聚合行为后异步刷新候选，写入存储供在线召回读取。
+summary|URM 接收序列化用户特征、文本检索目标和可学习查询 token。系统用包含判别和迁移两部分的映射，从数千万物品中采样候选。主实验采用 Qwen-7B。系统按 10 分钟窗口聚合行为后异步刷新候选，写入存储供在线召回读取。
 core_idea|一个微调后的 LLM 按任意文本描述的目标在完整候选集上生成检索结果
 deployed_in|阿里巴巴广告平台的检索
-scale_short|候选池约 10^7 个物品
+scale_short|工业候选池有数千万物品
 key_result|线上 A/B，2025 年四月 28 日至五月 14 日：广告收入 +3.01%，CTR +0.78%，CVR +1.24%，长尾物品 +2.23%
 results_reported|线上见 5.5 节表 6，2025 年四月 28 日至五月 14 日：广告收入即只有正文点名的核心指标 +3.01%；CTR +0.78%；CVR +1.24%；长尾物品占比 +2.23%。同一关键指标摘要写 3%，引言写超过 3%。公开数据集见 5.1 节表 1，四个数据集：URM 较最强基线平均高 HR@5 46%、NDCG@5 29%；分数据集相对提升：Sports HR@5 +70.9%、NDCG@5 +49.7%，Beauty +50.3% 与 +38.1%，Toys +35.6% 与 +9.2%，Yelp +26.1% 与 +18.1%；Beauty 上 URM HR@5 0.0929，最强基线 IDGenRec 为 0.0618。工业数据见 5.2 节表 2，9 个目标的 R@1000 平均：URM 0.403，最强基线 PLE 多任务 Attention-DNN 为 0.363；URM 在 99 个模型目标组合中的 66 个上最优，平均相对提升 11.0%；Retrieval with Query 上 URM 无任务定制设计即达 0.835，专门三塔模型为 0.822。通用检索见 5.4 节表 5：场景目标带来超过 20% 的提升，RSA +20.5%、RSB +31.0%、RSC +30.2%；惊喜度目标把新品类物品占比从 18.8% 提到 46.2%，SR R@1000 相对提升 82.3%。消融：表 4 概率采样检索精度在 T=4 收敛于 91.0%，T=5 为 91.1%，T=1 为 0.2%；表 3 中 CPR R@1000 仅 Vdis 为 0.256，仅 Vtrans 为 0.152，Vdis+Vtrans 在全部物品上 0.263、未见物品上 0.130。效率：3.3 节采样把论文设定下映射 FLOPS 从 5000G 降到 2G；附录 B.4 表 7 在输入长度 1024 时 p99 延迟，1.5B 模型为 50 ms 即论文给出的线上上限，默认 7B 骨干为 233 ms。骨干见附录 C.2：LLaMA2-13B Beauty HR@5 0.0905，DeepSeek-V2-Lite 工业平均 0.394，接近 Qwen-7B。
 serving_infra|异步流程见图 2：用户行为触发 URM 推理；引擎服务把用户特征与目标文本拼接；推理服务从分布式哈希表读物品嵌入并调用 vLLM 做单次预填充；概率采样产出最终检索结果并持久化，供线上检索阶段使用。行为按可配置的 10 分钟线上窗口聚合；哈希表查找在几毫秒内，采样低于 10 ms。
@@ -21,16 +21,16 @@ training.objectives.0|以 M 个查询表示得分最大值上的 NCE 损失为�
 training.notes|AdamW，学习率 2e-5 配余弦衰减，权重衰减 0.05，batch size 8192，训练一个 epoch；预训练层学习率设为其余层的 1/10；Vdis 用双塔模型 ID 嵌入初始化；Qwen-7B 用 64 块 NVIDIA H20 GPU，25 小时处理 5000 万条训练样本。
 scale.0.metric|部署
 scale.0.value|阿里巴巴广告平台的检索，2025 年四月 28 日至五月 14 日线上 A/B
-scale.1.metric|候选集
-scale.1.value|约 10^7 个物品
+scale.1.metric|工业候选集
+scale.1.value|数千万个物品，原文未披露精确数量
 scale.2.metric|工业数据集
 scale.2.value|数亿条样本，用户行为序列中超过 10 亿的不同物品
 scale.3.metric|训练
 scale.3.value|Qwen-7B 用 64 块 NVIDIA H20 GPU，25 小时处理 5000 万条样本
 scale.4.metric|模型推理基准延迟
 scale.4.value|输入长度 1024 时 p99，1.5B 为 50 ms，7B 为 233 ms
-scale.5.metric|采样模块
-scale.5.value|在 1000 万物品候选空间内低于 10 ms
+scale.5.metric|采样模块基准
+scale.5.value|在 10^7 个物品的数据库上低于 10 ms
 results_table.online.0.setting|阿里巴巴广告平台线上 A/B，2025 年四月 28 日至五月 14 日
 results_table.online.0.versus|对照配置未披露
 results_table.online.1.setting|阿里巴巴广告平台线上 A/B，2025 年四月 28 日至五月 14 日
@@ -48,7 +48,7 @@ results_table.other.0.versus|CPR 目标下为 18.8%
 results_table.note|表 7 在输入长度 1024 时测模型推理的 p99。1.5B 模型为 50 ms，7B 模型为 233 ms。表 6 单独报告广告收入 +3.01%。
 caveats.0|URM 按 10 分钟窗口异步预计算候选，在线召回读取存储中的结果。
 caveats.1|摘要写核心指标提升 3%，引言写超过 3%；5.5 节表 6 给出广告收入的精确值 +3.01%。
-caveats.2|表 7 在 H20 GPU 上测模型推理。原文未披露 A/B 使用的骨干和生产端到端延迟。
+caveats.2|表 7 在 H20 GPU 上测模型推理，第 3.2 节给出的在线召回预算为 50 ms。原文未披露 A/B 使用的骨干和生产端到端延迟。
 caveats.3|附录 A.1 的局限性说明：LLM 推高训练与推理成本，用按小时聚合、5% 数据抽样和 10 分钟异步窗口缓解；URM 对新目标的适配只在接近训练目标时成立，全新目标仍然困难。
 caveats.4|候选集的精确数量因数据安全不予公开，且平台只被描述为我们的广告平台。
 caveats.5|论文说明公开数据集代码将在录用后发布。
@@ -62,10 +62,11 @@ version_note|CIKM 2026 论文集列于第 8319-8327 页。部署证据已复核 
 deployment.scenario|阿里巴巴广告平台的检索：URM 检索结果以 10 分钟窗口异步生成并持久化，供线上检索阶段使用
 deployment.ab_duration|2025 年四月 28 日至五月 14 日
 deployment.training_compute|Qwen-7B 用 64 块 NVIDIA H20 GPU，25 小时处理 5000 万条训练样本，先做 5% 数据抽样
-deployment.serving_latency|在 H20 上以输入长度 1024 做模型推理基准。p99 延迟为 1.5B 模型 50 ms、7B 模型 233 ms。
+deployment.serving_latency|表 7 的 H20 模型推理基准中，输入为 256、1024、4096 个 token 时，1.5B 的 P99 分别为 18、50、197 ms，7B 分别为 63、233、947 ms。
 deployment.hardware|NVIDIA H20 GPU 用于训练与延迟测量
 deployment.notes.0|候选以 10 分钟窗口异步刷新。线上骨干和端到端延迟未披露。
 deployment.notes.1|摘要给核心指标 3%；表 6 给 +3.01%。
 deployment.notes.2|候选集的精确数量因数据安全不予公开。
 deployment.notes.3|第 3.3 节报告，特定设置下物品映射计算量从 5000G 降至 2G FLOPs。
 updates.1.note|分开标注异步刷新、模型基准和生产 A/B，并将实验对照与上线骨干列为未披露。
+updates.2.note|区分工业候选池和采样基准，补入 H20 上三种输入长度的模型推理延迟。
