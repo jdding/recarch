@@ -11,12 +11,14 @@ venue_year: 2026
 published_version_checked: false
 primary_source: "https://doi.org/10.1145/3799682.3840152"
 added_on: "2026-11-03"
-last_verified: "2026-11-03"
-updates: []
+last_verified: "2026-12-14"
+updates:
+- date: "2026-12-14"
+  note: Clarified corpus size, ranking benchmark conditions and which production serving measurements remain undisclosed.
 system_type: search
 evidence_level: production_described
 tldr: "LinkedIn distills LLM relevance and engagement teachers into a compact SLM ranker for Semantic Search; Job Search NDCG@10 +7.73%, Poor Match Rate@10 -46.88%, DAU over +1.2% since launch."
-summary: "Semantic Search is LinkedIn's LLM-based search stack for AI Job Search and AI People Search. A Query Understanding layer converts short queries into deterministic signals, and an 8B relevance oracle judge, governed by the SAGE evaluation framework, grades training data and supervises both retrieval and ranking. Retrieval runs a contrastive LLM bi-encoder on a GPU-accelerated exhaustive stack with attribute pre-filtering over up to 1.3B documents, selects the top 1000 candidates, and GPU retrieval-as-ranking scoring adds personalization and engagement features; in People Search it replaced several network-distance retrieval paths with one retrieval call. The production ranker is a 0.6B decoder-only SLM that reranks the top 250 results, warm-started from a relevance-specialized model and distilled jointly from relevance and engagement teachers via multi-teacher distillation, then pruned to 375M parameters and served with MixLM text-embedding hybrid inputs on a scoring-optimized prefill-only inference stack that has been open-sourced in the sglang project. After launch, Job Search NDCG@10 improved +7.73% and Poor Match Rate@10 saw a -46.88% reduction against the prior DLRM-style baseline, People Search NDCG@10 improved over 10%, and the system demonstrated over +1.2% DAU lift."
+summary: "Semantic Search is LinkedIn's LLM-based search stack for AI Job Search and AI People Search. A Query Understanding layer converts short queries into deterministic signals, and an 8B relevance oracle judge, governed by the SAGE evaluation framework, grades training data and supervises both retrieval and ranking. Retrieval runs a contrastive LLM bi-encoder on a GPU-accelerated exhaustive stack with attribute pre-filtering over up to 1.3B documents, selects the top 1000 candidates, and GPU retrieval-as-ranking scoring adds personalization and engagement features; in People Search it replaced several network-distance retrieval paths with one retrieval call. The production ranker is a 0.6B decoder-only SLM that reranks the top 250 results, warm-started from a relevance-specialized model and distilled jointly from relevance and engagement teachers via multi-teacher distillation, then pruned to 375M parameters and served with MixLM text-embedding hybrid inputs on a scoring-optimized prefill-only inference stack that has been open-sourced in the sglang project. Section 3 reports Job Search NDCG@10 +7.73% and Poor Match Rate@10 -46.88%, and People Search NDCG@10 over +10%, all against the prior DLRM-style ranker. The paper separately reports DAU over +1.2% since launch and leaves the quality-metric evaluation method unspecified."
 paradigms:
 - llm-based
 - embedding-based-retrieval
@@ -52,7 +54,7 @@ training:
 serving_infra: "Scoring-optimized prefill-only inference on SGLang, open-sourced in the sglang project: a single forward pass with no decode or sampling, returning only final-token logits; in-batch prefix caching and Multi-Item Scoring amortize the shared query prefix; piecewise CUDA graph execution; multi-process gRPC serving with gc.freeze for tail latency; native mixed-input inference for MixLM embedding tokens. A middle tier caches scored entity IDs in a distributed Couchbase-backed store, enforces latency budgets with retries, adjusts per-query scoring depth with a PID-based controller, and shapes traffic into idle windows. Retrieval serving runs query and document towers on a GPU-accelerated exhaustive stack with attribute pre-filtering, reduced embedding dimensionality and two-slot multi-model deployment for controlled A/B ramps."
 scale:
 - metric: Corpus
-  value: "Up to 1.3B documents retrieved per query"
+  value: "Up to 1.3B documents in the searchable corpus"
   note: "paper, Sec 2.2"
 - metric: Rerank depth
   value: "Top 250 results reranked by the SLM in production"
@@ -61,7 +63,7 @@ scale:
   value: "Top 1000 candidates per query"
   note: "paper, Sec 2.2"
 - metric: Design target
-  value: "Hundreds of thousands of queries per second"
+  value: "Hundreds of thousands of queries per second as a design scale"
   note: "paper, Sec 1"
 - metric: Ranking throughput
   value: "22000 items/s/GPU with MixLM under a fixed 500 ms latency budget on one H100"
@@ -69,13 +71,14 @@ scale:
 - metric: Evaluation judge
   value: "Tens of millions of SAGE relevance evaluations per day"
   note: "paper, Sec 1"
-results_reported: "Online, Sec 3: against the prior DLRM-style ranking baseline, Job Search improves NDCG@10 by +7.73% and cuts Poor Match Rate@10, PMR@10, by -46.88%; People Search improves NDCG@10 by over 10%; since launch, Semantic Search demonstrated over +1.2% DAU lift. Serving operations, Sec 2.5.5: over 50% of scoring requests are served from a distributed cache, reducing median and mean latency by about 8-10%; a midtier retry policy adds about 10% throughput; a Dynamic Scoring Depth controller drops average scoring depth from 250 to 130 at peak, 48% less per-query GPU compute; traffic shaping lifts effective GPU throughput by about 25%. Offline ranking quality: the Job Search relevance-only student SLM progresses from 0.7583 NDCG@10 with ordinal-label SFT to 0.9432 after soft-label distillation, chat template, ranking loss, the 0.6B base upgrade, relevance-teacher distillation and 40× data volume, and lands at 0.9218 with job-description summarization plus model pruning, Table 1; the multi-teacher distilled student reaches 0.9150 NDCG@10 against 0.9484 for its relevance teacher, Table 5; position-conditioned calibration lifts Click AUROC from 0.6704 to 0.7095, Sec 2.1.4. Retrieval, Table 8: a 4B fine-tuned bi-encoder reaches 0.834 NDCG@50 versus 0.842 for the 8B full-parameter variant; in People Search, GPU RAR adds +1.7% Click AUC, from 0.595 to 0.603, and +1.28% relevance NDCG@10, from 0.78 to 0.79, Sec 2.2.5. Throughput at a fixed 500 ms latency budget on one H100: full-text SLM 290 items/s/GPU, summarized plus pruned 2200 for a 7.5× gain, MixLM 22000 items/s/GPU at 0.9239 NDCG@10, about 10× over the summarized model and about 76× over raw text per Sec 2.3.3 while the abstract states over 75×; the inference stack alone scales the 375M pruned ranker from 750 to 2200 items/s/GPU, a cumulative 2.93×, Tables 10, 12 and 13."
+results_reported: "Reported in Sec 3: against the prior DLRM-style ranking baseline, Job Search improves NDCG@10 by +7.73% and cuts Poor Match Rate@10, PMR@10, by -46.88%; People Search improves NDCG@10 by over 10%; since launch, Semantic Search demonstrated over +1.2% DAU lift. Serving operations, Sec 2.5.5: over 50% of scoring requests are served from a distributed cache, reducing median and mean latency by about 8-10%; a midtier retry policy adds about 10% throughput; a Dynamic Scoring Depth controller drops average scoring depth from 250 to 130 at peak, 48% less per-query GPU compute; traffic shaping lifts effective GPU throughput by about 25%. Offline ranking quality: the Job Search relevance-only student SLM progresses from 0.7583 NDCG@10 with ordinal-label SFT to 0.9432 after soft-label distillation, chat template, ranking loss, the 0.6B base upgrade, relevance-teacher distillation and 40× data volume, and lands at 0.9218 with job-description summarization plus model pruning, Table 1; the multi-teacher distilled student reaches 0.9150 NDCG@10 against 0.9484 for its relevance teacher, Table 5; position-conditioned calibration lifts Click AUROC from 0.6704 to 0.7095, Sec 2.1.4. Retrieval, Table 8: a 4B fine-tuned bi-encoder reaches 0.834 NDCG@50 versus 0.842 for the 8B full-parameter variant; in People Search, GPU RAR Click AUC moves from 0.595 to 0.603 and relevance NDCG@10 rises by 1.28%, from 0.78 to 0.79, in Sec 2.2.5. Throughput at a fixed 500 ms latency budget on one H100: full-text SLM 290 items/s/GPU, summarized plus pruned 2200 for a 7.5× gain, MixLM 22000 items/s/GPU at 0.9239 NDCG@10, about 10× over the summarized model and about 76× over raw text per Sec 2.3.3 while the abstract states over 75×; Table 12 isolates improvements to the inference stack: the 375M pruned ranker goes from 750 to 2200 items/s/GPU, or 2.93×. On one H100 at P99 ≤500 ms, it uses batch size 50 with 50 query tokens and 150 item tokens."
 caveats:
 - "The launch gains are reported in the Online Deployment section without experiment design details; the paper gives no A/B traffic share, duration or confidence intervals."
 - "The abstract reports ranking throughput over 75× under a fixed latency constraint, while Sec 2.3.3 reports about 76× for MixLM over raw-text SLMs and about 10× over summarized-text SLMs; the two comparisons use different baselines."
 - "Table 10 shows the pruned and summarized model at 0.9218 NDCG@10 against 0.9432 for full text, so the 7.5× throughput gain comes with a measured quality cost; MixLM recovers 0.9239."
 - "Loss masking keeps ranking metrics neutral by design; the paper reports non-statistically significant ranking differences with and without masking while raising predicted scores for rare events."
 - "The sglang open-source release covers the scoring-specialized inference stack; the trained ranker models and production data are not released."
+- "Section 2.2.5 reports People Search GPU RAR Click AUC rising from 0.595 to 0.603. These endpoints do not reproduce the stated +1.7% relative lift."
 unknown_fields:
 - "A/B traffic share, duration and experiment design for the launch gains"
 - "Measured online QPS and absolute end-to-end serving latency"
@@ -87,19 +90,22 @@ sources:
   url: https://doi.org/10.1145/3799682.3840152
   type: paper
 - title: "Semantic Search At LinkedIn, arXiv 2602.07309"
-  url: https://arxiv.org/abs/2602.07309
+  url: https://arxiv.org/html/2602.07309v1
   type: paper
+- title: "CIKM 2026 Applied Research program and author abstract"
+  url: "https://cikm2026.diag.uniroma1.it/cikm-program/program.html#:~:text=Semantic%20Search%20At%20LinkedIn"
+  type: press
 - title: "sglang project, which hosts the open-sourced scoring-specialized inference stack"
   url: https://github.com/sgl-project/sglang
   type: source_code
-version_note: "Read from arXiv 2602.07309 v1, the only posted version, dated 7 Feb 2026. The ACM CIKM 2026 record with DOI 10.1145/3799682.3840152 and pages 8178-8186 was confirmed on Crossref, but the published full text was not readable at card time. Recheck every number against the ACM version after the conference, then mark the card as checked against the published version."
+version_note: "Evidence comes from arXiv 2602.07309 v1, posted on 2026-02-07. The CIKM 2026 Applied Research program confirms the paper and its abstract. The ACM proceedings record is DOI 10.1145/3799682.3840152, pages 8178-8186. The publisher full text remains unverified."
 needs_fulltext: false
 fulltext:
   pdf_url: https://arxiv.org/pdf/2602.07309v1
   local_pdf: "full text read from arXiv HTML v1, file not redistributed"
   sections_read: "Abstract, introduction, SLM ranking with Tables 1 to 7, semantic search retrieval with Tables 8 and 9, inference modeling optimizations with Tables 10 and 11, training infrastructure, inference infrastructure with Tables 12 and 13, online deployment, appendices"
   verified_on: "2026-11-03"
-  published_pdf: "ACM version not opened; Crossref record for DOI 10.1145/3799682.3840152 checked 2026-11-03"
+  published_pdf: "Crossref proceedings metadata checked 2026-11-03. The CIKM program abstract was checked on 2026-12-14. The ACM-hosted PDF was not accessible."
 code:
   status: official_partial
   checked_on: "2026-11-03"
@@ -110,7 +116,7 @@ code:
     note: "The paper footnote states the scoring-specialized LLM inference stack is open-sourced as part of sglang; the trained ranker models and production data are not included."
 core_idea: "Distill relevance and engagement teachers into one compact SLM ranker and serve it with prefill-only GPU inference, making LLM-based semantic search practical at production scale."
 deployed_in: "LinkedIn AI Job Search and AI People Search retrieval and ranking"
-scale_short: "Up to 1.3B documents retrieved, top 250 reranked in production, MixLM serves 22000 items/s/GPU under a 500 ms budget"
+scale_short: "Corpus of up to 1.3B documents, 1000 retrieval candidates and 250 reranked results. The single-H100 MixLM benchmark reaches 22000 items/s/GPU under a 500 ms budget."
 key_result: "DAU over +1.2% since launch; Job Search NDCG@10 +7.73% and Poor Match Rate@10 -46.88% against the prior DLRM-style baseline"
 results_table:
   online:
@@ -156,8 +162,8 @@ results_table:
     metric: "items/s/GPU"
     result: "22000"
     versus: "Full-text SLM 290"
-  - setting: "Prefill-only inference stack at a fixed 500 ms latency budget"
-    method: "Scoring-optimized stack"
+  - setting: "Single H100 at P99 ≤500 ms, batch size 50, 50 query tokens and 150 item tokens"
+    method: "Scoring-optimized stack with 375M pruned ranker"
     metric: "items/s/GPU"
     result: "2200"
     versus: "Untuned baseline 750, cumulative 2.93×"
@@ -172,19 +178,20 @@ deployment:
   - metric: DAU
     value: "over +1.2%"
   training_compute: "Multi-node H200 clusters for teacher and student training; an agentic GPU optimizer alone cut MixLM training time by 13%, saving 256 GPU-hours on 64 H100s"
-  serving_latency: "A fixed 500 ms latency budget across the efficiency measurements; full text 290, summarized plus pruned 2200 and MixLM 22000 items/s/GPU, with the inference stack tuned at p99 at most 500 ms"
-  serving_qps: "The paper frames the system as feasible at hundreds of thousands of queries per second"
+  serving_latency: not_reported
+  serving_qps: not_reported
   inference_cost: "Ranking throughput over 75× under fixed latency per the abstract; MixLM about 10× over summarized-text SLMs and about 76× over raw-text SLMs; the cache serves over 50% of scoring requests, cutting median and mean latency by about 8-10%; a retry policy adds about 10% throughput; scoring depth drops from 250 to 130 at peak, 48% less per-query GPU compute; traffic shaping adds about 25% effective GPU throughput"
   hardware: "Single H100 GPUs for the efficiency measurements; multi-node H200 clusters for training"
   notes:
   - "The abstract states throughput over 75× and Sec 2.3.3 states about 76× over raw-text SLMs; both figures are kept with their sources."
   - "The launch quality gains come without experiment design details; the paper gives no A/B traffic share or duration."
+  - "Table 10 is a single-H100 ranking comparison under a 500 ms latency budget. Tables 12 and 13 constrain P99 to at most 500 ms for infrastructure benchmarks. Section 1 describes a design scale of hundreds of thousands of queries per second. Absolute end-to-end production latency and measured request QPS are undisclosed."
   fulltext_refs:
   - "Sec 3: Job Search NDCG@10 +7.73% and PMR@10 -46.88% versus the prior DLRM-style baseline; People Search NDCG@10 over 10%; over +1.2% DAU lift from launch"
   - "Sec 2.5.5: over 50% cache hits, median and mean latency down about 8-10%, retry policy about 10% throughput, scoring depth 250 to 130 at peak with 48% less per-query GPU compute, traffic shaping about 25%"
-  - "Tables 10, 12 and 13, single H100, p99 at most 500 ms: full text 290, summarized plus pruned 2200, MixLM 22000 items/s/GPU; stack stages 750, 900, 1300, 1600, 2000, 2200, cumulative 2.93×; embedding-input serving about 10000, 19500, 22000"
+  - "Table 10: single H100 at a 500 ms budget, full text 290, summarized plus pruned 2200, MixLM 22000 items/s/GPU. Table 12: single H100 at P99 ≤500 ms, batch size 50, 50 query tokens and 150 item tokens, pruned 375M ranker from 750 to 2200 items/s/GPU. Table 13: mixed-input stack reaches 22000 items/s/GPU on H100 at P99 ≤500 ms."
   - "Sec 2.4: LiGer 2× batch, multi-node 3.5×, FSDP2 20%, H200 clusters up to 30%, FP8 no benefit below 8B; online MTD 3× speedup; offline MTD about 35% training time and about 25% GPU-hours; agentic optimizer 13% and 256 GPU-hours on 64 H100s"
   - "Sec 2.1.4: position-conditioned calibration lifts Click AUROC from 0.6704 to 0.7095"
-  - "Sec 2.2.5: GPU RAR Click AUC +1.7%, from 0.595 to 0.603, and relevance NDCG@10 +1.28%, from 0.78 to 0.79"
+  - "Sec 2.2.5: GPU RAR reports Click AUC from 0.595 to 0.603 and labels that +1.7%; these endpoints do not reproduce the stated percentage. Relevance NDCG@10 goes from 0.78 to 0.79, +1.28%."
   basis: full_text
-  checked_on: "2026-11-03"
+  checked_on: "2026-12-14"
