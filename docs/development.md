@@ -347,3 +347,7 @@ LSC4Rec、Shaver 和 OD-LLM 提供数据集实验或推理测量，适合对照�
 只读 Zotero KB 按 DOI 命中 LinkedIn 论文，未返回可核对的正文段落。CIKM 应用研究议程中的作者摘要可读，ACM PDF 本次返回 403，卡片仍以 arXiv v1 为全文依据。MARS 的 arXiv ID 本次在当前索引未命中，现有卡也未发现同一报告。沿用上轮的新增候选记录。 [CIKM 议程](https://cikm2026.diag.uniroma1.it/cikm-program/program.html#:~:text=Semantic%20Search%20At%20LinkedIn) · [MARS 作者稿](https://arxiv.org/html/2611.24006v1#S5)
 
 中英文各构建 126 张卡、6 个专题。准入审计 107 张达标、19 张按既有规则豁免，FAQ 11,709 项、AI 导出 13,335 项和中文数字测试 23 项通过。两种语言的网页、Markdown、JSON、对比数据和更新日志读回一致。现有 FAQ 重新生成后无需改动。下项接续 X For You 的官方代码版本，LinkedIn 的 ACM 正式版待可读时重查。
+
+#### RecHarness 复核 · 2026-12-14
+
+复核 11 月 30 日留在本地的双语修订。表 4 给出入选序列编码改动的三项线上点估计，第 3.5 节给出对应置信区间的上下限。试验持续 7 天，覆盖 10% 的生产流量。原文未注明置信水平、分组流量或详细对照配置。试验分配策略只在离线消融中比较。 [线上试验与表 4](https://arxiv.org/html/2607.29241v2#S3.SS5) · [离线消融](https://arxiv.org/html/2607.29241v2#S3.SS3)

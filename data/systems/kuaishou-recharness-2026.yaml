@@ -11,7 +11,10 @@ venue_year: null
 published_version_checked: null
 primary_source: https://arxiv.org/html/2607.29241v2
 added_on: '2026-11-26'
-last_verified: '2026-11-26'
+last_verified: '2026-12-14'
+updates:
+  - date: '2026-12-14'
+    note: Added the reported confidence intervals for the three online metrics.
 system_type: training_infrastructure
 evidence_level: production_described
 tldr: RecHarness allocates a limited trial budget among expert-defined directions using a bandit. A language model implements the selected edit and validation feedback guides later trials.
@@ -38,7 +41,7 @@ training:
 serving_infra: The model-development agent works outside the request path. A sequence-encoder candidate was tested inside the short-video advertising ranker.
 scale:
   - {metric: Production A/B coverage, value: '10% of production traffic over 7 days', note: Section 3.5 reports the experiment coverage, with no per-arm split.}
-results_reported: Section 3.5 and Table 4 report a 7-day short-video advertising A/B test on 10% of production traffic. For the selected sequence-encoder candidate, Advertiser Value increased 2.084%, revenue increased 0.534% and exposure increased 0.559%.
+results_reported: Section 3.5 and Table 4 report a 7-day short-video advertising A/B test on 10% of production traffic. For the selected sequence-encoder candidate, Advertiser Value increased 2.084%, revenue increased 0.534% and exposure increased 0.559%. Section 3.5 gives confidence intervals of +1.74% to +2.44% for Advertiser Value, +0.34% to +0.73% for revenue, and +0.44% to +0.68% for exposure.
 caveats:
   - The production experiment measures one promoted candidate. The paper compares trial-allocation policies offline.
   - Experts define the available edit directions and the optimization objective.
@@ -59,9 +62,9 @@ scale_short: Production A/B on 10% of traffic over 7 days
 key_result: Advertiser Value +2.084%, revenue +0.534% and exposure +0.559% for the selected sequence-encoder candidate.
 results_table:
   online:
-    - {setting: Short-video advertising, method: Selected sequence-encoder edit, metric: Advertiser Value, result: '+2.084%', versus: A/B control}
-    - {setting: Short-video advertising, method: Selected sequence-encoder edit, metric: Revenue, result: '+0.534%', versus: A/B control}
-    - {setting: Short-video advertising, method: Selected sequence-encoder edit, metric: Exposure, result: '+0.559%', versus: A/B control}
+    - {setting: Short-video advertising, method: Selected sequence-encoder edit, metric: Advertiser Value, result: '+2.084%, CI +1.74% to +2.44%', versus: A/B control}
+    - {setting: Short-video advertising, method: Selected sequence-encoder edit, metric: Revenue, result: '+0.534%, CI +0.34% to +0.73%', versus: A/B control}
+    - {setting: Short-video advertising, method: Selected sequence-encoder edit, metric: Exposure, result: '+0.559%, CI +0.44% to +0.68%', versus: A/B control}
 deployment:
   online_evidence: online_numbers
   scenario: Short-video advertising ranker with the selected sequence-encoder change
@@ -79,8 +82,9 @@ deployment:
   hardware: not_reported
   notes:
     - The traffic figure describes the experiment coverage. The paper does not give the control–treatment split.
+    - Section 3.5 reports interval bounds without specifying the confidence level.
   fulltext_refs:
     - Sections 2.2–2.4 cover routing, the experiment skill and structural edits.
-    - Section 3.5 and Table 4 report the candidate, traffic, duration and online metrics.
+    - Section 3.5 and Table 4 report the candidate, traffic, duration and online metrics. The confidence intervals are in the text of Section 3.5.
   basis: full_text
-  checked_on: '2026-11-26'
+  checked_on: '2026-12-14'

@@ -2,7 +2,7 @@
 id: kuaishou-recharness-2026
 reviewed: false
 generated_by: templates and editorial questions over card fields
-content_hash: 15c343a21ba454e4
+content_hash: 6cbc797a6294cae1
 drop: []
 items:
 - key: evidence
@@ -41,9 +41,9 @@ items:
   - core_idea
 - key: results
   q_en: What results does RecHarness report?
-  a_en: Section 3.5 and Table 4 report a 7-day short-video advertising A/B test on 10% of production traffic. For the selected sequence-encoder candidate, Advertiser Value increased 2.084%, revenue increased 0.534% and exposure increased 0.559%.
+  a_en: Section 3.5 and Table 4 report a 7-day short-video advertising A/B test on 10% of production traffic. For the selected sequence-encoder candidate, Advertiser Value increased 2.084%, revenue increased 0.534% and exposure increased 0.559%. Section 3.5 gives confidence intervals of +1.74% to +2.44% for Advertiser Value, +0.34% to +0.73% for revenue, and +0.44% to +0.68% for exposure.
   q_zh: RecHarness 报告了哪些结果？
-  a_zh: 第 3.5 节和表 4 报告短视频广告的 7 天 A/B，覆盖 10% 的生产流量。入选的序列编码改动使广告主价值提升 2.084%，收入提升 0.534%，曝光提升 0.559%。
+  a_zh: 第 3.5 节和表 4 报告短视频广告的 7 天 A/B，覆盖 10% 的生产流量。入选的序列编码改动使广告主价值提升 2.084%，收入提升 0.534%，曝光提升 0.559%。第 3.5 节给出的置信区间分别为广告主价值 +1.74% 至 +2.44%、收入 +0.34% 至 +0.73%、曝光 +0.44% 至 +0.68%。
   fields:
   - results_reported
 - key: online

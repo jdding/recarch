@@ -16,7 +16,7 @@ training.notes|BERT4Rec 案例中的预算上限仅用于该离线对比。
 serving_infra|Agent 在请求链路之外改模型。序列编码候选接入短视频广告排序器做生产试验。
 scale.0.metric|生产 A/B 覆盖范围
 scale.0.value|7 天内覆盖 10% 的生产流量
-results_reported|第 3.5 节和表 4 报告短视频广告的 7 天 A/B，覆盖 10% 的生产流量。入选的序列编码改动使广告主价值提升 2.084%，收入提升 0.534%，曝光提升 0.559%。
+results_reported|第 3.5 节和表 4 报告短视频广告的 7 天 A/B，覆盖 10% 的生产流量。入选的序列编码改动使广告主价值提升 2.084%，收入提升 0.534%，曝光提升 0.559%。第 3.5 节给出的置信区间分别为广告主价值 +1.74% 至 +2.44%、收入 +0.34% 至 +0.73%、曝光 +0.44% 至 +0.68%。
 caveats.0|生产实验测量的是一项入选的排序改动。试验分配策略的对比在离线完成。
 caveats.1|改动方向和优化目标由工程师定义。
 unknown_fields.0|对照模型细节及两组各自占用的流量
@@ -31,14 +31,17 @@ key_result|入选序列编码改动的广告主价值 +2.084%、收入 +0.534%�
 results_table.online.0.setting|短视频广告
 results_table.online.0.method|入选序列编码改动
 results_table.online.0.metric|广告主价值
+results_table.online.0.result|+2.084%，置信区间 +1.74% 至 +2.44%
 results_table.online.0.versus|A/B 对照组
 results_table.online.1.setting|短视频广告
 results_table.online.1.method|入选序列编码改动
 results_table.online.1.metric|收入
+results_table.online.1.result|+0.534%，置信区间 +0.34% 至 +0.73%
 results_table.online.1.versus|A/B 对照组
 results_table.online.2.setting|短视频广告
 results_table.online.2.method|入选序列编码改动
 results_table.online.2.metric|曝光
+results_table.online.2.result|+0.559%，置信区间 +0.44% 至 +0.68%
 results_table.online.2.versus|A/B 对照组
 deployment.scenario|短视频广告排序器接入入选的序列编码改动
 deployment.ab_traffic|10% 的生产流量
@@ -48,3 +51,5 @@ deployment.online_lifts.0.metric|广告主价值
 deployment.online_lifts.1.metric|收入
 deployment.online_lifts.2.metric|曝光
 deployment.notes.0|流量比例指试验总体覆盖范围，论文未披露对照组与处理组的分配。
+deployment.notes.1|第 3.5 节报告了区间上下限，未注明置信水平。
+updates.0.note|补充三项线上指标的置信区间。
