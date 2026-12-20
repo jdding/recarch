@@ -14,7 +14,7 @@ RecArch 收录已在工业界上线的推荐、搜索与排序系统，每个系
 - **元数据**：公司、年份、会议、范式与阶段标签、证据等级、引用数、官方代码情况。
 - **版本历史**：多版本系统只保留一张卡，展示最新版本，旧版本列出名称和论文链接。
 
-站点还提供筛选与时间线视图、系统对比、专题对比页（如长序列建模、生成式召回）、更新日志和 Atom 订阅。
+站点还提供筛选与时间线视图、系统对比、专题对比页（长用户序列建模、生成式召回、Semantic ID 与物品分词、端云协同推荐、Agent 如何使用推荐能力、推荐算法的递归自我改进）、AI 接入页（`/ai/`、`llms.txt`、`cards.json`、`SKILL.md`）、更新日志和 Atom 订阅。
 
 ## 内容原则
 
@@ -48,6 +48,9 @@ cd dist && python3 -m http.server 8080
 | `data/drafts/` | 尚未读到全文的草稿，不参与构建 |
 | `data/citations.json` | 引用数，脚本生成 |
 | `build.py` | 静态站点生成器，含数据校验 |
+| `ailayer.py` | AI/Agent 数据层生成（`llms.txt`、`cards.json`、单卡 Markdown、`/ai/` 页与 `SKILL.md`） |
+| `skill/` | Agent Skill 源文件（`recarch/SKILL.md`） |
+| `mcp-worker/` | 只读远程 MCP 服务代码（Cloudflare Worker，待独立域名上线后启用） |
 | `scripts/` | 引用数刷新、候选发现、准入审计、统计 |
 | `tests/` | 页面与数据测试 |
 | `docs/` | 准入标准、开发说明、安全评审记录 |

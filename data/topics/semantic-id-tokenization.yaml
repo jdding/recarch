@@ -70,3 +70,4 @@ differences:
   - heading: Inspect the mapping separately from the generator
     text: Several cards evaluate the tokenizer itself before or alongside end-to-end model changes, while others bundle tokenizer and generator lifts against different baselines. FORGE compares tuned against base SID recipes directly in an online A/B, and SiDec isolates its decoder lift on top of baselines that already use Semantic-ID token embeddings. By contrast, systems such as OneMall, CQ-SID and GEAR pair tokenizer changes with new generators or RL post-training. Check what the baseline already used before attributing an online lift to the tokenizer alone.
     cards: [alibaba-forge-2025, youtube-sidec-2026, kuaishou-onemall-2026, taobao-cq-sid-2026, bytedance-gear-2026]
+scope: Covers papers and technical reports from 2023 through November 2026 on item tokenization into Semantic IDs, codebook health, collision handling and downstream reuse.

@@ -71,3 +71,4 @@ differences:
   text: TIGER 指出推理比 ANN 查找更贵。线上系统用不同的办法避免每次请求都做生成。SnapLGR 每天离线批量做 beam search。AIGQ 通过缓存列表和每日索引做近线服务。URM 异步运行。S-GRec 让 LLM 留在离线，服务时用小型生成器。OneRec 报告在 beam 大小为 512 时线上延迟为 36 ms。Gwhere 在压测中报告 2 块 GPU 上 P99 约 30 ms，而级联约 20 ms。UNIQUE 运行在约 400 块 GPU 上。
 - heading: 线上数字能说明什么，不能说明什么
   text: 每个提升都是相对公司自己的基线，而且基线各不相同。OneRec-V2 是相对 OneRec-V1 衡量的，不是相对旧的多阶段栈。GEAR 是相对没有它那一路通道的线上系统衡量的。TIGER 没有线上结果。不要按百分比给这些系统排名。请在每张卡片上看基线和流量占比。
+scope: 资料覆盖 2023 年至 2026 年 11 月的论文、技术报告与官方工程文章，关注生成式召回、Semantic ID 解码与整页或列表生成。

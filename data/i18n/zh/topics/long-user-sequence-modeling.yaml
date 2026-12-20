@@ -53,3 +53,4 @@ differences:
   text: LUM 和 PinFM 的输出可以接入现有排序器。LLaTTE 把工作分给上游模型和紧凑的线上模块。HSTU 取代排序器的特征交互层，LinkedIn Feed SR 则用处理历史的 Transformer 取代 DCNv2 排序器。PinnerFormer 为召回提供用户嵌入。
 - heading: 线上数字能说明什么，不能说明什么
   text: 表中的每个提升都是相对该公司自己的基线。TransAct V2 的对照组是带实时序列的线上 TransAct，所以它的收益是相对较早的序列模型，而不是相对没有序列。SequenceO1 的基线已经是带 TWIN V2 的 10K 排序器。不要按百分比给这些系统排名。请改为比较每张卡片上的基线、流量占比和服务数字。
+scope: 资料覆盖 2020 年至 2026 年 11 月的工业界论文与工程报告，关注如何在排序延迟预算内利用超长用户行为序列。

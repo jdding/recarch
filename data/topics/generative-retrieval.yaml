@@ -76,3 +76,4 @@ differences:
   - heading: What the online numbers can and cannot tell you
     text: Every lift is against the company's own baseline, and the baselines differ. OneRec-V2 is measured against OneRec-V1, not against the old multi-stage stack. GEAR is measured against the production system without its channel. TIGER has no online result. Do not rank these systems by their percentages. Read the baseline and the traffic share on each card.
     cards: [onerec-kuaishou, bytedance-gear-2026, tiger-google-2023]
+scope: Covers papers, technical reports and official engineering write-ups from 2023 through November 2026 on generative retrieval, semantic-ID decoding and slate generation.
