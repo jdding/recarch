@@ -93,7 +93,7 @@ Withdrawn sources: cards whose source was withdrawn by its authors move to `data
 
 Backfill note: rounds 1-7 had no dates on cards, so `added_on` for the 62 existing cards is an approximation (2026-10-29 or 2026-10-30, by build round). From now on set it when the card is created and add an `updates` entry for every later edit.
 
-`data/site.yaml` defines newsletter settings and dated site-level events. An event may list `topics` by slug. The latest linked event within the carousel window appears on the home page with links in the current language. Each newsletter issue lives in `data/newsletter/<slug>.yaml`.
+`data/site.yaml` defines newsletter settings and dated site-level events. An event may list `topics` by slug and `cards` by active card ID. The latest linked event within the carousel window appears on the home page with links in the current language. Each newsletter issue lives in `data/newsletter/<slug>.yaml`.
 
 ## Home taxonomy (`data/taxonomy.yaml`)
 Home filters show six paradigm *families* instead of the 17 raw tags; the raw tags and evidence levels live in a collapsed "More filters" panel. `taxonomy.yaml` maps every paradigm tag to exactly one family and every pipeline stage to exactly one stage group; `build.py` fails if a tag or stage is unmapped, mapped twice, or unknown. When adding a paradigm tag, add it to `PARADIGMS` in `build.py`, here, and to a family.

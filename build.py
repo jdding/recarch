@@ -700,7 +700,7 @@ def events(cards, site, issues):
         for n, u in enumerate(c.get("updates") or []):
             ev.append({"date": u["date"], "kind": "updated", "title": c["name"], "note": u["note"], "path": f"systems/{c['id']}/", "key": f"update:{c['id']}:{n}", "summary": u["note"]})
     for n, e in enumerate(site.get("events") or []):
-        ev.append({"date": e["date"], "kind": "site", "title": e["title"], "note": e.get("note", ""), "path": "changelog/", "key": f"site:{n}", "summary": e.get("note", ""), "topics": e.get("topics", []), "site_order": n})
+        ev.append({"date": e["date"], "kind": "site", "title": e["title"], "note": e.get("note", ""), "path": "changelog/", "key": f"site:{n}", "summary": e.get("note", ""), "topics": e.get("topics", []), "cards": e.get("cards", []), "site_order": n})
     for i in issues:
         ev.append({"date": i["date"], "kind": "issue", "title": i["title"], "note": i["summary"], "path": f"newsletter/{i['slug']}/", "key": f"issue:{i['slug']}", "summary": i["summary"]})
     order = {"issue": 0, "site": 1, "updated": 2, "added": 3}
@@ -743,12 +743,14 @@ def strip(ev, root, today, cards=None, topics=()):
     na = sum(1 for e in week if e["kind"] == "added"); nu = sum(1 for e in week if e["kind"] == "updated")
     key = "car.week" if na and nu else "car.week_added" if na else "car.week_updated"
     pill = f'<span class="pill">{E(T(key, na=na, nu=nu))}</span>' if week else ""   # nothing new beyond the baseline: no pill at all
-    topic_event = next((e for e in recent if e.get("topics")), None)
-    topic_update = ""
-    if topic_event:
+    linked_event = next((e for e in recent if e.get("topics") or e.get("cards")), None)
+    linked_update = ""
+    if linked_event:
         titles = {t["slug"]: t["title"] for t in topics}
-        links = " &middot; ".join(f'<a href="{root}topics/{E(slug)}/">{E(titles[slug])}</a>' for slug in topic_event["topics"])
-        topic_update = f'<p class="car-topics"><strong>{E(topic_event["title"])}</strong> &middot; {links}</p>'
+        names = {c["id"]: c["name"] for c in cards or []}
+        links = [f'<a href="{root}topics/{E(slug)}/">{E(titles[slug])}</a>' for slug in linked_event.get("topics", [])]
+        links.extend(f'<a href="{root}systems/{E(card_id)}/">{E(names[card_id])}</a>' for card_id in linked_event.get("cards", []))
+        linked_update = f'<p class="car-topics"><strong>{E(linked_event["title"])}</strong> &middot; ' + " &middot; ".join(links) + "</p>"
     sel = carousel_select(cards or [], today, size, window); n = len(sel)
     slides = ""
     for i, it in enumerate(sel):
@@ -758,7 +760,7 @@ def strip(ev, root, today, cards=None, topics=()):
 <h3><a href="{root}systems/{E(c['id'])}/">{E(c['name'])}</a></h3><div class="co">{E(c['company'])}</div><p class="slide-tldr">{E(c['tldr'].strip())}</p>{note}<a class="slide-more" href="{root}systems/{E(c['id'])}/">{E(T('car.read'))} &rarr;</a></article>"""
     dots = "".join(f'<button type="button" class="dot" data-go="{i}" aria-label="{E(T("car.go", n=i + 1))}" aria-current="{"true" if i == 0 else "false"}"></button>' for i in range(n))
     return f"""<section class="carousel" aria-roledescription="carousel" aria-label="{E(T('car.aria'))}" data-autoplay="5000" data-count="{n}"><div class="car-h"><h2>{E(T('car.title'))}</h2>{pill}<span class="strip-links"><a href="{root}changelog/">{E(T('car.full_changelog'))}</a> &middot; <a href="{root}feed.xml">RSS</a></span></div>
-{topic_update}<div class="car-body"><button type="button" class="car-btn car-prev" aria-label="{E(T('car.prev'))}">&#8249;</button><div class="car-view" tabindex="0" aria-live="off"><div class="car-track">{slides}</div></div><button type="button" class="car-btn car-next" aria-label="{E(T('car.next'))}">&#8250;</button></div>
+{linked_update}<div class="car-body"><button type="button" class="car-btn car-prev" aria-label="{E(T('car.prev'))}">&#8249;</button><div class="car-view" tabindex="0" aria-live="off"><div class="car-track">{slides}</div></div><button type="button" class="car-btn car-next" aria-label="{E(T('car.next'))}">&#8250;</button></div>
 <div class="car-foot"><div class="car-dots">{dots}</div><button type="button" class="car-pause" aria-pressed="false">{E(T('js.pause'))}</button></div></section>"""
 
 def changelog_page(ev):
@@ -1484,11 +1486,15 @@ def main():
     by_id = {c["id"]: c for c in allc}; issues = load_issues(by_id)
     topics = load_topics(by_id)
     topic_slugs = {t["slug"] for t in topics}
+    active_ids = {c["id"] for c in allc if is_active(c)}
     for event in SITE.get("events") or []:
         links = event.get("topics", [])
         if not isinstance(links, list) or any(not isinstance(slug, str) or slug not in topic_slugs for slug in links):
             sys.exit(f"site.yaml event references unknown topics: {event['title']}")
-    ailayer.set_faq(ailayer.load_faq({c["id"] for c in allc if is_active(c)}))   # data/faq/<id>.yaml; only files with reviewed: true are published
+        links = event.get("cards", [])
+        if not isinstance(links, list) or any(not isinstance(card_id, str) or card_id not in active_ids for card_id in links):
+            sys.exit(f"site.yaml event references unknown or inactive cards: {event['title']}")
+    ailayer.set_faq(ailayer.load_faq(active_ids))   # data/faq/<id>.yaml; only files with reviewed: true are published
     # Chinese data: every required string present, no number or parenthesis the English source does not have
     errs, warns = [], []
     zcards = [zh_card(c, errs, warns) for c in allc]

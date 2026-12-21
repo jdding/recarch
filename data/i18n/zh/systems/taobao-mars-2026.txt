@@ -1,0 +1,90 @@
+surface|淘宝营销场景的个性化推荐编排
+era_reason|近线语言模型生成结构化的推荐链路配置，既有推荐模型负责执行所选阶段。
+tldr|淘宝 MARS 在近线为每位用户生成推荐配置。线上链路从缓存读取设置，执行召回、排序和重排。
+summary|淘宝 MARS 用微调后的 Qwen3-0.6B 为不同用户和场景设置链路模式、召回配额、模型选项、融合权重和重排配置。线上链路验证并应用缓存中的最新配置，校验失败时回退到原有设置。论文在五个淘宝营销场景中评估了上线的单轮编排策略。
+core_idea|为既有推荐链路学习用户级配置，通过经过校验的缓存向线上提供配置。
+deployed_in|淘宝营销推荐，覆盖购物和活动入口
+scale_short|五个场景分别做 2 周 A/B，每组各占场景流量的 5%
+key_result|百亿补贴场景的 V2P 提升 5.22%，GMV 提升 7.34%。受评估的整体部署中，同步服务路径平均缩短 12 ms。
+version_note|采用 2026 年 11 月发布的 arXiv v1 技术报告，目前处于观察期。正式会议或期刊版本未确认。
+serving_infra|近线智能体校验配置，按用户和场景写入 iGraph。线上请求读取并再次校验缓存，缺失或无效时执行原场景配置。近线 LLM 在同步请求路径之外运行。
+stages.0.model_family|近线配置智能体
+stages.0.details|Qwen3-0.6B 读取用户行为和场景上下文，生成结构化配置，通过校验后才写入缓存。
+stages.1.model_family|既有召回通道
+stages.1.details|按配置选择召回通道，并为每个通道设置候选配额。
+stages.2.model_family|可配置的预排序
+stages.2.details|完整模式保留预排序，精简和极简模式均跳过预排序。
+stages.3.model_family|既有 CTR 和 CVR 模型
+stages.3.details|在场景可用的模型中选择 CTR 和 CVR 模型，并设置分数融合权重。
+stages.4.model_family|可配置的重排
+stages.4.details|完整和精简模式选择重排器及其权重。极简模式在完成召回和排序后直接返回列表。
+features_signals.0|用户行为和请求场景上下文
+features_signals.1|配置与曝光日志，以及后续点击、加购、购买和实付金额
+training.mode|离线使用请求日志和配置回放训练策略，每周更新一次
+training.objectives.0|通过教师蒸馏和监督微调，学习生成符合配置格式的输出。
+training.objectives.1|用格式锚定偏好优化学习不同配置之间的偏好。
+training.objectives.2|用 GRPO 优化策略。候选配置在回放沙箱执行，由冻结的奖励模型评分。
+training.notes|训练使用 32 张 H20，每个阶段训练 1 个 epoch，耗时约 4 小时。
+scale.0.metric|论文报告的生产规模
+scale.0.value|日活跃用户超过 1000 万
+scale.1.metric|有效缓存配置覆盖
+scale.1.value|各场景有 85%–95% 的在线请求使用有效缓存
+scale.2.metric|各链路模式的请求占比
+scale.2.value|极简约 20%，精简约 1%，完整约 79%
+results_reported|五个场景各进行 2 周 A/B，每组各占 5% 场景流量，对照为原场景级配置，统计包含回退流量。表 5 报告 V2P 和 GMV 提升，区间为名义 95% 置信区间。百亿补贴分别为 +5.22%［+4.58% 至 +5.86%］和 +7.34%［+6.18% 至 +8.51%］。秒杀为 +3.88%［+2.62% 至 +5.15%］和 +4.83%［+4.15% 至 +5.50%］。闪购支付后推荐为 +2.24%［+0.10% 至 +4.43%］和 +7.17%［+1.56% 至 +12.77%］。表 6 报告 uCTR 和 pCTR 提升。首页营销入口为 +1.08%［+0.47% 至 +1.70%］和 +0.99%［+0.08% 至 +1.90%］。大促会场为 +2.27%［+1.13% 至 +3.42%］和 +3.47%［+2.24% 至 +4.71%］。受评估的整体部署中，同步服务路径平均缩短 12 ms。
+results_table.note|V2P 和 uCTR 分别是曝光用户中的购买率和点击率。pCTR 是按曝光次数计算的点击率。表中区间为名义 95% 置信区间。
+results_table.online.0.setting|百亿补贴
+results_table.online.1.setting|百亿补贴
+results_table.online.2.setting|秒杀
+results_table.online.3.setting|秒杀
+results_table.online.4.setting|闪购支付后推荐
+results_table.online.5.setting|闪购支付后推荐
+results_table.online.6.setting|首页营销入口
+results_table.online.7.setting|首页营销入口
+results_table.online.8.setting|大促会场
+results_table.online.9.setting|大促会场
+results_table.online.0.result|+5.22%，区间 +4.58% 至 +5.86%
+results_table.online.1.result|+7.34%，区间 +6.18% 至 +8.51%
+results_table.online.2.result|+3.88%，区间 +2.62% 至 +5.15%
+results_table.online.3.result|+4.83%，区间 +4.15% 至 +5.50%
+results_table.online.4.result|+2.24%，区间 +0.10% 至 +4.43%
+results_table.online.5.result|+7.17%，区间 +1.56% 至 +12.77%
+results_table.online.6.result|+1.08%，区间 +0.47% 至 +1.70%
+results_table.online.7.result|+0.99%，区间 +0.08% 至 +1.90%
+results_table.online.8.result|+2.27%，区间 +1.13% 至 +3.42%
+results_table.online.9.result|+3.47%，区间 +2.24% 至 +4.71%
+results_table.online.0.versus|原场景级配置
+results_table.online.1.versus|原场景级配置
+results_table.online.2.versus|原场景级配置
+results_table.online.3.versus|原场景级配置
+results_table.online.4.versus|原场景级配置
+results_table.online.5.versus|原场景级配置
+results_table.online.6.versus|原场景级配置
+results_table.online.7.versus|原场景级配置
+results_table.online.8.versus|原场景级配置
+results_table.online.9.versus|原场景级配置
+caveats.0|线上主实验评估上线的单轮编排策略。多轮 LLM 扩展仍在评估。
+caveats.1|pCTR 区间未考虑同一用户重复曝光的相关性，GMV 区间未考虑跨日相关性。
+caveats.2|所报用时只覆盖同步请求路径，近线生成和刷新配置的资源开销未报告。
+unknown_fields.0|绝对服务延迟、吞吐和生产推理硬件
+unknown_fields.1|近线推理和刷新缓存的资源开销
+code.note|未找到 MARS 的官方实现。
+deployment.scenario|五个淘宝营销推荐场景
+deployment.ab_traffic|各场景按用户固定随机分组，每组各占该场景流量的 5%
+deployment.ab_duration|各场景持续 2 周
+deployment.baseline|原有场景级编排，两组可用的推荐模型及版本一致
+deployment.online_lifts.0.metric|百亿补贴 V2P
+deployment.online_lifts.1.metric|百亿补贴 GMV
+deployment.online_lifts.2.metric|秒杀 V2P
+deployment.online_lifts.3.metric|秒杀 GMV
+deployment.online_lifts.4.metric|闪购支付后推荐 V2P
+deployment.online_lifts.5.metric|闪购支付后推荐 GMV
+deployment.online_lifts.6.metric|首页营销入口 uCTR
+deployment.online_lifts.7.metric|首页营销入口 pCTR
+deployment.online_lifts.8.metric|大促会场 uCTR
+deployment.online_lifts.9.metric|大促会场 pCTR
+deployment.training_compute|每周用 32 张 H20 重训策略。SFT、FAPO 和 GRPO 各约 4 小时。
+deployment.serving_latency|受评估的整体部署中，同步服务路径较生产基线平均快 12 ms，绝对延迟未报告。
+deployment.hardware|策略训练使用 NVIDIA H20。生产服务硬件未报告。
+deployment.notes.0|A/B 统计覆盖全部分组请求，包括使用回退配置的流量。
+deployment.notes.1|延迟差值对应实验中的整体请求组合。近线生成和刷新缓存的资源开销未量化。

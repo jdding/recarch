@@ -87,6 +87,13 @@ def pill_tests():
         notices = build.events([], build.loc_site(same_day, lang), [])
         latest = build.strip(notices, "", TODAY, cards, [*topics, {"slug": "earlier-topic", "title": "Earlier topic"}])
         assert 'href="topics/example-topic/"' in latest and "earlier-topic" not in latest
+        same_day["events"].append({"date": TODAY, "title": "New card", "title_zh": "新增卡片", "cards": ["c00"]})
+        notices = build.events([], build.loc_site(same_day, lang), [])
+        latest = build.strip(notices, "", TODAY, cards, topics)
+        announcement = latest.split('<p class="car-topics">', 1)[1].split("</p>", 1)[0]
+        assert f'href="systems/c00/">{cards[0]["name"]}</a>' in announcement
+        assert ("新增卡片" if lang == "zh" else "New card") in announcement
+        assert "topics/example-topic/" not in latest
     build.set_lang("zh"); build.SITE = {"carousel_size": 6, "carousel_window_days": 7}
     print("pill baseline tests: ALL PASS")
 

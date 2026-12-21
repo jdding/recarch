@@ -64,3 +64,9 @@ events:
     note: "The updates clarify online results, experiment baselines and serving measurements. The Generative Retrieval and Semantic ID topics also reflect the corrected evidence."
     note_zh: "本批修正线上指标、实验对照和服务测量的口径，并同步更新生成式召回与 Semantic ID 两个专题。"
     topics: [generative-retrieval, semantic-id-tokenization]
+  - date: "2026-12-21"
+    title: "New card on Taobao’s recommendation orchestration"
+    title_zh: "新增淘宝推荐链路编排卡片"
+    note: "MARS generates per-user recommendation settings near-line. The card covers A/B tests across five Taobao scenarios, training compute and synchronous serving latency."
+    note_zh: "MARS 在近线为不同用户生成推荐链路配置。系统卡记录淘宝五个场景的线上 A/B、训练算力和同步服务延迟。"
+    cards: [taobao-mars-2026]

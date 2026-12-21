@@ -1,0 +1,140 @@
+id: taobao-mars-2026
+name: MARS
+company: Alibaba Taobao & Tmall Group
+surface: Personalized recommendation across Taobao marketing surfaces
+year: 2026
+era: generative
+era_reason: A near-line language model generates structured configurations for the recommendation pipeline. Existing models execute the selected stages.
+first_public: '2026-11'
+venue: null
+venue_year: null
+published_version_checked: null
+primary_source: https://arxiv.org/pdf/2611.24006v1
+added_on: '2026-12-21'
+last_verified: '2026-12-21'
+updates: []
+system_type: recommendation
+evidence_level: production_described
+tldr: Taobao's MARS generates per-user recommendation configurations near-line. The online pipeline reads cached settings for retrieval, ranking and reranking.
+summary: Taobao's Multi-stage Agentic Recommendation System uses a fine-tuned Qwen3-0.6B to choose a pipeline mode, retrieval quotas, models, fusion weights and reranker settings for a user and scenario. The online cascade validates and applies the latest cached configuration or falls back to the incumbent settings. The report evaluates the single-turn policy in five Taobao marketing scenarios.
+paradigms: [llm-based, rl-alignment]
+stages:
+- stage: other
+  model_family: Near-line configuration agent
+  details: Qwen3-0.6B reads user behavior and scenario context, then generates a structured configuration that is validated before it is cached.
+- stage: retrieval
+  model_family: Existing retrieval channels
+  details: The configuration selects channels and sets their candidate quotas.
+- stage: pre-rank
+  model_family: Configurable pre-ranking
+  details: The full pipeline runs pre-ranking. The streamlined and minimal modes skip it.
+- stage: rank
+  model_family: Existing CTR and CVR models
+  details: The configuration chooses among the models available in the scenario and sets score fusion weights.
+- stage: re-rank
+  model_family: Configurable reranking
+  details: Full and streamlined configurations choose a reranker and its weights. The minimal mode serves the ranked list after retrieval and ranking.
+id_tokenization: {approach: null, details: null}
+features_signals:
+- User behavior and request scenario context
+- Logged configurations, exposures and downstream clicks, cart additions, purchases and paid amounts
+training:
+  mode: Offline policy training on logged requests and replayed configurations, refreshed weekly
+  objectives:
+  - Train schema-valid generation with supervised fine-tuning and distillation from a teacher.
+  - Learn preferences between configurations with Format-Anchored Preference Optimization.
+  - Refine the policy with GRPO in a replay sandbox scored by a frozen reward model.
+  notes: The training run uses 32 H20 GPUs. Each stage trains for 1 epoch, about 4 hours per stage.
+serving_infra: The near-line agent validates configurations and writes them to iGraph with user and scenario keys. The synchronous request reads and validates the cached entry. A miss or invalid entry uses the existing scenario settings. The near-line LLM does not run on the synchronous path.
+scale:
+- metric: Reported production scale
+  value: More than 10 million daily active users
+  note: The paper reports three months of continuous operation across the Taobao marketing deployment.
+- metric: Valid cached configuration coverage
+  value: 85%–95% of online requests, depending on the scenario
+- metric: Request mix by pipeline mode
+  value: About 20% minimal, 1% streamlined and 79% full
+results_reported: >-
+  Each of five scenarios ran a 2-week A/B on 5% traffic per arm against the existing scenario-level configuration, including fallback traffic.
+  Table 5 gives the V2P and GMV lifts with nominal 95% confidence intervals.
+  Ten Billion Subsidy reported +5.22% [+4.58%, +5.86%] and +7.34% [+6.18%, +8.51%].
+  Miaosha reported +3.88% [+2.62%, +5.15%] and +4.83% [+4.15%, +5.50%].
+  ShangouPostPay reported +2.24% [+0.10%, +4.43%] and +7.17% [+1.56%, +12.77%].
+  Table 6 gives uCTR and pCTR lifts. MarketingBlock reported +1.08% [+0.47%, +1.70%] and +0.99% [+0.08%, +1.90%].
+  Dacu reported +2.27% [+1.13%, +3.42%] and +3.47% [+2.24%, +4.71%].
+  The evaluated deployment reported a 12 ms reduction in mean synchronous serving-path latency.
+caveats:
+- The online results measure the single-turn orchestration policy. Evaluation of the multi-turn LLM extension remains ongoing.
+- The nominal intervals for pCTR do not account for repeat impressions for the same user. GMV intervals do not account for correlation across days.
+- The reported timing covers the synchronous request path. The resource cost of generating and refreshing configurations near-line is unreported.
+unknown_fields:
+- Absolute serving latency, throughput and production inference hardware
+- Near-line inference and cache refresh resource cost
+sources:
+- title: MARS Technical Report v1, November 2026
+  url: https://arxiv.org/pdf/2611.24006v1
+  type: paper
+- title: MARS production experiment, Tables 5 and 6
+  url: https://arxiv.org/pdf/2611.24006v1#page=20
+  type: paper
+- title: MARS serving and near-line cost boundary
+  url: https://arxiv.org/pdf/2611.24006v1#page=30
+  type: paper
+version_note: This card uses the arXiv v1 technical report from 2026-11, within the observation period. A formal venue version has not been confirmed.
+fulltext:
+  pdf_url: https://arxiv.org/pdf/2611.24006v1
+  sections_read: Sections 2–4 on orchestration and training, Sections 5.1–5.2 with Tables 5 and 6, and the discussion of serving and near-line cost
+  verified_on: '2026-12-21'
+code:
+  status: none
+  checked_on: '2026-12-21'
+  repos: []
+  note: No official MARS implementation was found.
+core_idea: Learn per-user settings for an existing recommendation cascade and serve them from a validated cache.
+deployed_in: Taobao marketing recommendation across purchase and campaign surfaces
+scale_short: A/B in five scenarios, each lasting 2 weeks with 5% traffic per arm
+key_result: At Ten Billion Subsidy, V2P rose 5.22% and GMV rose 7.34%. Across the evaluated deployment, the mean synchronous serving path was 12 ms faster.
+results_table:
+  note: V2P and uCTR are user-level purchase and click rates among users exposed to recommendations. pCTR is clicks per impression. The ranges shown are nominal 95% confidence intervals.
+  online:
+  - {setting: Ten Billion Subsidy, method: MARS, metric: V2P, result: '+5.22%, CI +4.58% to +5.86%', versus: Existing scenario-level configuration}
+  - {setting: Ten Billion Subsidy, method: MARS, metric: GMV, result: '+7.34%, CI +6.18% to +8.51%', versus: Existing scenario-level configuration}
+  - {setting: Miaosha, method: MARS, metric: V2P, result: '+3.88%, CI +2.62% to +5.15%', versus: Existing scenario-level configuration}
+  - {setting: Miaosha, method: MARS, metric: GMV, result: '+4.83%, CI +4.15% to +5.50%', versus: Existing scenario-level configuration}
+  - {setting: ShangouPostPay, method: MARS, metric: V2P, result: '+2.24%, CI +0.10% to +4.43%', versus: Existing scenario-level configuration}
+  - {setting: ShangouPostPay, method: MARS, metric: GMV, result: '+7.17%, CI +1.56% to +12.77%', versus: Existing scenario-level configuration}
+  - {setting: MarketingBlock, method: MARS, metric: uCTR, result: '+1.08%, CI +0.47% to +1.70%', versus: Existing scenario-level configuration}
+  - {setting: MarketingBlock, method: MARS, metric: pCTR, result: '+0.99%, CI +0.08% to +1.90%', versus: Existing scenario-level configuration}
+  - {setting: Dacu, method: MARS, metric: uCTR, result: '+2.27%, CI +1.13% to +3.42%', versus: Existing scenario-level configuration}
+  - {setting: Dacu, method: MARS, metric: pCTR, result: '+3.47%, CI +2.24% to +4.71%', versus: Existing scenario-level configuration}
+deployment:
+  online_evidence: online_numbers
+  scenario: Five Taobao marketing recommendation scenarios
+  ab_traffic: 5% of each scenario's traffic per arm, stably randomized by user
+  ab_duration: 2 weeks per scenario
+  baseline: Existing scenario-level orchestration with the same available recommendation models and versions in both arms
+  online_lifts:
+  - {metric: Ten Billion Subsidy V2P, value: '+5.22%'}
+  - {metric: Ten Billion Subsidy GMV, value: '+7.34%'}
+  - {metric: Miaosha V2P, value: '+3.88%'}
+  - {metric: Miaosha GMV, value: '+4.83%'}
+  - {metric: ShangouPostPay V2P, value: '+2.24%'}
+  - {metric: ShangouPostPay GMV, value: '+7.17%'}
+  - {metric: MarketingBlock uCTR, value: '+1.08%'}
+  - {metric: MarketingBlock pCTR, value: '+0.99%'}
+  - {metric: Dacu uCTR, value: '+2.27%'}
+  - {metric: Dacu pCTR, value: '+3.47%'}
+  training_compute: Weekly policy retraining on 32 H20 GPUs, about 4 hours per stage for SFT, FAPO and GRPO.
+  serving_latency: The evaluated deployment was 12 ms faster on average on the synchronous serving path than the production baseline. Absolute latency was not reported.
+  serving_qps: not_reported
+  inference_cost: not_reported
+  hardware: NVIDIA H20 GPUs were used for policy training. Production serving hardware was not reported.
+  notes:
+  - The A/B analysis includes all assigned requests, including those that used the fallback configuration.
+  - The latency difference covers the evaluated request mix. Near-line generation and cache refresh have a separate resource cost that was not quantified.
+  fulltext_refs:
+  - Section 5.1 describes assignment, traffic, duration and the training hardware and schedule.
+  - Section 5.2 and Tables 5 and 6 report the evaluation results and mean serving latency difference.
+  - Page 30 discusses the cost of generating and refreshing configurations outside the synchronous path.
+  basis: full_text
+  checked_on: '2026-12-21'
