@@ -2,21 +2,21 @@
 id: alibaba-degre-2026
 reviewed: true
 generated_by: templates over card fields
-content_hash: c0d0c07c8ee5ac8e
+content_hash: b39736a09fd35c94
 drop: []
 items:
 - key: what
   q_en: What is DeGRe, in one sentence?
-  a_en: 'Taobao Shangou''s DeGRe distills offline lookahead search into a greedy generative re-ranker; 8-day 2% A/B on Flash Shopping vs the base strategy: GMV +3.75%, orders +2.14%.'
+  a_en: DeGRe distills offline lookahead search into a greedy reranker. In an 8-day A/B on 2% of Taobao Flash Shopping homepage traffic, GMV rose 3.75% and orders 2.14% over the base strategy.
   q_zh: DeGRe 一句话是什么？
-  a_zh: 淘宝闪购 DeGRe 把离线前瞻搜索蒸馏进贪心式生成式重排模型；闪购上对比基础策略做 8 天 2% A/B：GMV +3.75%，订单 +2.14%。
+  a_zh: 淘宝闪购 DeGRe 把离线前瞻搜索蒸馏进逐项贪心解码的生成式重排模型。闪购首页 A/B 持续 8 天、覆盖 2% 流量，相对基础策略，GMV 提升 3.75%，订单提升 2.14%。
   fields:
   - tldr
 - key: who
   q_en: Who built DeGRe and where does it run?
-  a_en: 'DeGRe comes from Alibaba Taobao Shangou, 2026. Deployed in: Taobao Flash Shopping homepage re-ranking, tested on 2% of traffic.'
+  a_en: 'DeGRe comes from Alibaba Taobao Shangou, 2026. Deployed in: Taobao Flash Shopping homepage re-ranking during the reported A/B.'
   q_zh: DeGRe 是谁做的，用在哪里？
-  a_zh: DeGRe 来自 阿里巴巴淘宝闪购，2026 年。上线位置：淘宝闪购首页重排，在 2% 流量上测试。
+  a_zh: DeGRe 来自 阿里巴巴淘宝闪购，2026 年。上线位置：淘宝闪购首页重排，已在论文报告的 A/B 中部署。
   fields:
   - company
   - year
@@ -30,33 +30,33 @@ items:
   - core_idea
 - key: results
   q_en: What results does DeGRe report?
-  a_en: 'Online 8-day A/B on 2% of Taobao Flash Shopping homepage traffic against the base multi-objective point-wise strategy: CTR +2.85%, orders +2.14%, GMV +3.75%, with PRM at +0.73%, +1.14% and +0.76%. Added latency is 14.8 ms for DeGRe and 6.2 ms for PRM. On Alipay traffic, GMV rises 4.14% and orders 3.39%. For new users GMV rises 2.72% and for existing users 3.73%. Offline generator HR@1% with beam size 8 is 88.72% on Flash Shopping, 71.06% on Taobao Ad and 89.10% on ML-1M, absolute gains of 53.19%, 28.95% and 29.90% over the best baseline.'
+  a_en: Table 5 reports an 8-day A/B on 2% of Taobao Flash Shopping homepage traffic. Compared with the same multi-objective point-wise base, DeGRe reports CTR +2.85%, orders +2.14% and GMV +3.75%. For PRM the increases are +0.73%, +1.14% and +0.76%, respectively. The mean inference latency increments over the base are 14.8 ms for DeGRe and 6.2 ms for PRM. Figure 5 reports Alipay app CTR +2.06%, orders +3.39% and GMV +4.14%. It also reports GMV +2.72% for new users and +3.73% for existing users. In Table 2, offline HR@1% at beam size 8 is 88.72% on Flash Shopping, 71.06% on Taobao Ad and 89.10% on ML-1M. These are 53.19, 28.95 and 29.90 percentage points above GoalRank, respectively.
   q_zh: DeGRe 报告了哪些结果？
-  a_zh: 在淘宝闪购首页 2% 流量上做 8 天线上 A/B，对比多目标 point-wise 基础策略：CTR +2.85%，订单 +2.14%，GMV +3.75%，PRM 分别为 +0.73%、+1.14% 和 +0.76%。增加的延迟：DeGRe 为 14.8 ms，PRM 为 6.2 ms。在支付宝流量上，GMV 提升 4.14%，订单提升 3.39%。新用户 GMV 提升 2.72%，老用户提升 3.73%。离线生成器在 beam size 为 8 时的 HR@1%：闪购为 88.72%，Taobao Ad 为 71.06%，ML-1M 为 89.10%，相比最强基线的绝对提升分别为 53.19%、28.95% 和 29.90%。
+  a_zh: 表 5 的线上 A/B 在淘宝闪购首页进行，持续 8 天，覆盖 2% 流量。相对同一个多目标逐项打分基础策略，DeGRe 的 CTR +2.85%、订单 +2.14%、GMV +3.75%，PRM 分别为 +0.73%、+1.14% 和 +0.76%。平均推理延迟相对基础策略分别增加 14.8 ms 和 6.2 ms。图 5 报告支付宝客户端 CTR +2.06%、订单 +3.39%、GMV +4.14%，还给出新用户与老用户的 GMV 提升，分别为 +2.72% 和 +3.73%。表 2 中，束宽为 8 时，闪购、淘宝广告和 ML-1M 的离线 HR@1% 分别是 88.72%、71.06% 和 89.10%，较 GoalRank 高出 53.19、28.95 和 29.90 个百分点。
   fields:
   - results_reported
 - key: online
   q_en: Does DeGRe have online evidence, and how long was the A/B?
-  a_en: 'Online evidence: Online numbers. A/B duration: 8 days. A/B traffic: 2% of live traffic.'
+  a_en: 'Online evidence: Online numbers. A/B duration: 8 days. A/B traffic: 2% of live traffic covered by the experiment, allocation across strategies not reported.'
   q_zh: DeGRe 有线上证据吗，A/B 做了多久？
-  a_zh: 线上证据：有线上数据。A/B 时长：8 天。A/B 流量：2% 线上流量。
+  a_zh: 线上证据：有线上数据。A/B 时长：8 天。A/B 流量：实验覆盖 2% 线上流量，各策略的流量分配未报告。
   fields:
   - deployment.online_evidence
   - deployment.ab_duration
   - deployment.ab_traffic
 - key: caveats
   q_en: What should I keep in mind when reading the results of DeGRe?
-  a_en: The online control is a base point-wise strategy, and the only generative or list-wise online baseline is PRM, a discriminative reranker; no other generative reranker was tested online. Offline hit rate is measured by a learned external evaluator on sampled permutations, so it is a model-based proxy, not logged user behavior.
+  a_en: PRM is the additional single-stage reranker in Table 5. The paper gives no per-strategy traffic allocation or confidence intervals. Offline hit rate is a proxy computed by a separate learned evaluator on sampled permutations.
   q_zh: 读 DeGRe 的结果时要注意什么？
-  a_zh: 线上对照组是基础 point-wise 策略，而线上唯一的生成式或 list-wise 基线是判别式重排模型 PRM；没有在线上测试其他生成式重排模型。 离线命中率由一个学习得到的外部评估器在采样排列上测得，因此是基于模型的代理指标，不是真实的用户行为日志。
+  a_zh: PRM 是表 5 的额外单阶段重排对照。论文未报告各策略的流量分配和置信区间。 离线命中率是代理指标，由单独训练的外部评估器对抽样排列打分得出。
   fields:
   - caveats.0
   - caveats.1
 - key: serving
   q_en: What serving latency, QPS, cost or hardware does DeGRe report?
-  a_en: 'Serving latency: Mean added latency of 14.8 ms, against 6.2 ms for the PRM baseline. Serving QPS: not reported. Inference cost: not reported. Hardware: Models implemented on NVIDIA A100 80GB GPUs; serving hardware not reported.'
+  a_en: 'Serving latency: Mean inference latency increases over the shared base strategy were 14.8 ms for DeGRe and 6.2 ms for PRM. Absolute request latency was not reported. Serving QPS: not reported. Inference cost: not reported. Hardware: The implementation uses NVIDIA A100 80 GB GPUs. Production serving hardware was not reported.'
   q_zh: DeGRe 报告了怎样的服务延迟、QPS、成本和硬件？
-  a_zh: 服务延迟：平均增加延迟 14.8 ms，PRM 基线为 6.2 ms。 服务 QPS：未报告。 推理成本：未报告。 硬件：模型在 NVIDIA A100 80GB GPU 上实现；在线服务硬件未报告。
+  a_zh: 服务延迟：相对同一个基础策略，DeGRe 和 PRM 的平均推理延迟分别增加 14.8 ms 和 6.2 ms。论文未给出请求绝对延迟。 服务 QPS：未报告。 推理成本：未报告。 硬件：实现使用 NVIDIA A100 80 GB GPU。生产服务硬件未报告。
   fields:
   - deployment.serving_latency
   - deployment.serving_qps
@@ -64,9 +64,9 @@ items:
   - deployment.hardware
 - key: training
   q_en: How is DeGRe trained?
-  a_en: 'Training mode: Offline training with leave-one-out split on the last user session. Objectives: Cumulative regression for the Lookahead Evaluator; Hard-label imitation of mined sequences plus soft-label distillation weighted 0.01.'
+  a_en: 'Training mode: Offline training. The offline experiments hold out each user’s last session for testing. Objectives: Cumulative regression for the Lookahead Evaluator; Hard-label imitation of mined sequences plus soft-label distillation weighted 0.01.'
   q_zh: DeGRe 是怎么训练的？
-  a_zh: 训练方式：离线训练，以用户最后一次会话做 leave-one-out 划分。 训练目标：Lookahead Evaluator 的累计回归；对挖掘序列的硬标签模仿，加上权重为 0.01 的软标签蒸馏。
+  a_zh: 训练方式：模型在离线训练，离线实验留出每位用户的最后一次会话用于测试。 训练目标：Lookahead Evaluator 的累计回归；对挖掘序列的硬标签模仿，加上权重为 0.01 的软标签蒸馏。
   fields:
   - training.mode
   - training.objectives

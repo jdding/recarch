@@ -1,14 +1,15 @@
 surface|淘宝闪购首页推荐，重排阶段
 era_reason|轻量生成器一次贪心遍历、逐个挑选列表中的 item，训练时蒸馏自离线前瞻评估器给出的稠密逐步价值，取代规则标注或 point-wise 的重排。
-tldr|淘宝闪购 DeGRe 把离线前瞻搜索蒸馏进贪心式生成式重排模型；闪购上对比基础策略做 8 天 2% A/B：GMV +3.75%，订单 +2.14%。
-summary|DeGRe 把生成式重排拆成离线和在线两部分。离线部分，用累计回归训练的 Lookahead Evaluator 估计每个部分列表的价值，并在未曝光的排列上做 beam search，挖掘高价值序列。训练时，评估器的逐步价值成为稠密监督，包括来自挖掘序列的硬标签和覆盖候选的软标签，并被蒸馏进一个小型的 Online Generator。在线只运行生成器，用一次贪心解码选出 item，因此评估器不增加在线服务成本。该系统已部署在淘宝闪购首页，也在支付宝流量上做过测试。
+tldr|淘宝闪购 DeGRe 把离线前瞻搜索蒸馏进逐项贪心解码的生成式重排模型。闪购首页 A/B 持续 8 天、覆盖 2% 流量，相对基础策略，GMV 提升 3.75%，订单提升 2.14%。
+summary|DeGRe 把生成式重排拆成离线和在线两部分。离线用累计回归训练的前瞻评估器估计部分列表的价值，并在未曝光的排列上做束搜索，挖掘高价值序列。小型生成器同时学习来自挖掘序列的硬标签和评估器给出的候选软标签。淘宝闪购首页实验中，在线生成器通过贪心解码选出商品，评估器和束搜索都在离线运行。论文还报告了支付宝客户端的结果。
 core_idea|把离线前瞻搜索蒸馏进小型生成器，一次贪心遍历完成重排。
-deployed_in|淘宝闪购首页重排，在 2% 流量上测试
-scale_short|从 12 个候选中选 6 个，在 2% 流量上做 8 天 A/B，增加延迟 14.8 ms
-key_result|对比基础策略，在 2% 流量上做 8 天线上 A/B：GMV +3.75%，订单 +2.14%，增加延迟 14.8 ms
-results_reported|在淘宝闪购首页 2% 流量上做 8 天线上 A/B，对比多目标 point-wise 基础策略：CTR +2.85%，订单 +2.14%，GMV +3.75%，PRM 分别为 +0.73%、+1.14% 和 +0.76%。增加的延迟：DeGRe 为 14.8 ms，PRM 为 6.2 ms。在支付宝流量上，GMV 提升 4.14%，订单提升 3.39%。新用户 GMV 提升 2.72%，老用户提升 3.73%。离线生成器在 beam size 为 8 时的 HR@1%：闪购为 88.72%，Taobao Ad 为 71.06%，ML-1M 为 89.10%，相比最强基线的绝对提升分别为 53.19%、28.95% 和 29.90%。
-version_note|数字已对照 25 May 2026 的 arXiv v1 核对，该版本已按 KDD 2026 最终 ACM 格式排版，带有 DOI 和 KDD 论文集信息；没有另外打开 ACM 页面。
-serving_infra|只部署生成器。平均增加延迟 14.8 ms，PRM 基线为 6.2 ms。
+deployed_in|淘宝闪购首页重排，已在论文报告的 A/B 中部署
+scale_short|从 12 个候选中选 6 个，A/B 持续 8 天，覆盖 2% 流量
+key_result|8 天 A/B 覆盖 2% 流量。相对同一基础策略，GMV +3.75%，订单 +2.14%，平均推理延迟增加 14.8 ms。
+results_reported|表 5 的线上 A/B 在淘宝闪购首页进行，持续 8 天，覆盖 2% 流量。相对同一个多目标逐项打分基础策略，DeGRe 的 CTR +2.85%、订单 +2.14%、GMV +3.75%，PRM 分别为 +0.73%、+1.14% 和 +0.76%。平均推理延迟相对基础策略分别增加 14.8 ms 和 6.2 ms。图 5 报告支付宝客户端 CTR +2.06%、订单 +3.39%、GMV +4.14%，还给出新用户与老用户的 GMV 提升，分别为 +2.72% 和 +3.73%。表 2 中，束宽为 8 时，闪购、淘宝广告和 ML-1M 的离线 HR@1% 分别是 88.72%、71.06% 和 89.10%，较 GoalRank 高出 53.19、28.95 和 29.90 个百分点。
+version_note|KDD 将 DeGRe 列入应用数据科学赛道。结果数字按九月发布的 arXiv v2 作者稿核对。
+updates.0.note|复核淘宝和支付宝结果，明确两笔延迟增量的共同对照、实验范围和已披露的硬件。
+serving_infra|线上运行生成器。相对同一个基础策略，DeGRe 和 PRM 的平均推理延迟分别增加 14.8 ms 和 6.2 ms。论文未给出请求绝对延迟。
 stages.0.model_family|4 层 Transformer 生成器，蒸馏自 6 层评估器
 stages.0.details|在线生成器通过贪心自回归解码，从 12 个候选中选出 6 个 item。评估器用累计回归训练，只在离线阶段用于 beam search 以及产出逐步的软标签和硬标签。
 id_tokenization.approach|不使用 Semantic ID；按位置逐步从候选集中选择 item
@@ -16,7 +17,7 @@ id_tokenization.details|每一步从剩余候选中选择一个；报告的设�
 features_signals.0|重排候选的用户和 item 特征
 features_signals.1|带有点击、订单和 GMV 反馈的曝光序列日志
 features_signals.2|评估器对部分列表和完整列表的价值估计
-training.mode|离线训练，以用户最后一次会话做 leave-one-out 划分
+training.mode|模型在离线训练，离线实验留出每位用户的最后一次会话用于测试。
 training.objectives.0|Lookahead Evaluator 的累计回归
 training.objectives.1|对挖掘序列的硬标签模仿，加上权重为 0.01 的软标签蒸馏
 training.notes|离线搜索的 beam size B 从 1 调到 8，离线搜索越充分，生成器越好；在 A100 GPU 上用 Adam，学习率 5e-4，batch size 1,024，使用五个随机种子。
@@ -25,32 +26,37 @@ scale.0.value|3,511,657 个用户，1,753,654 个 item，167,911,273 条记录
 scale.1.metric|重排设置
 scale.1.value|从 12 个候选中选 6 个 item
 scale.2.value|在 2% 线上流量上做 8 天
+results_table.note|图 5 报告支付宝客户端 CTR +2.06%、订单 +3.39%、GMV +4.14%，以及新用户 GMV +2.72%、老用户 GMV +3.73%。各分组的流量、实验时长和延迟未单独披露。
 results_table.online.0.setting|闪购 8 天 A/B，2% 流量
 results_table.online.1.setting|闪购 8 天 A/B，2% 流量
 results_table.online.2.setting|闪购 8 天 A/B，2% 流量
 results_table.online.3.setting|闪购 8 天 A/B，2% 流量
+results_table.online.4.setting|闪购 8 天 A/B，2% 流量
+results_table.online.5.setting|闪购 8 天 A/B，2% 流量
 results_table.offline.0.setting|闪购，beam size 为 8
 results_table.offline.1.setting|Taobao Ad，beam size 为 8
-results_table.online.0.versus|基础 point-wise 策略
-results_table.online.1.versus|基础 point-wise 策略
-results_table.online.2.versus|基础 point-wise 策略
-results_table.online.3.versus|基础 point-wise 策略
+results_table.online.0.versus|逐项打分的基础策略
+results_table.online.1.versus|逐项打分的基础策略
+results_table.online.2.versus|逐项打分的基础策略
+results_table.online.3.versus|逐项打分的基础策略
+results_table.online.4.versus|逐项打分的基础策略
+results_table.online.5.versus|逐项打分的基础策略
 results_table.offline.0.method|DeGRe 生成器
-results_table.offline.0.versus|最强基线，低 53.19 个点
+results_table.offline.0.versus|GoalRank，低 53.19 个百分点
 results_table.offline.1.method|DeGRe 生成器
-results_table.offline.1.versus|最强基线，低 28.95 个点
-caveats.0|线上对照组是基础 point-wise 策略，而线上唯一的生成式或 list-wise 基线是判别式重排模型 PRM；没有在线上测试其他生成式重排模型。
-caveats.1|离线命中率由一个学习得到的外部评估器在采样排列上测得，因此是基于模型的代理指标，不是真实的用户行为日志。
+results_table.offline.1.versus|GoalRank，低 28.95 个百分点
+caveats.0|PRM 是表 5 的额外单阶段重排对照。论文未报告各策略的流量分配和置信区间。
+caveats.1|离线命中率是代理指标，由单独训练的外部评估器对抽样排列打分得出。
 caveats.2|离线设置是从 12 个候选中重排 6 个 item，列表较小，论文没有给出更长列表的结果。
-caveats.3|这项工作由浙江大学的作者在淘宝闪购实习期间完成。
-unknown_fields.0|线上流量规模
-unknown_fields.1|在线服务的 GPU 数量
-unknown_fields.2|A/B 之后是否全量上线
+caveats.3|图 5 报告了支付宝客户端与新老用户的分组结果，各分组的流量比例、持续时间和延迟未单独披露。
+unknown_fields.0|各策略的流量分配，以及 A/B 后是否全量推广
+unknown_fields.1|请求绝对延迟、吞吐和生产服务硬件
+unknown_fields.2|训练与离线搜索的总算力开销
 code.note|论文没有给出代码链接；2026-10-30 在 GitHub 上搜索，没有找到 DeGRe 仓库。
 deployment.scenario|淘宝闪购首页重排
-deployment.ab_traffic|2% 线上流量
+deployment.ab_traffic|实验覆盖 2% 线上流量，各策略的流量分配未报告
 deployment.ab_duration|8 天
-deployment.baseline|多目标 point-wise 基础策略
-deployment.serving_latency|平均增加延迟 14.8 ms，PRM 基线为 6.2 ms
-deployment.hardware|模型在 NVIDIA A100 80GB GPU 上实现；在线服务硬件未报告
-deployment.notes.0|只部署生成器。
+deployment.baseline|多目标逐项打分的基础策略
+deployment.serving_latency|相对同一个基础策略，DeGRe 和 PRM 的平均推理延迟分别增加 14.8 ms 和 6.2 ms。论文未给出请求绝对延迟。
+deployment.hardware|实现使用 NVIDIA A100 80 GB GPU。生产服务硬件未报告。
+deployment.notes.0|线上只运行生成器。评估器和束搜索在离线运行。
