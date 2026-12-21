@@ -63,7 +63,7 @@ cd dist && python3 -m http.server 8080
 
 ## 许可
 
-- **代码**：`build.py`、`scripts/`、`templates/`、`static/`、`tests/` 等代码以 [MIT](LICENSE) 许可发布。
+- **代码**：`build.py`、`scripts/`、`templates/`、`static/`、`tests/` 等代码以 [MITNC-1.0](LICENSE) 许可发布。
 - **内容**：`data/` 下的卡片、翻译、专题与重绘架构图，以及站点上由它们生成的文字，以 [CC BY 4.0](LICENSE-CONTENT) 许可发布。转载或改编请注明出处「RecArch（jdding.github.io/recarch）」并附原链接。
 - 卡片引用的论文、技术博客及其中的图表、数据，版权归原作者和原机构所有，不在上述许可范围内。公司名称仅用于标识系统来源。
 
