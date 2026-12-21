@@ -11,7 +11,7 @@ venue_year: null
 published_version_checked: null
 primary_source: https://github.com/xai-org/x-algorithm/tree/52d45989090e63992ba04e4f6cfccd73bf8cc05c
 added_on: '2026-10-30'
-last_verified: '2026-11-25'
+last_verified: '2026-12-21'
 version: Phoenix
 versions:
 - name: Twitter For You
@@ -24,6 +24,8 @@ versions:
   note: The reviewed November snapshot documents two-tower retrieval and candidate-isolated Transformer ranking with semantic post IDs.
 version_note: This card presents Phoenix using the pinned November 2026 snapshot. The 2023 release describes the earlier For You pipeline.
 updates:
+- date: '2026-12-21'
+  note: Documented the separate like and dwell targets in Phoenix retrieval and clarified which tokens ranking candidates can attend to.
 - date: '2026-11-25'
   note: Consolidated the Twitter and Phoenix snapshots, checked the current Phoenix retrieval and ranking code documentation, and corrected the architecture classification.
 system_type: recommendation
@@ -37,7 +39,7 @@ stages:
   details: The retrieval checkpoint includes a post embedding index built by the candidate tower. Phoenix retrieves via dot products. Thunder, SimClusters and popular posts provide additional candidates.
 - stage: rank
   model_family: Phoenix Transformer with candidate isolation
-  details: Each candidate attends to user history and itself. A weighted sum of predicted actions feeds the score adjustments in Home Mixer.
+  details: Each candidate attends to the user profile token, user history and itself. A weighted sum of predicted actions feeds the score adjustments in Home Mixer.
 - stage: re-rank
   model_family: VMRanker diversity reranking
   details: A determinantal point process reranks posts using their embeddings after candidate scores are computed.
@@ -50,9 +52,9 @@ features_signals:
 training:
   mode: Offline JAX training with separate retrieval and ranking models
   objectives:
-  - Contrastive retrieval with favorites as the positive signal
+  - Contrastive retrieval with separate like and dwell-event targets in the released combined configuration
   - Supervised prediction for multiple actions per candidate post
-  notes: Retrieval and ranking have separate training pipelines and checkpoints.
+  notes: X's October update says Phoenix retrieval is also trained to surface posts people read all the way through. Retrieval and ranking have separate training pipelines and checkpoints.
 serving_infra: Rust Home Mixer coordinates candidate sources and gRPC inference. Phoenix serves the JAX models and loads its retrieval index from the checkpoint.
 scale:
 - metric: Post representation
@@ -74,9 +76,15 @@ sources:
 - title: Twitter For You, March 2023 open-source version
   url: https://github.com/twitter/the-algorithm
   type: source_code
+- title: Phoenix combined retrieval training configuration
+  url: https://github.com/xai-org/x-algorithm/blob/52d45989090e63992ba04e4f6cfccd73bf8cc05c/phoenix/xrex/configs/xrecsys_two_tower.py#L281-L297
+  type: source_code
+- title: X For You October retrieval update
+  url: https://github.com/xai-org/x-algorithm/blob/52d45989090e63992ba04e4f6cfccd73bf8cc05c/README.md#october-13th-2026
+  type: source_code
 code:
   status: official_full
-  checked_on: '2026-11-25'
+  checked_on: '2026-12-21'
   repos:
   - url: https://github.com/xai-org/x-algorithm
     owner: X / xAI

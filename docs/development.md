@@ -374,3 +374,11 @@ LSC4Rec、Shaver 和 OD-LLM 提供数据集实验或推理测量，适合对照�
 #### RecHarness 复核 · 2026-12-14
 
 复核 11 月 30 日留在本地的双语修订。表 4 给出入选序列编码改动的三项线上点估计，第 3.5 节给出对应置信区间的上下限。试验持续 7 天，覆盖 10% 的生产流量。原文未注明置信水平、分组流量或详细对照配置。试验分配策略只在离线消融中比较。 [线上试验与表 4](https://arxiv.org/html/2607.29241v2#S3.SS5) · [离线消融](https://arxiv.org/html/2607.29241v2#S3.SS3)
+
+#### 每周复审 · 2026-12-21
+
+本地修订 X For You 双语卡。固定的十一月快照中，公开的 Phoenix 联合召回配置分别用点赞和停留事件作为正样本信号。X 的十月更新还说明，这次训练旨在找出用户会读完的帖子。排序候选可关注用户画像 token、用户历史和候选自身。十二月的主分支快照也能核对这些细节。本卡仍以十一月快照为架构依据，生产 A/B 结果和服务延迟未报告。 [召回配置](https://github.com/xai-org/x-algorithm/blob/52d45989090e63992ba04e4f6cfccd73bf8cc05c/phoenix/xrex/configs/xrecsys_two_tower.py#L281-L297) · [十月更新](https://github.com/xai-org/x-algorithm/blob/52d45989090e63992ba04e4f6cfccd73bf8cc05c/README.md#october-13th-2026) · [排序注意力](https://github.com/xai-org/x-algorithm/blob/52d45989090e63992ba04e4f6cfccd73bf8cc05c/phoenix/README.md#attention-mask-candidate-isolation) · [十二月快照](https://github.com/xai-org/x-algorithm/commit/706805eb64838b32149655d53aad106794f71122)
+
+现有卡片尚未收录 MARS。公开作者稿第 5 节给出五个淘宝场景的线上对照。每个场景按用户随机分流，实验与原线上编排各占 5%，持续两周。表 5、6 给出名义 95% 置信区间，文中说明 pCTR 未处理同一用户多次曝光的相关性，GMV 未处理跨日相关性。MARS 继续列为新增候选，制卡前确认所用稿本版本并核对成本口径。 [MARS 第 5 节、表 5 和表 6](https://arxiv.org/pdf/2611.24006#page=20)
+
+本地构建中英文各 126 张活跃卡、6 个专题。准入审计 107 张达标、19 张按既有规则豁免。FAQ 11,709 项、AI 导出 13,335 项、中文数字 23 项测试通过。已核对双语网页、Markdown、JSON 和更新日志，现有 X For You FAQ 重新生成后无需改动。下轮继续核对 DeGRe 的线上对照和成本口径。
