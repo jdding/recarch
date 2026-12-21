@@ -9,16 +9,18 @@ first_public: "2025-05"
 venue: "CIKM 2025"
 venue_year: 2025
 published_version_checked: true
-version_note: "Checked against the full text, which is arXiv v4 of 22 Aug 2025 typeset in the CIKM '25 ACM template with the reference format and DOI 10.1145/3746252.3761565, 8 pages, i.e. the accepted camera-ready text. No separate ACM-DL copy was compared; its numbers are identical to the arXiv text used before."
+version_note: "The August 2025 arXiv v4 author PDF carries the CIKM proceedings DOI. Tables 2 and 5 and the separate introductory results were rechecked."
 primary_source: "https://doi.org/10.1145/3746252.3761565"
 added_on: "2026-10-29"
-last_verified: "2026-10-30"
+last_verified: "2026-12-21"
 updates:
 - date: "2026-10-30"
   note: "Checked against the CIKM '25 camera-ready PDF arXiv-hosted with the final DOI; all card numbers confirmed, no changes."
+- date: '2026-12-21'
+  note: "Reconciled Table 5 with the separate introductory figures and identified the online control and scope of the cost comparisons."
 system_type: recommendation
 evidence_level: production_described
-tldr: "HSTU-based generative ranker that keeps DLRM cross features; vs a years-optimized DLRM, conversion volume +1.22% and CTR +1.31% with 12% cheaper inference."
+tldr: "Meituan food delivery tested MTGR against UserTower-SIM. For MTGR-large, Table 5 reports PV_CTR +1.90% and UV_CTCVR +1.02%. The paper reports 12% lower inference cost after rollout."
 summary: 'CIKM ''25 paper: HSTU-based generative ranking model for Meituan food-delivery recommendation that keeps DLRM features including cross features such as candidate-side counters like ctr/pv, compresses samples per user for efficiency, adds Group-Layer Normalization and
   a dynamic attention mask to prevent leakage, and runs on an optimized training framework. MTGR-large is deployed on Meituan take-away
   recommendation.'
@@ -43,7 +45,7 @@ training:
   - CTR / conversion ranking
   notes: 'Framework: dynamic hash tables for real-time insert/delete of sparse embeddings, dynamic sequence balancing across GPUs, embedding-ID
     de-duplication and automatic table merging; throughput 1.6x-2.4x vs TorchRec with good scaling beyond 100 GPUs.'
-serving_infra: User-level compression for faster training/inference
+serving_infra: "MTGR shares user computation across candidates in one request. The paper reports 12% lower inference cost after rollout relative to DLRM, without absolute request latency, throughput or hardware."
 scale:
 - metric: Compute per sample
   value: 65x FLOPs for single-sample forward vs the DLRM baseline (MTGR-large)
@@ -54,30 +56,29 @@ scale:
 - metric: Complexity range supported
   value: 10-100x the computational complexity of the DLRM without significant cost increases
   note: paper
-results_reported: 'MTGR-large vs a years-optimized DLRM baseline: online conversion volume +1.22%, CTR +1.31%; training cost unchanged
-  and inference cost -12%; described as the largest gain in nearly two years, handling the main traffic.'
+results_reported: "Section 6.5 compares MTGR with the production UserTower-SIM DLRM on 2% of Meituan food-delivery traffic, covering millions of exposures per day. UserTower-SIM had trained continuously for 2 years, while MTGR used the most recent 6 months of data. Table 5 gives PV_CTR and UV_CTCVR lifts of +1.04% and +0.04% for small, +2.29% and +0.62% for medium, and +1.90% and +1.02% for large. The introduction separately reports conversion volume +1.22% and CTR +1.31% for large, with no reconciliation to Table 5. After rollout the authors report comparable training cost and 12% lower inference cost. Table 2 gives 55.76 vs 0.86 GFLOPs for one forward pass per example, about 65×. In the offline settings, DLRM uses 8 A100 GPUs and MTGR uses 16."
 caveats:
-- Gains are against Meituan's own highly tuned DLRM baseline in specific scenarios; the scenarios are only described as 'our scenarios'.
-- The paper claims plain generative recommendation that drops cross features degrades quality, which is its own finding on its own data.
-- A/B duration is not stated in the sections read.
+- "Table 5 gives metrics with identified denominators. The introduction reports different CTR and conversion-volume figures. The paper gives no mapping between them."
+- "Section 6.5 reports the volume of the experiment without the per-arm traffic split or duration."
+- "The 65× figure is computation per sample for one model forward pass. The 12% change is the reported inference cost after rollout."
 unknown_fields:
-- A/B duration
-- absolute QPS / latency
-- parameter counts of the three model sizes
+- "A/B duration and per-arm assignment"
+- "Absolute serving QPS, latency, serving hardware and cost components"
+- "Production GPU-hours and model parameter counts"
 sources:
 - title: "MTGR: Industrial-Scale Generative Recommendation Framework in Meituan, CIKM 2025"
   url: https://doi.org/10.1145/3746252.3761565
   type: paper
 - title: MTGR, arXiv 2505.18654
-  url: https://arxiv.org/abs/2505.18654
+  url: https://arxiv.org/pdf/2505.18654v4
   type: paper
 needs_fulltext: false
 fulltext:
-  pdf_url: https://arxiv.org/pdf/2505.18654
+  pdf_url: "https://arxiv.org/pdf/2505.18654v4"
   local_pdf: full text read, file not redistributed
   sections_read: Abstract, intro, related work, Sec 3 (problem, ranking, token construction, GLN, dynamic masking, user-level compression),
     training-framework summary, headline results
-  verified_on: '2026-10-30'
+  verified_on: "2026-12-21"
   published_pdf: "Verified 2026-10-30 against the camera-ready PDF"
 code:
   status: none
@@ -89,43 +90,31 @@ code:
 core_idea: An HSTU-based generative ranker that keeps DLRM features and compresses samples per user.
 deployed_in: Meituan take-away food-delivery recommendation, main traffic
 scale_short: Hundreds of millions of users, 65x FLOPs per sample against the DLRM baseline
-key_result: Online conversion volume +1.22% and CTR +1.31% against a years-optimized DLRM baseline
+key_result: "Against UserTower-SIM, MTGR-large recorded PV_CTR +1.90% and UV_CTCVR +1.02% in Table 5."
 results_table:
+  note: "Table 5 gives page-view CTR and user-view click-through conversion rate. The introduction separately reports conversion volume +1.22% and CTR +1.31% for MTGR-large. The paper does not map those figures to Table 5."
   online:
-  - setting: Meituan take-away recommendation, MTGR-large
-    method: MTGR
-    metric: Conversion volume
-    result: +1.22%
-    versus: Years-optimized DLRM baseline
-  - setting: Meituan take-away recommendation, MTGR-large
-    method: MTGR
-    metric: CTR
-    result: +1.31%
-    versus: Years-optimized DLRM baseline
-  - setting: Meituan take-away recommendation, MTGR-large
-    method: MTGR
-    metric: Inference cost
-    result: -12%
-    versus: Years-optimized DLRM baseline
+  - {setting: Table 5 MTGR-small, method: MTGR, metric: PV_CTR, result: "+1.04%", versus: UserTower-SIM DLRM}
+  - {setting: Table 5 MTGR-small, method: MTGR, metric: UV_CTCVR, result: "+0.04%", versus: UserTower-SIM DLRM}
+  - {setting: Table 5 MTGR-medium, method: MTGR, metric: PV_CTR, result: "+2.29%", versus: UserTower-SIM DLRM}
+  - {setting: Table 5 MTGR-medium, method: MTGR, metric: UV_CTCVR, result: "+0.62%", versus: UserTower-SIM DLRM}
+  - {setting: Table 5 MTGR-large, method: MTGR, metric: PV_CTR, result: "+1.90%", versus: UserTower-SIM DLRM}
+  - {setting: Table 5 MTGR-large, method: MTGR, metric: UV_CTCVR, result: "+1.02%", versus: UserTower-SIM DLRM}
 deployment:
   online_evidence: online_numbers
-  scenario: Meituan take-away food-delivery recommendation, main traffic
-  ab_traffic: 2% of traffic, millions of exposures per day
+  scenario: "Meituan food-delivery recommendation. The reported A/B preceded full deployment in the evaluated scenario."
+  ab_traffic: "2% of traffic in the experiment, millions of exposures daily. Per-arm split is not reported."
   ab_duration: not_reported
-  baseline: Years-optimized DLRM baseline
+  baseline: "Production UserTower-SIM DLRM, trained continuously for 2 years"
   online_lifts:
-  - metric: Conversion volume
-    value: +1.22%
-  - metric: CTR
-    value: +1.31%
-  training_compute: not_reported
+  - {metric: PV_CTR, value: '+1.90%'}
+  - {metric: UV_CTCVR, value: '+1.02%'}
+  training_compute: "Offline settings used 8 A100 GPUs for DLRM and 16 for MTGR. The paper reports comparable training cost after rollout and does not give production GPU-hours."
   serving_latency: not_reported
   serving_qps: not_reported
-  inference_cost: Training cost unchanged and inference cost down 12% against the DLRM baseline, with 65x FLOPs
-    per sample
-  hardware: NVIDIA A100 GPUs for training; training scales across more than 100 GPUs
+  inference_cost: "12% lower inference cost after rollout compared with DLRM. Absolute cost and its components were not reported."
+  hardware: "NVIDIA A100 for the offline training experiments. Production inference hardware is undisclosed."
   fulltext_refs:
-  - 'Sec 5: A/B testing with 2% of the traffic, covering millions of exposures per day'
-  - 'Sec 4: DLRM trained with 8 NVIDIA A100 GPUs; MTGR achieves good scalability running over 100 GPUs'
+  - Section 6.1 and Table 2 give offline hardware and forward-pass compute. Section 6.5 and Table 5 report the online comparator, traffic, version-specific lifts and relative serving cost.
   basis: full_text
-  checked_on: '2026-10-31'
+  checked_on: "2026-12-21"

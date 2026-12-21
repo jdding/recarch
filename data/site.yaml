@@ -70,3 +70,9 @@ events:
     note: "MARS generates per-user recommendation settings near-line. The card covers A/B tests across five Taobao scenarios, training compute and synchronous serving latency."
     note_zh: "MARS 在近线为不同用户生成推荐链路配置。系统卡记录淘宝五个场景的线上 A/B、训练算力和同步服务延迟。"
     cards: [taobao-mars-2026]
+  - date: "2026-12-21"
+    title: "6 system cards reviewed"
+    title_zh: "6 张系统卡完成复审"
+    note: "The revised cards and FAQs clarify online controls, experiment coverage, and how training and serving costs were measured."
+    note_zh: "本次同步更新系统卡和问答，明确线上对照、实验范围，以及训练和服务成本的测量口径。"
+    cards: [alibaba-lum-2025, baidu-unique-2026, bytedance-longer-2025, bytedance-mixformer-2026, meta-kunlun-2026, meituan-mtgr-2025]

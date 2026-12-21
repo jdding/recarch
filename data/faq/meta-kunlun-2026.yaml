@@ -2,7 +2,7 @@
 id: meta-kunlun-2026
 reviewed: true
 generated_by: templates over card fields
-content_hash: a49da6fc188b3062
+content_hash: c1448d6ee5576fb3
 drop: []
 items:
 - key: what
@@ -30,9 +30,9 @@ items:
   - core_idea
 - key: results
   q_en: What results does Kunlun report?
-  a_en: 'Paper claims: MFU 17% to 37% on NVIDIA B200; 2x scaling efficiency over state-of-the-art (scaling coefficient about 2x InterFormer). NE gain over Wukong at 6/60/180 GFLOPs: Kunlun 0.31%/0.66%/0.79% vs InterFormer 0.31%/0.36%/0.50% (Figure 3; Kunlun uses 154.9 vs 172.3 GFLOPs at the 180 scale). Ablations per Table 1: w/o GDPA MFU 34.0%, QPS -8%, NE +0.04%; Computation Skip -43.1% FLOPs and +35% QPS at NE-neutral; sliding window +31.1% QPS and -29.5% FLOPs; event personalization +13% QPS and -11% FLOPs. Production: deployed across major Meta Ads models with a 1.2% improvement in topline metrics.'
+  a_en: Section 5.5 reports a 1.2% improvement in unnamed topline metrics after deployment across major Meta Ads models. The online comparator and test design are undisclosed. In the offline Figure 3 comparisons against Wukong, Kunlun's NE gains at the 6, 60 and 180 GFLOPs scales are 0.31%, 0.66% and 0.79%, while InterFormer's are 0.31%, 0.36% and 0.50%. At the largest scale, the measured forward costs are 154.9 and 172.3 GFLOPs per sample, respectively. The authors report a scaling coefficient about 2× InterFormer's and an MFU improvement from 17% to 37% on B200. In Table 1, removing GDPA from full Kunlun brings MFU to 34.0%, training QPS down 8% and NE up 0.04%. Removing Computation Skip changes training QPS by -35% and forward FLOPs by +43.1%, with neutral NE. Removing sliding-window attention changes them by -31.1% and +29.5%. Removing event personalization changes them by -13% and +11%.
   q_zh: Kunlun 报告了哪些结果？
-  a_zh: 论文声称：NVIDIA B200 上 MFU 为 17% 到 37%；扩展效率是当前最优方法的 2x，扩展系数约为 InterFormer 的 2x。相对 Wukong 的 NE 提升，在 6、60、180 GFLOPs 下：Kunlun 为 0.31%、0.66%、0.79%，InterFormer 为 0.31%、0.36%、0.50%，见图 3；在 180 这一档，Kunlun 用 154.9 GFLOPs，InterFormer 用 172.3。消融见表 1：去掉 GDPA 后 MFU 为 34.0%，QPS -8%，NE +0.04%；Computation Skip 在 NE 不变时 FLOPs -43.1%，QPS +35%；滑动窗口 QPS +31.1%，FLOPs -29.5%；事件个性化 QPS +13%，FLOPs -11%。线上：已部署在 Meta 主要的广告模型中，topline 指标提升 1.2%。
+  a_zh: 第 5.5 节报告 Kunlun 部署于 Meta 主要广告模型后，未具名的核心指标提升 1.2%。线上对照和实验设计未披露。离线图 3 以 Wukong 为基线，在 6、60 和 180 GFLOPs 三档上，Kunlun 的 NE 提升为 0.31%、0.66%、0.79%，InterFormer 为 0.31%、0.36%、0.50%。最大一档中，两个模型实际的单样本前向计算量分别是 154.9 和 172.3 GFLOPs。作者报告 Kunlun 的扩展系数约为 InterFormer 的 2 倍，B200 上 MFU 从 17% 提升到 37%。表 1 以完整 Kunlun 为对照。去掉 GDPA 后，MFU 降至 34.0%，训练 QPS 下降 8%，NE 上升 0.04%。去掉 Computation Skip 后，训练 QPS 下降 35%，前向 FLOPs 增加 43.1%，NE 不变。去掉滑动窗口后，训练 QPS 下降 31.1%，FLOPs 增加 29.5%。去掉事件个性化后，训练 QPS 下降 13%，FLOPs 增加 11%。
   fields:
   - results_reported
 - key: online
@@ -46,9 +46,9 @@ items:
   - deployment.ab_traffic
 - key: caveats
   q_en: What should I keep in mind when reading the results of Kunlun?
-  a_en: 'The deployment claim is one sentence in the abstract, contribution list and Section 5.4: "1.2% improvement in topline metrics". The paper gives no A/B design, traffic share, surface breakdown or duration. All scaling and ablation numbers come from offline training on internal datasets; absolute NE values are not shown and NEs are not comparable across compute scales.'
+  a_en: The reported 1.2% deployment gain has no named metric, control, test design, split or duration. Offline Figure 3 uses different feature configurations between compute scales. Compare NE within a scale.
   q_zh: 读 Kunlun 的结果时要注意什么？
-  a_zh: 部署的说法只有一句，出现在摘要、贡献列表和第 5.4 节中：「topline 指标提升 1.2%」。论文没有给出 A/B 设计、流量占比、分场景拆解或时长。 所有扩展和消融数字都来自内部数据集上的离线训练；没有展示绝对的 NE 值，且不同算力档位之间的 NE 不可比。
+  a_zh: 论文报告上线核心指标提升 1.2%，未给出指标名称、对照、实验设计、分流或时长。 离线图 3 的各档使用不同特征配置，NE 只宜在同一档比较。
   fields:
   - caveats.0
   - caveats.1

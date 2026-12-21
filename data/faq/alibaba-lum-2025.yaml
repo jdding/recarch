@@ -2,7 +2,7 @@
 id: alibaba-lum-2025
 reviewed: true
 generated_by: templates over card fields
-content_hash: f36f40a704762a3c
+content_hash: c44367a704631fbb
 drop: []
 items:
 - key: what
@@ -30,9 +30,9 @@ items:
   - core_idea
 - key: results
   q_en: What results does LUM report?
-  a_en: 'Online A/B in Taobao sponsored search ranking: CTR +2.9%, RPM +1.2%. Public datasets (Table 2, AUC): ML-1M LUM 0.7615 vs best listed baseline 0.7579 (SIM); ML-20M LUM 0.7483 vs best baseline 0.7463 (HSTU); Amazon Books LUM 0.6727 vs best baseline 0.6712 (HSTU).'
+  a_en: Section 5.6 reports CTR +2.9% and RPM +1.2% in the Taobao sponsored-search ranking A/B. The online control, traffic share and duration are unspecified. In the Figure 6 efficiency study using 128 GPUs with an input sequence length of 4,096, end-to-end generative ranking took 12× to 98× as long to train on one day of data as LUM Step 3 alone. The serving experiment measures LUM Step 3 within a budget below 30 ms for 100 candidates. In Table 2, public-dataset AUCs are 0.7615 vs 0.7579 for SIM on ML-1M, 0.7483 vs 0.7463 for HSTU on ML-20M, and 0.6727 vs 0.6712 for HSTU on Amazon Books.
   q_zh: LUM 报告了哪些结果？
-  a_zh: 淘宝搜索广告排序的线上 A/B：CTR +2.9%，RPM +1.2%。公开数据集见表 2，指标为 AUC：ML-1M 上 LUM 为 0.7615，已列出的最佳基线为 0.7579，即 SIM；ML-20M 上 LUM 为 0.7483，最佳基线为 0.7463，即 HSTU；Amazon Books 上 LUM 为 0.6727，最佳基线为 0.6712，即 HSTU。
+  a_zh: 第 5.6 节报告淘宝搜索广告排序 A/B 的 CTR +2.9%、RPM +1.2%。论文未披露线上对照、流量占比或时长。图 6 的效率实验使用 128 张 GPU ，输入序列长度为 4,096。训练一天的数据时，端到端生成式排序的耗时是 LUM 第 3 步的 12 到 98 倍。服务实验只测 LUM 第 3 步，在 100 个候选下设置低于 30 ms 的预算。表 2 的公开数据集 AUC 分别是 ML-1M 上 0.7615 对比 SIM 的 0.7579，ML-20M 上 0.7483 对比 HSTU 的 0.7463，Amazon Books 上 0.6727 对比 HSTU 的 0.6712。
   fields:
   - results_reported
 - key: online
@@ -46,9 +46,9 @@ items:
   - deployment.ab_traffic
 - key: caveats
   q_en: What should I keep in mind when reading the results of LUM?
-  a_en: Table 2 numbers were checked against the published WSDM 2026 PDF, and all three LUM and best-baseline AUCs match. Online result is for the ranking task in sponsored search only (per Sec 5.6).
+  a_en: The online lifts are for sponsored-search ranking. The production DLRM is the offline baseline and the Step 3 backbone. The online A/B control is unspecified.
   q_zh: 读 LUM 的结果时要注意什么？
-  a_zh: 表 2 的数字已对照已发表的 WSDM 2026 PDF 核对，三个 LUM 和最佳基线的 AUC 都一致。 线上结果只针对搜索广告中的排序任务，见第 5.6 节。
+  a_zh: 线上收益来自搜索广告排序。 生产 DLRM 是离线对照和第 3 步骨干模型。线上 A/B 对照未披露。
   fields:
   - caveats.0
   - caveats.1

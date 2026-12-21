@@ -6,9 +6,9 @@ core_idea|一个骨干在同一个参数空间里混合特征交互和序列建�
 deployed_in|抖音和抖音极速版信息流排序，已做 A/B 测试
 scale_short|数万亿条训练记录，medium 模型有 1,226M 稠密参数
 key_result|对比线上的 STCA to RankMixer 基线，两周线上 A/B：抖音整体时长 +0.2799%
-results_reported|离线见表 1，相对 TA to DLRM 基线，基线的 AUC 为 Finish 0.8554、Skip 0.8124：MixFormer-medium 的 Finish AUC +1.28%，Finish UAUC +1.60%，Skip AUC +1.60%，Skip UAUC +2.46%，稠密参数 1,226M，每个 batch 3,503 GFLOPs；STCA to RankMixer 为 +1.12%、+1.40%、+1.43%、+2.14%，参数 1,255M，6,736 GFLOPs；UI-MixFormer-medium 精度相同，只需 2,242 GFLOPs，FLOPs 约减少 36%。两周线上 A/B，对比线上的 STCA to RankMixer 基线，见表 2：抖音整体活跃天数 +0.0415%，时长 +0.2799%，点赞 +0.1766%，完播 +0.3897%，评论 +0.7035%；抖音极速版整体活跃天数 +0.0252%，时长 +0.4105%，点赞 +0.2125%，完播 +0.2924%，评论 +1.9097%。论文称所有指标都显著，且尚未收敛。
-version_note|数字已对照全文核对，该副本是 2 Jul 2026 的 arXiv v2，采用 KDD 2026 定稿版格式，ACM DOI 为 10.1145/3770855.3818447；没有打开 ACM Digital Library 页面本身。arXiv v1 为 15 Feb 2026，未比对。
-serving_infra|用户与 item 解耦的变体采用请求级合批；图 6 报告了在线服务延迟随候选数量的变化，并称在线服务提速超过 30%。未说明硬件。
+results_reported|表 1 离线比较以 TA to DLRM 为基线，其 Finish 和 Skip AUC 分别为 0.8554 和 0.8124。MixFormer-medium 的 Finish AUC、Finish UAUC、Skip AUC 和 Skip UAUC 分别提升 1.28%、1.60%、1.60% 和 2.46%，有 1,226M 稠密参数，每批 3,503 GFLOPs。STCA to RankMixer 对应提升 1.12%、1.40%、1.43% 和 2.14%，有 1,255M 参数，每批 6,736 GFLOPs。UI-MixFormer-medium 的精度相同，每批 2,242 GFLOPs，约减少 36%。表 2 报告两周信息流 A/B，对照为线上 STCA to RankMixer。抖音整体活跃天数 +0.0415%、时长 +0.2799%、点赞 +0.1766%、完播 +0.3897%、评论 +0.7035%。抖音极速版对应为 +0.0252%、+0.4105%、+0.2125%、+0.2924% 和 +1.9097%。论文称所报收益均显著，观察结束时仍在增长。图 6 比较原版 MixFormer 与请求级合批的 UI-MixFormer。约 370 个候选时分别为 35.3 和 24.7 ms，约 680 个候选时为 74.2 和 49.0 ms，图中降幅为 30.0% 至 34.0%。
+version_note|采用 2026 年七月发布的 arXiv v2 作者稿，文中带有 KDD 论文集 DOI。本次复核表 1、表 2 和图 6。
+serving_infra|图 6 比较原版 MixFormer 与采用请求级合批的 UI-MixFormer。约 680 个候选时，服务延迟分别为 74.2 ms 和 49.0 ms。服务硬件未披露。
 stages.0.model_family|L 层堆叠的 MixFormer block，包括 Query Mixer、对用户序列的 Cross Attention 和 Output Fusion，后接多任务 TaskNet。配置：N=16 个 head，L=4，D=386 对应 small，D=768 对应 medium。
 stages.0.details|UI-MixFormer 把 head 分成用户侧和 item 侧，比例约 1:1，并屏蔽 HeadMixing，使用户 head 看不到 item 信号；用户侧 head 和序列 cross-attention 每个请求只算一次，由各候选共享。
 id_tokenization.approach|=
@@ -38,14 +38,16 @@ caveats.1|离线数据集是抖音内部的；论文没有在公开数据集上�
 caveats.2|表 1 中 MixFormer-small 的 UAUC 有缺失项，标注原因为「平台问题」。
 caveats.3|图 5 的序列长度扩展显示，MixFormer 的斜率与 STCA 相当，并不更好。
 unknown_fields.0|A/B 流量占比以及是否上线
-unknown_fields.1|在线服务硬件和绝对延迟数字
+unknown_fields.1|服务硬件、基准延迟分位和生产端到端延迟
 unknown_fields.2|线上稠密参数和稀疏参数总量
 code.repos.0.note|社区的 PyTorch 实现，使用 Alibaba UserBehavior 相关工具；其 README 注明了论文出处，并列出字节跳动的作者。没有找到字节跳动的仓库，且该仓库所有者不是论文作者。
 deployment.scenario|抖音和抖音极速版信息流排序
 deployment.ab_duration|两周
-deployment.baseline|线上的 STCA to RankMixer 基线
-deployment.training_compute|数百张 GPU；两周的数据集，包含数万亿条用户与 item 的记录
-deployment.serving_latency|给出了在线服务延迟随候选数量变化的曲线，并称用户与 item 解耦的变体提速超过 30%；没有绝对数字
-deployment.notes.0|成本代理指标：MixFormer-medium 每个 batch 3,503 GFLOPs，STCA to RankMixer 为 6,736。
+deployment.baseline|已部署的 STCA → RankMixer，参数量超过 10 亿。
+deployment.training_compute|离线实验使用数百张 GPU 和连续两周的交互日志。具体 GPU 型号、数量和总算力未披露。
+deployment.serving_latency|图 6 比较原版 MixFormer 与采用请求级合批的 UI-MixFormer。约 370 个候选时分别为 35.3 和 24.7 ms，约 680 个候选时为 74.2 和 49.0 ms。图中降幅为 30.0% 至 34.0%，未披露延迟分位。
+deployment.notes.0|表 1 中，MixFormer-medium、UI-MixFormer-medium 和 STCA → RankMixer 每批分别使用 3,503、2,242 和 6,736 GFLOPs。
 deployment.online_lifts.0.metric|抖音时长
 deployment.online_lifts.1.metric|抖音极速版时长
+updates.0.note|区分信息流 A/B 和图 6 的候选规模延迟基准，补入图中的绝对时间。
+deployment.notes.1|表 2 写明线上对照，但未说明 A/B 中 MixFormer 的具体配置。图 6 另有独立的延迟对照。

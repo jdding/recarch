@@ -11,8 +11,10 @@ venue_year: 2026
 published_version_checked: true
 primary_source: "https://doi.org/10.1145/3770855.3818438"
 added_on: "2026-10-30"
-last_verified: "2026-10-30"
-updates: []
+last_verified: "2026-12-21"
+updates:
+- date: '2026-12-21'
+  note: "Removed the assumed online comparator and corrected the direction and scope of the training ablations."
 system_type: recommendation
 evidence_level: production_described
 tldr: "Efficiency-first joint sequence plus feature-interaction ads ranker at Meta: MFU 17% to 37% on B200, 2x scaling efficiency over InterFormer; deployed with +1.2% topline."
@@ -37,7 +39,7 @@ training:
   objectives:
   - CTR prediction with a sigmoid output, evaluated by Normalized Entropy
   notes: 'Offline data is 70B+ samples; PyTorch with custom Triton kernels (GDPA, HSP); runs on H100, B200 and GB200, comparisons use B200 with the same global batch size and optimizer.'
-serving_infra: 'Not described beyond the training-side kernels. The paper reports training MFU and QPS, not online serving latency.'
+serving_infra: "The source reports training measurements on B200 GPUs. Production serving latency, throughput and cost are undisclosed."
 scale:
 - metric: Offline training samples
   value: 70B+
@@ -45,34 +47,32 @@ scale:
 - metric: Compute scales compared
   value: 6 / 60 / 180 GFLOPs per sample
   note: Wukong, InterFormer and Kunlun compared at three budgets
-results_reported: 'Paper claims: MFU 17% to 37% on NVIDIA B200; 2x scaling efficiency over state-of-the-art (scaling coefficient about 2x InterFormer). NE gain over Wukong at 6/60/180 GFLOPs: Kunlun 0.31%/0.66%/0.79% vs InterFormer 0.31%/0.36%/0.50% (Figure 3; Kunlun uses 154.9 vs 172.3 GFLOPs at the 180 scale). Ablations per Table 1: w/o GDPA MFU 34.0%, QPS -8%, NE +0.04%; Computation Skip -43.1% FLOPs and +35% QPS at NE-neutral; sliding window +31.1% QPS and -29.5% FLOPs; event personalization +13% QPS and -11% FLOPs. Production: deployed across major Meta Ads models with a 1.2% improvement in topline metrics.'
+results_reported: "Section 5.5 reports a 1.2% improvement in unnamed topline metrics after deployment across major Meta Ads models. The online comparator and test design are undisclosed. In the offline Figure 3 comparisons against Wukong, Kunlun's NE gains at the 6, 60 and 180 GFLOPs scales are 0.31%, 0.66% and 0.79%, while InterFormer's are 0.31%, 0.36% and 0.50%. At the largest scale, the measured forward costs are 154.9 and 172.3 GFLOPs per sample, respectively. The authors report a scaling coefficient about 2× InterFormer's and an MFU improvement from 17% to 37% on B200. In Table 1, removing GDPA from full Kunlun brings MFU to 34.0%, training QPS down 8% and NE up 0.04%. Removing Computation Skip changes training QPS by -35% and forward FLOPs by +43.1%, with neutral NE. Removing sliding-window attention changes them by -31.1% and +29.5%. Removing event personalization changes them by -13% and +11%."
 caveats:
-- 'The deployment claim is one sentence in the abstract, contribution list and Section 5.4: "1.2% improvement in topline metrics". The paper gives no A/B design, traffic share, surface breakdown or duration.'
-- 'All scaling and ablation numbers come from offline training on internal datasets; absolute NE values are not shown and NEs are not comparable across compute scales.'
-- 'HSTU is deliberately not compared, because the authors argue it is designed for sequence-dominated, request-level settings.'
-- 'Author affiliations in the PDF are Meta Platforms; two author lines in the extracted text are garbled.'
+- "The reported 1.2% deployment gain has no named metric, control, test design, split or duration."
+- "Offline Figure 3 uses different feature configurations between compute scales. Compare NE within a scale."
+- "The ablation rows are relative to full Kunlun. QPS in these experiments is training throughput, and MFU is measured on a single GPU."
 unknown_fields:
-- online A/B design and per-surface results
-- serving latency and hardware
-- model parameter counts
-- which "major Meta Ads models" run Kunlun
+- "Names of the online metrics, comparator, test design and per-surface results"
+- "Production serving latency, throughput, hardware and inference cost"
+- "Total training compute and production model parameter counts"
 sources:
 - title: "Kunlun: Establishing Scaling Laws for Massive-Scale Recommendation Systems through Unified Architecture Design, KDD 2026"
   url: https://doi.org/10.1145/3770855.3818438
   type: paper
 - title: Kunlun, arXiv 2602.10016
-  url: https://arxiv.org/abs/2602.10016
+  url: https://arxiv.org/pdf/2602.10016v3
   type: paper
 - title: Meta ads_model_kernel_library, GDPA kernels
   url: https://github.com/facebookresearch/ads_model_kernel_library
   type: source_code
-version_note: 'Numbers checked against the KDD 2026 camera-ready PDF, with the full text read, ACM DOI 10.1145/3770855.3818438. arXiv v1 was 10 Feb 2026; latest arXiv is v3 of 5 Jun 2026, which was not compared line by line.'
+version_note: "The June 2026 arXiv v3 author manuscript was rechecked for the deployment statement, Figure 3 and the training ablations."
 needs_fulltext: false
 fulltext:
-  pdf_url: https://arxiv.org/pdf/2602.10016
+  pdf_url: "https://arxiv.org/pdf/2602.10016v3"
   local_pdf: full text read, file not redistributed
   sections_read: 'Abstract, introduction, problem/scaling-efficiency definition, method (architecture, GDPA, HSP, sliding window, CompSkip, event personalization, mixture of Wukong experts), experiments (setup, Fig 3, Table 1, Fig 4), production deployment, conclusion, appendices A-D'
-  verified_on: '2026-10-30'
+  verified_on: "2026-12-21"
   published_pdf: 'Verified 2026-10-30 against the KDD 2026 PDF'
 code:
   status: official_partial
@@ -85,14 +85,14 @@ code:
 core_idea: One stack of Transformer and interaction blocks handles sequence and non-sequence features.
 deployed_in: Major Meta Ads models for CTR and conversion prediction
 scale_short: 70B+ offline training samples, 6 to 180 GFLOPs per sample
-key_result: 1.2% improvement in topline metrics, deployed across major Meta Ads models
+key_result: "The paper reports a 1.2% gain in unnamed topline metrics after deployment across major Meta Ads models."
 results_table:
   online:
   - setting: Production, major Meta Ads models
     method: Kunlun
-    metric: Topline metrics
+    metric: Topline metrics, names undisclosed
     result: +1.2%
-    versus: Previous production
+    versus: Online comparator not disclosed
   offline:
   - setting: Figure 3, 6 GFLOPs
     method: Kunlun
@@ -119,17 +119,17 @@ deployment:
   scenario: Major Meta Ads models for CTR and conversion prediction
   ab_traffic: not_reported
   ab_duration: not_reported
-  baseline: Previous production
+  baseline: not_reported
   online_lifts:
-  - metric: Topline metrics
+  - metric: Topline metrics, names undisclosed
     value: +1.2%
-  training_compute: Training model FLOPs utilization 17% to 37% on NVIDIA B200 GPUs
+  training_compute: not_reported
   serving_latency: not_reported
   serving_qps: not_reported
   inference_cost: not_reported
-  hardware: H100, B200 and GB200 GPUs in training experiments; serving hardware not reported
+  hardware: "Controlled training experiments use NVIDIA B200 GPUs. H100 and GB200 are also listed in the training infrastructure. Serving hardware is undisclosed."
   notes:
-  - The paper reports training QPS and utilization, not online serving latency.
-  - Computation Skip cuts FLOPs by 43.1% and raises training QPS by about 35% with neutral NE.
+  - Appendix A.2 scopes MFU to a single GPU. Table 1 reports 37% MFU for full Kunlun on B200.
+  - Relative to full Kunlun, removing Computation Skip reduces training QPS by 35% and increases forward FLOPs by 43.1%, with neutral NE.
   basis: full_text
-  checked_on: '2026-10-31'
+  checked_on: "2026-12-21"

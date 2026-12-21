@@ -2,14 +2,14 @@
 id: meituan-mtgr-2025
 reviewed: true
 generated_by: templates over card fields
-content_hash: 54d4e0a5bec20599
+content_hash: 239796cda906b3ab
 drop: []
 items:
 - key: what
   q_en: What is MTGR, in one sentence?
-  a_en: HSTU-based generative ranker that keeps DLRM cross features; vs a years-optimized DLRM, conversion volume +1.22% and CTR +1.31% with 12% cheaper inference.
+  a_en: Meituan food delivery tested MTGR against UserTower-SIM. For MTGR-large, Table 5 reports PV_CTR +1.90% and UV_CTCVR +1.02%. The paper reports 12% lower inference cost after rollout.
   q_zh: MTGR 一句话是什么？
-  a_zh: 基于 HSTU 的生成式排序器，保留 DLRM 的交叉特征；对比优化多年的 DLRM，转化量 +1.22%，CTR +1.31%，推理成本降低 12%。
+  a_zh: 美团外卖将 MTGR 与线上 UserTower-SIM 对照。表 5 的 MTGR-large 实验中，PV_CTR +1.90%、UV_CTCVR +1.02%。论文报告推广后推理成本下降 12%。
   fields:
   - tldr
 - key: who
@@ -30,33 +30,33 @@ items:
   - core_idea
 - key: results
   q_en: What results does MTGR report?
-  a_en: 'MTGR-large vs a years-optimized DLRM baseline: online conversion volume +1.22%, CTR +1.31%; training cost unchanged and inference cost -12%; described as the largest gain in nearly two years, handling the main traffic.'
+  a_en: Section 6.5 compares MTGR with the production UserTower-SIM DLRM on 2% of Meituan food-delivery traffic, covering millions of exposures per day. UserTower-SIM had trained continuously for 2 years, while MTGR used the most recent 6 months of data. Table 5 gives PV_CTR and UV_CTCVR lifts of +1.04% and +0.04% for small, +2.29% and +0.62% for medium, and +1.90% and +1.02% for large. The introduction separately reports conversion volume +1.22% and CTR +1.31% for large, with no reconciliation to Table 5. After rollout the authors report comparable training cost and 12% lower inference cost. Table 2 gives 55.76 vs 0.86 GFLOPs for one forward pass per example, about 65×. In the offline settings, DLRM uses 8 A100 GPUs and MTGR uses 16.
   q_zh: MTGR 报告了哪些结果？
-  a_zh: MTGR-large 对比优化多年的 DLRM 基线：线上转化量 +1.22%，CTR +1.31%；训练成本不变，推理成本 -12%；被描述为近两年最大的收益，承接主流量。
+  a_zh: 第 6.5 节在美团外卖推荐的 2% 流量中比较 MTGR 和线上 UserTower-SIM DLRM，每天覆盖数百万次曝光。对照连续训练 2 年，MTGR 使用最近 6 个月数据。表 5 的 PV_CTR 和 UV_CTCVR 提升分别是小模型 +1.04% 和 +0.04%，中模型 +2.29% 和 +0.62%，大模型 +1.90% 和 +1.02%。引言另报大模型转化量 +1.22%、CTR +1.31%，论文未说明如何对应表 5。推广后，作者报告训练成本相当、推理成本下降 12%。表 2 中，单样本前向为 55.76 与 0.86 GFLOPs，约为 65 倍。离线实验中的 DLRM 用 8 张 A100，MTGR 用 16 张。
   fields:
   - results_reported
 - key: online
   q_en: Does MTGR have online evidence, and how long was the A/B?
-  a_en: 'Online evidence: Online numbers. A/B duration: not reported. A/B traffic: 2% of traffic, millions of exposures per day.'
+  a_en: 'Online evidence: Online numbers. A/B duration: not reported. A/B traffic: 2% of traffic in the experiment, millions of exposures daily. Per-arm split is not reported..'
   q_zh: MTGR 有线上证据吗，A/B 做了多久？
-  a_zh: 线上证据：有线上数据。A/B 时长：未报告。A/B 流量：2% 的流量，每天数百万次曝光。
+  a_zh: 线上证据：有线上数据。A/B 时长：未报告。A/B 流量：实验覆盖 2% 流量，每天数百万次曝光。组间分流未披露。。
   fields:
   - deployment.online_evidence
   - deployment.ab_duration
   - deployment.ab_traffic
 - key: caveats
   q_en: What should I keep in mind when reading the results of MTGR?
-  a_en: Gains are against Meituan's own highly tuned DLRM baseline in specific scenarios; the scenarios are only described as 'our scenarios'. The paper claims plain generative recommendation that drops cross features degrades quality, which is its own finding on its own data.
+  a_en: Table 5 gives metrics with identified denominators. The introduction reports different CTR and conversion-volume figures. The paper gives no mapping between them. Section 6.5 reports the volume of the experiment without the per-arm traffic split or duration.
   q_zh: 读 MTGR 的结果时要注意什么？
-  a_zh: 收益是对比美团自己高度调优的 DLRM 基线，且在特定场景中；这些场景只被描述为「our scenarios」。 论文称，去掉交叉特征的纯生成式推荐会降低质量，这是它在自己数据上的发现。
+  a_zh: 表 5 给出有明确统计口径的指标。引言另报 CTR 和转化量，未说明如何对应表 5。 第 6.5 节给出了实验流量规模，各组比例和时长未披露。
   fields:
   - caveats.0
   - caveats.1
 - key: unknown
   q_en: What does the source of MTGR not report?
-  a_en: 'The source does not report: A/B duration; absolute QPS / latency; parameter counts of the three model sizes.'
+  a_en: 'The source does not report: A/B duration and per-arm assignment; Absolute serving QPS, latency, serving hardware and cost components; Production GPU-hours and model parameter counts.'
   q_zh: MTGR 的原文有哪些没有报告？
-  a_zh: 原文没有报告：A/B 时长；绝对的 QPS 和延迟；三种模型规模的参数量。
+  a_zh: 原文没有报告：A/B 时长和组间分流；绝对吞吐、延迟、生产服务硬件及成本构成；生产 GPU 小时和模型参数量。
   fields:
   - unknown_fields.0
   - unknown_fields.1

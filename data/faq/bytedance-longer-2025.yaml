@@ -2,7 +2,7 @@
 id: bytedance-longer-2025
 reviewed: true
 generated_by: templates over card fields
-content_hash: 1b71360c5414c490
+content_hash: c13beb7bd1dd6124
 drop: []
 items:
 - key: what
@@ -30,9 +30,9 @@ items:
   - core_idea
 - key: results
   q_en: What results does LONGER report?
-  a_en: 'Douyin Ads A/B (ADSS / ADVV): Live Streaming +1.063% / +1.168%, Short Video +2.097% / +2.151%, Mall +1.816% / +1.407%. Douyin E-Commerce A/B also reported (Order/U etc.; not reproduced). Offline: +1.57% AUC over base on Douyin Ads CVR.'
+  a_en: Douyin Ads A/B in Table 3 reports ADSS and ADVV gains of +1.063% and +1.168% for live streaming, +2.097% and +2.151% for short video, and +1.816% and +1.407% for Mall. Douyin E-Commerce in Table 4 reports orders per user and GMV per user of +7.9222% and +6.5404% for live streaming, and +4.6125% and +5.2771% for short video. The online controls, traffic and duration are undisclosed. Offline on Douyin Ads CVR, AUC rises 1.57% over the base model with experiments on 48 A100 GPUs. The engineering section reports mixed-precision training throughput +18%, training time -16% and memory usage -18% on average. With a serving KV cache, the reported throughput drop changes from up to 40% to 6.8%.
   q_zh: LONGER 报告了哪些结果？
-  a_zh: 抖音广告 A/B，指标为 ADSS 和 ADVV：直播 +1.063% 和 +1.168%，短视频 +2.097% 和 +2.151%，商城 +1.816% 和 +1.407%。论文还报告了抖音电商 A/B，指标为 Order/U 等，这里没有复现。离线：在抖音广告 CVR 上，AUC 比基础模型高 +1.57%。
+  a_zh: 表 3 的抖音广告 A/B 报告 ADSS 和 ADVV。直播分别为 +1.063% 和 +1.168%，短视频为 +2.097% 和 +2.151%，商城为 +1.816% 和 +1.407%。表 4 的抖音电商 A/B 报告人均订单和人均 GMV。直播为 +7.9222% 和 +6.5404%，短视频为 +4.6125% 和 +5.2771%。线上对照、流量和时长未披露。抖音广告 CVR 的离线实验用 48 张 A100，AUC 较基础模型提升 1.57%。工程章节报告混合精度训练吞吐提升 18%，平均训练用时下降 16%，显存占用下降 18%。服务使用 KV 缓存后，吞吐降幅由最多 40% 缩至 6.8%。
   fields:
   - results_reported
 - key: online
@@ -63,9 +63,9 @@ items:
   - scale.2
 - key: serving
   q_en: What serving latency, QPS, cost or hardware does LONGER report?
-  a_en: 'Serving latency: not reported. Serving QPS: not reported. Inference cost: not reported. Hardware: not reported.'
+  a_en: 'Serving latency: not reported. Serving QPS: The engineering section reports that the serving KV cache reduced the throughput drop from up to 40% to 6.8%. Absolute QPS was not reported. Inference cost: not reported. Hardware: 48 NVIDIA A100 GPUs for the offline experiments. Production serving hardware is undisclosed.'
   q_zh: LONGER 报告了怎样的服务延迟、QPS、成本和硬件？
-  a_zh: 服务延迟：未报告。 服务 QPS：未报告。 推理成本：未报告。 硬件：未报告。
+  a_zh: 服务延迟：未报告。 服务 QPS：工程章节报告使用服务 KV 缓存后，吞吐降幅由最多 40% 缩至 6.8%。绝对 QPS 未披露。 推理成本：未报告。 硬件：离线实验用 48 张 NVIDIA A100。生产服务硬件未披露。
   fields:
   - deployment.serving_latency
   - deployment.serving_qps

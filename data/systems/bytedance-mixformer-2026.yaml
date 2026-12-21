@@ -11,8 +11,10 @@ venue_year: 2026
 published_version_checked: true
 primary_source: "https://doi.org/10.1145/3770855.3818447"
 added_on: "2026-10-30"
-last_verified: "2026-10-30"
-updates: []
+last_verified: "2026-12-21"
+updates:
+- date: '2026-12-21'
+  note: "Separated the feed A/B from Figure 6's candidate-count latency benchmark and added the plotted absolute times."
 system_type: recommendation
 evidence_level: production_described
 tldr: "Unified Transformer-style ranker co-scaling dense features and user sequences at Douyin; offline AUC above STCA to RankMixer; UI-decoupled variant cuts FLOPs ~36%; A/B on Douyin and Douyin Lite."
@@ -37,7 +39,7 @@ training:
   objectives:
   - CTR-style binary classification for Finish and Skip tasks (AUC, UAUC)
   notes: 'Batch size 1,500; hundreds of GPUs; 2-week dataset with trillions of user-item records.'
-serving_infra: 'Request-level batching with the user-item decoupled variant; Figure 6 reports serving latency vs candidate size and states over 30% serving speedup. Hardware not described.'
+serving_infra: "Figure 6 compares original MixFormer with UI-MixFormer and request-level batching. At about 680 candidates, serving latency is 74.2 ms vs 49.0 ms. The serving hardware is unspecified."
 scale:
 - metric: Offline training data
   value: trillions of user-item records over two weeks
@@ -45,7 +47,7 @@ scale:
 - metric: Dense parameters (MixFormer-medium)
   value: 1,226M
   note: Table 1; the online baseline STCA to RankMixer has more than 1B parameters
-results_reported: 'Offline (Table 1, relative to TA to DLRM baseline AUC 0.8554 Finish / 0.8124 Skip): MixFormer-medium +1.28% Finish AUC, +1.60% Finish UAUC, +1.60% Skip AUC, +2.46% Skip UAUC with 1,226M dense params and 3,503 GFLOPs/batch; STCA to RankMixer +1.12% / +1.40% / +1.43% / +2.14% with 1,255M and 6,736 GFLOPs; UI-MixFormer-medium has the same accuracy at 2,242 GFLOPs (about 36% fewer FLOPs). Online A/B for two weeks vs the deployed STCA to RankMixer baseline per Table 2: Douyin overall Active Day +0.0415%, Duration +0.2799%, Like +0.1766%, Finish +0.3897%, Comment +0.7035%; Douyin Lite overall Active Day +0.0252%, Duration +0.4105%, Like +0.2125%, Finish +0.2924%, Comment +1.9097%. Paper states all are significant and not yet converged.'
+results_reported: 'Offline (Table 1, relative to TA to DLRM baseline AUC 0.8554 Finish / 0.8124 Skip): MixFormer-medium +1.28% Finish AUC, +1.60% Finish UAUC, +1.60% Skip AUC, +2.46% Skip UAUC with 1,226M dense params and 3,503 GFLOPs/batch; STCA to RankMixer +1.12% / +1.40% / +1.43% / +2.14% with 1,255M and 6,736 GFLOPs; UI-MixFormer-medium has the same accuracy at 2,242 GFLOPs (about 36% fewer FLOPs). Online A/B for two weeks vs the deployed STCA to RankMixer baseline per Table 2: Douyin overall Active Day +0.0415%, Duration +0.2799%, Like +0.1766%, Finish +0.3897%, Comment +0.7035%; Douyin Lite overall Active Day +0.0252%, Duration +0.4105%, Like +0.2125%, Finish +0.2924%, Comment +1.9097%. The paper states all reported gains are significant and had not plateaued after the observation window. Figure 6 compares original MixFormer and UI-MixFormer with request-level batching. At about 370 candidates the times are 35.3 and 24.7 ms. At about 680 candidates they are 74.2 and 49.0 ms. The four plotted latency reductions range from 30.0% to 34.0%.'
 caveats:
 - 'Table 2 reports relative improvements only, with no confidence intervals, traffic share or launch status; the paper says A/B experiments were run, not that MixFormer replaced the production ranker.'
 - 'The offline dataset is Douyin-internal; the paper evaluates no public dataset.'
@@ -53,25 +55,25 @@ caveats:
 - 'Sequence-length scaling per Figure 5 shows MixFormer has a slope comparable to STCA, not better.'
 unknown_fields:
 - A/B traffic share and whether it launched
-- serving hardware and absolute latency numbers
+- Serving hardware, benchmark percentile and end-to-end production latency
 - dense and sparse parameter totals in production
 sources:
 - title: "MixFormer: Co-Scaling Up Dense and Sequence in Industrial Recommenders, KDD 2026"
   url: https://doi.org/10.1145/3770855.3818447
   type: paper
 - title: MixFormer, arXiv 2602.14110
-  url: https://arxiv.org/abs/2602.14110
+  url: https://arxiv.org/pdf/2602.14110v2
   type: paper
 - title: yyHaker/MixFormer, community PyTorch implementation
   url: https://github.com/yyHaker/MixFormer
   type: source_code
-version_note: 'Numbers checked against the full text, which is arXiv v2 of 2 Jul 2026 typeset in the KDD 2026 camera-ready format with the ACM DOI 10.1145/3770855.3818447; the ACM Digital Library page itself was not opened. arXiv v1 was 15 Feb 2026 (not compared).'
+version_note: "The July 2026 arXiv v2 author PDF carries the KDD proceedings DOI. Tables 1 and 2 and Figure 6 were rechecked."
 needs_fulltext: false
 fulltext:
-  pdf_url: https://arxiv.org/pdf/2602.14110
+  pdf_url: "https://arxiv.org/pdf/2602.14110v2"
   local_pdf: full text read, file not redistributed
   sections_read: 'Abstract, introduction, related work, methodology (3.1-3.4), experiments (4.1-4.6: Table 1, Table 2, ablation, scaling, latency, online A/B), conclusion'
-  verified_on: '2026-10-30'
+  verified_on: "2026-12-21"
   published_pdf: 'KDD 2026-format PDF (arXiv v2 with ACM DOI) read 2026-10-30'
 code:
   status: third_party_only
@@ -133,7 +135,7 @@ deployment:
   scenario: Douyin and Douyin Lite feed ranking
   ab_traffic: not_reported
   ab_duration: Two weeks
-  baseline: Deployed STCA to RankMixer baseline
+  baseline: "Deployed STCA → RankMixer with more than 1 billion parameters"
   online_lifts:
   - metric: Douyin duration
     value: +0.2799%
@@ -141,13 +143,15 @@ deployment:
     value: +0.4105%
   - metric: Douyin Active Day
     value: +0.0415%
-  training_compute: Hundreds of GPUs; two-week dataset of trillions of user-item records
-  serving_latency: Serving latency against candidate size is plotted, with over 30% speedup claimed for the user-item
-    decoupled variant; no absolute numbers
+  training_compute: "The offline experiments used hundreds of GPUs and two weeks of interaction logs. Exact GPU type, count and total training compute are undisclosed."
+  serving_latency: "Figure 6 serving benchmark, original MixFormer vs UI-MixFormer with request-level batching. At about 370 candidates the times are 35.3 vs 24.7 ms, and at about 680 they are 74.2 vs 49.0 ms. Plotted reductions span 30.0% to 34.0%. The latency percentile is unspecified."
   serving_qps: not_reported
   inference_cost: not_reported
   hardware: not_reported
   notes:
-  - 'Cost proxy: MixFormer-medium 3,503 GFLOPs per batch, against 6,736 for STCA to RankMixer.'
+  - Table 1 reports 3,503 GFLOPs per batch for MixFormer-medium, 2,242 for UI-MixFormer-medium and 6,736 for STCA → RankMixer.
+  - Table 2 names the online control but does not identify the exact MixFormer configuration used in the A/B. Figure 6 has a separate comparator.
+  fulltext_refs:
+  - Section 4.6 gives a baseline with more than 1 billion parameters. Figure 6 plots candidate sizes and relative and absolute serving times.
   basis: full_text
-  checked_on: '2026-10-31'
+  checked_on: "2026-12-21"

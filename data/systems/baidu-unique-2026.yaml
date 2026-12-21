@@ -12,8 +12,10 @@ venue_year: 2026
 published_version_checked: true
 primary_source: "https://doi.org/10.1145/3773078.3831936"
 added_on: "2026-10-30"
-last_verified: "2026-10-30"
-updates: []
+last_verified: "2026-12-21"
+updates:
+- date: '2026-12-21'
+  note: "Clarified the one-week retrieval comparison, candidate-pool share and peak serving measurements."
 system_type: recommendation
 evidence_level: production_described
 tldr: "Baidu feed model that predicts single-layer semantic codes for retrieval and scores candidates in the same early-fusion Transformer; one-week A/B: watch duration +0.96%, distribution volume +1.08%."
@@ -44,7 +46,7 @@ training:
   - Weighted BCE for relevance, CTR and completion; MSE for watch duration
   - Feedback-aware codebook loss and quantization regularization
   notes: 'Public benchmark runs use 3 layers, 4 heads, hidden 512, Adam lr 1e-3, batch 2048.'
-serving_infra: 'About 400 NVIDIA L20 GPUs, one service instance per GPU; TensorRT FP16; item embeddings precomputed hourly; parameter server keeps model versions consistent; request cache windows of 15 s at noon and 30 s in the evening. Peak about 10,000 QPS.'
+serving_infra: "The recommendation service uses roughly 400 NVIDIA L20 GPUs, one instance per GPU, with TensorRT FP16. Item embeddings are precomputed hourly, and the parameter server keeps versions consistent. The retrieval service reports peak load of about 10,000 QPS. Noon and evening cache hit rates are 37% and 60% with windows of 15 s and 30 s, respectively."
 scale:
 - metric: Production codebook size
   value: 16,384 codes
@@ -58,11 +60,11 @@ scale:
 - metric: Long-tail resource pool
   value: 1.82 million tail items
   note: Bottom 20% of distributable items by historical clicks
-results_reported: 'Online (one-week full A/B vs previous production retrieval pipeline, p < 0.05): total watch duration +0.96%, total distribution volume +1.08%, user retention +0.70%; new users +1.44% watch time, high-activity +1.11%; UNIQUE accounts for 22.5% of the retrieval candidate pool. Serving: P80 35 ms, P99 89 ms, online inference MFU 44.23%, about 10,000 QPS peak, about $0.0013 per 1,000 requests. Codebook analysis: resource-count variance 1510.85 to 389.57 (flat vs hierarchical). Offline on KuaiRand-Pure: HR@10 0.0575, HR@50 0.1510, NDCG@10 0.0310, NDCG@50 0.0473, CTR-AUC 0.7252 vs UniGRF-HSTU 0.0511/0.1453/0.0298/0.0430/0.7168. Ablation (HR@50): w/o generative objective 0.1374 (-9.01%), w/o early fusion 0.1398 (-7.42%), w/o flat quantization 0.1421 (-5.89%).'
+results_reported: "A one-week Mobile Baidu retrieval A/B against the previous production pipeline reported total watch duration +0.96%, distribution volume +1.08% and retention +0.70%, with internal p < 0.05. New-user watch time rose 1.44% and high-activity watch time rose 1.11%. UNIQUE supplied 22.5% of the retrieval candidate pool. The retrieval service averaged 37 ms at about 10,000 peak QPS and reported inference cost of about $0.0013 per 1,000 requests. Table 6 gives P80 35 ms, P99 89 ms, inference MFU 44.23%, and cache hit rates of 37% at noon with a 15 s window and 60% in the evening with a 30 s window. Flat quantization lowers resource-count variance from 1510.85 to 389.57. On KuaiRand-Pure, HR@10, HR@50, NDCG@10, NDCG@50 and CTR-AUC are 0.0575, 0.1510, 0.0310, 0.0473 and 0.7252 vs UniGRF-HSTU at 0.0511, 0.1453, 0.0298, 0.0430 and 0.7168. HR@50 without the generative objective, early fusion or flat quantization is 0.1374 (-9.01%), 0.1398 (-7.42%) and 0.1421 (-5.89%), respectively."
 caveats:
 - 'The paper gives two start dates: the introduction says deployed since February 2026, Section 4.1.2 says January 2026.'
 - 'Offline evidence is a small public benchmark (KuaiRand-Pure, 7,583 items) that the authors call a sanity check; production-scale offline metrics are not reported.'
-- 'Online results are a one-week A/B against the previous retrieval pipeline; the baseline is not described and no confidence intervals are given.'
+- 'The one-week A/B compares with the previous retrieval pipeline. Its configuration, traffic allocation and confidence intervals are undisclosed.'
 - 'One author did the work during an internship at Baidu and one corresponding author is at City University of Hong Kong; the deployment is by Baidu.'
 unknown_fields:
 - baseline retrieval pipeline details
@@ -73,15 +75,15 @@ sources:
   url: https://doi.org/10.1145/3773078.3831936
   type: paper
 - title: UNIQUE, arXiv 2609.23718
-  url: https://arxiv.org/abs/2609.23718
+  url: https://arxiv.org/pdf/2609.23718v1
   type: paper
-version_note: 'Numbers checked against the full-text PDF, which is arXiv v1 of 20 Sep 2026 typeset in the RecSys 2026 camera-ready format with the ACM DOI 10.1145/3773078.3831936; arXiv has only v1. The ACM Digital Library page itself was not opened.'
+version_note: "The verified source is the September 2026 arXiv v1 author PDF, which carries the RecSys proceedings DOI."
 needs_fulltext: false
 fulltext:
-  pdf_url: https://arxiv.org/pdf/2609.23718
+  pdf_url: "https://arxiv.org/pdf/2609.23718v1"
   local_pdf: full text read, file not redistributed
   sections_read: 'Abstract, introduction, related work, methodology 3.1-3.7, training objective, experiments (setup, RQ1-RQ3, online serving), conclusion'
-  verified_on: '2026-10-30'
+  verified_on: "2026-12-21"
   published_pdf: 'RecSys 2026-format PDF (arXiv v1 with ACM DOI) read 2026-10-30'
 code:
   status: none
@@ -91,25 +93,25 @@ code:
 core_idea: One Transformer does generative retrieval over a flat code book, then scores the retrieved items.
 deployed_in: Mobile Baidu homepage feed, discovery page and short-video recommendation, retrieval stage
 scale_short: About 10,000 peak retrieval QPS on about 400 NVIDIA L20 GPUs
-key_result: Total watch duration +0.96% in a one-week full A/B against the previous production retrieval pipeline
+key_result: "Total watch duration rose 0.96% in a one-week A/B against the previous Mobile Baidu retrieval pipeline."
 results_table:
   online:
-  - setting: One-week full A/B
+  - setting: One-week A/B
     method: UNIQUE
     metric: Total watch duration
     result: +0.96%
     versus: Previous production retrieval pipeline
-  - setting: One-week full A/B
+  - setting: One-week A/B
     method: UNIQUE
     metric: Total distribution volume
     result: +1.08%
     versus: Previous production retrieval pipeline
-  - setting: One-week full A/B
+  - setting: One-week A/B
     method: UNIQUE
     metric: User retention
     result: +0.70%
     versus: Previous production retrieval pipeline
-  - setting: One-week full A/B, new users
+  - setting: One-week A/B, new users
     method: UNIQUE
     metric: Watch time
     result: +1.44%
@@ -139,8 +141,8 @@ deployment:
   online_evidence: online_numbers
   scenario: Mobile Baidu homepage feed, discovery page and short-video retrieval
   ab_traffic: not_reported
-  ab_duration: One week, full A/B
-  baseline: Previous production retrieval pipeline
+  ab_duration: "One week"
+  baseline: "Previous Mobile Baidu production retrieval pipeline. The configuration is undisclosed."
   online_lifts:
   - metric: Total watch duration
     value: +0.96%
@@ -149,11 +151,12 @@ deployment:
   - metric: User retention
     value: +0.70%
   training_compute: not_reported
-  serving_latency: P80 35 ms and P99 89 ms; average 37 ms at peak
-  serving_qps: About 10,000 QPS at peak
-  inference_cost: About $0.0013 per 1,000 requests
+  serving_latency: "Retrieval service mean 37 ms at peak. Table 6 reports P80 35 ms and P99 89 ms."
+  serving_qps: "About 10,000 QPS at peak for the retrieval service"
+  inference_cost: "Reported retrieval inference cost of about $0.0013 per 1,000 requests. Cost components are not reported."
   hardware: About 400 NVIDIA L20 GPUs, one service instance per GPU, TensorRT FP16; online inference MFU 44.23%
   notes:
-  - Traffic share is not reported; the paper calls it a full A/B.
+  - The paper labels the test a full A/B without giving the traffic split. The 22.5% figure is UNIQUE’s share of the retrieval candidate pool.
+  - Table 6 reports cache hits of 37% and 60% at noon and evening with 15 s and 30 s windows.
   basis: full_text
-  checked_on: '2026-10-31'
+  checked_on: "2026-12-21"

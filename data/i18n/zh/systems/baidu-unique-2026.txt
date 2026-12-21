@@ -5,10 +5,10 @@ summary|UNIQUE 把用户历史 token、候选 item token 和候选语义码 toke
 core_idea|一个 Transformer 在扁平码本上做生成式召回，再对召回出的 item 打分。
 deployed_in|手机百度首页信息流、发现页和短视频推荐，召回阶段
 scale_short|峰值召回 QPS 约 10,000，使用约 400 张 NVIDIA L20 GPU
-key_result|对比此前线上的召回链路，一周全量 A/B：总观看时长 +0.96%
-results_reported|线上结果为一周全量 A/B，对比此前线上的召回链路，p < 0.05：总观看时长 +0.96%，总分发量 +1.08%，用户留存 +0.70%；新用户观看时长 +1.44%，高活跃用户 +1.11%；UNIQUE 占召回候选池的 22.5%。在线服务：P80 35 ms，P99 89 ms，线上推理 MFU 44.23%，峰值约 10,000 QPS，每 1,000 个请求约 $0.0013。码本分析：资源计数方差从 1510.85 降到 389.57，即从层级码本到扁平码本。在 KuaiRand-Pure 上的离线结果：HR@10 0.0575，HR@50 0.1510，NDCG@10 0.0310，NDCG@50 0.0473，CTR-AUC 0.7252，对比 UniGRF-HSTU 的 0.0511、0.1453、0.0298、0.0430、0.7168。消融实验的指标为 HR@50：去掉生成目标为 0.1374，即 -9.01%；去掉早期融合为 0.1398，即 -7.42%；去掉扁平量化为 0.1421，即 -5.89%。
-version_note|数字已对照全文 PDF 核对，它是 20 Sep 2026 的 arXiv v1，排版采用 RecSys 2026 定稿格式，ACM DOI 为 10.1145/3773078.3831936；arXiv 上只有 v1。没有打开 ACM Digital Library 页面本身。
-serving_infra|约 400 张 NVIDIA L20 GPU，每张 GPU 一个服务实例；TensorRT FP16；item embedding 每小时预计算；参数服务器保证各模型版本一致；请求缓存窗口在中午为 15 s，晚上为 30 s。峰值约 10,000 QPS。
+key_result|对比手机百度此前的生产召回链路，一周 A/B 中总观看时长提升 0.96%。
+results_reported|手机百度召回的一周线上 A/B 对比此前生产链路。总观看时长 +0.96%、总分发量 +1.08%、留存 +0.70%，论文报告内部检验 p < 0.05。新用户观看时长提升 1.44%，高活跃用户提升 1.11%。UNIQUE 占召回候选池的 22.5%。召回服务在峰值约 10,000 QPS 下平均延迟 37 ms，推理成本约每 1,000 个请求 $0.0013。表 6 报告 P80 35 ms、P99 89 ms、推理 MFU 44.23%。中午 15 s 缓存窗口命中率 37%，晚间 30 s 窗口命中率 60%。扁平量化将资源计数方差从 1510.85 降至 389.57。KuaiRand-Pure 上的 HR@10、HR@50、NDCG@10、NDCG@50 和 CTR-AUC 分别为 0.0575、0.1510、0.0310、0.0473、0.7252。UniGRF-HSTU 对应为 0.0511、0.1453、0.0298、0.0430、0.7168。分别去掉生成目标、早期融合或扁平量化，HR@50 为 0.1374、0.1398、0.1421，对应 -9.01%、-7.42%、-5.89%。
+version_note|采用 2026 年九月发布的 arXiv v1 作者稿，文中带有 RecSys 论文集 DOI。
+serving_infra|推荐服务使用约 400 张 NVIDIA L20，采用 TensorRT FP16，每张 GPU 绑定一个服务实例。商品向量每小时预计算，参数服务器同步模型版本。召回服务峰值约 10,000 QPS。中午和晚间的缓存窗口分别为 15 s 和 30 s，命中率分别为 37% 和 60%。
 stages.0.model_family|早期融合 Transformer，输入是 UIGN 用户前缀，包含 1 个画像 token 加 100 个短期、200 个中期和 200 个长期兴趣 token，预测语义码的分布；取 top N=100 个码，通过码到 item 的索引映射到 item，该索引覆盖数十万个 item，每个码保留 M=30 个 item。
 stages.0.details|粗排使用用户与 item embedding 的内积；top 10k 的 item 按码分组后交给精细排序。
 stages.1.model_family|Target-Code-Aware Discriminative Network：候选 item token 和码 token 只关注用户前缀；有相关性、CTR、归一化观看时长和完播几个 head；可配置的分数融合返回 top-K。
@@ -30,10 +30,10 @@ scale.1.value|约 10,000
 scale.2.value|约 400 张 NVIDIA L20
 scale.3.metric|长尾资源池
 scale.3.value|182 万个长尾 item
-results_table.online.0.setting|一周全量 A/B
-results_table.online.1.setting|一周全量 A/B
-results_table.online.2.setting|一周全量 A/B
-results_table.online.3.setting|一周全量 A/B，新用户
+results_table.online.0.setting|一周 A/B
+results_table.online.1.setting|一周 A/B
+results_table.online.2.setting|一周 A/B
+results_table.online.3.setting|一周 A/B，新用户
 results_table.online.0.versus|此前线上的召回链路
 results_table.online.1.versus|此前线上的召回链路
 results_table.online.2.versus|此前线上的召回链路
@@ -44,20 +44,22 @@ results_table.online.2.metric|用户留存
 results_table.online.3.metric|观看时长
 caveats.0|论文给出了两个起始时间：引言称自 February 2026 起部署，第 4.1.2 节则称 January 2026。
 caveats.1|离线证据是一个小型公开基准，即有 7,583 个 item 的 KuaiRand-Pure，作者称之为合理性检验；没有报告线上规模的离线指标。
-caveats.2|线上结果是对比此前召回链路的一周 A/B；论文没有描述该基线，也没有给出置信区间。
+caveats.2|A/B 对比此前的召回链路。对照配置、流量分配和置信区间未披露。
 caveats.3|有一位作者是在百度实习期间完成这项工作的，另有一位通讯作者在香港城市大学；部署由百度完成。
 unknown_fields.0|基线召回链路的细节
 unknown_fields.1|模型参数量
 unknown_fields.2|A/B 流量占比
 code.note|论文没有给出代码链接；2026-10-30 的网页搜索没有找到 UNIQUE 仓库。
 deployment.scenario|手机百度首页信息流、发现页和短视频召回
-deployment.ab_duration|一周，全量 A/B
-deployment.baseline|此前线上的召回链路
-deployment.serving_latency|P80 35 ms，P99 89 ms；峰值时平均 37 ms
-deployment.serving_qps|峰值约 10,000 QPS
-deployment.inference_cost|每 1,000 个请求约 $0.0013
+deployment.ab_duration|一周
+deployment.baseline|手机百度原生产召回链路，具体配置未披露。
+deployment.serving_latency|峰时召回服务平均 37 ms。表 6 报告 P80 35 ms、P99 89 ms。
+deployment.serving_qps|召回服务峰值约 10,000 QPS
+deployment.inference_cost|论文报告召回推理每 1,000 个请求约 $0.0013。成本构成未披露。
 deployment.hardware|约 400 张 NVIDIA L20 GPU，每张 GPU 一个服务实例，TensorRT FP16；线上推理 MFU 44.23%
-deployment.notes.0|没有报告流量占比；论文称之为全量 A/B。
+deployment.notes.0|论文称该试验为 full A/B，流量分配未披露。22.5% 是 UNIQUE 在召回候选池中的占比。
 deployment.online_lifts.0.metric|总观看时长
 deployment.online_lifts.1.metric|总分发量
 deployment.online_lifts.2.metric|用户留存
+updates.0.note|核对召回 A/B、候选池占比和峰时服务数据的口径。
+deployment.notes.1|表 6 中，中午 15 s 窗口命中率为 37%，晚间 30 s 窗口为 60%。
