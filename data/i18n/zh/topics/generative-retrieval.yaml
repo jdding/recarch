@@ -1,10 +1,10 @@
 title: 生成式召回
-summary: 由模型直接写出答案、而不是用 embedding 检索去查找的系统，在十九张 RecArch 卡片之间做对比。
+summary: 生产推荐怎样生成物品 ID、意图码或查询，以及生成环节怎样接入召回和排序。
 framing:
-- 经典的召回栈通过向量最近邻搜索找物品。生成模型可以输出物品 ID、意图码或查询文本，再把输出映射到物品。以下案例包括生产流量实验和正式上线，TIGER 提供公开数据集上的参照。
-- 这个词涵盖了差别很大的设计。有的取代整个召回、预排序和排序的级联。有的只是多加一路召回通道。有的生成的不是 item ID。表格之后的各节解释了会改变成本和风险的那些差别。
-problem: 让模型直接写出推荐结果，而不是去检索。这会怎样改变你的技术栈、服务成本和风险？
-question: 你应该取代整个召回级联，还是在旁边新增一路生成式通道？
+- 生成式召回可以直接输出物品 ID，也可以先生成后续检索所需的输入。大众点评 DPGR 生成意图码，再为每个码做一次近似最近邻搜索。AIGQ 为搜索框生成查询建议。TIGER 提供公开数据集上的物品 ID 生成参照。
+- 生成环节可以补一路候选、替换召回器并保留下游，也可以接管整个级联。不同接法决定了线上实验的对照，以及请求到来时要做哪些计算。
+problem: 生成物品 ID、意图码或查询，会改变哪些环节需要索引、哪些环节要在收到请求后运行模型。
+question: 生成该接在哪一环，线上实验又固定了什么？
 decisions:
 - when: 你想把上线风险降到最低。
   then: 在现有召回旁边新增一路通道，GEAR、BARGE、URM 和 AIGQ 都是这样做的。新增通道更容易回滚和衡量。
@@ -12,6 +12,9 @@ decisions:
 - when: 你想减少阶段，并且能把全部结果压在一个模型上。
   then: 取代级联，GPR 和 OneSearch 就是这样做的。这样去掉了阶段，但把全部结果压在一个模型上。
   cards: [tencent-gpr-2025, kuaishou-onesearch-2025]
+- when: 想更换召回器，同时保留下游链路。
+  then: 以现网召回器为对照，固定下游排序和融合。DPGR 用这个设计验证先生成意图码、再做 ANN 检索的收益。
+  cards: [meituan-dpgr-2026]
 - when: 你的请求预算负担不起每次请求都做生成。
   then: 把生成移出请求路径。SnapLGR 每天离线批量做 beam search，AIGQ 通过缓存列表和每日索引做近线服务，URM 异步运行，S-GRec 让 LLM 留在离线。
   cards: [snap-snaplgr-2026, taobao-aigq-2026, alibaba-urm-2025, tencent-sgrec-2026]
@@ -29,7 +32,7 @@ members:
 - id: snap-snaplgr-2026
   approach: 基于多模态 Semantic ID 的 Qwen3-0.6B decoder。服务是离线的，每天批量做 beam search。
 - id: meituan-dpgr-2026
-  approach: 基于内容和 POI 行为的 HSTU 模型。它生成少量意图编码，每个编码执行一次 ANN 查询。
+  approach: HSTU 根据内容和 POI 行为生成意图码，每个码发起一次并行 ANN 查询。A/B 对比生产双塔召回，固定下游排序和融合。
 - id: bytedance-gear-2026
   approach: 作为额外的一路召回通道运行。用 beam search 解码 item 的 token 序列，再由重排头给共享同一 token 序列的 item 排序。
 - id: kuaishou-quasid-2026
@@ -63,12 +66,12 @@ members:
 differences:
 - heading: 模型写出的是什么
   text: 大多数系统写出 Semantic ID。DPGR 写出少量意图编码，再让 ANN 搜索为每个编码找到 item。AIGQ 写出 query 文本。URM 让 LLM 根据对目标的文字描述给出一组 item。GenPage 写出整个页面，每一行和每个实体各用一个 token。HiGR 写出整个 slate 的 Semantic ID，规划时每个 slate 位置一个 embedding。先检查这一点，因为它决定了除模型之外你还必须构建什么。
-- heading: 取代级联，还是新增通道
-  text: GPR 和 OneSearch 取代召回、预排序和排序的级联。Gwhere 和 OneRec 是单阶段系统，HiGR 一次生成整个展示列表，对照是多阶段系统。GEAR、BARGE、URM、AIGQ 和 SnapLGR 新增一路召回。DPGR 测试了从双塔召回切换到意图驱动的召回，保留原有下游排序。新增通道更容易回滚和衡量。
+- heading: 替换召回器、接管级联或新增通道
+  text: DPGR 连续做了三轮实验，每轮 7 天，在 15% 随机流量分桶中进行。三轮均以生产判别式双塔召回为对照，固定下游排序和融合。桶内组间比例未报告。GPR 和 OneSearch 取代整个级联。Gwhere 和 OneRec 使用单阶段系统，HiGR 将展示列表生成器与多阶段系统比较。GEAR、BARGE、URM、AIGQ 和 SnapLGR 新增一路召回。
 - heading: tokenizer 是难点
   text: 有几张卡片把大部分精力花在 Semantic ID 本身。TIGER 加上第四个 token 来区分冲突的 item。QuaSID 把冲突的 item 推开。GEAR 使用旨在避免死码的残差量化器。SnapLGR 加入共同互动损失，提高码本利用率并减少冲突。HiGR 加入前缀级对比损失，让共享前缀的物品彼此接近。UNIQUE 从 128 x 128 的分层结构，改成了 16,384 个编码的单层扁平码本。
 - heading: 如何让服务成本可承受
-  text: TIGER 指出推理比 ANN 查找更贵。线上系统用不同的办法避免每次请求都做生成。SnapLGR 每天离线批量做 beam search。AIGQ 通过缓存列表和每日索引做近线服务。URM 异步运行。S-GRec 让 LLM 留在离线，服务时用小型生成器。OneRec 报告在 beam 大小为 512 时线上延迟为 36 ms。Gwhere 在压测中报告 2 块 GPU 上 P99 约 30 ms，而级联约 20 ms。UNIQUE 运行在约 400 块 GPU 上。
+  text: SnapLGR 每天离线批量做 beam search。AIGQ 使用近线缓存和每日索引。URM 异步运行，S-GRec 在线上用小型生成器。DPGR 并行发出 ANN 查询。表 5 在同一硬件的高峰期测得单意图召回 P99 为 15.5 ms，三意图为 33.1 ms。论文未给出端到端延迟数值。OneRec 报告束宽为 512 时线上延迟为 36 ms。Gwhere 在压测中报告 2 块 GPU 上 P99 约 30 ms，而级联约 20 ms。UNIQUE 运行在约 400 块 GPU 上。
 - heading: 线上数字能说明什么，不能说明什么
   text: 每个提升都是相对公司自己的基线，而且基线各不相同。OneRec-V2 是相对 OneRec-V1 衡量的，不是相对旧的多阶段栈。GEAR 是相对没有它那一路通道的线上系统衡量的。TIGER 没有线上结果。不要按百分比给这些系统排名。请在每张卡片上看基线和流量占比。
 scope: 资料覆盖 2023 年至 2026 年 11 月的论文、技术报告与官方工程文章，关注生成式召回、Semantic ID 解码与整页或列表生成。

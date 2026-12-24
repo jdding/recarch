@@ -11,7 +11,10 @@ venue_year: 2026
 published_version_checked: false
 primary_source: https://doi.org/10.1145/3773078.3831898
 added_on: '2026-11-26'
-last_verified: '2026-11-26'
+last_verified: "2026-12-24"
+updates:
+- date: "2026-12-24"
+  note: "Verified the production A/B scope and added the measured offline research workload with its resource limits."
 system_type: training_infrastructure
 evidence_level: production_described
 tldr: A proposal agent, critic and coding agent use a shared research record to improve a production two-tower retriever. Google tested the selected model against the incumbent on live traffic.
@@ -49,7 +52,7 @@ unknown_fields:
 sources:
   - {title: RecEvolve, url: 'https://doi.org/10.1145/3773078.3831898', type: paper}
   - {title: Author full text, url: 'https://arxiv.org/html/2609.01622v1', type: paper}
-version_note: The RecSys Industry proceedings record spans pages 1437–1442. The author's conclusion extends to page six. Architecture and metrics were checked in the author manuscript. The publisher full text remains unchecked.
+version_note: "The RecSys 2026 Industry proceedings record lists pp. 1437–1442. The experiments were rechecked in arXiv:2609.01622v1. That manuscript carries a placeholder DOI. The proceedings full text could not be read."
 code:
   status: none
   checked_on: '2026-11-26'
@@ -74,7 +77,7 @@ deployment:
     - {metric: User satisfaction, value: '+3.77%'}
     - {metric: Unique content, value: '+7.44%'}
     - {metric: Cold-start discovery time, value: '−16.50%'}
-  training_compute: not_reported
+  training_compute: "The research ran on distributed TPU clusters. The paper reports 41 completed experiments in about 2 days on 5 concurrent threads, with over 3 hours per run. Total TPU-hours and agent token cost are unreported."
   serving_latency: not_reported
   serving_qps: not_reported
   inference_cost: not_reported
@@ -82,8 +85,9 @@ deployment:
   notes:
     - The paper describes the cold-start improvement as faster discovery of new items.
     - The paper reports one selected candidate and does not disclose the experiment duration or allocation.
+    - "The offline NDCG@50 result in Table 1 compares the incumbent at 0.4796 with the selected model at 0.5751, a reported 19.9% gain. Table 2 separately reports the selected model's online performance."
   fulltext_refs:
     - Section 3 and Figures 1–2 describe the agent roles and the research loop.
-    - Section 5.2 describes the proxy shortcut. Section 5.7 and Table 2 give the production comparison.
+    - "Section 4 and Section 5 give 2M-step offline runs on TPUs and 41 experiments on 5 concurrent threads over about 2 days. Table 1 reports NDCG@50 0.4796 vs 0.5751, +19.9%. Section 5.7 and Table 2 give the separate online comparison."
   basis: full_text
-  checked_on: '2026-11-26'
+  checked_on: "2026-12-24"

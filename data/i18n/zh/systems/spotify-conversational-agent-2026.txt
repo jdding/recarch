@@ -18,7 +18,7 @@ caveats.0|生产实验比较的是两个完整的产品体验。编码 Agent 和
 caveats.1|论文未披露底层排序模型及候选打分方式。
 unknown_fields.0|各组流量占比、各市场效果和指标分母
 unknown_fields.1|服务延迟、吞吐、基础设施和硬件
-version_note|Spotify 正式发布文章早于论文，描述了 DJ 的对话功能。架构与数字已核作者全文，出版全文待核。
+version_note|RecSys 2026 工业赛道正式书目页码为 994–1003。已重核带 DOI 的 arXiv:2609.30297v1 作者全文第 4.2–4.3 节。论文集正式全文未能直读。
 code.note|作者描述了 Agent 与评估流程，未链接公开实现。
 core_idea|用当前歌单和先前的偏好约束，决定下一轮调用哪个内容工具。
 deployed_in|Spotify DJ 的多轮音乐推荐
@@ -37,10 +37,11 @@ results_table.online.2.method|多轮对话推荐体验
 results_table.online.2.metric|跳过率
 results_table.online.2.versus|仅支持调整当前会话的旧版
 deployment.scenario|Spotify DJ 在生产 A/B 中对比多轮音乐会话与问答的新体验和旧版
-deployment.ab_traffic|多个市场和设备，触达约 1500 万名用户
 deployment.ab_duration|两周
 deployment.baseline|仅支持调整当前会话的旧版
 deployment.online_lifts.0.metric|收听量
 deployment.online_lifts.1.metric|周活跃用户
 deployment.online_lifts.2.metric|跳过率
-deployment.notes.0|A/B 比较两个完整的 DJ 产品体验。提示优化和工具选择在上线前另有评估。
+deployment.notes.0|第 4.3 节比较完整的新版 DJ 与只能调整当前会话的旧版。两周测试横跨多个市场和设备，触达约 1500 万名用户。论文未披露组间占比、分流单元和各市场结果。
+deployment.notes.1|第 4.2 节的离线自改进用约 1,000 条样本，流程通常运行数小时。在一次运行中，相对充分人工优化的提示词，pass@1 提高 8%。A/B 未单独评估这项优化，生产延迟和成本未报告。
+updates.0.note|把实验触达人数移出流量份额字段，区分离线提示词优化和 DJ 产品 A/B。

@@ -11,7 +11,10 @@ venue_year: 2026
 published_version_checked: false
 primary_source: https://doi.org/10.1145/3773078.3831919
 added_on: '2026-11-26'
-last_verified: '2026-11-26'
+last_verified: "2026-12-24"
+updates:
+- date: "2026-12-24"
+  note: "Separated launches on different surfaces, model training time and the agent workflow's token bill."
 system_type: training_infrastructure
 evidence_level: production_described
 tldr: YouTube uses a fast offline agent to propose and screen ranker changes, and a slower online agent to test promising candidates and feed results back into the next round.
@@ -39,7 +42,7 @@ scale:
 - metric: Typical training time for the watch-page ranker
   value: On the order of hours
   note: Section 5.1 describes this training time for the underlying production model.
-results_reported: On the primary YouTube surface, the Gated Path architecture improved the reported YouTube-level metric by 0.06% and the surface-level metric by 0.14%. Table 1 reports these as relative changes in one launch. Table 2 reports results for a separate surface. Section 5.2 describes an eightfold training speedup through two successive changes.
+results_reported: "In one Gated Path launch on the primary YouTube surface, Table 1 reports +0.06% on the YouTube-level metric and +0.14% on the surface-level metric. Table 2 reports distinct launches on another surface, including Wide & Deep at +0.08% and +1.10% on the respective metrics. Section 5.2 reports model training taking 1/8 as long after two successive changes. Section 5.5 estimates about $20,000 in LLM token costs over six months for the experimentation workflow."
 caveats:
 - Table 1 uses anonymized metric names. The numbers refer to their specific launch and surface.
 - The reported training speedup covers two changes to training configuration. Serving latency was not reported for those changes.
@@ -51,12 +54,12 @@ sources:
   url: https://doi.org/10.1145/3773078.3831919
   type: paper
 - title: Full author manuscript, Sections 4 and 5
-  url: https://arxiv.org/html/2602.10226
+  url: "https://arxiv.org/html/2602.10226v3"
   type: paper
 - title: Google Research publication record
   url: https://research.google/pubs/self-evolving-recommendation-system-end-to-end-autonomous-model-optimization-with-llm-agents/
   type: documentation
-version_note: The RecSys record and author manuscript carry the same DOI. The architecture and figures were checked in the author manuscript. The ACM-hosted full text remains unchecked.
+version_note: "The RecSys 2026 proceedings record lists pp. 1462–1470. The launches, training time and workflow costs were rechecked in arXiv:2602.10226v3. The proceedings full text could not be read."
 code:
   status: none
   checked_on: '2026-11-26'
@@ -87,8 +90,9 @@ deployment:
   notes:
   - Online results are written back to the Experiment Journal. Engineers review the launch metrics.
   - The Gated Path results in Table 1 have reported intervals of +0.02% to +0.11% and +0.08% to +0.21%, respectively.
+  - "The reported 8× training speedup applies to ranking-model training. The approximately $20,000 over six months is the agent experimentation workflow's LLM token bill. The authors say infrastructure costs scale with the number of models tested. Serving latency and cost are unreported."
   fulltext_refs:
   - Section 4 explains the fast and slow loops and the Experiment Journal.
-  - Table 1 reports Gated Path at +0.06% with interval +0.02% to +0.11% and +0.14% with interval +0.08% to +0.21%. Section 5 describes rollout and training efficiency.
+  - "Tables 1 and 2 report different launches. Table 1 gives Gated Path +0.06% with interval +0.02% to +0.11% and +0.14% with interval +0.08% to +0.21%. Sections 5.2 and 5.5 report 8× faster training and approximately $20,000 in workflow LLM tokens over six months."
   basis: full_text
-  checked_on: '2026-11-26'
+  checked_on: "2026-12-24"

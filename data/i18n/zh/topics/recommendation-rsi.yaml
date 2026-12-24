@@ -34,13 +34,13 @@ members:
     approach: 在业务沙箱中为模型改动保留现网基线、直接父版本和已有证据。
 differences:
   - heading: 哪些历史结果决定下一个试验
-    text: RecHarness 用验证分数决定哪个改动方向获得试验。NOVA 把语义检查发现的错误转换为约束。AgentX 把模型谱系和评估记录放在一起。
+    text: RecHarness 在线下比较试验分配策略，由多臂老虎机根据验证分数选择下一轮的改动方向。NOVA 把语义检查发现的错误转换为约束。AgentX 把模型谱系和评估记录放在一起。
     cards: [kuaishou-recharness-2026, tencent-nova-2026, kuaishou-agentx]
   - heading: 离线分数究竟验证了什么
     text: YouTube 先用便宜的代理评估，再等业务指标。RecEvolve 发现减少批内负样本会使代理评估变简单，因此回滚了这项改动。NOVA 在运行候选前检查改动的语义。
     cards: [youtube-self-evolving-recsys-2026, google-recevolve-2026, tencent-nova-2026]
   - heading: 哪部分经过了生产 A/B
-    text: 各行线上结果都对应入选模型和各自的现网对照。AgentX 报告的是不同场景的入选评审。RecHarness 和 NOVA 另用离线实验比较了研发流程。
+    text: 线上结果衡量入选模型改动在生产场景中的表现。RecHarness 在短视频广告排序上测试了一项序列编码器改动，历时 7 天，覆盖 10% 生产流量。广告主价值提升 2.084%，置信区间为 +1.74% 至 +2.44%。收入提升 0.534%，区间为 +0.34% 至 +0.73%。曝光提升 0.559%，区间为 +0.44% 至 +0.68%。论文未披露置信水平和组间分流比例。试验分配策略另在离线实验中评估。
     cards: [youtube-self-evolving-recsys-2026, kuaishou-recharness-2026, tencent-nova-2026, google-recevolve-2026, kuaishou-agentx]
 readings:
   - Huang 等用短训后的排序表现筛选代码改动，实验对齐的是完整重训次数。
@@ -53,4 +53,4 @@ readings:
   - 训练数据层的参照。迭代生成并筛选训练样本。
   - 反馈对齐的边界参照。线上实验覆盖反馈入口与后续服务的组合效果。
   - 这篇预印本可用于追溯原始论文，并核对不同工作怎样衡量研发进展。
-scope: 资料覆盖 2023 年 1 月至 2026 年 11 月的论文与官方研究报告，关注研发 Agent 怎样根据试验结果迭代推荐模型或训练流程。
+scope: 资料覆盖 2023 年 1 月至 2026 年 12 月的论文与官方研究报告，关注研发 Agent 怎样根据试验结果迭代推荐模型或训练流程。

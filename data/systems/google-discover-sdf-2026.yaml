@@ -11,10 +11,12 @@ venue_year: 2026
 published_version_checked: false
 primary_source: https://doi.org/10.1145/3799682.3840082
 added_on: "2026-11-25"
-last_verified: "2026-11-26"
+last_verified: "2026-12-24"
 updates:
 - date: "2026-11-26"
   note: Added the definition of the sampled staleness metric and confidence intervals for the joint holdback.
+- date: "2026-12-24"
+  note: "Separated the initial locale experiment, joint holdback and longitudinal monitoring, and scoped savings to serving CPU and TPU hours."
 system_type: recommendation
 evidence_level: production_described
 tldr: Google Discover filters outdated candidates before ranking. In a two-month holdback with both filters disabled for the control group, SDF lifted positive feed engagement by 0.26%.
@@ -58,7 +60,7 @@ sources:
 - title: SDF author full text, arXiv 2608.15780v1
   url: https://arxiv.org/html/2608.15780v1
   type: paper
-version_note: The CIKM program confirms the applied research paper. Figures were checked against the author full text with the proceedings DOI. The ACM-hosted text remains unchecked.
+version_note: "The CIKM 2026 proceedings record lists pp. 8129–8136. Sections 4.2–4.3 were rechecked in arXiv:2608.15780v1, the DOI-bearing author full text. The proceedings full text could not be read."
 code:
   status: none
   checked_on: "2026-11-25"
@@ -88,13 +90,15 @@ deployment:
   training_compute: not_reported
   serving_latency: not_reported
   serving_qps: not_reported
-  inference_cost: In the first quarter of 2026, serving CPU and TPU hours fell 4.76% for the relational filter and an additional 3.98% for the intrinsic filter.
+  inference_cost: "Q1 2026 monitoring: serving CPU and TPU hours fell 4.76% for the relational filter, with an additional 3.98% reported for the intrinsic filter. The paper attributes the savings to less downstream work after filtering."
   hardware: not_reported
   notes:
   - The filters run off the request path. Serving reads the cached outputs.
+  - "Table 3 compares filter configurations with an age-cutoff plus engagement-cliff baseline over 4 weekly samples. The separate joint user holdback lasted two months with both filters disabled for controls. Per-arm traffic shares are unreported."
+  - "The 54.9% decline in reports is longitudinal monitoring across two years of deployment, spanning model upgrades and locale expansion. Its reference is the pre-deployment start of that window."
   fulltext_refs:
   - Section 3.4 describes cached serving.
   - Section 4.2 and Table 3 separate the A/B sampling from the joint holdback.
   - Section 4.3 and Figure 4 report longitudinal complaint monitoring and serving-hour savings.
   basis: full_text
-  checked_on: "2026-11-26"
+  checked_on: "2026-12-24"

@@ -20,7 +20,7 @@ caveats.0|线上试验覆盖整套入选模型，论文没有对单项改动做�
 caveats.1|批量缩小的例子来自另一轮探索，该改动已回滚。
 unknown_fields.0|产品名称、A/B 时长、流量比例和随机化单位
 unknown_fields.1|服务延迟、吞吐、成本与硬件
-version_note|RecSys 工业赛道正式书目为第 1437–1442 页。作者稿的结论延续到最后一页。架构与指标已核作者全文，出版全文待核。
+version_note|RecSys 2026 工业赛道正式书目页码为 1437–1442。已重核 arXiv:2609.01622v1 作者全文。该稿 DOI 为排版占位符，论文集正式全文未能直读。
 code.note|论文未链接 RecEvolve 的公开实现。
 core_idea|用试验记录识别会抬高代理指标的改动，把验证过的证据带到下一次架构修改。
 deployed_in|Google 的生产双塔召回服务，产品名未披露
@@ -45,3 +45,6 @@ deployment.online_lifts.1.metric|独特内容指标
 deployment.online_lifts.2.metric|冷启动发现时间
 deployment.notes.0|论文将冷启动指标的改善解释为更快发现新物品。
 deployment.notes.1|论文报告一项入选方案，未披露实验时长和分流设置。
+deployment.training_compute|研发实验使用分布式 TPU 集群。论文报告在 5 个并行线程上约 2 天完成 41 次实验，每次超过 3 小时。未报告总 TPU 小时和 Agent token 成本。
+deployment.notes.2|表 1 的离线 NDCG@50 从现网模型的 0.4796 升至入选模型的 0.5751，论文报告提升 19.9%。表 2 单独报告入选模型的线上表现。
+updates.0.note|核对线上对照范围，补充分布式 TPU 上的离线研发用时和未披露的总成本。

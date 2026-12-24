@@ -24,7 +24,7 @@ const idsCache = {}; const idsOf = (f) => idsCache[f] || (idsCache[f] = new Set(
 const ui = fs.readFileSync(path.join(__dirname, "../data/i18n/ui.txt"), "utf8").split("\n").filter((l) => l.trim() && !l.startsWith("#")).map((l) => l.split(" || "));
 const uiUntranslated = ui.filter(([k, en, zh]) => en && zh && en.trim() !== zh.trim() && !/\{/.test(en) && !k.startsWith("js.") && /[a-z]{3,}/.test(en) && en.length >= 6 && !/\bhref=/.test(en)).map(([k, en]) => [k, en.trim()]);
 let broken = 0, togglesChecked = 0, redirects = 0;
-const stripNon = (doc) => { doc.querySelectorAll("script,style,code,pre,[lang=en],.nl-embed").forEach((e) => e.remove()); return doc.body.textContent; };
+const stripNon = (doc) => { doc.querySelectorAll("script,style,code,pre,[lang=en]").forEach((e) => e.remove()); return doc.body.textContent; };
 for (const [lang, pages] of [["zh", zhPages], ["en", enPages]]) {
   for (const f of pages) {
     const r = rel(f), twin = lang === "zh" ? "en/" + r : r.slice(3), is404 = /(^|\/)404\.html$/.test(r);
@@ -51,6 +51,10 @@ for (const [lang, pages] of [["zh", zhPages], ["en", enPages]]) {
       const tf = toFile(target); ok(tf === path.join(dist, twin) || (tf && rel(tf) === twin), `${r}: toggle -> ${target} resolves to ${twin}, got ${tf && rel(tf)}`);
     }
     ok(d.querySelectorAll(".langsw .on").length === 1, `${r}: current language marked`);
+    const signup = d.querySelectorAll('a[href="https://recarch.beehiiv.com/subscribe"]');
+    ok(signup.length === 1 && signup[0].matches("header.site .header-actions > a.nav-subscribe")
+      && signup[0].textContent === (lang === "zh" ? "邮件订阅" : "Subscribe"), `${r}: one localized email signup link in the site header`);
+    ok(!d.querySelector('.nlband, .sub-link, script[src$="/nl.js"]'), `${r}: no inline subscription promotion`);
     // links
     const here = "http://x" + urlPath(r);
     for (const el of d.querySelectorAll("a[href],link[href],script[src],img[src]")) {
@@ -66,7 +70,7 @@ for (const [lang, pages] of [["zh", zhPages], ["en", enPages]]) {
     }
     // untranslated UI in zh
     if (lang === "zh" && !is404) { const dz = parse(f); const seen = new Set(uiUntranslated.map(([k, en]) => en));
-      for (const e of dz.querySelectorAll("header.site a, header.site button, footer a, nav a, th, button, label, .chip, .crumbs a, .btn, h2, h3, option, summary")) { if (e.closest("[lang=en]") || e.closest(".nl-embed")) continue; const t = e.textContent.trim(); ok(!seen.has(t), `${r}: untranslated UI string in <${e.tagName.toLowerCase()}>: "${t}"`); }
+      for (const e of dz.querySelectorAll("header.site a, header.site button, footer a, nav a, th, button, label, .chip, .crumbs a, .btn, h2, h3, option, summary")) { if (e.closest("[lang=en]")) continue; const t = e.textContent.trim(); ok(!seen.has(t), `${r}: untranslated UI string in <${e.tagName.toLowerCase()}>: "${t}"`); }
       ok(!/Not reported/.test(stripNon(parse(f))), `${r}: "Not reported" in zh page`); }
     if (lang === "en") { const txt = parse(f).body.textContent; ok(!/[\u4e00-\u9fff]/.test(txt.replace(/中文/g, "")) || is404 || /\/(about|newsletter)\//.test("/" + r), `${r}: Chinese text in an en page`); }
   }

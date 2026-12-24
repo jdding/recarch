@@ -1,5 +1,5 @@
 title: Long user-sequence modeling
-summary: How production recommenders read very long user histories under a latency budget, compared across eleven RecArch cards.
+summary: How production recommenders read long histories, schedule sequence computation and share it across candidates.
 framing:
   - A user's history can run to tens of thousands of events, but a ranker has a few tens of milliseconds per request. Every system on this page answers the same two questions. How much of the history do you read, and when do you pay for reading it?
   - The answers differ a lot. Some systems read only the latest few hundred actions in real time. Some search or compress the full history. Some move the heavy model out of the request path and serve a cached result. The table lists what each card reports. The sections after it explain the differences that matter when you pick an approach.
@@ -15,6 +15,9 @@ decisions:
   - when: You can pay for attention at request time.
     then: Read the sequence inside the ranker and rely on GPU serving or a KV cache, as TransAct, LONGER and LinkedIn Feed SR do.
     cards: [pinterest-transact, bytedance-longer-2025, linkedin-feed-sr-2026]
+  - when: Candidates in a request share the same user history.
+    then: Compute the shared user representation once per request. UI-MixFormer isolates user-side computations from item signals, and LONGER reuses cached sequence keys and values across candidates.
+    cards: [bytedance-mixformer-2026, bytedance-longer-2025]
   - when: You want the smallest migration.
     then: Produce outputs that plug into the ranker you already run. LUM and PinFM do this, and LLaTTE splits the work between an upstream model and a compact online module.
     cards: [alibaba-lum-2025, pinterest-pinfm-2025, meta-llatte-2026]
@@ -29,7 +32,7 @@ members:
   - id: sim-alibaba-2020
     approach: Searches the full history for behaviors close to the candidate, then runs attention on those only. Handles up to 54,000 behaviors.
   - id: bytedance-longer-2025
-    approach: Reads up to 10,000 behaviors end to end, merges tokens to cut cost and serves with a KV cache.
+    approach: The ranker reads up to 10,000 behaviors. It merges tokens and caches the user sequence's attention keys and values for reuse across candidates.
   - id: pinterest-pinfm-2025
     approach: Pretrained on sequences of up to 16,000 actions, then coupled into existing rankers. It reads the sequence once and reuses it across candidates.
   - id: bytedance-sequenceo1-2026
@@ -37,20 +40,25 @@ members:
   - id: meta-llatte-2026
     approach: A large model runs asynchronously and writes user embeddings to a feature store. A small module in the online ranker reads them.
   - id: alibaba-lum-2025
-    approach: A generatively pretrained user model whose outputs become extra features for the existing ranker. Query results are cached.
+    approach: LUM queries run alongside retrieval and pre-ranking. The existing ranker uses cached query outputs and offline-inferred interests as features.
   - id: hstu-meta-2024
     approach: Treats retrieval and ranking as sequence prediction over the user's actions and replaces the usual feature interaction layers with the HSTU encoder.
   - id: yandex-argus-2025
     approach: Pre-trains a transformer on histories of up to 8192 events, then serves a daily user embedding that the production ranker takes as a feature.
   - id: linkedin-feed-sr-2026
     approach: A decoder-only Transformer inside the Feed ranker reads up to 1000 impressed posts interleaved with the member's actions, 2000 tokens, and scores about 512 candidates in one pass that shares the history.
+  - id: bytedance-mixformer-2026
+    approach: UI-MixFormer splits the ranker into user and item computations. It runs user-side heads and sequence attention once per request and shares the result across candidates.
 differences:
   - heading: How much history goes in
     text: PinnerFormer reads up to 256 actions. TransAct V2 searches a lifelong sequence on the order of 10,000 actions around each candidate and passes 192 tokens to the model. SequenceO1 turns 100K events into a sketch while reading the latest 10K directly. LinkedIn Feed SR reads up to 1000 impressed posts with their actions, LONGER up to 10,000 behaviors and PinFM up to 16,000 actions. SIM searches first and reaches up to 54,000 behaviors. Each limit reflects a different serving and modeling design.
     cards: [pinterest-transact, pinnerformer-2022, bytedance-sequenceo1-2026, linkedin-feed-sr-2026, bytedance-longer-2025, pinterest-pinfm-2025, sim-alibaba-2020]
   - heading: When the cost is paid
-    text: TransAct, LONGER and LinkedIn Feed SR run attention at request time and rely on GPU serving or a KV cache, and Feed SR shares one history across about 512 candidates in a single pass. PinnerFormer runs in a daily batch. LLaTTE runs a large model asynchronously, so the online ranker only does one feature lookup. SequenceO1 builds a sketch that does not depend on the candidate, so the sketch can be cached. LUM caches the results of its real-time queries. If your request budget is tight, this is the axis to look at first.
-    cards: [pinterest-transact, bytedance-longer-2025, linkedin-feed-sr-2026, pinnerformer-2022, meta-llatte-2026, bytedance-sequenceo1-2026, alibaba-lum-2025]
+    text: PinnerFormer runs in a daily batch. LLaTTE computes embeddings asynchronously and looks them up from the online ranker. SequenceO1 can cache its candidate-independent sketch. LUM runs queries alongside retrieval and pre-ranking, then feeds the ranker cached results and offline interests. TransAct, LONGER, LinkedIn Feed SR and UI-MixFormer run attention at request time. LONGER reuses sequence keys and values, Feed SR scores about 512 candidates in a single pass, and UI-MixFormer shares user-side sequence computation across candidates in one request.
+    cards: [pinterest-transact, bytedance-longer-2025, linkedin-feed-sr-2026, pinnerformer-2022, meta-llatte-2026, bytedance-sequenceo1-2026, alibaba-lum-2025, bytedance-mixformer-2026]
+  - heading: What the serving measurements cover
+    text: LUM Figure 6 evaluates the downstream ranker within a budget below 30 ms for 100 candidates, with upstream outputs already available. LONGER reports that the serving KV cache reduced the throughput drop from up to 40% to 6.8%. Its absolute latency and QPS are unreported. MixFormer Figure 6 compares the original model with batched UI-MixFormer. At about 680 candidates, the reported latency moves from 74.2 ms to 49.0 ms. The feed A/B uses the deployed STCA followed by RankMixer as its control.
+    cards: [alibaba-lum-2025, bytedance-longer-2025, bytedance-mixformer-2026]
   - heading: Feed a ranker or replace it
     text: LUM and PinFM produce outputs for existing rankers. LLaTTE splits the work between an upstream model and a compact online module. HSTU replaces the feature interaction layers of the ranker, and LinkedIn Feed SR replaces its DCNv2 ranker with a Transformer over the history. PinnerFormer serves user embeddings for retrieval.
     cards: [alibaba-lum-2025, pinterest-pinfm-2025, meta-llatte-2026, hstu-meta-2024, linkedin-feed-sr-2026, pinnerformer-2022]

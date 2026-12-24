@@ -34,13 +34,13 @@ members:
     approach: Keep each model change in a business sandbox with its production baseline, direct parent and accumulated evidence.
 differences:
   - heading: Which earlier results steer the next trial
-    text: RecHarness assigns the next trial to an edit direction using observed validation scores. NOVA converts semantic failures into constraints. AgentX preserves the ancestry of each model alongside its evaluation record.
+    text: RecHarness compares trial-allocation policies offline. Its bandit uses validation scores to choose the next edit direction. NOVA converts semantic failures into constraints. AgentX preserves model ancestry alongside evaluation results.
     cards: [kuaishou-recharness-2026, tencent-nova-2026, kuaishou-agentx]
   - heading: Whether the offline score measures the intended task
     text: YouTube uses a fast proxy and waits for delayed business metrics. RecEvolve found that fewer in-batch negatives made its proxy easier to improve, prompting a rollback. NOVA checks the semantics of the change before running it.
     cards: [youtube-self-evolving-recsys-2026, google-recevolve-2026, tencent-nova-2026]
   - heading: What production A/B validates
-    text: Each online result refers to a promoted model and its own incumbent. AgentX reports selected launch reviews across settings. RecHarness and NOVA separately compare their research procedures offline.
+    text: Online results measure the selected model change in its production setting. RecHarness tested one sequence-encoder edit in short-video ads for 7 days on 10% of production traffic. Advertiser Value rose 2.084%, with a reported confidence interval from +1.74% to +2.44%. Revenue rose 0.534%, with an interval of +0.34% to +0.73%. Exposure rose 0.559%, with an interval of +0.44% to +0.68%. The paper gives neither the confidence level nor the split between arms. RecHarness evaluates the trial-allocation policy in its separate offline experiments.
     cards: [youtube-self-evolving-recsys-2026, kuaishou-recharness-2026, tencent-nova-2026, google-recevolve-2026, kuaishou-agentx]
 readings:
   - title: 'Try Before You Evolve: Ranking-Scored Trials for Recursive Self-Improvement of Recommender Systems'
@@ -53,7 +53,7 @@ readings:
     url: https://arxiv.org/html/2610.37228v2
     note: A benchmark for comparing coding agents under a fixed optimization budget and held-out evaluation.
   - title: 'Self-EvolveRec: Self-Evolving Recommender Systems with LLM-based Directional Feedback'
-    url: https://openreview.net/forum?id=KCcpSuocz0
+    url: https://neurips.cc/virtual/2026/poster/153076
     note: Uses model diagnostics and simulated user feedback to guide the next change. It is a direct comparison in Try Before You Evolve.
   - title: 'AutoResearch at Production Scale: Failure Modes and a Multi-Agent Framework'
     url: https://arxiv.org/abs/2609.30541
@@ -73,4 +73,4 @@ readings:
   - title: 'Self-Evolving Recommender Systems: A Survey and an Evaluation Audit'
     url: https://www.preprints.org/manuscript/202610.2336/v1
     note: This preprint is a starting point for reference tracing and for checking how papers measure research progress.
-scope: Covers papers and official research reports from January 2023 through November 2026 on agents that use experiment results to revise recommendation models or training workflows.
+scope: Covers papers and official research reports from January 2023 through December 2026 on agents that use experiment results to revise recommendation models or training workflows.

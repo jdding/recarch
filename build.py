@@ -340,15 +340,13 @@ STAGE_KEYS = ["retrieval", "pre-rank", "rank", "re-rank", "single-stage", "other
 ERAS, STAGE_LABEL, DEP_EVID, KIND_LABEL, GLABEL = {}, {}, {}, {}, {}
 DEP_EVID_KEYS = ["online_numbers", "online_qualitative", "deployed_only", "no_online_claim"]
 KIND_KEYS = ["added", "updated", "site", "issue"]
-SUB_COPY = ""
 def set_lang(lang):
     """Switch the language being rendered and refill the label tables."""
-    global LANG, SUB_COPY
+    global LANG
     LANG = lang
     for d, keys, pre in ((ERAS, ERA_KEYS, "era."), (EVID, EVID_KEYS, "evid."), (CODE_STATUS, CODE_KEYS, "code."), (STAGE_LABEL, STAGE_KEYS, "stage."),
                          (DEP_EVID, DEP_EVID_KEYS, "depev."), (KIND_LABEL, KIND_KEYS, "kind."), (GLABEL, ["era", "stage", "family", "paradigm", "evidence"], "grp.")):
         d.clear(); d.update({k: T(pre + k) for k in keys})
-    SUB_COPY = T("sub.copy")
 
 # ---- Chinese overlays ----
 def _tget(o, path):
@@ -588,11 +586,11 @@ def page(title, desc, body, root, path, extra_head="", scripts="", noalt=False):
 <link rel="stylesheet" href="{sr}static/style.css">{extra_head}</head><body>
 <a class="skip" href="#main">{E(T('nav.skip'))}</a>
 <header class="site"><div class="wrap"><a class="logo" href="{root}">Rec<span>Arch</span></a>
-<nav><a href="{root}">{E(T('nav.systems'))}</a><a href="{root}topics/">{E(T('nav.topics'))}</a><a href="{root}compare/">{E(T('nav.compare'))}</a><a href="{root}changelog/">{E(T('nav.changelog'))}</a><a href="{root}newsletter/">{E(T('nav.newsletter'))}</a><a href="{root}ai/">{E(T('nav.ai_short'))}</a><a href="{root}feed.xml" title="{E(T('nav.rss_title'))}">RSS</a></nav>{lang_switch(root, path)}</div></header>
+<nav><a href="{root}">{E(T('nav.systems'))}</a><a href="{root}topics/">{E(T('nav.topics'))}</a><a href="{root}compare/">{E(T('nav.compare'))}</a><a href="{root}changelog/">{E(T('nav.changelog'))}</a><a href="{root}newsletter/">{E(T('nav.newsletter'))}</a><a href="{root}ai/">{E(T('nav.ai_short'))}</a><a href="{root}feed.xml" title="{E(T('nav.rss_title'))}">RSS</a></nav>
+<div class="header-actions">{lang_switch(root, path)}<a class="nav-subscribe" href="{E(subscribe_url())}" target="_blank" rel="noopener">{E(T('nav.subscribe'))}</a></div></div></header>
 <main id="main">{body}</main>
 <footer class="site"><div class="wrap">{E(T('footer.text'))} <a href="{root}about/">{E(T('nav.method'))}</a> &middot; <a href="{root}changelog/">{E(T('nav.changelog'))}</a> &middot; <a href="{root}feed.xml">RSS</a> &middot; <a href="{root}ai/">{E(T('nav.ai'))}</a> &middot; {feedback_links()} &middot; <a href="https://jdding.github.io/">{E(T('nav.maintainer'))}</a></div></footer>
 <script>{LANG_SWITCH_JS}</script>
-<script src="{sr}static/nl.js" defer></script>
 {scripts}{ailayer.analytics_snippet()}</body></html>"""
 
 def js_l10n():
@@ -668,29 +666,6 @@ def subscribe_url():
     base = str((SITE.get("newsletter") or {}).get("public_url") or "https://recarch.beehiiv.com")
     _must_https(base, {"recarch.beehiiv.com"}, "newsletter.public_url")
     return base.rstrip("/") + "/subscribe"
-
-def subscribe_link():
-    """Plain link to the hosted subscribe page, for pages that do not carry the form."""
-    link = f'<a href="{E(subscribe_url())}" target="_blank" rel="noopener">{E(T("sub.link_short"))}</a>'
-    return f'<p class="sub-fine sub-link">{T("sub.link_note", link=link)}</p>'
-
-def subscribe_box(source, heading=None, compact=False):
-    """Compact newsletter section in the page language: heading, one line of copy, a button to the hosted Beehiiv subscribe page and RSS.
-    The Beehiiv form itself is rendered by Beehiiv in English and cannot be localized from here, so it is not part of the page load: it sits in a
-    closed <details> and static/nl.js injects the loader (and Beehiiv's attribution script) only when the reader opens it. That keeps the section
-    short on phones, avoids a layout shift from the late iframe and sends nothing to Beehiiv until asked. The iframe gets a title from nl.js.
-    `source` is not sent to Beehiiv (the embed has no hidden fields)."""
-    nl = SITE.get("newsletter") or {}
-    form_id = str(nl.get("form_id") or "")
-    loader = str(nl.get("embed_url") or "https://subscribe-forms.beehiiv.com/v3/loader.js")
-    _must_https(loader, {"subscribe-forms.beehiiv.com"}, "newsletter.embed_url")
-    attr = loader.rsplit("/", 2)[0].rstrip("/") + "/attribution.js"
-    _must_https(attr, {"subscribe-forms.beehiiv.com"}, "newsletter attribution script")
-    heading = heading or T("sub.heading_default")
-    return f"""<div class="nlband compact" data-source="{E(source)}"><h2>{E(heading)}</h2><p>{E(SUB_COPY)}</p>
-<p class="nl-actions"><a class="btn" href="{E(subscribe_url())}" target="_blank" rel="noopener">{E(T("sub.noscript"))}</a> <a href="{{ROOT}}feed.xml">{E(T("sub.rss"))}</a></p>
-<details class="nl-inline" hidden data-loader="{E(loader)}" data-attr="{E(attr)}" data-form="{E(form_id)}" data-title="{E(T("sub.frame_title"))}"><summary>{E(T("sub.inline"))}</summary><div class="nl-embed"></div></details>
-<p class="sub-fine">{E(T("sub.fine"))}</p></div>"""
 
 def events(cards, site, issues):
     """Every dated change on the site, newest first. kind: added | updated | site | issue."""
@@ -771,7 +746,7 @@ def changelog_page(ev):
         lis = "".join(f'<li><span class="k k-{e["kind"]}">{E(KIND_LABEL[e["kind"]])}</span> <a href="{root}{E(e["path"])}">{E(e["title"])}</a><div class="unk" style="font-style:normal">{E(e["note"])}</div></li>' for e in items)
         sec += f'<section class="blk"><h2><time datetime="{d}">{d}</time></h2><ul class="clean changelog">{lis}</ul></section>'
     body = f"""<div class="wrap"><article class="sys"><h1>{E(T('nav.changelog'))}</h1><p class="lead">{T('changelog.lead', rss=f'<a href="{root}feed.xml">{E(T("changelog.rss_text"))}</a>', digest=f'<a href="{root}newsletter/">{E(T("changelog.digest_text"))}</a>')}</p>
-{sec}{subscribe_box("changelog").replace("{ROOT}", root)}</article></div>"""
+{sec}</article></div>"""
     return page(T("changelog.title"), T("changelog.desc"), body, root, "changelog/")
 
 def feed_xml(ev):
@@ -790,15 +765,14 @@ def feed_xml(ev):
 def md_paras(s):
     return "".join(f"<p>{E(p.strip())}</p>" for p in str(s).strip().split("\n\n") if p.strip())
 
-def newsletter_page(issues, cards):
+def newsletter_page(issues):
     root = "../"
     if issues:
         lis = "".join(f'<li><time datetime="{E(i["date"])}">{E(i["date"])}</time> <a href="{root}newsletter/{E(i["slug"])}/">{E(i["title"])}</a><div class="unk" style="font-style:normal">{E(i["summary"])}</div></li>' for i in issues)
         arch = f'<section class="blk"><h2>{E(T("nl.issues"))}</h2><ul class="clean changelog">{lis}</ul></section>'
     else:
         arch = f'<section class="blk"><h2>{E(T("nl.issues"))}</h2><p class="unk">{T("nl.none", feed=f'<a href="../feed.xml">{E(T("nl.none_feed"))}</a>')}</p></section>'
-    body = f"""<div class="wrap"><article class="sys"><h1>{E(T('nl.h1'))}</h1><p class="lead">{E(SUB_COPY)} {E(T('nl.lead'))}</p>
-{subscribe_box("newsletter")}<p class="sub-fine">{T('nl.past', link=f'<a href="{E(_must_https(str((SITE.get("newsletter") or {}).get("public_url") or "https://recarch.beehiiv.com"), {"recarch.beehiiv.com"}, "newsletter.public_url"))}">recarch.beehiiv.com</a>')}</p>{arch}</article></div>""".replace("{ROOT}", root)
+    body = f'<div class="wrap"><article class="sys"><h1>{E(T("nl.h1"))}</h1>{arch}</article></div>'
     return page(T("nl.title"), T("nl.desc"), body, root, "newsletter/")
 
 def issue_page(i, by_id):
@@ -808,7 +782,7 @@ def issue_page(i, by_id):
     body = f"""<div class="wrap"><article class="sys"><div class="crumbs"><a href="{root}newsletter/">{E(T('nav.newsletter'))}</a> / {E(i['date'])}</div><h1>{E(i['title'])}</h1><p class="lead">{E(i['summary'])}</p>
 <section class="blk">{md_paras(i['body'])}</section>
 {f'<section class="blk"><h2>{E(T("nl.covered"))}</h2><ul class="clean">{cs}</ul></section>' if cs else ''}{f'<section class="blk"><h2>{E(T("nl.papers"))}</h2><ul class="clean">{ps}</ul></section>' if ps else ''}
-{subscribe_box("issue:" + i["slug"], T("sub.heading_issue")).replace("{ROOT}", root)}</article></div>"""
+</article></div>"""
     return page(T("nl.issue_title", title=i["title"]), clip(i["summary"], 158), body, root, f"newsletter/{i['slug']}/")
 
 def home(cards, ev=(), today="", topics=()):
@@ -818,9 +792,8 @@ def home(cards, ev=(), today="", topics=()):
     used_p = [p for p in PARADIGMS if any(p in c["paradigms"] for c in cards)]
     fam = TAXONOMY["paradigm_families"]; sg = TAXONOMY["stage_groups"]
     fam_labels = {f["id"]: T("family." + f["id"]) for f in fam}; sg_labels = {g["id"]: T("stagegroup." + g["id"]) for g in sg}
-    body = f"""<div class="wrap"><section class="hero"><div class="hero-l"><h1>{E(T('hero.h1'))}</h1>
-<p>{E(T('hero.p'))}</p></div>
-<div class="hero-r">{subscribe_box("home", T("sub.heading_default"), compact=True).replace("{ROOT}", root)}</div></section>
+    body = f"""<div class="wrap"><section class="hero"><h1>{E(T('hero.h1'))}</h1>
+<p>{E(T('hero.p'))}</p></section>
 {strip(ev, root, today, cards, topics)}
 <section class="filters" aria-label="{E(T('home.filters'))}"><input id="q" class="search" type="search" placeholder="{E(T('home.search_ph'))}" aria-label="{E(T('home.search_aria'))}">
 {chips("era", list(ERAS), ERAS)}{chips("stage", [g["id"] for g in sg], sg_labels)}{chips("family", [f["id"] for f in fam], fam_labels)}
@@ -1278,8 +1251,7 @@ def topic_page(t, by_id, topics=()):
         rel += (f'<a class="rtile" href="{root}topics/{E(o["slug"])}/"><b>{E(o["title"])}</b><span>{E(o["problem"])}</span>'
                 + (f'<small>{E(T("topic.shared_one" if shared == 1 else "topic.shared_many", n=shared))}</small>' if shared else "") + '</a>')
     related = f'<section class="blk" id="related"><h2>{E(T("topic.related"))}</h2><div class="rtiles">{rel}</div></section>' if rel else ""
-    body = (f'<div class="wrap"><article class="sys topicpage">{hero}{jump}{overview}{decide}{lineage}{systems}<section class="blk" id="table"><h2>{E(T("topic.compared"))}</h2>{table}</section>{differ}{cta}{readings}{scope}{related}'
-            + subscribe_box("topic:" + t["slug"], T("sub.heading_topic")).replace("{ROOT}", root) + '</article></div>')
+    body = f'<div class="wrap"><article class="sys topicpage">{hero}{jump}{overview}{decide}{lineage}{systems}<section class="blk" id="table"><h2>{E(T("topic.compared"))}</h2>{table}</section>{differ}{cta}{readings}{scope}{related}</article></div>'
     return page(T("topic.title", t=t["title"]), t["summary"], body, root, f'topics/{t["slug"]}/')
 
 def topics_index(topics, by_id):
@@ -1297,8 +1269,8 @@ def topics_index(topics, by_id):
                   f'<div class="stats sm"><div class="stat"><b>{f["n"]}</b><span>{E(T("topic.stat_systems"))}</span></div><div class="stat"><b>{E(year_span(f))}</b><span>{E(T("topic.stat_years"))}</span></div><div class="stat"><b>{f["prod"]}</b><span>{E(EVID["production_described"])}</span></div></div>'
                   f'<div class="mixbar" role="img" aria-label="{E(mixl)}">{mix}</div><div class="marks">{"".join(marks[:6])}{extra}</div>'
                   f'<span class="open">{E(T("topic.open"))} &rarr;</span></a></li>')
-    body = (f'<div class="wrap"><article class="sys topicpage"><header class="thero"><span class="eyebrow">{E(T("topic.eyebrow"))}</span><h1>{E(T("nav.topics"))}</h1><p class="problem">{E(T("topics.lead"))}</p></header>'
-            f'<ul class="ttiles">{items}</ul>{subscribe_link()}</article></div>')
+    body = (f'<div class="wrap"><article class="sys topicpage"><header class="thero"><h1>{E(T("nav.topics"))}</h1></header>'
+            f'<ul class="ttiles">{items}</ul></article></div>')
     return page(T("topics.title"), T("topics.desc"), body, root, "topics/")
 
 def card_page(c):
@@ -1376,7 +1348,6 @@ def card_page(c):
 <section class="blk" id="how-it-works"><h2>{E(T('sec.how'))}</h2><p class="lead">{E(c['summary'].strip())}</p>{stages}</section>
 <section class="blk" id="results"><h2>{E(T('sec.results'))}</h2>{table}{note}</section>
 {deployment_html(c) if c.get("deployment") else ""}
-<div id="subscribe">{subscribe_box("card:" + c["id"], T("sub.heading_card")).replace("{ROOT}", root)}</div>
 {details}
 {limits}
 <section class="blk" id="sources"><h2>{E(T('sec.sources'))}</h2>{srcs}{codeblk}</section>
@@ -1395,7 +1366,7 @@ def by_id_name(i): return NAMES.get(i, i)
 def compare_page():
     root = "../"
     body = f"""<div class="wrap"><article class="sys"><h1>{E(T('compare.h1'))}</h1><p class="lead">{E(T('compare.lead'))}</p>
-<div id="picker" class="controls"></div><p id="cmpmsg" class="cmp-note" role="status" aria-live="polite" hidden></p><div id="out"></div>{subscribe_box("compare").replace("{ROOT}", root)}</article></div>"""
+<div id="picker" class="controls"></div><p id="cmpmsg" class="cmp-note" role="status" aria-live="polite" hidden></p><div id="out"></div></article></div>"""
     return page(T("compare.title"), T("compare.desc"), body, root, "compare/", scripts=f'{js_l10n()}<script>window.RECARCH_ROOT="{root}"</script><script src="{sroot(root)}static/compare.js"></script>')
 
 def sponsor_page():
@@ -1414,7 +1385,7 @@ def about_page(n):
 <li>{E(T('about.l3'))}</li><li>{E(T('about.l4'))}</li></ul>
 <section class="blk" id="feedback"><h2>{E(T('about.fb_h'))}</h2><p>{T('about.fb_p', error=f'<a href="{E(feedback_url("error"))}" target="_blank" rel="noopener nofollow">{E(T("fb.error"))}</a>', request=f'<a href="{E(feedback_url("request"))}" target="_blank" rel="noopener nofollow">{E(T("fb.request"))}</a>')}</p></section>
 <section class="blk" id="maintainer"><h2>{E(T('about.rel_h'))}</h2><p>{T('about.rel_p', author=f'<a href="https://jdding.github.io/">{E(T("nav.maintainer"))}</a>')}</p><ul class="clean"><li><a href="https://jdding.github.io/research/adaptive-recommendation/">{E(T('about.rel_l1'))}</a></li><li><a href="https://jdding.github.io/research/auditable-retrieval/">{E(T('about.rel_l2'))}</a></li><li><a href="https://jdding.github.io/resources/">{E(T('about.rel_l3'))}</a></li></ul></section>
-{subscribe_link()}</article></div>"""
+</article></div>"""
     return page(T("about.title"), T("about.desc"), body, root, "about/")
 
 def ai_page(card_count, topic_count):
@@ -1524,7 +1495,7 @@ def main():
         for c in cl: w(f"systems/{c['id']}/index.html", card_page(c))
         w("topics/index.html", topics_index(topics_l, by_idl))
         for t in topics_l: w(f"topics/{t['slug']}/index.html", topic_page(t, by_idl, topics_l))
-        w("compare/index.html", compare_page()); w("newsletter/index.html", newsletter_page(issues_l, cards))
+        w("compare/index.html", compare_page()); w("newsletter/index.html", newsletter_page(issues_l))
         for i in issues_l: w(f"newsletter/{i['slug']}/index.html", issue_page(i, by_idl))
         w("changelog/index.html", changelog_page(ev)); w("feed.xml", feed_xml(ev))
         w("about/index.html", about_page(len(cards)))

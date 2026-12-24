@@ -18,6 +18,7 @@ const idx = dom(`${dist}/topics/index.html`);
 ok([...idx.querySelectorAll("nav a")].some((a) => a.textContent === "Topics" || a.textContent === "专题"), "nav has a Topics entry");
 ok(![...idx.querySelectorAll("a")].some((a) => /sponsor\//.test(a.getAttribute("href") || "")), "no sponsor link on the topics index");
 ok(!sitemap.includes("/sponsor/"), "no sponsor page in the sitemap");
+ok(!idx.querySelector(".thero p"), "topics index opens directly with the topic tiles after its title");
 ok(idx.querySelectorAll(".ttiles .ttile").length === slugs.length, "index has one rich tile per topic");
 for (const s of slugs) {
   const y = fs.readFileSync(`${T}/${s}.yaml`, "utf8");
@@ -91,7 +92,6 @@ for (const s of slugs) {
   ok(d.querySelectorAll(".lifts b").length >= 1, `${s}: reported lift numbers are highlighted`);
   ok(d.querySelectorAll("#related .rtile").length >= 1, `${s}: related topics strip`);
   ok(![...d.querySelectorAll("#related a")].some((a) => a.getAttribute("href").includes(`topics/${s}/`)), `${s}: related strip does not link to itself`);
-  ok(!!d.querySelector(".nlband[data-source^='topic:']"), `${s}: subscribe box`);
   ok(![...d.querySelectorAll("a")].some((a) => /sponsor\//.test(a.getAttribute("href") || "")), `${s}: no sponsor link`);
 }
 console.log(`${checks - fails}/${checks} checks passed`); process.exit(fails ? 1 : 0);

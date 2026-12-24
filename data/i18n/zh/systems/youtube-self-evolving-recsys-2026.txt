@@ -15,12 +15,12 @@ training.notes|观看页生产排序模型使用强化学习。实验流程测�
 serving_infra|Agent 接入已有训练和实验基础设施，入选的排序模型版本导出至线上实验。
 scale.0.metric|观看页排序模型通常的训练时间
 scale.0.value|小时量级
-results_reported|在 YouTube 主要入口的 Gated Path 上线试验中，YouTube 全站指标相对提升 0.06%，入口指标相对提升 0.14%，见表 1。表 2 报告另一入口。第 5.2 节描述连续两次调整带来的八倍训练提速。
+results_reported|主要 YouTube 入口的单次 Gated Path 上线试验见表 1，YouTube 层级指标 +0.06%，入口层级指标 +0.14%。表 2 是另一入口的独立试验，其中 Wide & Deep 两项读数分别为 +0.08% 和 +1.10%。第 5.2 节报告连续两次调整将模型训练时间缩短到原来的 1/8。第 5.5 节估计研发实验流程的半年 LLM token 开销约为 20,000 美元。
 caveats.0|表 1 的指标名称经过匿名化，数值对应特定上线改动和入口。
 caveats.1|训练提速来自两次对训练配置的调整，论文未给出这些改动的请求延迟。
 unknown_fields.0|分流比例、单项实验时长与指标完整定义
 unknown_fields.1|实际排序模型的服务延迟、吞吐与硬件配置
-version_note|RecSys 的正式记录和作者稿标注同一 DOI。架构与数字已核作者全文，ACM 托管的出版全文待核。
+version_note|RecSys 2026 正式书目页码为 1462–1470。已重核 arXiv:2602.10226v3 作者全文中的上线实验、训练时间与研发流程成本。论文集正式全文未能直读。
 code.note|论文与 Google Research 的正式记录均未给出该实验工作流的公开实现。
 core_idea|用离线代理指标筛选可执行的模型改动，再由真实流量的业务指标决定哪些改动继续推进。
 deployed_in|YouTube 推荐入口，包括视频观看页排序
@@ -40,3 +40,5 @@ deployment.online_lifts.0.metric|YouTube 全站指标
 deployment.online_lifts.1.metric|入口指标
 deployment.notes.0|线上结果写回实验日志，工程师审核上线指标。
 deployment.notes.1|表 1 报告的 Gated Path 区间分别为 +0.02% 至 +0.11% 和 +0.08% 至 +0.21%。
+deployment.notes.2|8 倍提速对应排序模型的训练时间。约 20,000 美元是 Agent 研发实验流程的半年 LLM token 开销。作者指出基础设施成本随测试模型数量增长。线上推理延迟和成本未报告。
+updates.0.note|区分不同入口的上线试验、排序模型训练用时和 Agent 研发流程的 token 开销。

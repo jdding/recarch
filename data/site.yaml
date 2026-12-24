@@ -2,9 +2,7 @@
 newsletter:
   provider: beehiiv
   publication_id: "pub_26d33a6b-014f-4e0d-9645-896dcc81a08d"
-  form_id: "f5e9d3b3-b164-4cdb-b452-4995d34b4f4b"
   public_url: "https://recarch.beehiiv.com"
-  embed_url: "https://subscribe-forms.beehiiv.com/v3/loader.js"   # loader script; the form is chosen by data-beehiiv-form=form_id
 launch_batch_until: "2026-10-30"   # cards and events dated on or before this are the launch baseline: never counted as "this week" additions
 feedback:
   repo: "https://github.com/jdding/recarch"   # corrections and system requests go to this repo's issues; no email address is published
@@ -82,3 +80,9 @@ events:
     note: "The three updated cards and their bilingual FAQs clarify production baselines, traffic allocation and what the papers measured about serving latency."
     note_zh: "三张系统卡与双语问答同步更新，核清生产对照、流量分配和论文报告的服务延迟口径。"
     cards: [meta-unity-2026, meituan-dpgr-2026, taobao-nextgen-2026]
+  - date: "2026-12-24"
+    title: "5 topics refreshed and 10 system cards reviewed"
+    title_zh: "更新 5 个专题，复审 10 张系统卡"
+    note: "The topics clarify what the reported experiments compared and how serving costs were measured. The 10 revised system cards and their bilingual FAQs add details on controls, traffic and cost."
+    note_zh: "本次补充专题里的实验对照和服务开销口径，并同步更新 10 张系统卡及其双语问答，明确对照、分流和成本。"
+    topics: [generative-retrieval, long-user-sequence-modeling, recommendation-rsi, semantic-id-tokenization, agentic-recommendation]

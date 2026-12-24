@@ -7,7 +7,7 @@ problem: Turning millions of items into discrete Semantic IDs reshapes capacity,
 question: Should Semantic IDs uniquely identify every item, or act as controlled semantic clusters with explicit collision handling?
 decisions:
   - when: Collisions hurt item distinguishability and you want unique or near-unique item codes.
-    then: Combine residual quantization with explicit collision control. TIGER adds a fourth disambiguation token, FORGE spreads last-level assignments, QuaSID repels colliding items within a Hamming radius, and OneMall pairs two Res-Kmeans layers with a 16-bit FSQ layer to cut code conflict from 36% to 11%.
+    then: Combine residual quantization with explicit collision control. TIGER adds a fourth disambiguation token, FORGE spreads last-level assignments, and QuaSID repels colliding items within a Hamming radius. In OneMall's tokenizer ablation, the hybrid codebook cut code conflict from 36% to 11%.
     cards: [tiger-google-2023, alibaba-forge-2025, kuaishou-quasid-2026, kuaishou-onemall-2026]
   - when: Strict one-item-one-ID is too brittle and you prefer semantic clusters with an overflow guard.
     then: Allow controlled collisions as CQ-SID does with category-constrained first-level codes over 1,711 categories, splitting only SIDs holding more than 50 items into up to 100 groups, or pair shared token sequences with a downstream reranking head as GEAR does.
@@ -39,7 +39,7 @@ members:
   - id: kuaishou-quasid-2026
     approach: Residual quantization with collision-qualified repulsion, using 4 layers of 1024 codes online and 3 layers of 256 offline, serving both retrieval and ranking.
   - id: kuaishou-onemall-2026
-    approach: Hybrid 3-level ResKmeansFSQ combining two Res-Kmeans layers with a 16-bit FSQ layer of 4096 codes over LLM-aligned embeddings, cutting code conflict from 36% to 11%.
+    approach: Hybrid 3-level ResKmeansFSQ combines two Res-Kmeans layers with a 16-bit FSQ layer of 4096 codes. The tokenizer ablation reports code conflict falling from 36% to 11%.
   - id: taobao-cq-sid-2026
     approach: Deliberately allows semantic cluster collisions across 2048x1024x1024 codebooks with 1,711 category-constrained first-level codes, splitting only clusters above 50 items into up to 100 groups.
   - id: bytedance-fluid-2026
@@ -67,7 +67,7 @@ differences:
   - heading: Beyond generative retrieval into ranking and compression
     text: FLUID replaces candidate item IDs in livestream ranking with 4-level LUCID codes. Cold-start room views and quality watch duration rose in its online test. SiDec uses RQ-VAE codebooks to compress dense content embeddings 50–100× and reconstruct them inside YouTube ranking. HiSAC uses 2-level SIDs to compress histories of up to 10,000 interactions. In NEZHA, valid item IDs occupy about 0.1% of the code space. On production data, verification raised the share of valid drafted candidates from 43% to over 93%.
     cards: [bytedance-fluid-2026, youtube-sidec-2026, alibaba-hisac-2026, alibaba-nezha-2025]
-  - heading: Inspect the mapping separately from the generator
-    text: Several cards evaluate the tokenizer itself before or alongside end-to-end model changes, while others bundle tokenizer and generator lifts against different baselines. FORGE compares tuned against base SID recipes directly in an online A/B, and SiDec isolates its decoder lift on top of baselines that already use Semantic-ID token embeddings. By contrast, systems such as OneMall, CQ-SID and GEAR pair tokenizer changes with new generators or RL post-training. Check what the baseline already used before attributing an online lift to the tokenizer alone.
-    cards: [alibaba-forge-2025, youtube-sidec-2026, kuaishou-onemall-2026, taobao-cq-sid-2026, bytedance-gear-2026]
+  - heading: Codebook metrics, replay and live experiments
+    text: OneMall Table 5 reports code conflict in a tokenizer ablation. Table 2 compares retrieval with SASRec and TIGER using the same inputs in logged-traffic replay. Table 3 reports GMV changes for the complete system in business A/B tests and leaves the online control unspecified. In UNIQUE, 22.5% is the share of retrieval candidates it supplied in the experiment. The one-week A/B compares with the preceding Mobile Baidu retrieval pipeline, with traffic allocation undisclosed. FORGE tests a tuned SID recipe against a base recipe, while SiDec evaluates its decoder against baselines that already use SID embeddings.
+    cards: [kuaishou-onemall-2026, baidu-unique-2026, alibaba-forge-2025, youtube-sidec-2026]
 scope: Covers papers and technical reports from 2023 through November 2026 on item tokenization into Semantic IDs, codebook health, collision handling and downstream reuse.

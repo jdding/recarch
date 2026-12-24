@@ -11,10 +11,12 @@ venue_year: 2025
 published_version_checked: false
 primary_source: https://doi.org/10.1145/3746252.3761501
 added_on: '2026-11-25'
-last_verified: '2026-11-26'
+last_verified: "2026-12-24"
 updates:
 - date: '2026-11-26'
   note: Moved the GMV discrepancy next to the result table and clarified the scope of the service benchmark.
+- date: "2026-12-24"
+  note: "Rechecked the Table 4 wording discrepancy and separated the MVKE A/B control from the efficiency benchmark."
 system_type: ads
 evidence_level: production_described
 tldr: Tencent uses learned cross-feature approximations and multi-head similarity in a cacheable two-tower ad pre-ranker. A five-day test against MVKE lifted GMV by 1.66% and ROI by 1.55%.
@@ -57,7 +59,7 @@ sources:
 - title: CIKM 2025 accepted applied research papers, arp0813
   url: https://www.cikm2025.org/program/accepted-papers
   type: documentation
-version_note: The official CIKM program confirms the Applied Research track. The architecture and deployment figures were checked against the full arXiv v2 author manuscript. The published ACM text was unavailable at review.
+version_note: "The CIKM 2025 Applied Research proceedings record lists pp. 6201–6208. Section 5.5, Table 4 and Figure 6 were rechecked in arXiv:2505.19849v2. The proceedings full text could not be read."
 code:
   status: official_full
   checked_on: '2026-11-25'
@@ -91,9 +93,10 @@ deployment:
   hardware: not_reported
   notes:
   - The pre-ranker sent several hundred ads per user to downstream modules in the experiment.
-  - Figure 6 measures average model response time and response success rate at the 35,000 QPS service threshold. End-to-end ad serving latency is undisclosed.
+  - "Figure 6 compares average model response time and success rate at the 35,000 QPS service threshold. HIT is close to the vanilla two-tower in this comparison. The A/B control was MVKE. Exact model timings and end-to-end latency are unreported."
+  - "The reported GMV lift is +1.66% in Table 4, abstract and conclusion. One sentence in Section 5.5 instead assigns +1.55% to GMV. Table 4 assigns +1.55% to ROI."
   fulltext_refs:
   - Section 4 and Figure 2 explain the interaction generators and multi-head matching.
   - Section 5.5, Table 4 and Figure 6 give the experiment setup, business metrics and efficiency comparison.
   basis: full_text
-  checked_on: '2026-11-26'
+  checked_on: "2026-12-24"

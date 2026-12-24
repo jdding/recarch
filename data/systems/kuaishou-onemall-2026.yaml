@@ -11,8 +11,10 @@ venue_year: 2026
 published_version_checked: false
 primary_source: "https://doi.org/10.1145/3799682.3840095"
 added_on: "2026-11-03"
-last_verified: "2026-11-03"
-updates: []
+last_verified: "2026-12-24"
+updates:
+- date: "2026-12-24"
+  note: "Clarified the replay comparators, RL training sample and per-sample FLOPs. Kept the business A/B design fields unreported."
 system_type: recommendation
 evidence_level: production_described
 tldr: "OneMall unifies Kuaishou e-commerce retrieval with a business-aware Semantic ID tokenizer, a sparse MoE decoder and ranking-reward RL; A/B lifts GMV up to +14.71% and serves over 400 million DAU."
@@ -52,7 +54,7 @@ scale:
 - metric: Tokenizer corpora
   value: "Product-Card commercial corpus of 70 million Item2Item samples; Short-Video watching corpus of 12 million samples"
   note: "paper, Sec 3.1.1"
-results_reported: "Deployment: OneMall serves over 400 million daily active users across the Product-Card, Short-Video and Live-Streaming scenarios of Kuaishou e-commerce, abstract and Sec 1. Online A/B, Table 3 and Sec 4.3: Product-Card +2.851% Exposure, +13.01% Click, +8.35% Order and +14.71% GMV; Short-Video +15.32% Exposure, +5.76% Click, +11.65% Order and +10.33% GMV; Live-Streaming +2.78% Exposure, +2.53% Click, +4.47% Order and +4.90% GMV; the abstract rounds these GMV figures to +14.7%, +10.3% and +4.9%. Offline scaling on the E-commerce Short-Video scenario, Table 1 and Sec 4.1: from 0.05B to 1.3B-A0.1B, Acc-SID1/2/3 improve 14.5%/43.9%/61.0% to 16.2%/51.7%/71.7% and HR@50/100/500 improve 32.9%/41.3%/60.5% to 45.6%/57.3%/76.0%, with the dense 0.1B to sparse 0.5B-A0.1B transition the largest step at +10% HR@50, 34.7% to 44.7%. Simulation replay on 0.5B-A0.1B with identical input features, Table 2: OneMall reaches HR@50/100/500 of 34.3%/40.9%/59.3% on Product-Card against SASRec-0.5B-A0.1B 23.2%/30.4%/45.1% and TIGER-0.5B-A0.1B 29.5%/37.1%/53.7%, 44.7%/56.0%/74.2% on Short-Video against 30.2%/41.9%/66.3% and 35.1%/47.8%/72.5%, and 65.9%/69.1%/80.5% on Live-Streaming against 53.9%/58.8%/68.4% and 57.3%/63.5%/73.7%. RL ablation, Table 4: GRPO beats DPO and Base across Top10/100/500, for example Top10 CTR 7.874% for GRPO against 7.834% for DPO and 7.816% for Base, and GRPO over DPO gives +0.040% CTR, +0.012% CTCVR and +0.228% GPM at Top10. Tokenizer ablation on 0.3B-A0.1B, Table 5: ResKmeansFSQ cuts code conflict from 36% to 11% and lifts exclusive codes from 86% to 95%, and the auxiliary contrastive loss adds +1.5%/+1.7%/+1.7% on HR@50/100/500. Query-Former ablation, Table 6: compressing to SeqLen 160 at 9.2 GFLOPs lands within +0.5%/+0.3%/+0.4% of the SeqLen 1205 version at 34.4 GFLOPs. The in-batch contrastive task reaches over 98% accuracy@1, so online inference uses beam search only, Sec 3.2."
+results_reported: "Deployment: OneMall serves over 400 million daily active users across the Product-Card, Short-Video and Live-Streaming scenarios of Kuaishou e-commerce, abstract and Sec 1. Online A/B, Table 3 and Sec 4.3: Product-Card +2.851% Exposure, +13.01% Click, +8.35% Order and +14.71% GMV; Short-Video +15.32% Exposure, +5.76% Click, +11.65% Order and +10.33% GMV; Live-Streaming +2.78% Exposure, +2.53% Click, +4.47% Order and +4.90% GMV; the abstract rounds these GMV figures to +14.7%, +10.3% and +4.9%. Offline scaling on the E-commerce Short-Video scenario, Table 1 and Sec 4.1: from 0.05B to 1.3B-A0.1B, Acc-SID1/2/3 improve 14.5%/43.9%/61.0% to 16.2%/51.7%/71.7% and HR@50/100/500 improve 32.9%/41.3%/60.5% to 45.6%/57.3%/76.0%, with the dense 0.1B to sparse 0.5B-A0.1B transition the largest step at +10 percentage points in HR@50, from 34.7% to 44.7%. Simulation replay on 0.5B-A0.1B with identical input features, Table 2: OneMall reaches HR@50/100/500 of 34.3%/40.9%/59.3% on Product-Card against SASRec-0.5B-A0.1B 23.2%/30.4%/45.1% and TIGER-0.5B-A0.1B 29.5%/37.1%/53.7%, 44.7%/56.0%/74.2% on Short-Video against 30.2%/41.9%/66.3% and 35.1%/47.8%/72.5%, and 65.9%/69.1%/80.5% on Live-Streaming against 53.9%/58.8%/68.4% and 57.3%/63.5%/73.7%. RL ablation, Table 4: GRPO beats DPO and Base across Top10/100/500, for example Top10 CTR 7.874% for GRPO against 7.834% for DPO and 7.816% for Base, and at Top10, GRPO and DPO show CTCVR of 0.266% and 0.254%, and GPM of 0.1020 and 0.0997, respectively. Tokenizer ablation on 0.3B-A0.1B, Table 5: ResKmeansFSQ cuts code conflict from 36% to 11% and lifts exclusive codes from 86% to 95%, and the auxiliary contrastive loss adds +1.5%/+1.7%/+1.7% on HR@50/100/500. Query-Former ablation, Table 6: compressing to SeqLen 160 at 9.2 GFLOPs lands within +0.5%/+0.3%/+0.4% of the SeqLen 1205 version at 34.4 GFLOPs. The in-batch contrastive task reaches over 98% accuracy@1, so online inference uses beam search only, Sec 3.2."
 caveats:
 - "The paper does not name the online control arm and gives no A/B traffic share or duration."
 - "Table 4 states neither offline nor online measurement for its CTR, CTCVR, GPM and Reward figures."
@@ -68,13 +70,13 @@ sources:
 - title: "OneMall: One Architecture, More Scenarios -- End-to-End Generative Recommender Family at Kuaishou E-Commerce, arXiv 2601.21770"
   url: https://arxiv.org/abs/2601.21770
   type: paper
-version_note: "Read from arXiv 2601.21770 v2 dated 2026-02-02, full text from the arXiv HTML rendering with the abstract, Table 3 and Section 4 spot-checked against the v2 PDF. The ACM version is registered in Crossref under DOI 10.1145/3799682.3840095 with pages 8768-8775, but the published full text was not readable at card time. Recheck every number against the ACM version after the conference, then mark the card as checked against the published version. The arXiv abs page for v2 still displays the v1 abstract, whose +13.01% product-card GMV, +15.32% Short-Video Orders and +2.78% Live-Streaming Orders correspond to other cells of Table 3; the v2 abstract and body give +14.7%, +10.3% and +4.9% GMV, and the card follows the v2 full text."
+version_note: "The CIKM 2026 proceedings record lists pp. 8768–8775. The results follow arXiv:2601.21770v2, checked against the PDF body and Tables 1–6. An earlier abstract gives other Table 3 cells as GMV or orders. The proceedings full text could not be read."
 needs_fulltext: false
 fulltext:
   pdf_url: https://arxiv.org/pdf/2601.21770
   local_pdf: "full text read, file not redistributed"
   sections_read: "Abstract, Sec 1 introduction, Sec 2 preliminary and Res-Kmeans tokenizer, Sec 3 e-commerce tokenizer, decoder-only architecture and RL policy, Sec 4 experiments with Tables 1-6, Sec 5 conclusion, references"
-  verified_on: "2026-11-03"
+  verified_on: "2026-12-24"
   published_pdf: "ACM version registered in Crossref with DOI 10.1145/3799682.3840095 and pages 8768-8775, not opened; card based on arXiv v2"
 code:
   status: none
@@ -149,8 +151,9 @@ deployment:
   hardware: not_reported
   notes:
   - "The paper caps activated parameters at 0.1B citing computational resource constraints in online serving and scales total parameters to 1.3B through Sparse MoE."
-  - "Query-Former compression cuts per-sample GFLOPs from 34.4 to 9.2 in the Table 6 ablation, described as calculation cost per sample; serving cost, latency and throughput are not stated."
-  - "The RL pipeline samples 2% of training traffic with beam size 768; no A/B traffic share or duration is given."
+  - "Table 6 compares per-sample calculation cost: 9.2 GFLOPs at 160 tokens with Query-Former and 34.4 GFLOPs at 1205 tokens without it. The longer version's hit rates are higher. Production request cost and latency are unreported."
+  - "Section 4.4 samples 2% of training traffic for RL with beam size 768. Section 4.3 does not specify the online control, traffic allocation or test duration."
+  - "The paper identifies the deployed variant as 0.5B-A0.1B. Table 2 compares it with SASRec and TIGER in logged-traffic replay using identical inputs. Table 3 gives separate business A/B results with an unspecified control."
   fulltext_refs:
   - "Abstract and Sec 1: deployed, serving over 400 million daily active users at Kuaishou"
   - "Sec 4.1: scaling from 0.05B to 1.3B total parameters, activated parameters limited to 0.1B due to computational resource constraints in online serving"
@@ -158,4 +161,4 @@ deployment:
   - "Sec 4.4: RL on 2% of training traffic with beam size 768 for candidate generation"
   - "Table 6: QFormer SeqLen 160 at 9.2 GFLOPs against SeqLen 1205 at 34.4 GFLOPs"
   basis: full_text
-  checked_on: "2026-11-03"
+  checked_on: "2026-12-24"

@@ -35,7 +35,7 @@ differences:
     text: RecBot 和 Spotify 响应用户请求。Meta 在线给信息流打分时使用画像。EvoRec 在近线规划，线上链路读取预先生成的候选。
     cards: [alibaba-recbot-2025, spotify-conversational-agent-2026, kuaishou-evorec-2026, meta-shape-your-feed-2026]
   - heading: 线上对照改变了哪部分体验
-    text: RecBot 测量首页方案，Spotify 对照扩展前后的 DJ 体验。Meta 测量反馈入口及后续信息流，EvoRec 新增召回通道并沿用下游排序。要对单个组件归因，需要各组对齐目录、工具、排序和能获取的反馈。
+    text: RecBot 在三个月的首页 A/B 中比较自然语言指令体验和原有的选项式负反馈。Spotify DJ 的两周 A/B 比较新版会话体验和只支持调整当前会话的旧版，跨多市场、多设备触达约 1500 万名用户。两篇论文均未披露各组流量占比或分流单元。两项实验衡量的是完整的产品体验。Meta 同时测量反馈入口与下游信息流，EvoRec 新增候选通路并沿用下游排序。
     cards: [alibaba-recbot-2025, spotify-conversational-agent-2026, kuaishou-evorec-2026, meta-shape-your-feed-2026]
 readings:
   - InteRecAgent 把对话规划器接到独立的查询、召回和排序工具。
@@ -49,4 +49,5 @@ readings:
   - 把购买条件分别放在初始请求、可调用的用户画像与后续回答中，检验 Agent 怎样确认并选中商品。
   - CoShop 评估 Agent 能否先帮助用户形成可用的偏好，再从目录选出物品。
   - 范围更广的推荐工作流综述。可用来定位这里比较的用户状态、候选与反馈接口。
+  - Agent 在近线为每位用户选择推荐环节和配置。线上请求读取缓存配置，必要时回退到场景默认链路。
 scope: 资料覆盖 2023 年 1 月至 2026 年 11 月的论文与官方产品资料，关注 Agent 怎样澄清用户目标、调用目录候选，再用推荐结果完成任务。

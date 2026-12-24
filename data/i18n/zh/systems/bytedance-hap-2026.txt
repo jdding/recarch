@@ -7,7 +7,7 @@ deployed_in|论文撰写时已在今日头条信息流预排序全量上线
 scale_short|线上预排序模型参数量分别为 310 万和 860 万
 key_result|今日头条线上 A/B 中，相比此前的线上预排序模型，应用使用时长提升 0.4%
 results_reported|第 4.6 节报告了今日头条线上 A/B。与此前的线上预排序模型相比，应用使用时长 +0.4%，活跃天数 +0.05%，CTR +3.0%。作者报告两者在线延迟相当，CPU 用量下降 6%。轻量模型打分后，前 550 个候选进入更强的模型，约占候选集的 30%。论文撰写时，HAP 已全量部署 9 个月。表 3 的 ToutiaoRec 离线实验中，HAP 在困难负样本上的 AUC 为 0.8023，HCCP 为 0.7917。
-version_note|WWW 2026 工业赛道官方名单确认收录。数字核对自 arXiv v1，ACM 托管的正式全文待核。
+version_note|WWW 2026 工业赛道正式书目页码为 8051–8060。数字已重核 arXiv:2603.03770v1 作者全文。论文集正式全文未能直读。
 updates.0.note|补入路由消融的延迟和训练算力，并与主要生产 A/B 分开呈现。
 serving_infra|线上预排序把轻量模型打分最高的 550 个候选交给更强的模型，约占已打分候选集的 30%。日志在同一请求的候选间共享用户特征，延迟到达的交互会异步关联。
 stages.0.model_family|采用精简特征模型和高容量模型的级联式判别预排序
@@ -45,5 +45,8 @@ deployment.baseline|此前的线上预排序模型
 deployment.online_lifts.0.metric|应用使用时长
 deployment.online_lifts.1.metric|活跃天数
 deployment.training_compute|大规模日志上的路由消融中，HAP 训练用 39.2 h·kcores，单一大模型用 38.1 h·kcores。
-deployment.serving_latency|主要 A/B 中与此前的线上模型相当。路由消融中 HAP 为 203 ms，单一大模型为 225 ms。
+deployment.serving_latency|第 4.6 节称正式上线实验的服务延迟与原预排序模型相当。表 5 单独报告 HAP 为 203 ms、统一大模型为 225 ms。延迟分位未报告。
 deployment.inference_cost|CPU 用量比此前的线上模型低 6%
+deployment.notes.0|第 4.6 节使用 60 天日志训练。550 个候选约占 30%，是一次请求内转给表达力更强模型的候选比例。生产 A/B 时长和分流比例未报告。
+deployment.notes.1|表 5 消融中，相对原生产模型，HAP 服务成本变化为 −6%，统一大模型为 +15%。两个变体的训练开销分别为 39.2 和 38.1 h·kcores。
+updates.1.note|区分候选路由与实验分流，更正路由消融的延迟与成本出处。

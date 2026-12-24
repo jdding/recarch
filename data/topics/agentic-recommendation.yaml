@@ -35,7 +35,7 @@ differences:
     text: RecBot and Spotify act when a user makes a request. Meta applies the profile when scoring the live feed. EvoRec plans nearline and passes precomputed candidates to the existing online stack.
     cards: [alibaba-recbot-2025, spotify-conversational-agent-2026, kuaishou-evorec-2026, meta-shape-your-feed-2026]
   - heading: What the online comparison changes
-    text: RecBot tests the homepage experience and Spotify tests the expanded DJ experience. Meta measures a feedback entry point and its downstream feed. EvoRec adds a retrieval channel and keeps the downstream rankers. For component-level attribution, align the catalog, tools, ranking and available feedback across experimental arms.
+    text: RecBot's three-month homepage A/B compares the natural-language command experience with the existing option-based negative feedback. Spotify DJ's two-week A/B compares the new conversation experience with the version limited to session refinement. The reported reach of about 15 million users spans several markets and device types. Both papers leave per-arm traffic shares and assignment units undisclosed. The two tests measure complete product experiences. Meta measures the feedback entry point together with the downstream feed, while EvoRec adds one candidate source and keeps the downstream rankers.
     cards: [alibaba-recbot-2025, spotify-conversational-agent-2026, kuaishou-evorec-2026, meta-shape-your-feed-2026]
 readings:
   - title: 'Recommender AI Agent: Integrating Large Language Models for Interactive Recommendations'
@@ -71,4 +71,7 @@ readings:
   - title: 'From Scoring to Workflow: A Survey of Agentic Recommender Systems'
     url: https://www.sciencedirect.com/science/article/abs/pii/S0306457326005546
     note: A wider recommender-system taxonomy. Its discussion of user states, candidates and feedback helps locate the interface choices compared here.
+  - title: MARS Technical Report
+    url: https://arxiv.org/html/2611.24006v1
+    note: An agent selects recommendation stages and settings for each user nearline. Online requests read the cached configuration and fall back to the scenario's default when needed.
 scope: Covers papers and product documentation from January 2023 through November 2026 on agents that clarify user goals, request catalog candidates and use recommendations to complete a task.

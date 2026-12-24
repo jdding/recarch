@@ -11,6 +11,7 @@ nav.topics || Topics || 专题
 nav.compare || Compare || 对比
 nav.changelog || Changelog || 更新日志
 nav.newsletter || Newsletter || 周报
+nav.subscribe || Subscribe || 邮件订阅
 nav.rss_title || Atom feed || Atom 订阅源
 nav.sponsor || Sponsor || 赞助
 nav.method || Method || 方法
@@ -73,15 +74,6 @@ feedkind.updated || Updated || 更新
 feedkind.site || Site || 站点
 feedkind.issue || Newsletter || 周报
 
-# --- subscribe box
-sub.heading_default || Get the weekly RecArch digest || 订阅 RecArch 每周精选
-sub.heading_issue || Get the next issue by email || 通过邮件获取下一期
-sub.heading_card || Like this card? Get one a week. || 喜欢这张卡片？每周收到一张。
-sub.copy || One email a week: new industrial recsys systems, read in full so you don't have to. || 每周一封邮件：新的工业级推荐系统，我们通读全文，你只需看结论。
-sub.noscript || Subscribe on Beehiiv || 在 Beehiiv 订阅
-sub.fine || Free. Unsubscribe any time. || 免费，可随时退订。
-sub.rss || Prefer RSS? || 更喜欢 RSS？
-
 # --- date words
 date.today || today || 今天
 date.yesterday || yesterday || 昨天
@@ -138,13 +130,11 @@ feed.subtitle || Industrial recsys, search and ads architectures, read in full. 
 
 # --- newsletter
 nl.title || Newsletter | RecArch || 周报 | RecArch
-nl.desc || Weekly digest of new industrial recommender system cards and papers. Archive of past issues; subscribe by email or RSS. || 每周精选新的工业推荐系统卡片和论文，含往期存档，可通过邮件或 RSS 订阅。
+nl.desc || Past issues of the RecArch weekly digest on industrial recommender systems. || RecArch 工业推荐系统周报存档。
 nl.h1 || The RecArch weekly digest || RecArch 每周周报
-nl.lead || Newly added system cards, notable papers and engineering posts from industrial recsys teams, with the structured fields pulled out for you. || 新增的系统卡片，以及工业界推荐团队值得一读的论文和工程文章，并为你提取好结构化字段。
 nl.issues || Issues || 往期周报
 nl.none || No issues yet. Issue #1 is in preparation; every issue will be published here as its own page and announced in the {feed}. || 暂无期刊。第 1 期正在筹备中，每一期都会作为独立页面在此发布，并通过{feed}通知。
 nl.none_feed || feed || 订阅源
-nl.past || Past issues also live on {link}. || 往期周报也可在 {link} 查看。
 nl.covered || Systems covered || 本期涉及的系统
 nl.papers || Papers and posts || 论文与文章
 nl.issue_title || {title} | RecArch newsletter || {title} | RecArch 周报
@@ -226,7 +216,6 @@ nf.back || Back to all systems || 返回全部系统
 # --- topics
 topics.title || Topics | RecArch || 专题 | RecArch
 topics.desc || Problem-oriented comparisons of production recommender systems. || 围绕具体问题，对比生产环境中的推荐系统。
-topics.lead || Problem-oriented pages. Each one compares the systems that attack the same problem and explains how their approaches differ. || 按问题组织的专题页。每个专题对比解决同一问题的系统，并解释它们的做法有何不同。
 topic.title || {t} | RecArch || {t} | RecArch
 topic.vs || Compared with {b} || 对比基线 {b}
 topic.th_system || System || 系统
@@ -331,9 +320,7 @@ topic.scope || Source coverage || 资料范围
 topic.shared_one || {n} system in common || 共有 {n} 个相同系统
 topic.shared_many || {n} systems in common || 共有 {n} 个相同系统
 topic.open || Open the topic || 查看专题
-sub.heading_topic || Want more systems like these? Get one digest a week. || 想看更多这样的系统？每周收到一期精选。
-
-# --- feedback links (GitHub issues, no email address) and newsletter section
+# --- feedback links (GitHub issues, no email address)
 fb.error || Report an error || 纠错
 fb.request || Request a system || 申请收录
 fb.footer_label || Feedback || 反馈
@@ -344,10 +331,6 @@ about.rel_p || RecArch is maintained by {author} as an industrial companion to t
 about.rel_l1 || Adaptive Recommendation under Change || 变化环境下的自适应推荐
 about.rel_l2 || Auditable AI Retrieval and Interfaces || 可审计的 AI 检索与接口
 about.rel_l3 || Open-source quickstarts: DeltaGate, SIDInspector, SIDScope, and FocalSwap || 开源工具快速上手：DeltaGate、SIDInspector、SIDScope 与 FocalSwap
-sub.inline || Or subscribe without leaving this page || 或者不离开本页直接订阅
-sub.frame_title || Beehiiv subscribe form || Beehiiv 订阅表单
-sub.link_short || Subscribe to the weekly digest || 订阅每周精选
-sub.link_note || {link}. Free, and you can unsubscribe at any time. || {link}。免费，可随时退订。
 car.week_added || This week: {na} added || 本周新增 {na} 个
 car.week_updated || This week: {nu} updated || 本周更新 {nu} 个
 js.cmp_full || You can compare up to 3 systems. Remove one before adding another. || 最多同时对比 3 个系统。要添加新的，请先移除一个。

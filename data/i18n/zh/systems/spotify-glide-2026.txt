@@ -7,7 +7,7 @@ deployed_in|Spotify 首页播客发现的候选召回
 scale_short|A/B 每个分组约 2000 万次曝光
 key_result|Spotify 首页 A/B 中，人均非惯常播客播放量 +5.4%
 results_reported|第 5.3 节报告了 Spotify 首页 21 天的用户级随机 A/B，覆盖英语市场过去 30 天内活跃的播客听众。每个分组约 2000 万次曝光。在原有单集排序器前加入 GLIDE 后，人均非惯常播客播放量增长 5.4%，新节目中的非惯常播放量增长 14.3%。实验组约 34% 的推荐来自 GLIDE。
-version_note|KDD 应用数据科学赛道的正式论文使用另一标题。部署证据核对自作者全文与 Spotify Research，ACM 托管的正式全文待核。
+version_note|KDD 2026 应用数据科学论文集收录题名为 From Habits to Discovery，页码为 7141–7150。已重核 arXiv:2603.17540v1 作者全文第 4.4 节和第 5.3 节，并与 Spotify Research 交叉核对。论文集正式全文未能直读。
 updates.0.note|增加服务吞吐改善及语义 ID 冲突的处理方式。
 serving_infra|通过事件触发请求，在适用时预计算并缓存。服务用束搜索生成单集语义 ID。同一个 ID 对应多集时，在满足展示资格的单集中选热度最高的一集，再交给现有单集排序器。
 stages.0.model_family|使用连续用户提示的指令微调语言模型
@@ -34,9 +34,10 @@ unknown_fields.0|A/B 流量分配和随机分组的用户数
 unknown_fields.1|生产延迟和吞吐的绝对值、硬件和推理费用
 unknown_fields.2|原文所述部署及实验之外的推广范围
 deployment.scenario|Spotify 首页，英语市场过去 30 天内活跃的播客听众
-deployment.serving_qps|保持相同延迟目标时，服务优化后的吞吐最高为原来的 8 倍
-deployment.notes.0|吞吐改善后，束宽从 14 提到 30，仍满足生产延迟目标。
+deployment.notes.0|第 4.4.4 节扩容 CPU 请求编排并调优宽束服务。在相同延迟目标下，相对初始服务配置吞吐最高增至 8 倍，束宽从 14 增至 30。绝对 QPS 和延迟未报告。
 deployment.ab_duration|21 天
 deployment.baseline|未加入 GLIDE 候选源的生产系统，下游排序器相同
 deployment.online_lifts.0.metric|人均非惯常播客播放量
 deployment.online_lifts.1.metric|新节目中的非惯常播放量
+deployment.notes.1|试验按合格用户随机分组，每组约 20M 次曝光。约 34% 是实验组推荐结果中来自 GLIDE 的比例。用户分流份额未报告。
+updates.1.note|区分每组曝光、实验组来源占比与吞吐基准，明确绝对服务 QPS 未报告。

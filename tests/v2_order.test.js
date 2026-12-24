@@ -10,7 +10,7 @@ ok(ids.length === N_CARDS, `${N_CARDS} active card pages, found ${ids.length}`);
 // non-active cards (retired, superseded) are not published at all, so no redirect stubs exist; retired.test.js checks that
 const redirects = ids.filter((id) => /http-equiv="refresh"/.test(fs.readFileSync(`${dist}/systems/${id}/index.html`, "utf8")));
 ok(redirects.length === 0, `no redirect stub pages, found ${redirects.length}`);
-const base = ["top", "key-facts", "how-it-works", "results", "deployment", "subscribe", "details", "limitations", "sources", "history"];
+const base = ["top", "key-facts", "how-it-works", "results", "deployment", "details", "limitations", "sources", "history"];
 const cellNames = ["Stage", "Core idea", "Deployed in", "Scale", "Headline result", "Code status"];
 let withDiagram = [];
 for (const id of ids.filter((i) => !redirects.includes(i))) {

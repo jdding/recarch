@@ -1,5 +1,5 @@
 title: 长用户序列建模
-summary: 对比十一张 RecArch 卡片，看看生产推荐系统如何在延迟预算内利用长用户历史。
+summary: 生产推荐怎样读取长用户历史、决定何时计算，以及让多个候选复用序列计算。
 framing:
 - 用户的历史可以多达数万个事件，而排序器每个请求只有数十毫秒。本页的每个系统都在回答同样的两个问题。历史读多少，以及什么时候为读取付出代价？
 - 答案差别很大。有的系统实时只读最近的数百个行为。有的对完整历史做搜索或压缩。有的把重模型移出请求路径，只提供缓存的结果。表格列出了每张卡片的报告。之后的各节解释了在选择方案时重要的那些差别。
@@ -15,6 +15,9 @@ decisions:
 - when: 你付得起请求时做注意力计算的代价。
   then: 在排序模型内部读取序列，并依靠 GPU 服务或 KV cache，TransAct、LONGER 和 LinkedIn Feed SR 就是这样做的。
   cards: [pinterest-transact, bytedance-longer-2025, linkedin-feed-sr-2026]
+- when: 同一次请求里的多个候选共用用户历史。
+  then: 用户侧表示可以在每次请求中算一次。UI-MixFormer 把物品信号和用户侧计算隔开，LONGER 则在多个候选之间复用缓存的序列键值。
+  cards: [bytedance-mixformer-2026, bytedance-longer-2025]
 - when: 你想要最小的迁移成本。
   then: 产出能接入现有排序模型的输出。LUM 和 PinFM 就是这样做的，LLaTTE 则把工作拆给上游模型和一个紧凑的线上模块。
   cards: [alibaba-lum-2025, pinterest-pinfm-2025, meta-llatte-2026]
@@ -29,7 +32,7 @@ members:
 - id: sim-alibaba-2020
   approach: 在完整历史中搜索与候选接近的行为，然后只对这些行为做 attention。最多可处理 54,000 个行为。
 - id: bytedance-longer-2025
-  approach: 端到端读取最多 10,000 个行为，合并 token 以降低成本，并用 KV cache 提供服务。
+  approach: 排序模型最多读取 10,000 个行为，通过 token 合并降计算量，并缓存用户序列的注意力键值供多个候选复用。
 - id: pinterest-pinfm-2025
   approach: 在最多 16,000 个行为的序列上预训练，再耦合进现有的排序器。它只读取一次序列，并在各候选之间复用。
 - id: bytedance-sequenceo1-2026
@@ -37,18 +40,22 @@ members:
 - id: meta-llatte-2026
   approach: 大模型异步运行，并把用户 embedding 写入特征存储。线上排序器中的一个小模块读取它们。
 - id: alibaba-lum-2025
-  approach: 经过生成式预训练的用户模型，其输出成为现有排序器的额外特征。查询结果会被缓存。
+  approach: LUM 查询与召回、预排序并行运行。现有排序器用缓存的查询结果和离线推断的兴趣作为特征。
 - id: hstu-meta-2024
   approach: 把召回和排序都视为对用户行为的序列预测，并用 HSTU encoder 取代通常的特征交叉层。
 - id: yandex-argus-2025
   approach: 在最长 8192 个事件的历史上预训练 Transformer，再提供每日更新的用户 embedding，供线上排序器作为特征使用。
 - id: linkedin-feed-sr-2026
   approach: Feed 排序器内部的仅解码器 Transformer 读取最多 1000 条曝光帖子并与会员的行为交错，共 2000 个 token，在共享历史的一次前向中为约 512 个候选打分。
+- id: bytedance-mixformer-2026
+  approach: UI-MixFormer 将排序器拆成用户侧和物品侧计算。用户侧的计算头与序列注意力每次请求只算一次，供请求内的多个候选共用。
 differences:
 - heading: 输入多少历史
   text: PinnerFormer 最多读取 256 个行为。TransAct V2 围绕每个候选在约 10,000 个终身行为中检索，给模型保留 192 个 token。SequenceO1 把 100K 个事件变成摘要，同时直接读取最近 10K 个事件。LinkedIn Feed SR 最多读取 1000 条曝光帖子及其行为，LONGER 最多读取 10,000 个行为，PinFM 最多读取 16,000 个。SIM 先检索相关行为，处理范围可达 54,000 个行为。各个上限对应不同的服务和建模设计。
 - heading: 成本在什么时候付出
-  text: TransAct、LONGER 和 LinkedIn Feed SR 在请求时运行 attention，依赖 GPU 服务或 KV cache，Feed SR 在一次前向中让约 512 个候选共享同一段历史。PinnerFormer 在每日批处理中运行。LLaTTE 异步运行大模型，所以线上排序器只做一次特征查找。SequenceO1 构建的 sketch 不依赖候选，所以这个 sketch 可以缓存。LUM 缓存其实时查询的结果。如果你的请求预算很紧，应该先看这条轴。
+  text: PinnerFormer 每天批量计算。LLaTTE 异步生成向量，线上排序时查表。SequenceO1 的摘要与候选无关，可以缓存。LUM 的查询与召回、预排序并行，排序使用缓存结果和离线兴趣。TransAct、LONGER、LinkedIn Feed SR 和 UI-MixFormer 在请求时做注意力计算。LONGER 复用序列键值，Feed SR 一次前向为约 512 个候选打分，UI-MixFormer 让同一次请求里的候选共享用户侧序列计算。
+- heading: 服务测量覆盖哪一段
+  text: LUM 图 6 在上游结果已备好的条件下，评测下游排序。100 个候选的预算低于 30 ms。LONGER 的服务 KV 缓存把吞吐降幅从最多 40% 缩小到 6.8%，未报告绝对延迟和 QPS。MixFormer 图 6 对比原版与按请求合批的 UI-MixFormer，约 680 个候选时测得 74.2 ms 和 49.0 ms。信息流 A/B 的对照是现网的 STCA 接 RankMixer。
 - heading: 给排序器供数，还是取代它
   text: LUM 和 PinFM 的输出可以接入现有排序器。LLaTTE 把工作分给上游模型和紧凑的线上模块。HSTU 取代排序器的特征交互层，LinkedIn Feed SR 则用处理历史的 Transformer 取代 DCNv2 排序器。PinnerFormer 为召回提供用户嵌入。
 - heading: 线上数字能说明什么，不能说明什么

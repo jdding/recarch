@@ -1,10 +1,10 @@
 title: Generative retrieval
-summary: Systems where a model writes the answer instead of looking it up by embedding search, compared across nineteen RecArch cards.
+summary: How production recommenders generate item IDs, intent codes or queries, and where generation fits within retrieval and ranking.
 framing:
-  - A classic retrieval stack finds items by nearest-neighbor search over embeddings. A generative model can produce item IDs, intent codes or query text, which are then mapped to items. The cases below include live experiments and production launches. TIGER provides a reference on public datasets.
-  - The word covers very different designs. Some replace the whole retrieval, pre-rank and rank cascade. Some add one more retrieval channel. Some generate things other than item IDs. The sections after the table explain the differences that change cost and risk.
-problem: A model writes the recommendation instead of searching for it. What does that change in your stack, your serving cost and your risk?
-question: Should you replace the retrieval cascade, or add one generative channel next to it?
+  - A generative retriever can output item IDs or produce inputs for a separate search. Dianping's DPGR generates intent codes and runs an approximate nearest-neighbor search for each code. AIGQ generates search-box suggestions. TIGER provides an offline reference for item-ID generation on public datasets.
+  - Generation can add a candidate source, replace a retriever while preserving downstream stages, or take over a whole cascade. Each choice changes the experiment control and the work on the request path.
+problem: Generating item IDs, intent codes or queries changes which parts of retrieval need an index and which run a model at request time.
+question: Where should generation enter the pipeline, and what does the online experiment hold fixed?
 decisions:
   - when: You want the smallest rollout risk.
     then: Add a channel next to your existing retrieval, as GEAR, BARGE, URM and AIGQ do. An added channel is easier to roll back and to measure.
@@ -12,6 +12,9 @@ decisions:
   - when: You want fewer stages and can put the whole result on one model.
     then: Replace the cascade, as GPR and OneSearch do. This removes stages but puts the whole result on one model.
     cards: [tencent-gpr-2025, kuaishou-onesearch-2025]
+  - when: You want to change the retriever while keeping downstream stages in place.
+    then: Use the existing retriever as the control and fix downstream ranking and fusion. DPGR tests intent-code generation followed by ANN queries under this design.
+    cards: [meituan-dpgr-2026]
   - when: Your request budget cannot pay for generation on every request.
     then: Move generation out of the request path. SnapLGR runs beam search as a daily offline batch, AIGQ serves nearline through a cached list and a daily index, URM runs asynchronously and S-GRec keeps the LLM offline.
     cards: [snap-snaplgr-2026, taobao-aigq-2026, alibaba-urm-2025, tencent-sgrec-2026]
@@ -29,7 +32,7 @@ members:
   - id: snap-snaplgr-2026
     approach: A Qwen3-0.6B decoder over multimodal semantic IDs. Serving is offline, as daily batch beam search.
   - id: meituan-dpgr-2026
-    approach: An HSTU model over content and POI actions. It generates a few intent codes, and each code runs one ANN query.
+    approach: An HSTU model over content and POI actions generates intent codes, each driving a parallel ANN query. The A/B tests compare with the production two-tower retriever while keeping ranking and fusion fixed.
   - id: bytedance-gear-2026
     approach: Runs as one extra retrieval channel. Decodes item token sequences by beam search, then a reranking head orders items that share a token sequence.
   - id: kuaishou-quasid-2026
@@ -64,15 +67,15 @@ differences:
   - heading: What the model writes
     text: Most systems write semantic IDs. DPGR writes a few intent codes and lets ANN search find the items for each code. AIGQ writes query text. URM asks an LLM for a set of items from a text description of the goal. GenPage writes a whole page, with one token for each row and each entity. HiGR writes a whole slate of semantic IDs, planned with one embedding per slate position. Check this first, because it decides what you must build besides the model.
     cards: [tiger-google-2023, meituan-dpgr-2026, taobao-aigq-2026, alibaba-urm-2025, netflix-genpage-2026, tencent-higr-2025]
-  - heading: Replace the cascade or add a channel
-    text: GPR and OneSearch replace the retrieval, pre-rank and rank cascade. Gwhere and OneRec are single-stage systems, and HiGR generates a whole slate and is compared with a multi-stage system. GEAR, BARGE, URM, AIGQ and SnapLGR add a retrieval source. DPGR tests a change from two-tower retrieval to intent-conditioned retrieval while keeping downstream ranking fixed. An added channel is easier to roll back and to measure.
+  - heading: Replace a retriever, replace a cascade or add a channel
+    text: DPGR runs three successive 7-day tests, each in a 15% random traffic bucket. All three use the production discriminative two-tower retriever as the control and keep downstream ranking and fusion fixed. The split within the bucket is unreported. GPR and OneSearch replace the full cascade. Gwhere and OneRec use a single stage, and HiGR compares a slate generator with a multi-stage system. GEAR, BARGE, URM, AIGQ and SnapLGR add a retrieval source.
     cards: [tencent-gpr-2025, kuaishou-onesearch-2025, amap-gwhere-2026, onerec-kuaishou, tencent-higr-2025, bytedance-gear-2026, tencent-tgr-2026, meituan-dpgr-2026, alibaba-urm-2025, taobao-aigq-2026, snap-snaplgr-2026]
   - heading: The tokenizer is the hard part
     text: Several cards spend most of their effort on semantic IDs themselves. TIGER adds a fourth token to separate items that collide. QuaSID pushes colliding items apart. GEAR uses a residual quantizer meant to avoid dead codes. SnapLGR adds a co-engagement loss that raises codebook utilization and reduces collisions. HiGR adds a prefix-level contrastive loss so that items sharing a prefix are close. UNIQUE moved to one flat codebook of 16,384 codes, from a 128 x 128 hierarchical layout.
     cards: [tiger-google-2023, kuaishou-quasid-2026, bytedance-gear-2026, snap-snaplgr-2026, tencent-higr-2025, baidu-unique-2026]
   - heading: How serving is kept affordable
-    text: TIGER notes that inference costs more than an ANN lookup. The production systems avoid per-request generation in different ways. SnapLGR runs beam search as a daily offline batch. AIGQ serves nearline through a cached list and a daily index. URM runs asynchronously. S-GRec keeps the LLM offline and serves a small generator. OneRec reports 36 ms online latency with beam size 512. Gwhere reports about 30 ms P99 on 2 GPUs in a load test, against about 20 ms for the cascade. UNIQUE runs on about 400 GPUs.
-    cards: [tiger-google-2023, snap-snaplgr-2026, taobao-aigq-2026, alibaba-urm-2025, tencent-sgrec-2026, onerec-kuaishou, amap-gwhere-2026, baidu-unique-2026]
+    text: SnapLGR runs beam search in a daily offline batch. AIGQ uses a nearline cache and a daily index. URM runs asynchronously, while S-GRec serves a smaller generator. DPGR runs the ANN queries in parallel. Table 5 reports peak-hour retrieval P99 at 15.5 ms with one intent and 33.1 ms with three, on the same hardware. The paper gives no numeric end-to-end latency. OneRec reports 36 ms online with beam size 512. Gwhere reports about 30 ms P99 on 2 GPUs in a load test, against about 20 ms for the cascade. UNIQUE runs on about 400 GPUs.
+    cards: [snap-snaplgr-2026, taobao-aigq-2026, alibaba-urm-2025, tencent-sgrec-2026, meituan-dpgr-2026, onerec-kuaishou, amap-gwhere-2026, baidu-unique-2026]
   - heading: What the online numbers can and cannot tell you
     text: Every lift is against the company's own baseline, and the baselines differ. OneRec-V2 is measured against OneRec-V1, not against the old multi-stage stack. GEAR is measured against the production system without its channel. TIGER has no online result. Do not rank these systems by their percentages. Read the baseline and the traffic share on each card.
     cards: [onerec-kuaishou, bytedance-gear-2026, tiger-google-2023]
