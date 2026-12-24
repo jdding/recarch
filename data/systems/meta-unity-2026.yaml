@@ -11,11 +11,13 @@ venue_year: 2026
 published_version_checked: true
 primary_source: "https://doi.org/10.1145/3770855.3818505"
 added_on: "2026-10-30"
-last_verified: "2026-10-30"
-updates: []
+last_verified: "2026-12-24"
+updates:
+- date: '2026-12-24'
+  note: "Rechecked the KDD proceedings PDF for the Pollen A/B control, WatchTime lifts and serving constraints."
 system_type: recommendation
 evidence_level: production_described
-tldr: "Meta ranking recipe of latent event tokenization, Pollen Transformer and masked-token SSL; Pollen A/B +2.76% to +3.68% WatchTime on video; Unity Encoder -0.06% to -0.14% NE on five ads models."
+tldr: "Meta Unity combines event tokenization, Pollen and masked SSL. Pollen lifted online WatchTime 2.76% on VDD and 3.68% on IFR. Unity Encoder lowered offline NE 0.06% to 0.14% on five ads models."
 summary: 'Unity is a three-part recipe for Meta ranking models: first, Unity tokenization turns each engagement event into a short sequence of latent tokens by patching, and optionally residual-quantizing, the output of a DLRM bottom encoder; second, Pollen, a Transformer whose attention uses a weighted geometric mean so it can approximate exponential-polynomial feature interactions, which generalizes DCN v2; third, a masked-autoencoder style SSL loss on the latent tokens, trained jointly with the supervised CTR/CVR loss. The paper reports them in the order they were productionized.'
 paradigms:
 - dlrm
@@ -35,7 +37,7 @@ training:
   - Supervised engagement prediction across click, conversion, like and watch-time tasks
   - Masked latent-token reconstruction (SSL)
   notes: 'Gains are reported chronologically against moving production baselines, so later numbers use stronger baselines.'
-serving_infra: 'Not described; paper says Pollen was pruned and latency-optimized for tighter serving budgets on IFR.'
+serving_infra: "The VDD deployment tuned Pollen to its infrastructure budget. IFR used additional pruning and latency optimization. The paper gives no measured latency or numeric budget."
 scale:
 - metric: Production training examples per day
   value: 10B+
@@ -43,16 +45,16 @@ scale:
 - metric: Unity scaling sizes
   value: Tiny to M, 1.5M to 85M params
   note: Table 7; sequence length 72-96, embed 128-768, layers 8-12
-results_reported: 'Production (Meta): Pollen first launched April 2023 on short-form video; A/B +2.76% WatchTime on VDD and +3.68% WatchTime on IFR (statistically significant); offline VDD NE gains -0.34% to -0.49% per Table 2 and IFR click NE -0.66%, like -0.97% per Table 3. Pollen on one core ads model: -0.15% NE. Unity tokenization: ads -0.15% NE (RQ) vs mid-2025 baseline per Table 4; VDD -0.38% to -0.58% NE per Table 5. Unity Encoder on five core ads models (vs July 2025 baselines): -0.06% to -0.14% NE (Table 6; models A-E -0.08, -0.1, -0.06, -0.14, -0.08). Adding SSL gives about -0.05% NE more on average. Scaling per Table 7: Unity Tiny/XS/S/M reach -0.05/-0.08/-0.10/-0.13% NE at +4/+14/+72/+260% FLOPs, claimed 2.3x-4.9x scaling efficiency vs the existing scaling curve. Public datasets per Table 8: small AUC gains over DCNv2 and Wukong on KuaiVideo, AmazonElectronics, TaobaoAds.'
+results_reported: "Section 4.1.2 reports final-stage short-video ranking A/B tests against production baselines. The paper describes a scaled-up DHEN baseline with DCPP and DCN-v2. Pollen improved WatchTime by 2.76% on VDD and 3.68% on IFR, both statistically significant. The first large-scale launch was in April 2023. Table 2 reports offline VDD NE changes from -0.34% to -0.49%. Table 3 reports IFR click NE -0.66% and like NE -0.97%. Pollen on one core ads model improved offline NE by 0.15%. Unity tokenization with RQ improved ads NE by 0.15% vs a mid-2025 baseline and VDD NE by 0.38% to 0.58%. The Unity Encoder improved offline NE by 0.06% to 0.14% across five ads models vs their July 2025 baselines. Table 6 gives NE changes of -0.08%, -0.10%, -0.06%, -0.14% and -0.08% for models A–E. Adding SSL improved NE by about 0.05% on average. Table 7 gives Tiny, XS, S and M NE changes of -0.05%, -0.08%, -0.10% and -0.13%, with FLOPs up 4%, 14%, 72% and 260%. The authors report 2.3x–4.9x scaling efficiency against their established scaling curve. Table 8 reports AUC gains against DCNv2 and WuKong on KuaiVideo, AmazonElectronics and TaobaoAds."
 caveats:
-- 'Several Unity Encoder ads configurations are described as "in the process of full-scale production launch" with "early online A/B" showing gains, but no A/B figures are given for them; the only quoted online numbers are the 2023 Pollen WatchTime gains.'
-- 'Ads results are offline NE only. NE differences are relative to moving production baselines; models A-E are anonymized.'
-- 'The scaling experiments are small (up to 85M params) and the authors call them preliminary.'
-- 'The public repo covers the public-dataset experiments per Table 8, not the Meta production code.'
+- "The two numeric online WatchTime lifts are for standalone Pollen. For Unity Encoder on ads, the authors mention early A/B gains without publishing figures."
+- "The ads tables report offline NE against production baselines from different dates. Models A–E are anonymized."
+- "The scaling experiments are preliminary and reach 85M parameters."
+- "The public repository covers the public-dataset experiments in Table 8."
 unknown_fields:
-- online A/B results for Unity Encoder and SSL on ads
-- absolute model sizes and serving latency in production
-- which ads surfaces are models A-E
+- "Per-surface A/B traffic allocation, duration and exact control configuration"
+- "Absolute serving latency, throughput, hardware and production model sizes"
+- "Numeric online Unity Encoder and SSL results on ads and the identity of ads models A–E"
 sources:
 - title: "Unity: Fully Self-Supervised Pretraining with Transformers for Recommendation, KDD 2026"
   url: https://doi.org/10.1145/3770855.3818505
@@ -60,14 +62,14 @@ sources:
 - title: facebookresearch/unity
   url: https://github.com/facebookresearch/unity
   type: source_code
-version_note: 'No arXiv version found. Numbers checked against the KDD 2026 camera-ready PDF with the full text read, ACM DOI 10.1145/3770855.3818505. First public date taken as KDD 2026 (August 2026), the earliest public version I found.'
+version_note: "Rechecked the KDD 2026 proceedings PDF, pages 8389–8398. The Pollen A/B is in Section 4.1.2, with the ads results in Sections 4.1.3–4.1.5."
 needs_fulltext: false
 fulltext:
-  pdf_url: null
-  local_pdf: full text read, file not redistributed
-  sections_read: 'Abstract, introduction, approach (tokenization, Pollen, SSL), related work, experiments 4.1.1-4.1.5, public datasets 4.2, summary'
-  verified_on: '2026-10-30'
-  published_pdf: 'Verified 2026-10-30 against the KDD 2026 PDF'
+  pdf_url: "https://dl.acm.org/doi/pdf/10.1145/3770855.3818505"
+  local_pdf: "ACM proceedings PDF read locally, file not redistributed"
+  sections_read: "Sections 4.1.2–4.1.5, Tables 2–7 and Section 4.2, with the A/B evidence on printed page 8394"
+  verified_on: "2026-12-24"
+  published_pdf: "KDD 2026 proceedings PDF, pages 8389–8398"
 code:
   status: official_partial
   checked_on: '2026-10-30'
@@ -77,21 +79,21 @@ code:
     official: true
     note: 'Official experiment code for the paper, a plug-in MAE pretraining module over DCNv2 and Wukong backbones on public datasets; the production Meta models are not released.'
 core_idea: Tokenize engagement events into latent tokens, then add a Transformer that generalizes DCN v2 and a masked self-supervised loss.
-deployed_in: Meta ads ranking across five core ads models, and short-form video ranking for IFR and VDD
+deployed_in: "Pollen final-stage short-video ranking for VDD and IFR. Unity Encoder was evaluated on five core Meta ads ranking models."
 scale_short: 10B+ production training examples per day
-key_result: WatchTime +2.76% on VDD and +3.68% on IFR in a production A/B for Pollen, the Transformer part of Unity
+key_result: "Pollen A/B tests reported WatchTime +2.76% on VDD and +3.68% on IFR. Unity Encoder's ads results are reported separately as offline NE."
 results_table:
   online:
   - setting: Short-form video VDD, production A/B
     method: Pollen
     metric: WatchTime
     result: +2.76%
-    versus: Production
+    versus: Production final-stage ranker
   - setting: Short-form video IFR, production A/B
     method: Pollen
     metric: WatchTime
     result: +3.68%
-    versus: Production
+    versus: Production final-stage ranker
   offline:
   - setting: VDD, Table 2
     method: Pollen
@@ -115,10 +117,10 @@ results_table:
     versus: Mid-2025 baseline
 deployment:
   online_evidence: online_numbers
-  scenario: Meta short-form video ranking for IFR and VDD, and five core ads models
+  scenario: "Standalone Pollen in final-stage short-video ranking for VDD and IFR"
   ab_traffic: not_reported
   ab_duration: not_reported
-  baseline: Production
+  baseline: "Production final-stage rankers. Section 4.1.2 describes a scaled-up DHEN baseline with DCPP and DCN-v2."
   online_lifts:
   - metric: VDD watch time
     value: +2.76%
@@ -130,7 +132,10 @@ deployment:
   inference_cost: not_reported
   hardware: not_reported
   notes:
-  - These lifts are for Pollen, launched April 2023 on short-form video. No A/B results are given for the Unity
-    encoder on ads.
+  - The paper reports statistically significant WatchTime lifts on both video surfaces. Traffic share, split and duration are undisclosed.
+  - VDD used a configuration tuned to its infrastructure budget. IFR used extra pruning and latency optimization. No latency figures are given.
+  fulltext_refs:
+  - Section 4.1.2, printed pages 8393–8394, gives the Pollen control, online WatchTime and serving constraints.
+  - Sections 4.1.4–4.1.5, printed page 8395, give the ads offline NE and describe early A/B qualitatively.
   basis: full_text
-  checked_on: '2026-10-31'
+  checked_on: "2026-12-24"

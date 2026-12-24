@@ -1,14 +1,14 @@
 surface|大众点评首页信息流和沉浸式视频流，本地生活服务召回
 era_reason|基于 HSTU 的生成式召回模型根据用户序列预测离散意图码，每个意图码驱动一次并行 ANN 查询，取代双塔召回。
-tldr|美团 DPGR 是基于 HSTU 的生成式召回模型，覆盖大众点评内容和 POI 行为；对比双塔做 7 天 15% A/B：POI 收藏 +5.209%，内容浏览 +1.486%。
+tldr|美团 DPGR 是面向大众点评内容和 POI 行为的 HSTU 召回模型。末轮在 15% 随机分桶上测试 7 天，相对生产双塔，POI 收藏 +5.209%，内容浏览 +1.486%。
 summary|DPGR 把大众点评一次会话中的内容和 POI 交互放进同一条 HSTU 序列，每个交互是一个 item、action、context 三元组，并使用分域投影。时空状态条件模块把场景、时段、位置和出行状态在三处注入编码器：token 重加权、交互和聚合。模型不直接生成 item，而是由意图定义模块把双域行为量化成离散意图码；模型预测 top K 个意图，每个意图各自发起一次 ANN 查询，以扩大候选覆盖。作者在大众点评首页两个场景的召回阶段进行了线上实验。
 core_idea|HSTU 序列模型预测离散意图码，每个意图码各自发起一次 ANN 查询。
-deployed_in|大众点评首页信息流和沉浸式视频流，召回阶段，在 15% 流量上测试
+deployed_in|大众点评首页信息流和沉浸式视频流，召回阶段，每轮使用 15% 随机流量分桶
 scale_short|6.88B 条训练交互，在 15% 分桶上做 7 天 A/B
 key_result|在 15% 分桶上对比双塔召回做 7 天 A/B：POI 收藏 +5.209%，内容浏览 +1.486%
-results_reported|线上 A/B：在 15% 随机分桶上对比线上判别式双塔召回，持续 7 天，三个上线阶段累计，全部 p < 0.05：内容浏览 +1.486%，内容观看时长 +1.015%，POI 点击 +0.527%，POI 收藏 +5.209%。第 1 阶段使用普通 HSTU 骨干，内容浏览 +0.493%，POI 收藏 +3.226%；第 2 阶段加入状态条件后，分别为 +1.103% 和 +3.314%。大众点评内部数据集上的离线结果：Recall@200，三意图的 DPGR 为 0.6594，单意图为 0.4777，TBGRecall 为 0.3517，HSTU 为 0.3206，DSSM 为 0.0415。公开数据集 KuaiRand-Pure 上，Recall@100，DPGR 为 0.3265，HSTU 为 0.3184。
-version_note|数字已对照 RecSys 2026 定稿版 PDF 核对，ACM DOI 为 10.1145/3773078.3831742，全文已核对。没有找到 arXiv 预印本，因此首次公开日期取会议所在月份。
-serving_infra|每个意图码发起一次并行 ANN 查询。表 5 的高峰期测试中，三意图方案的平均和尾部延迟都高于单意图方案。
+results_reported|第 4.5 节表 4 报告连续三轮 A/B，各自在 15% 随机流量分桶上运行 7 天。三轮均以生产判别式双塔为对照，下游排序和融合保持不变。各轮四项指标均达到 双侧 t 检验的 p < 0.05。按内容浏览、内容观看时长、POI 点击、POI 收藏的顺序，第 1 阶段使用普通 HSTU，四项读数为 +0.493%、+0.526%、+0.169% 和 +3.226%；第 2 阶段加入状态条件后，为 +1.103%、+1.015%、+0.406% 和 +3.314%；第 3 阶段加入多意图召回后，为 +1.486%、+1.015%、+0.527% 和 +5.209%。三轮都相对同一个双塔对照。大众点评内部数据集的离线 Recall@200：三意图 DPGR 0.6594，单意图 0.4777，TBGRecall 0.3517，HSTU 0.3206，DSSM 0.0415。公开 KuaiRand-Pure 离线 Recall@100：DPGR 0.3265，HSTU 0.3184。
+version_note|已核对 RecSys 2026 论文集正式全文，第 201–211 页，DOI 10.1145/3773078.3831742。第 4.5 节报告线上流量实验，附录 B 报告服务开销。
+serving_infra|每个意图码各发起一次并行 ANN 查询。附录 B 表 5 在同一高峰时段、同一硬件上比较 K=1 和 K=3 的召回延迟与 CPU 使用率。
 stages.0.model_family|HSTU 编码器，4 层 4 个头，隐层大小 256，序列长度 1,000
 stages.0.details|预测 top K 个离散意图码，多意图变体中 K=3；每个意图码独立查询一个 ANN 索引，K 乘 N 个候选再按内积重排，保留 N 个。下游排序和融合不变。
 id_tokenization.approach|通过量化双域行为学到的离散意图码，码本大小 256
@@ -42,23 +42,24 @@ results_table.online.3.metric|POI 收藏
 results_table.online.3.versus|线上双塔召回
 results_table.offline.0.method|三意图的 DPGR
 results_table.offline.1.method|单意图的 DPGR
-caveats.0|线上收益是对比双塔对照组、三个上线阶段累计的结果，因此混合了生成式骨干、状态条件和多意图生成的贡献。
-caveats.1|离线证据主要来自内部数据集；公开的 KuaiRand-Pure 数据集缺少内容、POI 和时空信号。
-caveats.2|延迟数据来自表 5，是一个和三个意图的高峰时段数值。
-unknown_fields.0|GPU 数量
-unknown_fields.1|每次实验在 15% 分桶之外的流量占比
-unknown_fields.2|A/B 之后是否全量上线
+caveats.0|表 4 的三个阶段均相对同一双塔对照。末轮增益包含生成式骨干、状态条件和多意图生成的共同影响。
+caveats.1|离线证据主要来自内部数据集。公开的 KuaiRand-Pure 缺少内容、POI 和时空信号。
+caveats.2|表 5 比较高峰期单意图和三意图的召回延迟。附录 B 称 7 天线上 A/B 未增加端到端延迟，未给出端到端实测数值。
+unknown_fields.0|各轮实验的桶内组间流量占比和分流单元
+unknown_fields.1|A/B 之后是否全量上线
+unknown_fields.2|端到端绝对延迟、召回硬件配置和服务 QPS
 code.note|论文没有给出代码链接。GitHub 上有一个名为 DPGR 的仓库，用户为 slggg，里面只有一个 README 和一个幻灯片文件，没有代码，它与作者的关系也未经证实，因此没有列出。
 deployment.scenario|大众点评首页信息流和沉浸式视频流，召回阶段
-deployment.ab_traffic|15% 随机流量分桶
-deployment.ab_duration|7 天
-deployment.baseline|线上判别式双塔召回
-deployment.serving_latency|三意图召回：平均 3.1 ms，P99 33.1 ms。单意图：平均 2.7 ms，P99 15.5 ms
-deployment.hardware|三意图时 CPU 使用率 55.7%，单意图时 30.9%，均在同一高峰时段的硬件上；硬件型号未报告
-deployment.notes.0|提升是三个上线阶段累计的结果。
-deployment.notes.1|延迟和 CPU 数据来自论文表 5。
+deployment.ab_traffic|每轮实验使用 15% 随机流量分桶，桶内组间比例与分流单元未报告
+deployment.ab_duration|每轮 7 天
+deployment.baseline|每轮均以生产判别式双塔召回为对照，下游排序和融合保持不变
+deployment.serving_latency|高峰期召回平均延迟 / P99：单意图 2.7 / 15.5 ms，三意图 3.1 / 33.1 ms。
+deployment.hardware|同一硬件、同一高峰时段。CPU 使用率：单意图 30.93%，三意图 55.73%。硬件配置未报告。
+deployment.notes.0|表 4 的三个阶段使用同一双塔对照，下面的末轮增益也以双塔为基准。
+deployment.notes.1|附录 B 表 5 比较 K=1 和 K=3 的召回开销。作者报告 7 天线上 A/B 未增加端到端延迟，未给出端到端延迟数值。
 deployment.online_lifts.0.metric|内容浏览
 deployment.online_lifts.1.metric|内容观看时长
 deployment.online_lifts.2.metric|POI 点击
 deployment.online_lifts.3.metric|POI 收藏
 updates.0.note|明确线上实验覆盖范围，按表 5 区分单意图和三意图延迟。
+updates.1.note|重读论文集正式全文，补齐各轮流量、固定的下游环节和高峰期召回开销。

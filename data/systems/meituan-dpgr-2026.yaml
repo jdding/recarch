@@ -11,13 +11,15 @@ venue_year: 2026
 published_version_checked: true
 primary_source: "https://doi.org/10.1145/3773078.3831742"
 added_on: "2026-10-30"
-last_verified: "2026-11-26"
+last_verified: "2026-12-24"
 updates:
 - date: "2026-11-26"
   note: Clarified the deployment test status and the latency comparison between one and three intent codes in Table 5.
+- date: '2026-12-24'
+  note: "Rechecked the proceedings full text and documented the fixed downstream stages, each experiment's traffic allocation, and peak-hour retrieval costs."
 system_type: recommendation
 evidence_level: production_described
-tldr: "Meituan's DPGR is an HSTU-based generative retriever over Dianping content and POI actions; 7-day 15% A/B vs the two-tower: POI collects +5.209%, content views +1.486%."
+tldr: "Meituan's HSTU retriever for Dianping content and POI actions. The final 7-day A/B on a 15% random bucket yielded POI collects +5.209% and content views +1.486% vs the production two-tower."
 summary: 'DPGR models content and POI interactions of one Dianping session in a single HSTU sequence, each as an item, action and context triple with domain-specific projections. A spatiotemporal state-conditioned module injects scene, time slot, location and travel state into the encoder at three points: token reweighting, interaction and aggregation. Instead of generating items, an intent definition module quantizes dual-domain behaviors into discrete intent codes; the model predicts the top K intents and each one runs its own ANN query, to diversify the candidate pool. The authors tested it in the retrieval stage in two Dianping homepage scenarios.'
 paradigms:
 - generative-retrieval
@@ -41,7 +43,7 @@ training:
   - 'InfoNCE contrastive retrieval loss, temperature 0.07'
   - 'Vector quantization with commitment coefficient 0.25 for the intent codes'
   notes: 'Adam with learning rate 1e-4, batch of 256 sessions. Recall@100 grows approximately log-linearly with GFLOPs, and extending the context from 200 to 10k tokens gives a cumulative 24.9% gain in Recall@100.'
-serving_infra: 'Runs one ANN query per intent code in parallel. Table 5 reports higher mean and tail latency with three intents than with one in its peak-hour comparison.'
+serving_infra: "Runs one ANN query per intent code in parallel. The same-hardware peak-hour comparison in Appendix B, Table 5 measures retrieval latency and CPU utilization for K=1 and K=3."
 scale:
 - metric: Internal dataset
   value: 56.9M users, 69.6M items, 6.88B interactions
@@ -52,15 +54,15 @@ scale:
 - metric: Online A/B
   value: 7 days, 15% random traffic bucket
   note: Control is the production two-tower retriever
-results_reported: 'Online A/B, 7 days on a 15% random bucket against the production discriminative two-tower retriever, cumulative over three rollout stages, all p < 0.05: content views +1.486%, content watch time +1.015%, POI clicks +0.527%, POI collects +5.209%. Stage 1 with the plain HSTU backbone gave +0.493% content views and +3.226% POI collects; stage 2 with state conditioning gave +1.103% and +3.314%. Offline on the internal Dianping set, Recall@200 is 0.6594 for DPGR with three intents, 0.4777 for one intent, 0.3517 for TBGRecall, 0.3206 for HSTU and 0.0415 for DSSM. On public KuaiRand-Pure, Recall@100 is 0.3265 for DPGR against 0.3184 for HSTU.'
+results_reported: "Section 4.5, Table 4 reports three successive 7-day A/B tests, each on a 15% random traffic bucket, with the production discriminative two-tower as control and downstream ranking and fusion fixed. All four lifts in each stage have p < 0.05 in a two-sided t-test. For content views, content watch time, POI clicks and POI collects, Stage 1 uses plain HSTU and yields +0.493%, +0.526%, +0.169% and +3.226%. Stage 2 adds state conditioning, yielding +1.103%, +1.015%, +0.406% and +3.314%. Stage 3 adds multi-intent retrieval, yielding +1.486%, +1.015%, +0.527% and +5.209%. All results use the same two-tower reference. On the internal Dianping set, offline Recall@200 is 0.6594 for DPGR with three intents, 0.4777 for one intent, 0.3517 for TBGRecall, 0.3206 for HSTU and 0.0415 for DSSM. On public KuaiRand-Pure, offline Recall@100 is 0.3265 for DPGR and 0.3184 for HSTU."
 caveats:
-- 'The online gains are cumulative over three rollout stages against a two-tower control, so they mix the generative backbone, state conditioning and multi-intent generation.'
-- 'The offline evidence is mainly an internal dataset; the public KuaiRand-Pure set lacks content, POI and spatiotemporal signals.'
-- 'Latency figures come from Table 5 and are peak-hour values for one and three intents.'
+- "Table 4 reports all three stages against the same two-tower control. The final lift includes the backbone, state conditioning and multi-intent generation."
+- "The offline evidence is mainly an internal dataset. Public KuaiRand-Pure lacks the content, POI and spatiotemporal signals."
+- "Table 5 compares retrieval latency between one and three intents at peak hours. Appendix B reports no added end-to-end latency qualitatively in a 7-day online A/B and does not give end-to-end timings."
 unknown_fields:
-- GPU count
-- traffic share beyond the 15% bucket per experiment
-- whether the A/B led to full launch
+- "Traffic split within each test bucket and unit of assignment"
+- "Full launch after the A/B tests"
+- "Absolute end-to-end latency, retrieval hardware configuration and serving QPS"
 sources:
 - title: "DPGR: Dual-Domain Spatiotemporal Generative Retrieval for Intent-Aware Local Life Service Recommendation, RecSys 2026"
   url: https://doi.org/10.1145/3773078.3831742
@@ -68,21 +70,21 @@ sources:
 - title: DPGR author abstract, RecSys 2026 conference program
   url: https://recsys.acm.org/recsys26/session-2/
   type: paper
-version_note: 'Numbers checked against the RecSys 2026 camera-ready PDF, ACM DOI 10.1145/3773078.3831742, with the full text read. No arXiv preprint was found, so the first public date is the conference month.'
+version_note: "Checked against the RecSys 2026 proceedings full text, pp. 201–211, DOI 10.1145/3773078.3831742. Section 4.5 and Appendix B report the traffic experiments and serving measurements, respectively."
 needs_fulltext: false
 fulltext:
-  pdf_url: https://doi.org/10.1145/3773078.3831742
-  local_pdf: full text read, file not redistributed
-  sections_read: 'Abstract, introduction, related work, methodology, experiments 4.1-4.5 including Tables 1-4 and the online A/B, conclusion'
-  verified_on: '2026-10-30'
-  published_pdf: 'RecSys 2026 camera-ready PDF read 2026-10-30'
+  pdf_url: https://dl.acm.org/doi/pdf/10.1145/3773078.3831742
+  local_pdf: ACM proceedings PDF read locally, file not redistributed
+  sections_read: 'Sections 4.1–4.5 and Appendix B, including Tables 1–5'
+  verified_on: '2026-12-24'
+  published_pdf: 'ACM RecSys 2026 proceedings, pp. 201–211'
 code:
   status: none
   checked_on: '2026-10-30'
   repos: []
   note: 'No code link in the paper. A GitHub repository named DPGR by user slggg holds only a README and a slide file, no code, and its link to the authors is unverified, so it is not listed.'
 core_idea: An HSTU sequence model predicts discrete intent codes, and each code issues its own ANN query.
-deployed_in: Dianping homepage feed and immersive video stream, retrieval stage, tested on 15% of traffic
+deployed_in: "Dianping homepage feed and immersive video stream, retrieval stage, tested in a 15% random traffic bucket per experiment"
 scale_short: 6.88B training interactions, 7-day A/B on a 15% bucket
 key_result: POI collects +5.209% and content views +1.486% in a 7-day A/B on a 15% bucket against the two-tower retriever
 results_table:
@@ -126,9 +128,9 @@ results_table:
 deployment:
   online_evidence: online_numbers
   scenario: Dianping homepage feed and immersive video stream, retrieval stage
-  ab_traffic: 15% random traffic bucket
-  ab_duration: 7 days
-  baseline: Production discriminative two-tower retriever
+  ab_traffic: 15% random traffic bucket per experiment. Split within the bucket and assignment unit unreported
+  ab_duration: 7 days per experiment
+  baseline: Production discriminative two-tower retriever in each test, with downstream ranking and fusion fixed
   online_lifts:
   - metric: Content views
     value: +1.486%
@@ -139,16 +141,15 @@ deployment:
   - metric: POI collects
     value: +5.209%
   training_compute: not_reported
-  serving_latency: 'Three-intent retrieval: average 3.1 ms and P99 33.1 ms. One intent: average 2.7 ms and P99 15.5
-    ms'
+  serving_latency: 'Peak-hour retrieval, average / P99: one intent 2.7 / 15.5 ms, three intents 3.1 / 33.1 ms.'
   serving_qps: not_reported
   inference_cost: not_reported
-  hardware: CPU utilization 55.7% for three intents and 30.9% for one intent, on the same peak-hour hardware; hardware
-    type not reported
+  hardware: 'Same hardware and peak-hour window. CPU utilization: 30.93% with one intent and 55.73% with three. Hardware configuration unreported.'
   notes:
-  - Lifts are cumulative over three rollout stages.
-  - Latency and CPU figures come from Table 5 of the paper.
+  - 'Table 4 uses the same two-tower control for all three stages and reports the final lifts below versus that control.'
+  - 'Appendix B, Table 5 compares the retrieval stage at K=1 and K=3. The authors report no added end-to-end latency in a 7-day A/B and give no numeric end-to-end latency.'
   fulltext_refs:
-  - 'Sec 5, Table 5: peak-hour latency K=1 avg/P99 2.7/15.5 ms at 30.9% CPU; K=3 3.1/33.1 ms at 55.7% CPU'
+  - 'Sec 4.5, Table 4, pp. 208–209: three 7-day tests, 15% random bucket each, fixed ranking and fusion.'
+  - 'Appendix B, Table 5, p. 210: same hardware at peak hours, K=1 mean/P99 2.7/15.5 ms, CPU 30.93%; K=3 mean/P99 3.1/33.1 ms, CPU 55.73%. The end-to-end latency claim is qualitative.'
   basis: full_text
-  checked_on: '2026-10-31'
+  checked_on: '2026-12-24'

@@ -76,3 +76,9 @@ events:
     note: "The revised cards and FAQs clarify online controls, experiment coverage, and how training and serving costs were measured."
     note_zh: "本次同步更新系统卡和问答，明确线上对照、实验范围，以及训练和服务成本的测量口径。"
     cards: [alibaba-lum-2025, baidu-unique-2026, bytedance-longer-2025, bytedance-mixformer-2026, meta-kunlun-2026, meituan-mtgr-2025]
+  - date: "2026-12-24"
+    title: "Unity, DPGR and NextGen reviewed against the published papers"
+    title_zh: "Unity、DPGR 和 NextGen 完成正式全文复核"
+    note: "The three updated cards and their bilingual FAQs clarify production baselines, traffic allocation and what the papers measured about serving latency."
+    note_zh: "三张系统卡与双语问答同步更新，核清生产对照、流量分配和论文报告的服务延迟口径。"
+    cards: [meta-unity-2026, meituan-dpgr-2026, taobao-nextgen-2026]
