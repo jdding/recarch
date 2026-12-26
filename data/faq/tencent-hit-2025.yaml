@@ -2,9 +2,16 @@
 id: tencent-hit-2025
 reviewed: true
 generated_by: templates and editorial questions over card fields
-content_hash: ec2993255b567d04
+content_hash: ca87bf963d69d619
 drop: []
 items:
+- key: published_evidence
+  q_en: How should the conflicting GMV numbers be read?
+  q_zh: GMV 数字不一致时如何判读？
+  a_en: ACM p. 6207. The abstract and Table 4 agree on GMV up 1.66% and ROI up 1.55%. The surrounding text calls 1.55% the GMV gain. The card follows the labeled table.
+  a_zh: ACM 论文集第 6207 页。摘要和表 4 一致，GMV 增加 1.66%，ROI 增加 1.55%。邻近正文将 1.55% 写成 GMV 增幅，卡片采用表中标注。
+  fields:
+  - version_note
 - key: review_protocol
   q_en: Does the HIT serving benchmark use MVKE as its reference?
   q_zh: HIT 的延迟对比也以 MVKE 为对照吗？

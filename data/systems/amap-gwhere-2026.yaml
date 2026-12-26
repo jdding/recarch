@@ -8,13 +8,15 @@ era_reason: "Next POI recommendation is cast as LLM generation of contrastively 
 first_public: "2026-07"
 venue: "RecSys 2026"
 venue_year: 2026
-published_version_checked: false
+published_version_checked: true
 primary_source: "https://doi.org/10.1145/3773078.3831863"
 added_on: "2026-10-30"
-last_verified: "2026-12-03"
+last_verified: "2026-12-26"
 updates:
 - date: "2026-12-03"
   note: Added the scroll and retention lifts from Table 6 and distinguished its comparison with the production cascade from the pre-deployment load test.
+- date: '2026-12-26'
+  note: Checked the published results and linked the FAQ to p. 1155.
 system_type: recommendation
 evidence_level: production_described
 tldr: "Amap's Gwhere has a Qwen LLM generate next-POI semantic IDs for the app homepage; one-month A/B vs the production cascade: P-CTR +5.83%, U-CTR +6.20%, negative feedback -11.11%. SID code released."
@@ -57,11 +59,11 @@ scale:
   note: The paper reports a one-week test and a one-month test on the homepage card.
 results_reported: 'Offline Acc@1 on the Amap dataset is 0.2820 for the deployed 0.5B variant and 0.3071 for the 7B variant against 0.2675 for the production cascade, a 14.8% relative gain for the 7B model. Table 4 compares Gwhere-7B with published GNPR-SID baselines for Acc@1. The relative gains are 11.3% on NYC, 8.1% on TKY and 13.2% on CA. Ablation of the semantic IDs drops Acc@1 by 16.01%, and SFT plus the new alignment reaches 0.2820 against 0.2759 for SFT plus GRPO and 0.2634 for SFT plus DPO. In the one-month A/B against the homepage production cascade, P-CTR rose 5.83%, U-CTR 6.20% and user active rate 9.67%. Negative feedback rate fell 11.11%. Table 6 also reports a 2.18% increase in scroll rate and a 2.60% increase in user retention rate for the deployed 0.5B model. For the variant trained without EAKTO, negative feedback rate fell 5.85% against the same cascade.'
 caveats:
-- 'The arXiv v1 PDF used here still shows placeholder ACM metadata, so it is not confirmed as the camera-ready text; the DOI is registered.'
-- 'The paper does not state the A/B traffic share or user counts beyond serving millions of active users.'
-- 'The deployed 0.5B model is slower than the cascade, about 30 ms against about 20 ms P99 in the load test.'
-- 'Table 6 reports relative lifts against the production cascade for both the deployed model and the variant trained without EAKTO. The table gives one row per model, with no separate rows for the one-week and one-month tests.'
-- 'Gwhere builds on the authors earlier next-POI LLM paper, arXiv 2510.14702 from 2025; the 2026 paper adds the contrastive tokenizer and the deployment.'
+- The month-long test raised P-CTR by 5.83% and U-CTR by 6.20%. The 50 QPS figure describes a separate load test on two H20 GPUs.
+- The paper does not state the A/B traffic share or user counts beyond serving millions of active users.
+- The deployed 0.5B model is slower than the cascade, about 30 ms against about 20 ms P99 in the load test.
+- Table 6 reports relative lifts against the production cascade for both the deployed model and the variant trained without EAKTO. The table gives one row per model, with no separate rows for the one-week and one-month tests.
+- Gwhere builds on the authors earlier next-POI LLM paper, arXiv 2510.14702 from 2025; the 2026 paper adds the contrastive tokenizer and the deployment.
 unknown_fields:
 - A/B traffic share
 - daily request volume
@@ -85,14 +87,14 @@ sources:
 - title: ACM RecSys 2026 accepted contributions, Gwhere industry paper abstract
   url: https://recsys.acm.org/recsys26/contributions/#:~:text=Guess%20Where%20You%20Go
   type: documentation
-version_note: 'The table entries and serving measurements come from arXiv v1 (2026-07-13). The official RecSys industry paper abstract also reports long-term gains of 5.83% in P-CTR and 6.20% in U-CTR. The final proceedings full text was unavailable.'
+version_note: ACM p. 1155. The month-long test raised P-CTR by 5.83% and U-CTR by 6.20%. The 50 QPS figure describes a separate load test on two H20 GPUs.
 needs_fulltext: false
 fulltext:
-  pdf_url: https://arxiv.org/pdf/2607.26073v1
-  local_pdf: full text read, file not redistributed
-  sections_read: 'Abstract, introduction, related work, method, experiments 4.1-4.5, online deployment, conclusion'
-  verified_on: '2026-10-30'
-  published_pdf: null
+  pdf_url: https://dl.acm.org/doi/pdf/10.1145/3773078.3831863
+  local_pdf: ACM proceedings PDF, not redistributed
+  sections_read: Abstract, method, evaluation and deployment. Main evidence on p. 1155.
+  verified_on: '2026-12-26'
+  published_pdf: ACM proceedings, 1148–1157, checked 2026-12-26.
 code:
   status: official_partial
   checked_on: '2026-10-30'
@@ -170,7 +172,8 @@ deployment:
   notes:
   - The 7B variant was best offline and was not deployed because of serving cost.
   fulltext_refs:
-  - 'arXiv v1, Section 4.4.1 and Table 6 on PDF page 8. Both rows use the same production cascade as their comparator.'
-  - 'arXiv v1, Section 4.4.2 and Figure 4 on PDF page 8. The 50 QPS load test used two H20 GPUs before production deployment.'
+  - ACM p. 1155. The month-long test raised P-CTR by 5.83% and U-CTR by 6.20%. The 50 QPS figure describes a separate load test on two H20 GPUs.
+  - arXiv v1, Section 4.4.1 and Table 6 on PDF page 8. Both rows use the same production cascade as their comparator.
+  - arXiv v1, Section 4.4.2 and Figure 4 on PDF page 8. The 50 QPS load test used two H20 GPUs before production deployment.
   basis: full_text
-  checked_on: '2026-12-03'
+  checked_on: '2026-12-26'

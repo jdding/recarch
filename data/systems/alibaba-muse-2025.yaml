@@ -8,13 +8,15 @@ era_reason: "Two-stage GSU and ESU discriminative CTR model; multimodal embeddin
 first_public: "2025-12"
 venue: "CIKM 2026"
 venue_year: 2026
-published_version_checked: false
+published_version_checked: true
 primary_source: "https://doi.org/10.1145/3799682.3840125"
 added_on: "2026-11-03"
 last_verified: "2026-12-26"
 updates:
 - date: "2026-12-26"
   note: "Qualified the joint model and history change."
+- date: '2026-12-26'
+  note: Checked the published results and linked the FAQ to p. 8652.
 system_type: ads
 evidence_level: production_described
 tldr: "MUSE brings frozen multimodal embeddings into both stages of lifelong interest modeling; Taobao display advertising A/B: CTR +12.6%, RPM +5.1%, ROI +11.4%."
@@ -42,23 +44,23 @@ training:
 serving_infra: "Ranking-stage deployment in Taobao display advertising. GSU feature and embedding fetching is decoupled from the critical ranking path: the GSU server pre-fetches the user behavior sequence and multimodal embeddings from remote storage asynchronously in parallel with the matching stage and caches them in GPU memory, so pre-fetch latency is typically fully hidden. During ranking, similarity computation and Top-K selection run in parallel with other feature processing, and the ESU applies SimTier and SA-TA for the final CTR prediction."
 scale:
 - metric: Behavior sequence length
-  value: "up to 100K interactions online; production offline experiments cap at 5,000"
-  note: "paper, abstract, Sec 5 and Sec 7.1.2"
+  value: up to 100K interactions online; production offline experiments cap at 5,000
+  note: paper, abstract, Sec 5 and Sec 7.1.2
 - metric: Production dataset
-  value: "3.71B samples, 0.19B users, 23.6B distinct items"
-  note: "paper, Table 4; one week of impression logs"
+  value: 3.71B samples, 0.19B users, 23.6B distinct items
+  note: paper, Table 4; one week of impression logs
 - metric: Open-source dataset
-  value: "99.0M samples, 8.79M users, 35.4M distinct items, max sequence 1K"
-  note: "paper, Table 4; the Sec 6.2 text instead states 107M samples, 8.86M users and 275M unique items"
+  value: 99.0M samples, 8.79M users, 35.4M distinct items, max sequence 1K
+  note: ACM Table 4
 - metric: Traffic share
-  value: "majority of traffic since mid-2025"
-  note: "paper, Sec 5"
+  value: majority of traffic since mid-2025
+  note: paper, Sec 5
 results_reported: "Online, Sec 7.5 Table 6: a long-term A/B test in Taobao display advertising with MUSE at 100K sequence length against a production baseline based on SIM with 5K behavior length gave CTR +12.6%, RPM +5.1% and ROI +11.4%; deployment since mid-2025 handles the majority of traffic, Sec 5. Offline, Table 5, GAUC on production data truncated from 100K to 5K: MUSE 0.6377, +1.69% over the DIN base 0.6271, ahead of SIM-Hard 0.6351, SIM-Soft 0.6356, TWIN 0.6304 and MISS 0.6308; on the open-source dataset with 1K sequences, MUSE 0.6154, +1.18% over the base 0.6082. Ablations on production data: Table 1 GSU embeddings lift GAUC from 0.6356 with ID embeddings to 0.6377 with SCL, +0.33%, while Table 2 shows added retrieval complexity moves GAUC only between 0.6369 and 0.6379; Table 3 ESU designs go from 0.6301 with plain Target Attention to 0.6377 with SA-TA plus SimTier, +1.21%; Sec 7.3 Figure 5 reports +0.38% GAUC when the sequence extends from 5K to 100K."
 caveats:
-- "The offline comparison truncates production sequences from 100K to 5K interactions to accelerate experimentation; the online system runs 100K, per the Table 5 caption."
-- "The online test is described only as a long-term A/B test; the paper gives no traffic share, bucket split or duration."
-- "Open-source dataset statistics disagree inside the paper: Table 4 says 99.0M samples, 8.79M users and 35.4M distinct items while the Sec 6.2 text says 107M samples, 8.86M users and 275M unique items."
-- "SCL embeddings are frozen through training and inference, so item representations do not adapt to the CTR task; this is the design the paper itself selects and recommends."
+- The offline comparison truncates production sequences from 100K to 5K interactions to accelerate experimentation; the online system runs 100K, per the Table 5 caption.
+- The online test is described only as a long-term A/B test; the paper gives no traffic share, bucket split or duration.
+- Table 4 describes the released dataset of 99M samples, 8.79M users and 35.4M distinct items. The test traffic share remains unspecified.
+- SCL embeddings are frozen through training and inference, so item representations do not adapt to the CTR task; this is the design the paper itself selects and recommends.
 unknown_fields:
 - "A/B traffic share, duration and bucket split"
 - "Training compute and hardware"
@@ -80,14 +82,14 @@ sources:
 - title: "TAOBAO-MM open-source dataset on Hugging Face"
   url: https://huggingface.co/datasets/TaoBao-MM/Taobao-MM
   type: documentation
-version_note: "Results checked against arXiv 2512.07216 v1. The proceedings entry matches the paper. The publisher’s full text remains unverified."
+version_note: ACM p. 8652. Against the production SIM baseline, MUSE raised CTR by 12.6%, RPM by 5.1% and ROI by 11.4% in the long-term A/B test.
 needs_fulltext: false
 fulltext:
-  pdf_url: https://arxiv.org/pdf/2512.07216
-  local_pdf: "full text read from the arXiv HTML rendition of v1, file not redistributed"
-  sections_read: "Abstract, Secs 1 to 9 with Tables 1 to 6 and Figure captions 1 to 7, Appendix A.1"
-  verified_on: "2026-11-03"
-  published_pdf: "ACM version pages 8646-8653 per Crossref, published 2026-11-06; PDF not readable at card time"
+  pdf_url: https://dl.acm.org/doi/pdf/10.1145/3799682.3840125
+  local_pdf: ACM proceedings PDF, not redistributed
+  sections_read: Abstract, method, evaluation and deployment. Main evidence on p. 8652.
+  verified_on: '2026-12-26'
+  published_pdf: ACM proceedings, 8646–8653, checked 2026-12-26.
 code:
   status: official_full
   checked_on: "2026-11-03"
@@ -161,9 +163,10 @@ deployment:
   - "Offline experiments truncate production sequences from 100K to 5K interactions to accelerate experimentation, while the online system runs 100K."
   - "Table 6 in §7.5 compares MUSE on 100K events with SIM on 5K in Taobao display ads. Both model and history changed, so the 12.6% CTR gain measures their joint effect. The authors describe incremental latency as negligible without giving milliseconds."
   fulltext_refs:
-  - "Sec 7.5 and Table 6: long-term A/B, MUSE at 100K versus a production baseline based on SIM with 5K behavior length, CTR +12.6%, RPM +5.1%, ROI +11.4%, implemented mid-2025"
-  - "Sec 5: ranking-stage deployment, asynchronous GSU pre-fetch in parallel with matching cached in GPU memory, negligible incremental latency, majority of traffic since mid-2025"
-  - "Sec 1: deployed since mid-2025, up to 100K-length sequences, negligible latency overhead"
-  - "§7.5 Table 6, 100K vs 5K and 12.6% CTR."
+  - ACM p. 8652. Against the production SIM baseline, MUSE raised CTR by 12.6%, RPM by 5.1% and ROI by 11.4% in the long-term A/B test.
+  - 'Sec 7.5 and Table 6: long-term A/B, MUSE at 100K versus a production baseline based on SIM with 5K behavior length, CTR +12.6%, RPM +5.1%, ROI +11.4%, implemented mid-2025'
+  - 'Sec 5: ranking-stage deployment, asynchronous GSU pre-fetch in parallel with matching cached in GPU memory, negligible incremental latency, majority of traffic since mid-2025'
+  - 'Sec 1: deployed since mid-2025, up to 100K-length sequences, negligible latency overhead'
+  - §7.5 Table 6, 100K vs 5K and 12.6% CTR.
   basis: full_text
-  checked_on: "2026-12-26"
+  checked_on: '2026-12-26'

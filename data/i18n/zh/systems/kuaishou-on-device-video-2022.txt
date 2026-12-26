@@ -23,7 +23,7 @@ caveats.0|结果对应单视频消费入口，客户端从当前云侧候选中�
 caveats.1|表 7 衡量设备上的模型与搜索开销。线上互动提升对比的是云侧生产排序。
 unknown_fields.0|流量分配、手机型号与完整请求延迟
 unknown_fields.1|电量消耗与不同档位设备的分组表现
-version_note|CIKM 正式书目共十页。架构与数字已核作者全文。
+version_note|ACM 论文集第 3110 页。表 6 以不做端侧重排为对照，实验持续一周。有效播放增加 1.277%，关注增加 13.598%。
 code.note|未确认有生产排序器和端侧搜索的公开实现。
 core_idea|端侧用最新行为完善下一条视频选择，云侧继续提供候选与预估分。
 deployed_in|快手沉浸式短视频信息流
@@ -48,3 +48,4 @@ deployment.online_lifts.0.metric|关注
 deployment.online_lifts.1.metric|有效观看
 deployment.serving_latency|模型与束搜索的端侧平均耗时为 Android 120.80 ms、iOS 49.39 ms
 deployment.notes.0|表 7 给出 Android 与 iOS 的 CPU 和内存占用变化。
+updates.0.note|按出版版复核实验结果，问答标出论文集第 3110 页。

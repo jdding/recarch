@@ -8,13 +8,15 @@ era_reason: "The system generates a whole slate of semantic ID sequences with an
 first_public: "2025-12"
 venue: "CIKM 2026"
 venue_year: 2026
-published_version_checked: false
+published_version_checked: true
 primary_source: "https://doi.org/10.1145/3799682.3840166"
 added_on: "2026-11-02"
-last_verified: "2026-12-03"
+last_verified: "2026-12-26"
 updates:
 - date: "2026-12-03"
   note: Corrected the Hit@5 table label and recorded that early and later arXiv versions give different A/B traffic shares for the same four lifts.
+- date: '2026-12-26'
+  note: Checked the published results and linked the FAQ to pp. 8480–8482.
 system_type: recommendation
 evidence_level: production_described
 tldr: "Tencent’s HiGR generates a slate with a coarse planner and a shared item decoder. Its A/B against the incumbent multi-stage system raised average watch time by 1.22% and average video views by 1.73%."
@@ -51,13 +53,13 @@ scale:
 - metric: Model sizes studied
   value: 25M and 100M parameters in the main table, 0.05B to 2B parameters in the scaling study
   note: paper, Table 1 and Fig 4
-results_reported: 'On the industrial dataset, HiGR-100M reaches Impressions hit@5 0.3163 and recall@5 0.0760 and Effective View hit@5 0.2145, recall@5 0.0495 and NDCG@5 0.0831. HiGR-25M scores 0.2825 and 0.0692, with Effective View hit@5 0.1945, against 0.2438 and 0.0577 for OneRec-25M, 0.2281 and 0.0506 for HSTU and 0.1812 and 0.0383 for TIGER. Table 2 reports collision rates of 0.0264, 0.0237 and 0.0873 for prefix depths one, two and three, compared with 0.2126 for RQ-Kmeans and 0.0298 for RQ-VAE. Extending the constraint from two to three prefixes raises the collision rate. The corresponding consistency scores are 0.6205, 0.6647 and 0.6932, compared with 0.4533 and 0.5577 for the two baselines. Intra-list diversity is 0.38 for TIGER, 0.42 for HSTU, 0.48 for OneRec, 0.52 for HiGR without alignment, 0.57 with DPO and 0.62 with ORPO. In the layer-allocation ablation, a 14 to 2 layer split gives NDCG@5 0.0631 at the reference latency, a 15 to 1 split gives 0.0623 at 0.932 times, and 8 to 8 gives 0.0605 at 2.065 times. Without KV caching, HiGR has over 5% higher Recall@5 than OneRec-Beam at more than 5 times the speed. Against the incumbent multi-stage system, average stay time rose 1.03%, average watch time 1.22%, average video views 1.73% and average request count 1.57%. Versions v1–v2 report 2% live traffic for this comparison and v3–v5 report 5%.'
+results_reported: Table 1 gives industrial impressions hit@5 of 0.2825 for HiGR-25M versus 0.2438 for OneRec-25M. At matched throughput with OneRec, P99 stayed below 50 ms and GPU demand fell about 60%. On 5% of live traffic against the incumbent multi-stage system, average stay time rose 1.03%, watch time 1.22%, video views 1.73% and request count 1.57%. Effective View hit@5 was 0.2145 for HiGR-100M and 0.1945 for HiGR-25M.
 caveats:
-- 'The arXiv v5 read is a CIKM-template preprint with placeholder DOI and copyright text, and its title differs from the first version; the final CIKM 2026 text was not read.'
-- 'The online comparison is against an incumbent multi-stage system that the paper does not describe, so the lift cannot be attributed to the slate decoder alone.'
-- 'Online results are relative percentage changes with no confidence intervals or significance tests, and the A/B duration is not given.'
-- 'Table 1 separates the industrial dataset from the public KuaiRec dataset. The Hit@5 rows on this card use the industrial columns.'
-- 'No official code was found.'
+- Earlier manuscripts reported 2% of traffic. The proceedings specify 5% of live traffic.
+- The online comparison is against an incumbent multi-stage system that the paper does not describe, so the lift cannot be attributed to the slate decoder alone.
+- Online results are relative percentage changes with no confidence intervals or significance tests, and the A/B duration is not given.
+- Table 1 separates the industrial dataset from the public KuaiRec dataset. The Hit@5 rows on this card use the industrial columns.
+- No official code was found.
 unknown_fields:
 - A/B duration and significance
 - Which Tencent surface the A/B ran on
@@ -79,14 +81,14 @@ sources:
 - title: HiGR arXiv v5, Table 1, industrial and KuaiRec results
   url: https://arxiv.org/html/2512.24787v5#S3.T1
   type: paper
-version_note: 'arXiv v1 Section 4.7 and v2 Section 4.6 report 2% live traffic. Section 5.6 of v3 through v5 reports 5% for the same four relative lifts. The card uses v5, dated 2026-06-11. The CIKM proceedings full text was unavailable.'
+version_note: ACM pp. 8480–8482. At matched throughput against OneRec, HiGR kept P99 below 50 ms and used about 60% fewer GPUs. The 5% live test compared with the incumbent multi-stage system and raised watch time by 1.22%.
 needs_fulltext: false
 fulltext:
-  pdf_url: https://arxiv.org/pdf/2512.24787
-  local_pdf: full text read, file not redistributed
-  sections_read: 'Abstract, introduction, method, system deployment, offline experiments, ablations, efficiency comparison, scaling study, online A/B tests, conclusion'
-  verified_on: '2026-11-02'
-  published_pdf: 'not read; arXiv v5 preprint only, read 2026-11-02'
+  pdf_url: https://dl.acm.org/doi/pdf/10.1145/3799682.3840166
+  local_pdf: ACM proceedings PDF, not redistributed
+  sections_read: Abstract, method, evaluation and deployment. Main evidence on pp. 8480–8482.
+  verified_on: '2026-12-26'
+  published_pdf: ACM proceedings, 8475–8483, checked 2026-12-26.
 code:
   status: none
   checked_on: '2026-11-02'
@@ -95,7 +97,7 @@ code:
 core_idea: Plan a whole slate coarsely, one embedding per position, then decode each item's semantic IDs with a shared small decoder, and align the result with a listwise ORPO objective.
 deployed_in: Tencent news, video and web novel surfaces, commercial media platform
 scale_short: Hundreds of millions of users
-key_result: Average watch time rose 1.22% and average video views rose 1.73% against the incumbent multi-stage system. The v5 paper reports 5% live traffic.
+key_result: Against the incumbent multi-stage system on 5% of traffic, watch time rose 1.22% and video views rose 1.73%.
 results_table:
   online:
   - setting: Tencent commercial media platform, 5% live traffic
@@ -127,7 +129,7 @@ results_table:
 deployment:
   online_evidence: online_numbers
   scenario: Tencent commercial media platform serving hundreds of millions of users; the paper says HiGR is deployed on news, video and web novel surfaces
-  ab_traffic: 5% of live traffic in arXiv v3–v5 and 2% in v1–v2
+  ab_traffic: 5% of live traffic
   ab_duration: not_reported
   baseline: The incumbent multi-stage recommendation system
   online_lifts:
@@ -139,16 +141,17 @@ deployment:
     value: +1.73%
   - metric: Average Request Count
     value: +1.57%
-  training_compute: 'Clusters with tens of NVIDIA H20 GPUs for training; training time not reported'
-  serving_latency: 'P99 latency below 50 ms at the same throughput as OneRec'
+  training_compute: Clusters with tens of NVIDIA H20 GPUs for training; training time not reported
+  serving_latency: P99 latency below 50 ms at the same throughput as OneRec
   serving_qps: not_reported
-  inference_cost: 'About 60% lower GPU demand than OneRec at the same throughput; without KV caching, over 5% higher Recall@5 than OneRec-Beam at more than 5 times the speed'
-  hardware: 'NVIDIA H20 GPUs for training and NVIDIA L20 GPUs for serving, tens of GPUs each'
+  inference_cost: About 60% lower GPU demand than OneRec at the same throughput; without KV caching, over 5% higher Recall@5 than OneRec-Beam at more than 5 times the speed
+  hardware: NVIDIA H20 GPUs for training and NVIDIA L20 GPUs for serving, tens of GPUs each
   notes:
-  - 'The latency and GPU comparison is against OneRec at the same throughput, not against the incumbent multi-stage production system.'
+  - The latency and GPU comparison is against OneRec at the same throughput, not against the incumbent multi-stage production system.
   fulltext_refs:
+  - ACM pp. 8480–8482. At matched throughput against OneRec, HiGR kept P99 below 50 ms and used about 60% fewer GPUs. The 5% live test compared with the incumbent multi-stage system and raised watch time by 1.22%.
   - 'Sec 5.6: online A/B with 5% live traffic on the Tencent commercial media platform against the incumbent multi-stage system; average stay time +1.03%, average watch time +1.22%, average video views +1.73%, average request count +1.57%'
   - 'Sec 4 System Deployment: tens of NVIDIA H20 and L20 GPUs for training and serving, P99 latency below 50 ms and about 60% less GPU demand than OneRec at the same throughput'
   - 'Sec 5.5 efficiency comparison: over 5% higher Recall@5 than OneRec-Beam with more than 5 times speedup without KV caching'
   basis: full_text
-  checked_on: '2026-12-03'
+  checked_on: '2026-12-26'

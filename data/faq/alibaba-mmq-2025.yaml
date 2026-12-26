@@ -2,16 +2,17 @@
 id: alibaba-mmq-2025
 reviewed: true
 generated_by: templates and editorial questions over card fields
-content_hash: 67456a4043de0114
+content_hash: 3a5fea6fcee719f5
 drop: []
 items:
 - key: measurement
   q_en: Which users received MMQ in the online test?
-  a_en: Section 5 assigns 10% of users at random to MMQ and compares it with the existing item ID system. The control share is unspecified. Section 4.1.1 reports 30,000,000 users in the offline dataset. The authors describe 30 days and give 2025-7-6 to 2025-8-6 as the dates. Those dates span more than 30 days.
+  a_en: Section 5 assigns 10% of users at random to MMQ and compares it with the existing item ID system. The control share is unspecified. Section 4.1.1 reports 30,000,000 users in the offline dataset. The authors describe 30 days and give 2025-7-6 to 2025-8-6 as the dates. Those dates span more than 30 days. See ACM p. 796.
   q_zh: MMQ 的线上实验覆盖了哪些用户？
-  a_zh: 第 5 节随机抽取 10% 的用户使用 MMQ，对照沿用物品 ID 系统，未给对照组占比。第 4.1.1 节的 30,000,000 指离线数据覆盖的用户数。作者称实验持续 30 天，同时列出 2025 年 7 月 6 日至 8 月 6 日，日期跨度超过 30 天。
+  a_zh: 第 5 节随机抽取 10% 的用户使用 MMQ，对照沿用物品 ID 系统，未给对照组占比。第 4.1.1 节的 30,000,000 指离线数据覆盖的用户数。作者称实验持续 30 天，同时列出 2025 年 7 月 6 日至 8 月 6 日，日期跨度超过 30 天。见 ACM 论文集第 796 页。
   fields:
   - deployment.notes.1
+  - version_note
 - key: what
   q_en: What is MMQ, in one sentence?
   a_en: MMQ tokenizes multimodal item content into semantic IDs with shared and specific experts; an online A/B lifted advertising revenue +0.90% and CVR +4.33%.

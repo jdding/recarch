@@ -2,9 +2,16 @@
 id: taobao-cq-sid-2026
 reviewed: true
 generated_by: templates and editorial questions over card fields
-content_hash: 281264d5b2b3879a
+content_hash: d791356b9fda94bb
 drop: []
 items:
+- key: published_evidence
+  q_en: What changed in the live recall system?
+  q_zh: 线上召回实验改变了什么？
+  a_en: ACM p. 8807. Tmall compared multi-channel recall with and without the proposed method for two weeks. GMV rose 1.15% and UCTCVR rose 0.40%.
+  a_zh: ACM 论文集第 8807 页。天猫用两周比较多路召回加入该方法前后的表现。GMV 增加 1.15%，UCTCVR 增加 0.40%。
+  fields:
+  - version_note
 - key: measurement
   q_en: What does CQ-SID’s purchase share measure?
   a_en: In §4.5, a two-week TmallAPP test added CQ-SID to multichannel retrieval and measured a 1.15% GMV gain. After rollout, 72.63% of purchases matched the channel under overlapping attribution. Multiple channels can receive credit for the same purchase.

@@ -7,7 +7,7 @@ deployed_in|作者报告已在快手短视频推荐全量部署
 scale_short|快手 App 整体日活超过 3 亿
 key_result|线上 A/B 对比 Edge-rerank，播放量 +1.161%，完整播放量 +2.45%
 results_reported|第 5.3 节和表 5 报告快手 10 天 A/B。NAR4Rec 用于 20% 的 App 流量，其余仍使用 Edge-rerank。播放量、点赞、关注、长播放和完整播放相对提升 1.161%、1.71%、1.15%、1.82% 和 2.45%。作者撰文时报告已全量上线。表 4 单独报告 Avito 离线耗时。在 Tesla T4 上、批大小 1024，NAR4Rec 每批推理用时 0.037 秒，Seq2Slate 用时 0.186 秒。
-version_note|KDD 正式论文和作者全文的 DOI 一致。数据核对自 arXiv v6，ACM 托管的正式全文待核。
+version_note|ACM 论文集第 5632 页。实验持续 10 天，20% 流量使用 NAR4Rec，其余继续使用 Edge-rerank。播放量增加 1.161%，完播量增加 2.45%。
 serving_infra|模型一次前向计算各位置的候选分布。对比解码构建多个备选列表，再由评估器选出曝光列表。
 stages.0.model_family|非自回归列表生成器与列表评估器
 stages.0.details|候选表示与输出位置表示共同形成分数矩阵。解码构建有效列表，再由评估器结合上下文对列表打分。
@@ -49,3 +49,4 @@ deployment.online_lifts.3.metric|关注
 deployment.online_lifts.4.metric|长播放
 deployment.notes.0|§5.3.1 将应用流量均分为十桶，其中两桶用 NAR4Rec，其余用 Edge-rerank，持续 10 天。表 4 在 Avito 上用 Tesla T4 测每批 1024 条的离线推理，NAR4Rec 和 Seq2Slate 分别耗时 0.037 秒和 0.186 秒。生产单请求延迟未披露。
 updates.0.note|区分线上分流与离线整批耗时。
+updates.1.note|按出版版复核实验结果，问答标出论文集第 5632 页。

@@ -62,7 +62,7 @@ deployment.notes.0|论文称，严格的搜索延迟预算是采用贪心启发�
 deployment.online_lifts.0.metric|未取消预订，最终实验，alpha 为 1.0
 deployment.online_lifts.1.metric|5 星行程，最终实验，alpha 为 1.0
 updates.0.note|把顺序结论限定在移动端随机实验，摘要采用规模更大的过滤实验结果。
-version_note|已按 arXiv:2407.00091v1 核对第 3–4 页的地图过滤实验，尚未核对论文集全文。
+version_note|ACM 论文集第 5064–5065 页。Airbnb 的大规模复验每组有 三千四百万名搜索用户。过滤阈值设为 1.0 时，未取消预订的增量占全球预订量的 1.9%。
 results_table.online.0.versus|未过滤的地图结果
 results_table.online.1.versus|未过滤的地图结果
 results_table.online.2.versus|未过滤的地图结果
@@ -70,3 +70,4 @@ results_table.online.3.versus|未过滤的地图结果
 results_table.online.4.versus|18 个普通标记点
 deployment.notes.1|表 2 中，过滤参数取 1.0 时，相比不做过滤，未取消预订量提升 1.7%。团队用相同参数扩大实验，每组 3400 万名搜索用户，增幅为 1.9%。扩大实验还报告五星行程增加 2%，评分在实验结束后 120 天评估。
 updates.1.note|补充未过滤的地图对照组，区分参数选择和扩大实验。
+updates.2.note|按出版版复核实验结果，问答标出论文集第 5064–5065 页。

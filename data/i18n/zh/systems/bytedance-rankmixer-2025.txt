@@ -51,3 +51,5 @@ results_table.online.4.metric|广告主价值
 results_table.online.4.versus|原有 DLRM/DCN 排序器
 deployment.online_lifts.4.metric|广告主价值
 updates.1.note|补齐生产对照、信息流八个月的实验结果，以及两套部署配置的实测延迟和计算精度。
+version_note|ACM 论文集第 6315 页。表 4 对比抖音 Feed 原有排序器，八个月内应用总使用时长增加 1.0836%。
+updates.2.note|按出版版复核实验结果，问答标出论文集第 6315 页。

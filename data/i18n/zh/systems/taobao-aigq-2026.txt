@@ -7,7 +7,7 @@ deployed_in|淘宝首页 HintQ 搜索前 query 框，作为召回源
 scale_short|30B MoE 大模型，30 天 A/B，训练和测试合计约一百万次页面浏览
 key_result|淘宝 HintQ 上 30 天线上 A/B：归因 GMV +10.68%，归因订单 +10.31%
 results_reported|表 3 报告淘宝 HintQ 为期 30 天的 A/B。归因 GMV 相对提升 10.68%，归因订单提升 10.31%，HintQ UCTR 提升 7.42%，7 日留存提升 3.73%，搜索 UV 提升 0.20%。AIGQ 生成的 query 中有 79.3% 未被其他召回渠道覆盖，叶子类目中这一比例为 37.3%。离线测试使用第 31 至 32 天的数据。表 1 中，经过 IL-GRPO 的 AIGQ-Think 在 Cate HR@30 和 Query HR@30 上分别达到 0.4704 和 0.0745，生产双塔 EBR 在同一测试集上分别为 0.1998 和 0.0100。
-version_note|首轮核读了 2026-03-20的 arXiv v1 PDF，其中保留 ACM 模板占位符。本次用同一版本核对了数据划分、线上服务和实验结果。KDD 出版全文仍待核对。
+version_note|ACM 论文集第 8331 页。表 3 报告淘宝首页 HintQ 的 30 天实验结果。归因订单增加 10.31%，GMV 增加 10.68%，统计范围为查询推荐功能。
 serving_infra|部署使用 PPU 810E 平台。输入数百个 token、输出数十个 token 时，单次大模型推理耗时数秒。线上延迟预算低于一秒，召回时读取准实时用户缓存和每日更新的触发词索引。
 stages.0.model_family|Qwen3-30B-A3B 稀疏 MoE 大模型，direct 和 think 两个变体
 stages.0.details|AIGQ-Direct 在观察到有意义的行为时异步生成 query 列表，写入按用户划分的 key-value 缓存，缓存保留最近几次结果；AIGQ-Think 的输出被转成每日更新的触发词到 query 索引，用于实时召回。召回出的 query 再由现有排序模块排序。
@@ -41,7 +41,7 @@ results_table.offline.0.method|经 IL-GRPO 的 AIGQ-Think
 results_table.offline.1.method|经 IL-GRPO 的 AIGQ-Think
 caveats.0|论文未披露 30 天 A/B 的对照配置、流量分配、置信区间和 p 值。表 1 使用双塔 EBR 的比较来自离线实验。
 caveats.1|没有使用实时生成；准实时缓存带来的个性化会滞后于最新行为，要到用户下次访问才会更新。
-caveats.2|读取的 PDF 是带有 ACM 模板占位符的 arXiv v1，不是 KDD 最终定稿版。
+caveats.2|表 3 报告淘宝首页 HintQ 的 30 天实验结果。归因订单增加 10.31%，GMV 增加 10.68%，统计范围为查询推荐功能。
 caveats.3|所有方法的 Query HR@30 绝对值都偏低。
 unknown_fields.0|A/B 对照配置、流量分配、置信区间和 p 值
 unknown_fields.1|线上 QPS
@@ -55,3 +55,4 @@ deployment.hardware|PPU 810E 平台；数量未报告
 deployment.online_lifts.1.metric|归因订单
 deployment.notes.0|第 4.1 节报告单次异步大模型推理耗时数秒，线上服务的延迟预算低于一秒。端到端实测延迟未披露。
 updates.0.note|修正离线训练与测试的数据划分，并区分异步大模型推理耗时和线上服务延迟。
+updates.1.note|按出版版复核实验结果，问答标出论文集第 8331 页。

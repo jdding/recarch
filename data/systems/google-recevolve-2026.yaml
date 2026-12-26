@@ -8,13 +8,15 @@ era_reason: Agents generate and review executable changes to a production retrie
 first_public: '2026-07'
 venue: RecSys 2026 Industry
 venue_year: 2026
-published_version_checked: false
+published_version_checked: true
 primary_source: https://doi.org/10.1145/3773078.3831898
 added_on: '2026-11-26'
-last_verified: "2026-12-24"
+last_verified: "2026-12-26"
 updates:
 - date: "2026-12-24"
   note: "Verified the production A/B scope and added the measured offline research workload with its resource limits."
+- date: '2026-12-26'
+  note: Checked the published results and linked the FAQ to p. 1441.
 system_type: training_infrastructure
 evidence_level: production_described
 tldr: A proposal agent, critic and coding agent use a shared research record to improve a production two-tower retriever. Google tested the selected model against the incumbent on live traffic.
@@ -52,7 +54,7 @@ unknown_fields:
 sources:
   - {title: RecEvolve, url: 'https://doi.org/10.1145/3773078.3831898', type: paper}
   - {title: Author full text, url: 'https://arxiv.org/html/2609.01622v1', type: paper}
-version_note: "The RecSys 2026 Industry proceedings record lists pp. 1437–1442. The experiments were rechecked in arXiv:2609.01622v1. That manuscript carries a placeholder DOI. The proceedings full text could not be read."
+version_note: ACM p. 1441. Table 2 compares the selected model with the production baseline. User satisfaction rose 3.77% and unique content rose 7.44%. These gains measure the deployed model.
 code:
   status: none
   checked_on: '2026-11-26'
@@ -87,7 +89,14 @@ deployment:
     - The paper reports one selected candidate and does not disclose the experiment duration or allocation.
     - "The offline NDCG@50 result in Table 1 compares the incumbent at 0.4796 with the selected model at 0.5751, a reported 19.9% gain. Table 2 separately reports the selected model's online performance."
   fulltext_refs:
-    - Section 3 and Figures 1–2 describe the agent roles and the research loop.
-    - "Section 4 and Section 5 give 2M-step offline runs on TPUs and 41 experiments on 5 concurrent threads over about 2 days. Table 1 reports NDCG@50 0.4796 vs 0.5751, +19.9%. Section 5.7 and Table 2 give the separate online comparison."
+  - ACM p. 1441. Table 2 compares the selected model with the production baseline. User satisfaction rose 3.77% and unique content rose 7.44%. These gains measure the deployed model.
+  - Section 3 and Figures 1–2 describe the agent roles and the research loop.
+  - Section 4 and Section 5 give 2M-step offline runs on TPUs and 41 experiments on 5 concurrent threads over about 2 days. Table 1 reports NDCG@50 0.4796 vs 0.5751, +19.9%. Section 5.7 and Table 2 give the separate online comparison.
   basis: full_text
-  checked_on: "2026-12-24"
+  checked_on: '2026-12-26'
+fulltext:
+  pdf_url: https://dl.acm.org/doi/pdf/10.1145/3773078.3831898
+  local_pdf: ACM proceedings PDF, not redistributed
+  sections_read: Abstract, method, evaluation and deployment. Main evidence on p. 1441.
+  verified_on: '2026-12-26'
+  published_pdf: ACM proceedings, 1437–1442, checked 2026-12-26.

@@ -2,10 +2,17 @@
 id: wide-and-deep-google-play-2016
 reviewed: true
 generated_by: templates and editorial questions over card fields
-content_hash: 207b5a6bb477949d
+content_hash: 265ec1bb434c2f83
 drop:
 - code
 items:
+- key: published_evidence
+  q_en: How much traffic went to each Google Play model?
+  q_zh: Google Play 的三个模型各占多少流量？
+  a_en: ACM p. 10. Each arm received 1% of users for three weeks. Table 1 reports acquisition gains of 2.9% for Deep and 3.9% for Wide & Deep, both relative to Wide.
+  a_zh: ACM 论文集第 10 页。三个组各占 1% 用户，持续三周。表 1 以 Wide 为共同对照，Deep 和 Wide & Deep 的应用获取量分别增加 2.9% 和 3.9%。
+  fields:
+  - version_note
 - key: experiment_scope
   q_en: Did Wide & Deep gain over Deep by the full reported amount?
   q_zh: Wide & Deep 报告的增幅是相对 Deep 计算的吗？

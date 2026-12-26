@@ -8,15 +8,17 @@ era_reason: The mixer uses compressed history to predict response to a candidate
 first_public: "2026-04"
 venue: RecSys 2026 Industry
 venue_year: 2026
-published_version_checked: false
+published_version_checked: true
 primary_source: https://doi.org/10.1145/3773078.3831746
 added_on: "2026-11-25"
-last_verified: "2026-12-24"
+last_verified: "2026-12-26"
 updates:
 - date: "2026-11-26"
   note: Added the GPU setup for offline training and kept it separate from online serving.
 - date: "2026-12-24"
   note: "Scoped the 5% holdout, added the matched-FLOPs offline comparison and moved offline GPU details out of serving hardware."
+- date: '2026-12-26'
+  note: Checked the published results and linked the FAQ to p. 1460.
 system_type: recommendation
 evidence_level: production_described
 tldr: Meituan SIF keeps the context of each past interaction in compressed tokens. Against the production HyFormer ranker, CTR rose 2.03% in a seven-day A/B test.
@@ -57,7 +59,7 @@ sources:
 - title: SIF author full text, arXiv 2604.15650v3
   url: https://arxiv.org/html/2604.15650v3
   type: paper
-version_note: "The RecSys 2026 proceedings record lists pp. 1453–1461. Sections 4.1 and 4.4–4.5 were rechecked in arXiv:2604.15650v3, the DOI-bearing author full text. The proceedings full text could not be read."
+version_note: ACM p. 1460. The authors describe a 5% traffic holdout over 7 days. They report 2.03% higher CTR, 1.21% higher CVR and 1.35% higher GMV.
 code:
   status: none
   checked_on: "2026-11-25"
@@ -92,8 +94,15 @@ deployment:
   - "Table 5 stratifies results by the number of logged interactions available per user. The 5% holdout does not give per-stratum traffic shares."
   - "Figure 2b gives an offline model-depth comparison. At matched 0.87 TFLOPs, CTR GAUC is 0.7803 for SIF, 0.7715 for HyFormer and 0.7710 for OneTrans. Production serving latency, QPS and hardware are unreported."
   fulltext_refs:
+  - ACM p. 1460. The authors describe a 5% traffic holdout over 7 days. They report 2.03% higher CTR, 1.21% higher CVR and 1.35% higher GMV.
   - Sections 3.2 to 3.4 describe sample tokenization, mixing and the serving path.
   - Section 4.1 reports evaluation scale and training on 8 A100 GPUs with 80 GB per GPU.
-  - "Section 4.5 and Table 5 report the holdout and results. Section 4.4, Figure 2b: offline matched 0.87 TFLOPs, CTR GAUC 0.7803 for SIF, 0.7715 for HyFormer and 0.7710 for OneTrans."
+  - 'Section 4.5 and Table 5 report the holdout and results. Section 4.4, Figure 2b: offline matched 0.87 TFLOPs, CTR GAUC 0.7803 for SIF, 0.7715 for HyFormer and 0.7710 for OneTrans.'
   basis: full_text
-  checked_on: "2026-12-24"
+  checked_on: '2026-12-26'
+fulltext:
+  pdf_url: https://dl.acm.org/doi/pdf/10.1145/3773078.3831746
+  local_pdf: ACM proceedings PDF, not redistributed
+  sections_read: Abstract, method, evaluation and deployment. Main evidence on p. 1460.
+  verified_on: '2026-12-26'
+  published_pdf: ACM proceedings, 1453–1461, checked 2026-12-26.

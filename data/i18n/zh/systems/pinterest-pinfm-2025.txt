@@ -48,3 +48,5 @@ results_table.offline.0.versus|两次均与未接入 PinFM 的排序器比较
 deployment.baseline|各页面既有的排序器，已经用较小的 Transformer 编码行为序列
 deployment.online_lifts.1.metric|相关推荐排序实验的新内容收藏
 updates.0.note|改用分页面 A/B 的新内容收藏结果，单列冷启动离线实验。
+version_note|ACM 论文集第 389 页。表 7 显示首页信息流增加 5.70%，相关物品场景下降 0.82%。合在一起会掩盖方向差异。
+updates.1.note|按出版版复核实验结果，问答标出论文集第 389 页。

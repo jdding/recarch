@@ -2,18 +2,19 @@
 id: pinterest-pinfm-2025
 reviewed: true
 generated_by: templates and editorial questions over card fields
-content_hash: 1248c0a6e8a354d9
+content_hash: 2acc71b13d006db9
 drop: []
 items:
 - key: evidence
   q_en: How did PinFM affect Fresh Saves across surfaces?
-  a_en: Fresh Saves moved +5.70% in Home Feed, where the system included cold-start handling, and -0.82% in Related Items, where it did not. Each test used its own existing ranker as the baseline.
+  a_en: Fresh Saves moved +5.70% in Home Feed, where the system included cold-start handling, and -0.82% in Related Items, where it did not. Each test used its own existing ranker as the baseline. See ACM p. 389.
   q_zh: PinFM 在两个产品场景里的新内容收藏表现怎样？
-  a_zh: 首页信息流配合冷启动处理时，新内容收藏变化 +5.70%。关联推荐未加冷启动处理时，新内容收藏变化 -0.82%。两项数据各自与同场景原有排序模型对比。
+  a_zh: 首页信息流配合冷启动处理时，新内容收藏变化 +5.70%。关联推荐未加冷启动处理时，新内容收藏变化 -0.82%。两项数据各自与同场景原有排序模型对比。见 ACM 论文集第 389 页。
   fields:
   - results_table.online.0
   - results_table.online.1
   - caveats.0
+  - version_note
 - key: what
   q_en: What is PinFM, in one sentence?
   a_en: An activity-sequence foundation model feeds Pinterest rankers. Fresh Saves rose 5.70% in Home Feed and fell 0.82% in Related Items, where the cold-start changes were absent.

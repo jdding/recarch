@@ -6,7 +6,7 @@ core_idea|生成全局 Semantic ID 而不是选局部下标，让每个输出神
 deployed_in|作者团队确认在快手部署，论文未披露线上 A/B 的具体内容场景
 scale_short|在日活超过 4 亿、物品数千万级的平台上做 A/B
 key_result|每组 7.8% 流量的 14 天 A/B 对比已上线 GoalRank：点赞 +0.286%、评论 +0.462%、观看时长 +0.095%，全部 p < 0.05
-results_reported|离线任务为从 50 个候选生成长度 6 的列表，表 2：工业电商数据集上 GloRank 达到 Precision 62.56、NDCG 90.15、MAP 84.84、F1 74.32，相对最优基线提升 3.99%、2.35%、3.39%、3.97%；Amazon Books 上为 83.75、90.08、85.10、86.97，提升 4.23%、6.13%、9.23%、4.23%；MovieLens-1M 上为 75.79、87.56、81.19、82.57，提升 3.03%、4.95%、6.60%、3.02%。消融见表 3：去掉预训练，Amazon Books 的 NDCG 崩到 24.13；去掉后训练，Amazon Books 的 MAP 降到 83.68，而 MovieLens-1M 上后训练带来 MAP 从 78.85 到 81.19 的 2.34% 提升和 NDCG 从 85.94 到 87.56 的 1.62% 提升。局部动作空间变体明显退化；在 Amazon Books 上从训练集移除 5% 物品的冷启动设定下，GoalRank 的 MAP 下降超过 88.4%，GloRank 只降 4.9%。线上见表 4：在日活超过 4 亿的内容平台上，以 7.8% 线上流量与等规模 GoalRank 对照组跑了 14 天，观看时长 +0.095%、有效观看 +0.111%、点赞 +0.286%、评论 +0.462%、转发 +0.447%，全部经 t 检验 p < 0.05 显著，正文另报告活跃设备 +0.030%。
+results_reported|两组各占线上流量的 7.8%，持续 14 天。表 3 报告 GloRank 的观看时长增加 0.095%，评论率增加 0.462%。有效观看增加 0.111%，点赞率增加 0.286%，转发率增加 0.447%。表 1 报告工业数据、Amazon Books 和 MovieLens 的离线表现。表 2 比较不同训练方法。线上检验 p < 0.05。工业数据离线从 50 个候选中选 6 个时，NDCG 为 90.15，提升 2.35%。
 serving_infra|每请求在候选 Semantic ID 上构建 Trie 做受限解码；论文称因候选集远小于物品全集，构建与掩码开销可忽略。未报告服务延迟或吞吐数字。
 stages.0.model_family|T5 式 Transformer 编码器-解码器，读入候选与历史的 Semantic ID 序列，把重排后的列表生成为 SID token；由监督预训练加 GRPO 训练，解码时用候选 SID 上的 Trie 约束
 stages.0.details|输入是候选集合、用户历史与 rank 提示 token 拼接的 SID 序列。解码器在全局词表上生成 SID token；每请求的前缀树把不在候选 SID 有效分支上的 token 掩掉，并把已完整生成的物品剪枝以防重复。
@@ -35,7 +35,7 @@ results_table.online.1.versus|已上线的 GoalRank，等规模对照组
 results_table.online.2.versus|已上线的 GoalRank，等规模对照组
 results_table.offline.0.versus|最优基线，相对 +2.35%
 caveats.0|作者团队确认在快手部署。论文未披露 A/B 的具体场景，也未量化推广范围。
-caveats.1|线上数字来自 arXiv v1。CIKM 正式全文待核。
+caveats.1|表 3 的五项互动指标无法证明留存率变化。
 caveats.2|工业离线数据集采自真实电商平台，有 200775 名用户，不是线上实验所在的内容平台。
 caveats.3|线上提升是低于 0.5% 的相对值，未给服务延迟、吞吐或成本数字。
 caveats.4|论文未给出官方代码；仅有第三方复现。
@@ -46,14 +46,15 @@ unknown_fields.3|训练算力
 unknown_fields.4|官方代码
 code.repos.0.owner|第三方研究者 daiwk
 code.repos.0.note|reproductions 目录下有社区复现，不是官方发布也不是独立实现；论文未给出官方代码。
-version_note|CIKM 2026 正式论文使用 GloRank 标题。A/B 数字重新核对自原题名下的 arXiv v1，正式全文待核。
+version_note|ACM 论文集第 1809 页。两组各占线上流量的 7.8%，持续 14 天。表 3 报告 GloRank 的观看时长增加 0.095%，评论率增加 0.462%。
 updates.0.note|补齐 CIKM 正式标题和 DOI，并记录作者团队确认在快手部署。
 deployment.scenario|日活超过 4 亿、物品数千万级的领先内容平台上的 list-wise 重排
 deployment.ab_traffic|实验组和对照组各占总流量 7.8%
 deployment.ab_duration|14 天，覆盖周内波动
 deployment.baseline|GoalRank，生产系统中已部署的最优重排器
 deployment.notes.2|在候选 Semantic ID 上做 Trie 受限解码；因候选集远小于物品全集，构建与掩码开销被描述为可忽略
-deployment.notes.0|表 4 的全部提升经 t 检验 p < 0.05 显著。
-deployment.notes.1|正文报告活跃设备 +0.030%。
-deployment.notes.3|§4.10 中 GloRank 实验组占总流量 7.8%，GoalRank 对照组等量，持续 14 天。正文报告活跃设备数增加 0.030%，表 4 列出排序指标。仅凭活跃设备数无法推断留存。
+deployment.notes.0|表 3 报告 p < 0.05。
+deployment.notes.1|论文未量化本次对比的服务成本。
+deployment.notes.3|两组各占线上流量的 7.8%，持续 14 天。表 3 报告 GloRank 的观看时长增加 0.095%，评论率增加 0.462%。
 updates.1.note|明确两组流量及活跃设备指标。
+updates.2.note|按出版版复核实验结果，问答标出论文集第 1809 页。

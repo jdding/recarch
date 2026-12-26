@@ -8,14 +8,16 @@ era_reason: "Joint wide linear and deep network"
 first_public: "2016-06"
 venue: "DLRS @ RecSys 2016 (workshop)"
 venue_year: 2016
-published_version_checked: false
-version_note: "Checked Tables 1 and 2 in arXiv:1606.07792v1. The proceedings text remains unverified."
+published_version_checked: true
+version_note: ACM p. 10. Each arm received 1% of users for three weeks. Table 1 reports acquisition gains of 2.9% for Deep and 3.9% for Wide & Deep, both relative to Wide.
 primary_source: "https://doi.org/10.1145/2988450.2988454"
 added_on: "2026-10-29"
 last_verified: "2026-12-26"
 updates:
 - date: "2026-12-26"
   note: "Clarified the shared Wide control and the batch size and thread count behind each latency."
+- date: '2026-12-26'
+  note: Checked the published results and linked the FAQ to p. 10.
 system_type: recommendation
 evidence_level: production_described
 tldr: "On Google Play, Wide & Deep increased app acquisitions by 3.9% and Deep alone by 2.9%, both against the same Wide control."
@@ -76,10 +78,11 @@ sources:
   type: paper
 needs_fulltext: false
 fulltext:
-  pdf_url: "https://arxiv.org/pdf/1606.07792v1"
-  sections_read: 'Full 4-page paper: abstract, model (wide, deep, joint training), system implementation (data generation, training,
-    serving), experiments (online, serving performance)'
-  verified_on: "2026-12-26"
+  pdf_url: https://dl.acm.org/doi/pdf/10.1145/2988450.2988454
+  sections_read: Abstract, method, evaluation and deployment. Main evidence on p. 10.
+  verified_on: '2026-12-26'
+  local_pdf: ACM proceedings PDF, not redistributed
+  published_pdf: ACM proceedings, 7–10, checked 2026-12-26.
 code:
   status: official_partial
   checked_on: '2026-10-30'
@@ -131,6 +134,7 @@ deployment:
   notes:
   - "Table 1 compares both models with Wide. Deep gained 2.9% and Wide & Deep gained 3.9%. The two relative lifts differ by 1 percentage point. The paper does not report the absolute acquisition rates."
   fulltext_refs:
-  - "arXiv:1606.07792v1, p. 4, Table 1: 1% per arm and +2.9% vs +3.9%, a 1 percentage point gap in lifts. Table 2, batch sizes 200, 100, 50 with 1, 2, 4 threads gave 31, 17, 14 ms."
+  - ACM p. 10. Each arm received 1% of users for three weeks. Table 1 reports acquisition gains of 2.9% for Deep and 3.9% for Wide & Deep, both relative to Wide.
+  - 'arXiv:1606.07792v1, p. 4, Table 1: 1% per arm and +2.9% vs +3.9%, a 1 percentage point gap in lifts. Table 2, batch sizes 200, 100, 50 with 1, 2, 4 threads gave 31, 17, 14 ms.'
   basis: full_text
-  checked_on: "2026-12-26"
+  checked_on: '2026-12-26'

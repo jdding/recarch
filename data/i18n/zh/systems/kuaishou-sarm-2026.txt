@@ -6,9 +6,9 @@ core_idea|让离线多模态 LLM 为每个直播间写文字锚点，并在排�
 deployed_in|快手和快手极速版直播排序，关键页面
 scale_short|每天服务超过 4 亿用户
 key_result|两周 A/B 中，快手的 Watch Time 增加 0.092%，快手极速版增加 0.962%。极速版的 Gift 增加 1.287%。
-results_reported|离线，以线上的 HoME 为基础排序模型，SARM 把 CTR 的 AUC 和 GAUC 从 0.8387 和 0.6453 提高到 0.8411 和 0.6485，LVTR 的 AUC 和 GAUC 从 0.8928 和 0.7542 提高到 0.8959 和 0.7580。使用标签、SID 或 MMBee 与 SIM 的 MLLM embedding 的两阶段基线，CTR AUC 分别为 0.8390、0.8389、0.8385 和 0.8394。每一层之后做门控融合是最好的融合方式，分层分析显示低曝光主播的相对收益更大。把 Qwen2.5-VL-7B 锚点换成 Qwen3-VL-8B，相对基础模型的 CTR AUC 提升从 +0.19% 增加到 +0.24%。关键页面上为期两周的线上 A/B：快手的 Exposure +0.424%，Watch Count +0.189%，Watch Time +0.092%，Click +0.982%，Gift +0.482%，Effective View +0.070%，Follow +0.805%；快手极速版的 Exposure +1.190%，Watch Count +0.397%，Watch Time +0.962%，Click +0.562%，Gift +1.287%，Effective View +0.340%，Follow +0.522%。Table 5 中训练 CPU 利用率为 51.71%，基础模型为 48.69%；GPU 为 80.29%，基础模型为 77.54%；每轮训练时间为 1.08x；单台服务器的推理 QPS 为 271.30，基础模型为 280.71；每次查询时间为 1.02x，论文没有报告统计显著的退化。
-version_note|线上效果和服务指标取自 2026-02-10 发布的 arXiv v1 表 3 和表 5。CIKM 官方议程确认了 Applied Research 轨道和部署情况，本次未能读取会议正式全文。
-serving_infra|按主播 ID 索引的 memory bank 保存 [CLS] 和 [TAR] 主播表示，所以推理时对候选主播直接取预先算好的向量，用常数时间查表，不用运行 LLM 和文本编码器。用户侧为有效观看历史取 bank 里的向量，并在训练和服务中用相同方式编码。论文在 Table 5 中报告了训练 CPU、GPU 利用率和推理 QPS。
+results_reported|表 5 报告两周线上结果。快手曝光增加 0.424%、观看时长增加 0.092%、点击增加 0.982%、送礼增加 0.482%、关注增加 0.805%。快手极速版依次增加 1.190%、0.962%、0.562%、1.287% 和 0.522%。表 4 报告 SARM 单台服务器为 271.30 QPS，基线为 280.71 QPS，单次查询时间是基线的 1.02 倍。表 1 中 CTR AUC 为 0.8411，基线为 0.8387。LVTR GAUC 从 0.7542 升至 0.7580。
+version_note|ACM 论文集第 8694 页。表 5 报告两周内快手观看时长增加 0.092%，快手极速版增加 0.962%。表 4 单独比较服务成本。
+serving_infra|按主播 ID 索引的 memory bank 保存 [CLS] 和 [TAR] 主播表示，所以推理时对候选主播直接取预先算好的向量，用常数时间查表，不用运行 LLM 和文本编码器。用户侧为有效观看历史取 bank 里的向量，并在训练和服务中用相同方式编码。论文在 表 4 中报告了训练 CPU、GPU 利用率和推理 QPS。
 stages.0.model_family|在 HoME MMoE 多任务排序模型上，加入四个 block 的 Semantic Anchor Encoder、带门控融合的 Live-Streaming Tokenizer、[CLS]、[TAR] 和 [UIN] 表示，以及辅助 CTR 头
 stages.0.details|语义特征与现有排序特征拼接后送入多任务骨干，训练损失是各目标二元交叉熵之和，再加上带权重的辅助损失。候选主播来自上游召回阶段。
 id_tokenization.approach|自然语言语义锚点作为可学习的文本 token，加上主播 ID embedding，不使用 Semantic ID
@@ -33,10 +33,10 @@ results_table.online.1.setting|快手极速版关键页面，两周 A/B
 results_table.online.2.setting|快手关键页面，两周 A/B
 results_table.offline.0.setting|CTR 预测，HoME 基础排序模型
 results_table.offline.1.setting|LVTR 预测，HoME 基础排序模型
-caveats.0|读的 arXiv 版本是占位 ACM 模板下的预印本，会议行仍写着 Conference acronym XX，最终的 CIKM 2026 正文没有读。
+caveats.0|出版版每个应用列五项指标，表 5 未列观看次数及有效观看。
 caveats.1|线上结果是相对线上排序模型的相对百分比变化，周期两周，没有给出流量占比、用户数或置信区间。
 caveats.2|离线收益是内部数据集上 AUC 和 GAUC 零点几个点的提升，论文没有给出置信区间或重复实验。
-caveats.3|表 5 给出单台服务器的吞吐量，以及相对 HoME 的单次查询时间。论文未披露以毫秒计的延迟、服务硬件或每日生成语义锚点的成本。
+caveats.3|表 4 给出单台服务器的吞吐量，以及相对 HoME 的单次查询时间。论文未披露以毫秒计的延迟、服务硬件或每日生成语义锚点的成本。
 caveats.4|CIKM 官方议程将 SARM 列入 Applied Research 轨道。论文未提供代码链接。
 unknown_fields.0|A/B 流量占比
 unknown_fields.1|绝对延迟和服务硬件
@@ -55,3 +55,4 @@ deployment.notes.0|多模态 LLM 每天为每位主播生成一次锚点，不�
 results_table.online.3.setting|快手关键页面，两周 A/B
 deployment.online_lifts.4.metric|Watch Time，快手
 updates.0.note|在快手极速版旁列出快手主站的 Watch Time 增幅，并注明表 5 的推理吞吐量按单台服务器计算。
+updates.1.note|按出版版复核实验结果，问答标出论文集第 8694 页。

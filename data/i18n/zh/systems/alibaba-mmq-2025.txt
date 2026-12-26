@@ -40,7 +40,7 @@ unknown_fields.1|A/B 桶数与显著性水平
 unknown_fields.2|训练算力与硬件
 unknown_fields.3|官方代码
 code.note|论文未给出官方代码，GitHub 与网络搜索也未找到发布。
-version_note|结果核自 arXiv 2508.15281 v1。已核对会议条目，尚未核对出版社全文。
+version_note|ACM 论文集第 796 页。平台随机抽取 10% 的用户流量使用 MMQ，对照组沿用物品 ID 系统。广告收入增加 0.90%，订单量增加 3.52%。
 deployment.scenario|东南亚头部电商广告平台生成式检索系统的语义 ID tokenization
 deployment.ab_traffic|MMQ 实验组随机抽取 10% 用户，对照组占比未披露
 deployment.ab_duration|作者称 30 天，第 5 节所列日期与时长有出入
@@ -48,3 +48,4 @@ deployment.baseline|既有的物品 ID 系统
 deployment.notes.0|论文称线上收益在关键业务指标上显著且一致。
 deployment.notes.1|第 5 节随机抽取 10% 的用户使用 MMQ，对照沿用物品 ID 系统，未给对照组占比。第 4.1.1 节的 30,000,000 指离线数据覆盖的用户数。作者称实验持续 30 天，同时列出 2025 年 7 月 6 日至 8 月 6 日，日期跨度超过 30 天。
 updates.0.note|注明用户分流和原文时长与日期的出入。
+updates.1.note|按出版版复核实验结果，问答标出论文集第 796 页。

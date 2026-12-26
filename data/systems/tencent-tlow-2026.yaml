@@ -8,13 +8,15 @@ era_reason: "Item semantic embeddings are tokenized into discrete token IDs repl
 first_public: "2026-08"
 venue: "CIKM 2026"
 venue_year: 2026
-published_version_checked: false
+published_version_checked: true
 primary_source: "https://doi.org/10.1145/3799682.3840087"
 added_on: "2026-11-03"
-last_verified: "2026-11-26"
+last_verified: "2026-12-26"
 updates:
 - date: "2026-11-26"
   note: Kept pathway UCTR distinct from sitewide CTR and moved training duration out of the A/B duration field.
+- date: '2026-12-26'
+  note: Checked the published results and linked the FAQ to p. 8367.
 system_type: recommendation
 evidence_level: production_described
 tldr: "Tlow normalizes item embeddings with a flow so tokenization is independent and parallel; WeChat A/B lifted new-picture CTR +1.94% and pathway UCTR +10.32%."
@@ -65,14 +67,14 @@ sources:
 - title: "Tlow code repository"
   url: https://github.com/wjjln/Tlow
   type: source_code
-version_note: Figures follow arXiv 2608.24176 v1. The ACM full text remains unverified. The 10.32% UCTR figure concerns a single-domain pathway. The sitewide 24-hour CTR gain is 0.78%.
+version_note: ACM p. 8367. Newly published pictures gained 1.94% in sitewide CTR. Table 6 reports a 10.32% UCTR lift within the single-domain pathway and 11.64% for new items there.
 needs_fulltext: false
 fulltext:
-  pdf_url: https://arxiv.org/pdf/2608.24176
-  local_pdf: "full text read, file not redistributed"
-  sections_read: "Abstract, introduction, related work, flow-based tokenization, codebook guidance, offline experiments with public datasets, online setup, training and inference, online performance with Table 6 and Figure 4, conclusion"
-  verified_on: "2026-11-03"
-  published_pdf: "camera-ready with full ACM citation read from arXiv on 2026-11-03; ACM page not opened"
+  pdf_url: https://dl.acm.org/doi/pdf/10.1145/3799682.3840087
+  local_pdf: ACM proceedings PDF, not redistributed
+  sections_read: Abstract, method, evaluation and deployment. Main evidence on p. 8367.
+  verified_on: '2026-12-26'
+  published_pdf: ACM proceedings, 8361–8368, checked 2026-12-26.
 code:
   status: official_full
   checked_on: "2026-11-03"
@@ -132,8 +134,9 @@ deployment:
   - "Top-tier accounts' exposure share falls 1.15% in cross-domain, which the paper reads as long-tail benefit."
   - "Sequential model learns 4,096 token embeddings instead of tens of millions of item embeddings; tokenization of new items runs off the request path"
   fulltext_refs:
-  - "Table 6: single-domain CTR +4.79%, UCTR +10.32%, new-item CTR +8.46%, UCTR +11.64%; cross-domain +6.23%, +7.20%, +9.09%, +9.45%"
-  - "Sec 3.6.3: 24-hour overall CTR +0.78%, new-picture CTR +1.94% single-domain; per-capita +1.05%, top-tier share -1.15% cross-domain"
-  - "Sec 3.6.2: 16 codebooks of 256, 4,096 token embeddings, two weeks, 70 and 200 million daily records, 1M-item flow training"
+  - ACM p. 8367. Newly published pictures gained 1.94% in sitewide CTR. Table 6 reports a 10.32% UCTR lift within the single-domain pathway and 11.64% for new items there.
+  - 'Table 6: single-domain CTR +4.79%, UCTR +10.32%, new-item CTR +8.46%, UCTR +11.64%; cross-domain +6.23%, +7.20%, +9.09%, +9.45%'
+  - 'Sec 3.6.3: 24-hour overall CTR +0.78%, new-picture CTR +1.94% single-domain; per-capita +1.05%, top-tier share -1.15% cross-domain'
+  - 'Sec 3.6.2: 16 codebooks of 256, 4,096 token embeddings, two weeks, 70 and 200 million daily records, 1M-item flow training'
   basis: full_text
-  checked_on: "2026-11-26"
+  checked_on: '2026-12-26'

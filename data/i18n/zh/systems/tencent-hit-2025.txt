@@ -21,7 +21,7 @@ results_table.note|这里采用与摘要和结论一致的表 4 列项。作者�
 updates.0.note|将 GMV 数字在表格和正文间的差异放到结果表旁，并标明服务基准测量范围。
 unknown_fields.0|实验分流比例与样本量
 unknown_fields.1|生产延迟、吞吐、硬件与单次请求成本
-version_note|CIKM 2025 应用研究正式书目页码为 6201–6208。已重核 arXiv:2505.19849v2 作者全文第 5.5 节、表 4 和图 6。论文集正式全文未能直读。
+version_note|ACM 论文集第 6207 页。摘要和表 4 一致，GMV 增加 1.66%，ROI 增加 1.55%。邻近正文将 1.55% 写成 GMV 增幅，卡片采用表中标注。
 code.repos.0.note|作者提供了 HIT 模型和公开数据集的训练脚本。发布范围未包含腾讯生产服务和数据。
 core_idea|训练时学习近似用户与广告的交叉特征，服务时独立算双塔表示，再在多个子空间中匹配。
 deployed_in|腾讯展示广告预排序
@@ -37,3 +37,4 @@ deployment.notes.1|图 6 在 35,000 QPS 服务门槛下比较模型平均响应�
 code.repos.0.owner|HIT 作者团队
 deployment.notes.2|表 4、摘要和结论的 GMV 提升均为 +1.66%。第 5.5 节有一句把 +1.55% 写成 GMV 提升，表 4 中 +1.55% 对应 ROI。
 updates.1.note|重核表 4 与正文的指标矛盾，将 MVKE 业务对照与效率基准分开。
+updates.2.note|按出版版复核实验结果，问答标出论文集第 6207 页。

@@ -8,7 +8,7 @@ era_reason: "Semantic-ID generative retrieval with beam search decoding and rein
 first_public: "2026-05"
 venue: "CIKM 2026"
 venue_year: 2026
-published_version_checked: false
+published_version_checked: true
 primary_source: "https://doi.org/10.1145/3799682.3840110"
 added_on: "2026-11-03"
 last_verified: "2026-12-26"
@@ -19,6 +19,8 @@ updates:
   note: Identified the latency and throughput figures as measurements of the generative recall service.
 - date: "2026-12-26"
   note: "Distinguished channel attribution from incremental GMV."
+- date: '2026-12-26'
+  note: Checked the published results and linked the FAQ to p. 8807.
 system_type: search
 evidence_level: production_described
 tldr: "Taobao's CQ-SID turns semantic IDs into category-constrained cluster identifiers and aligns recall with ranking via EG-GRPO; two-week TmallAPP A/B: GMV +1.15%, UCTCVR +0.40%."
@@ -79,14 +81,14 @@ sources:
 - title: 'CQ-SID DOI-bearing author full text, arXiv 2605.14434v2'
   url: https://arxiv.org/html/2605.14434v2
   type: paper
-version_note: The DOI-bearing arXiv v2 clarifies the A/B control and the attribution of deployed channel contributions. The ACM-hosted full text remains unchecked.
+version_note: ACM p. 8807. Tmall compared multi-channel recall with and without the proposed method for two weeks. GMV rose 1.15% and UCTCVR rose 0.40%.
 needs_fulltext: false
 fulltext:
-  pdf_url: https://arxiv.org/pdf/2605.14434v2
-  local_pdf: "full text read, file not redistributed"
-  sections_read: "Abstract, Sec 1 introduction, Sec 2 related work, Sec 3 methodology with Algorithms 1 and 2, Sec 4 experiments with Tables 1 to 4 including Sec 4.5 online A/B test, Sec 5 conclusion"
-  verified_on: "2026-11-25"
-  published_pdf: DOI-bearing author revision checked. The ACM-hosted copy remains unchecked.
+  pdf_url: https://dl.acm.org/doi/pdf/10.1145/3799682.3840110
+  local_pdf: ACM proceedings PDF, not redistributed
+  sections_read: Abstract, method, evaluation and deployment. Main evidence on p. 8807.
+  verified_on: '2026-12-26'
+  published_pdf: ACM proceedings, 8801–8808, checked 2026-12-26.
 code:
   status: none
   checked_on: "2026-11-03"
@@ -148,10 +150,11 @@ deployment:
   - "Beam search with dynamic beam sizes in [20, 50, 100]; offline, cluster SIDs cut beam search size by more than half at comparable recall"
   - "In §4.5, a two-week TmallAPP test added CQ-SID to multichannel retrieval and measured a 1.15% GMV gain. After rollout, 72.63% of purchases matched the channel under overlapping attribution. Multiple channels can receive credit for the same purchase."
   fulltext_refs:
-  - "Sec 4.5: deployed in production search on TmallAPP; two-week online A/B with GMV +1.15% and UCTCVR +0.40%; dynamic beam sizes in [20, 50, 100], over 200 QPS across 8 GPUs, 99.9% availability, approximately 40 ms average end-to-end latency; 50.25% of exposures, 58.96% of clicks, 72.63% of purchases"
-  - "Sec 4.1: 37.5M samples for CQ-SID, 21.0M Item2SID, 90.3M Query2SID, 73.7M personalized UQ2SID, test sets 201k and 170k"
-  - "Sec 3.1.2: 1,711 valid categories; three-level codebook sizes 2048x1024x1024"
-  - "Sec 3.4: pool of approximately 21 million items filtered from hundreds of millions, dynamically updated daily"
-  - "§4.5, GMV 1.15%, overlapping purchase credit 72.63%."
+  - ACM p. 8807. Tmall compared multi-channel recall with and without the proposed method for two weeks. GMV rose 1.15% and UCTCVR rose 0.40%.
+  - 'Sec 4.5: deployed in production search on TmallAPP; two-week online A/B with GMV +1.15% and UCTCVR +0.40%; dynamic beam sizes in [20, 50, 100], over 200 QPS across 8 GPUs, 99.9% availability, approximately 40 ms average end-to-end latency; 50.25% of exposures, 58.96% of clicks, 72.63% of purchases'
+  - 'Sec 4.1: 37.5M samples for CQ-SID, 21.0M Item2SID, 90.3M Query2SID, 73.7M personalized UQ2SID, test sets 201k and 170k'
+  - 'Sec 3.1.2: 1,711 valid categories; three-level codebook sizes 2048x1024x1024'
+  - 'Sec 3.4: pool of approximately 21 million items filtered from hundreds of millions, dynamically updated daily'
+  - §4.5, GMV 1.15%, overlapping purchase credit 72.63%.
   basis: full_text
-  checked_on: "2026-12-26"
+  checked_on: '2026-12-26'

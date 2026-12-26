@@ -2,9 +2,16 @@
 id: meituan-sif-2026
 reviewed: true
 generated_by: templates and editorial questions over card fields
-content_hash: 5172781350f231b6
+content_hash: af9f2835e6a0f42d
 drop: []
 items:
+- key: published_evidence
+  q_en: What does the traffic figure mean?
+  q_zh: 流量比例指什么？
+  a_en: ACM p. 1460. The authors describe a 5% traffic holdout over 7 days. They report 2.03% higher CTR, 1.21% higher CVR and 1.35% higher GMV.
+  a_zh: ACM 论文集第 1460 页。作者披露 7 天实验留出了 5% 的流量。CTR 增加 2.03%，CVR 增加 1.21%，GMV 增加 1.35%。
+  fields:
+  - version_note
 - key: review_protocol
   q_en: What comparison does SIF report at matched FLOPs?
   q_zh: SIF 在同等 FLOPs 下怎样比较？

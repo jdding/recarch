@@ -2,9 +2,16 @@
 id: spotify-glide-2026
 reviewed: true
 generated_by: templates and editorial questions over card fields
-content_hash: f9cbcff5b9798885
+content_hash: b6d00d8567babef3
 drop: []
 items:
+- key: published_evidence
+  q_en: What kind of listening increased on Spotify Home?
+  q_zh: Spotify 首页增加的是哪类收听？
+  a_en: ACM p. 7149. The 21-day randomized user experiment measured non-habitual podcast streams per user. This measure rose 5.4%, with p below 0.01.
+  a_zh: ACM 论文集第 7149 页。按用户随机分组的 21 天实验中，人均非惯常播客播放量增加 5.4%，p 值小于 0.01。
+  fields:
+  - version_note
 - key: review_protocol
   q_en: What does the GLIDE throughput gain measure?
   q_zh: GLIDE 报告的吞吐提升比较的是什么？

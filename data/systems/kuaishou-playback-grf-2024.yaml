@@ -8,13 +8,15 @@ era_reason: A small gate and multitask ranker use on-device playback signals to 
 first_public: '2024-10'
 venue: CIKM 2024
 venue_year: 2024
-published_version_checked: false
+published_version_checked: true
 primary_source: https://doi.org/10.1145/3627673.3680076
 added_on: '2026-11-26'
 last_verified: "2026-12-26"
 updates:
 - date: "2026-12-26"
   note: "Compared the gate-only and full-system arms against the same playback control."
+- date: '2026-12-26'
+  note: Checked the published results and linked the FAQ to p. 5036.
 system_type: recommendation
 evidence_level: production_described
 tldr: Kwai tests whether the upcoming video is likely to stutter. When the gate fires, the phone uses a ranker to choose a playable replacement from its personalized cache.
@@ -51,7 +53,7 @@ unknown_fields:
 sources:
   - {title: Enhancing Playback Performance in Video Recommender Systems at CIKM, url: 'https://doi.org/10.1145/3627673.3680076', type: paper}
   - {title: Playback GRF author full text, url: "https://arxiv.org/pdf/2410.05863v1#page=6", type: paper}
-version_note: "Checked Table 2 and Table 5 in arXiv:2410.05863v1. The proceedings text remains unverified."
+version_note: ACM p. 5036. Table 5 reports watch time up 44.45% under poor network conditions and 0.839% overall. It averages the final seven days.
 code:
   status: none
   checked_on: '2026-11-26'
@@ -83,8 +85,15 @@ deployment:
     - Table 2 gives component measurements. It does not report end-to-end response.
     - "Both arms used the gate to decide when to replace a video. The gate-only arm used server scores to rank cached videos. Full GRF ranked them on the device. Table 5 reports overall watch-time gains of 0.551% and 0.839%, respectively, each relative to playback without GRF."
   fulltext_refs:
-    - Sections 3.4–3.6 describe the cache and offline behavior. Table 2 reports inference times of 43 ms for the gate and 69.7 ms for the ranker.
-    - Section 4.3 dates the production experiment from 2023-08 to 2023-10. Table 5 reports the results averaged over the final seven days.
-    - "arXiv:2410.05863v1, p. 6, Section 4.3 and Table 5, three arms each at 10%. Overall watch time +0.551% and +0.839%, poor-network watch time +31.57% and +44.45%."
+  - ACM p. 5036. Table 5 reports watch time up 44.45% under poor network conditions and 0.839% overall. It averages the final seven days.
+  - Sections 3.4–3.6 describe the cache and offline behavior. Table 2 reports inference times of 43 ms for the gate and 69.7 ms for the ranker.
+  - Section 4.3 dates the production experiment from 2023-08 to 2023-10. Table 5 reports the results averaged over the final seven days.
+  - arXiv:2410.05863v1, p. 6, Section 4.3 and Table 5, three arms each at 10%. Overall watch time +0.551% and +0.839%, poor-network watch time +31.57% and +44.45%.
   basis: full_text
-  checked_on: "2026-12-26"
+  checked_on: '2026-12-26'
+fulltext:
+  pdf_url: https://dl.acm.org/doi/pdf/10.1145/3627673.3680076
+  local_pdf: ACM proceedings PDF, not redistributed
+  sections_read: Abstract, method, evaluation and deployment. Main evidence on p. 5036.
+  verified_on: '2026-12-26'
+  published_pdf: ACM proceedings, 5031–5037, checked 2026-12-26.

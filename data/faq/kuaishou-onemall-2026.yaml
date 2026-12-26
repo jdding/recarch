@@ -2,9 +2,16 @@
 id: kuaishou-onemall-2026
 reviewed: true
 generated_by: templates and editorial questions over card fields
-content_hash: 5487331ff805bd3f
+content_hash: e4c735eaef222d7a
 drop: []
 items:
+- key: published_evidence
+  q_en: Did all three surfaces gain equally?
+  q_zh: 三个场景的成交额增幅相同吗？
+  a_en: ACM p. 8774. GMV rose 14.71% on product cards, 10.33% on short videos and 4.90% on live streams. The paper reports separate comparisons.
+  a_zh: ACM 论文集第 8774 页。商品卡、短视频、直播场景的 GMV 分别增加 14.71%、10.33% 和 4.90%。论文按场景分别比较。
+  fields:
+  - version_note
 - key: review_protocol
   q_en: Which controls and traffic shares does OneMall disclose?
   q_zh: OneMall 披露了哪些对照和分流？

@@ -2,9 +2,16 @@
 id: kuaishou-nar4rec-2024
 reviewed: true
 generated_by: templates and editorial questions over card fields
-content_hash: e6e84238cb8ba33c
+content_hash: ad5fd596bca5a042
 drop: []
 items:
+- key: published_evidence
+  q_en: Which users stayed on Edge-rerank?
+  q_zh: 哪些流量继续使用 Edge-rerank？
+  a_en: ACM p. 5632. NAR4Rec received 20% of traffic and the rest stayed on Edge-rerank for 10 days. Views rose 1.161% and complete views rose 2.45%.
+  a_zh: ACM 论文集第 5632 页。实验持续 10 天，20% 流量使用 NAR4Rec，其余继续使用 Edge-rerank。播放量增加 1.161%，完播量增加 2.45%。
+  fields:
+  - version_note
 - key: measurement
   q_en: How much traffic did NAR4Rec receive, and what was timed?
   a_en: In §5.3.1, two of ten equal app buckets ran NAR4Rec for 10 days against Edge-rerank. Table 4 times a batch of 1024 on Avito with a Tesla T4. The 0.037 s and 0.186 s figures compare NAR4Rec and Seq2Slate offline. Production request latency is undisclosed.

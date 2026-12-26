@@ -42,3 +42,5 @@ deployment.training_compute|单独的扩展性实验在 1,024 块 TPU v6e 芯片
 deployment.hardware|Google TPU v6e，每块芯片 32GB HBM，用于训练实验
 deployment.notes.0|作者分别给出长视频和 Shorts 的线上结果，未披露流量分配、实验时长和置信区间。
 updates.0.note|据表 3 补入长视频和 Shorts 在同等新增候选名额下的线上对照结果。
+version_note|ACM 论文集第 8098 页。生产环境中表现最好的召回模型获得与 PLUM 相同的额外配额。对比该 LEM+ 基线，长视频和 Shorts 面板 CTR 分别增加 0.76% 和 4.96%。
+updates.1.note|按出版版复核实验结果，问答标出论文集第 8098 页。

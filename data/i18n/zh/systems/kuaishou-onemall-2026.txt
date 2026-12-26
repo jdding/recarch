@@ -49,7 +49,7 @@ caveats.2|论文没有 Limitations 章节；结论列出统一检索与排序、
 unknown_fields.0|线上 A/B 流量占比、测试时长与对照臂配置
 unknown_fields.1|服务延迟、吞吐与硬件
 unknown_fields.2|训练算力
-version_note|CIKM 2026 正式书目页码为 8768–8775。本卡沿用 arXiv:2601.21770v2，重查 PDF 正文和表 1–6。更早的摘要把表 3 的其他单元格写为 GMV 或订单增益。论文集正式全文未能直读。
+version_note|ACM 论文集第 8774 页。商品卡、短视频、直播场景的 GMV 分别增加 14.71%、10.33% 和 4.90%。论文按场景分别比较。
 code.note|查过论文正文与 GitHub，论文未提及开源，2026-11-03 为止也未找到值得记录的第三方实现。
 deployment.scenario|服务快手电商商品卡、短视频、直播场景的端到端生成式检索，已部署，日活超 4 亿
 deployment.notes.0|论文以线上服务算力受限为由把激活参数压到 0.1B，总参数靠 Sparse MoE 扩到 1.3B。
@@ -57,3 +57,4 @@ deployment.notes.1|表 6 比较单样本计算量。Query-Former 将序列压到
 deployment.notes.2|第 4.4 节以 2% 训练流量做强化学习，束宽为 768。第 4.3 节未报告线上对照、A/B 分流和时长。
 deployment.notes.3|论文报告部署的是 0.5B-A0.1B 版。表 2 在回放线上日志时用相同输入对比 SASRec 和 TIGER。表 3 单列业务 A/B，未交代线上对照。
 updates.0.note|区分回放对照、强化学习训练采样与单样本 FLOPs，标明业务 A/B 的对照和分流仍未披露。
+updates.1.note|按出版版复核实验结果，问答标出论文集第 8774 页。

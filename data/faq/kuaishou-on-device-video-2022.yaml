@@ -2,9 +2,16 @@
 id: kuaishou-on-device-video-2022
 reviewed: true
 generated_by: templates and editorial questions over card fields
-content_hash: a76913345673faf3
+content_hash: aab0aca794f88b4a
 drop: []
 items:
+- key: published_evidence
+  q_en: What was the reference for on-device reranking?
+  q_zh: 端侧重排的参照组是什么？
+  a_en: ACM p. 3110. Table 6 compares one week of mobile reranking with no mobile reranking. Effective views rose 1.277% and follows rose 13.598%.
+  a_zh: ACM 论文集第 3110 页。表 6 以不做端侧重排为对照，实验持续一周。有效播放增加 1.277%，关注增加 13.598%。
+  fields:
+  - version_note
 - key: evidence
   q_en: What changes after a swipe in the on-device video ranker?
   a_en: The cloud still supplies the candidate slate and predictions. After a swipe, the phone uses fresh behavior and playback context to choose the next video from that slate. The headline online lifts compare with production without mobile reranking.

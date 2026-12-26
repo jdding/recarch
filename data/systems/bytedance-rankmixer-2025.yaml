@@ -8,16 +8,18 @@ era_reason: "Scaling of a discriminative ranking backbone, the token-mixing Rank
 first_public: "2025-07"
 venue: "CIKM 2025"
 venue_year: 2025
-published_version_checked: false
+published_version_checked: true
 primary_source: "https://doi.org/10.1145/3746252.3761507"
 added_on: "2026-10-29"
-last_verified: "2026-12-03"
+last_verified: "2026-12-26"
 updates:
 - date: '2026-10-30'
   note: 'Era moved from generative to deep by editorial decision: dominant paradigm is scaling of discriminative ranking/sequence models,
     not generative or semantic-ID modeling.'
 - date: '2026-12-03'
   note: Identified the production control, eight-month Feed results, and measured latency and precision for both deployment configurations.
+- date: '2026-12-26'
+  note: Checked the published results and linked the FAQ to p. 6315.
 system_type: recommendation
 evidence_level: production_described
 tldr: "RankMixer mixes feature tokens and gives each one a feed-forward network. Over eight months on Douyin Feed, active days per user rose 0.2908% and total in-app time rose 1.0836%."
@@ -70,9 +72,11 @@ sources:
   type: paper
 needs_fulltext: false
 fulltext:
-  pdf_url: "https://arxiv.org/pdf/2507.15551v3"
-  sections_read: "Architecture and scaling, Sections 4.6–4.7 and Tables 4–6 on production serving, recommendation and advertising"
-  verified_on: "2026-12-03"
+  pdf_url: https://dl.acm.org/doi/pdf/10.1145/3746252.3761507
+  sections_read: Abstract, method, evaluation and deployment. Main evidence on p. 6315.
+  verified_on: '2026-12-26'
+  local_pdf: ACM proceedings PDF, not redistributed
+  published_pdf: ACM proceedings, 6309–6316, checked 2026-12-26.
 code:
   status: none
   checked_on: '2026-10-30'
@@ -136,4 +140,7 @@ deployment:
   notes:
   - "Table 6 reports MFU of 44.57% for RankMixer and 4.47% for the previous ranker."
   basis: full_text
-  checked_on: "2026-12-03"
+  checked_on: '2026-12-26'
+  fulltext_refs:
+  - ACM p. 6315. Table 4 reports 1.0836% more total in-app time in the eight-month Douyin Feed comparison with the previous ranker.
+version_note: ACM p. 6315. Table 4 reports 1.0836% more total in-app time in the eight-month Douyin Feed comparison with the previous ranker.

@@ -8,13 +8,15 @@ era_reason: "A multimodal tokenizer producing semantic IDs for generative retrie
 first_public: "2025-08"
 venue: "WSDM 2026"
 venue_year: 2026
-published_version_checked: false
+published_version_checked: true
 primary_source: "https://doi.org/10.1145/3773966.3777923"
 added_on: "2026-11-02"
 last_verified: "2026-12-26"
 updates:
 - date: "2026-12-26"
   note: "Clarified user assignment and flagged conflicting test dates."
+- date: '2026-12-26'
+  note: Checked the published results and linked the FAQ to p. 796.
 system_type: ads
 evidence_level: production_described
 tldr: "MMQ tokenizes multimodal item content into semantic IDs with shared and specific experts; an online A/B lifted advertising revenue +0.90% and CVR +4.33%."
@@ -66,14 +68,14 @@ sources:
 - title: "MMQ, arXiv 2508.15281"
   url: https://arxiv.org/abs/2508.15281
   type: paper
-version_note: "Results checked against arXiv 2508.15281 v1. The proceedings entry matches the paper. The publisher’s full text remains unverified."
+version_note: ACM p. 796. A random 10% of user traffic received MMQ. The control kept the Item ID system. Advertising revenue rose 0.90% and orders rose 3.52%.
 needs_fulltext: false
 fulltext:
-  pdf_url: https://arxiv.org/pdf/2508.15281
-  local_pdf: "full text read, file not redistributed"
-  sections_read: "Abstract, introduction, methodology, experimental setup with datasets, Tables 1 and 2, online experiments, ablations, conclusion, limitations"
-  verified_on: "2026-11-02"
-  published_pdf: "not read; WSDM 2026 version not available, arXiv v1 preprint read on 2026-11-02"
+  pdf_url: https://dl.acm.org/doi/pdf/10.1145/3773966.3777923
+  local_pdf: ACM proceedings PDF, not redistributed
+  sections_read: Abstract, method, evaluation and deployment. Main evidence on p. 796.
+  verified_on: '2026-12-26'
+  published_pdf: ACM proceedings, 788–797, checked 2026-12-26.
 code:
   status: none
   checked_on: "2026-11-02"
@@ -128,9 +130,10 @@ deployment:
   - "The paper describes the online gains as significant and consistent across key business metrics."
   - "Section 5 assigns 10% of users at random to MMQ and compares it with the existing item ID system. The control share is unspecified. Section 4.1.1 reports 30,000,000 users in the offline dataset. The authors describe 30 days and give 2025-7-6 to 2025-8-6 as the dates. Those dates span more than 30 days."
   fulltext_refs:
-  - "Sec 5: Advertising Revenue +0.90%, CVR +4.33%, Orders +3.52%, 30 days July 6 to August 6 2025, 10% traffic"
-  - "Table 1a: industrial AUC 0.7184, GAUC 0.6081, Lrecon 0.5529, entropy 7.9560, utilization 1.00; Beauty AUC 0.6503"
-  - "Sec 4.1.1: 30 million users, 40 million advertisements, average length 128"
-  - "Section 4.1.1, 30,000,000 users offline. Section 5, 10% treatment, 30 days, 2025-7-6 to 2025-8-6."
+  - ACM p. 796. A random 10% of user traffic received MMQ. The control kept the Item ID system. Advertising revenue rose 0.90% and orders rose 3.52%.
+  - 'Sec 5: Advertising Revenue +0.90%, CVR +4.33%, Orders +3.52%, 30 days July 6 to August 6 2025, 10% traffic'
+  - 'Table 1a: industrial AUC 0.7184, GAUC 0.6081, Lrecon 0.5529, entropy 7.9560, utilization 1.00; Beauty AUC 0.6503'
+  - 'Sec 4.1.1: 30 million users, 40 million advertisements, average length 128'
+  - Section 4.1.1, 30,000,000 users offline. Section 5, 10% treatment, 30 days, 2025-7-6 to 2025-8-6.
   basis: full_text
-  checked_on: "2026-12-26"
+  checked_on: '2026-12-26'

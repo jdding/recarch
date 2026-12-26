@@ -8,15 +8,17 @@ era_reason: A language model generates semantic IDs of catalog episodes as recom
 first_public: "2026-03"
 venue: KDD 2026 ADS
 venue_year: 2026
-published_version_checked: false
+published_version_checked: true
 primary_source: https://doi.org/10.1145/3770855.3818419
 added_on: "2026-11-25"
-last_verified: "2026-12-24"
+last_verified: "2026-12-26"
 updates:
 - date: "2026-11-26"
   note: Added the serving throughput improvement and how the system resolves Semantic ID collisions.
 - date: "2026-12-24"
   note: "Clarified the per-arm impression count, treatment source share and throughput benchmark. Marked absolute serving QPS as unreported."
+- date: '2026-12-26'
+  note: Checked the published results and linked the FAQ to p. 7149.
 system_type: recommendation
 evidence_level: production_described
 tldr: Spotify adds a podcast retrieval source that generates episode IDs from long-term preferences and recent listens. Non-habitual streams per user rose 5.4% in a Home A/B test.
@@ -61,7 +63,7 @@ sources:
 - title: Spotify Research, From Models to Products
   url: https://research.atspotify.com/2026/8/from-models-to-products-llms-for-recommendation-at-spotify-scale
   type: engineering_blog
-version_note: "The KDD 2026 Applied Data Science proceedings list the paper as From Habits to Discovery, pp. 7141–7150. Sections 4.4 and 5.3 were rechecked in arXiv:2603.17540v1 and cross-checked with Spotify Research. The proceedings full text could not be read."
+version_note: ACM p. 7149. The 21-day randomized user experiment measured non-habitual podcast streams per user. This measure rose 5.4%, with p below 0.01.
 code:
   status: none
   checked_on: "2026-11-25"
@@ -92,7 +94,14 @@ deployment:
   - "In Section 4.4.4, scaling CPU orchestration and tuning wide-beam serving raised throughput by up to 8× from the initial serving setup at the same latency target. This enabled beam width to increase from 14 to 30. Absolute QPS and latency are unreported."
   - "The experiment randomized eligible users and counted about 20M impressions per arm. The roughly 34% share counts recommendations sourced by GLIDE in treatment. User traffic shares are unreported."
   fulltext_refs:
+  - ACM p. 7149. The 21-day randomized user experiment measured non-habitual podcast streams per user. This measure rose 5.4%, with p below 0.01.
   - Section 4.4.1 documents collision resolution. Section 4.4.4 reports up to 8× throughput and a beam change from 14 to 30.
   - Section 5.3 describes the eligible audience, experiment conditions and lifts.
   basis: full_text
-  checked_on: "2026-12-24"
+  checked_on: '2026-12-26'
+fulltext:
+  pdf_url: https://dl.acm.org/doi/pdf/10.1145/3770855.3818419
+  local_pdf: ACM proceedings PDF, not redistributed
+  sections_read: Abstract, method, evaluation and deployment. Main evidence on p. 7149.
+  verified_on: '2026-12-26'
+  published_pdf: ACM proceedings, 7141–7150, checked 2026-12-26.

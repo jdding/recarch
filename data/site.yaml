@@ -99,3 +99,9 @@ events:
     note: "8 new FAQs and 12 revised answers explain which baselines, traffic shares and latency measurements apply to each result. The cards link to the author manuscripts used for this review."
     note_zh: "新增 8 组问答，修订 12 组回答，说明每项结果对应的对照、分流和延迟测量条件。卡片附本次复核所用的作者稿链接。"
     cards: [bytedance-hap-2026, alibaba-mine-then-train-2026, alibaba-bar-2025, tencent-gpr-2025, kuaishou-playback-grf-2024, airbnb-maps-ranking-2024, dcn-google, wide-and-deep-google-play-2016]
+  - date: "2026-12-26"
+    title: "44 system cards and FAQs checked against ACM proceedings"
+    title_zh: "对照 ACM 出版版复核 44 张系统卡与双语问答"
+    note: "33 new FAQs and 48 revised answers point to the relevant pages. The published URM test reports a 3.13% rise in ad revenue at the same serving quota. LinkedIn Semantic Search used a 50/50 split, and GPR tested each version for at least 14 days."
+    note_zh: "新增 33 组问答，修订 48 组回答，标出原文页码。URM 出版版报告在相同服务配额下广告收入增加 3.13%。LinkedIn 语义搜索按会员 50/50 分组，GPR 每版至少测试 14 天。"
+    cards: [alibaba-urm-2025, linkedin-semantic-search-2026, tencent-gpr-2025, amap-intsr-2025, bytedance-lemur-2025]

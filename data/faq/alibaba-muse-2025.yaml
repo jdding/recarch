@@ -2,9 +2,16 @@
 id: alibaba-muse-2025
 reviewed: true
 generated_by: templates and editorial questions over card fields
-content_hash: f269673d66d421a5
+content_hash: ba717f50b74a3c08
 drop: []
 items:
+- key: published_evidence
+  q_en: How did ad returns change alongside clicks?
+  q_zh: 点击增加时，广告回报如何变化？
+  a_en: ACM p. 8652. Against the production SIM baseline, MUSE raised CTR by 12.6%, RPM by 5.1% and ROI by 11.4% in the long-term A/B test.
+  a_zh: ACM 论文集第 8652 页。长期 A/B 实验以线上 SIM 为对照，MUSE 的 CTR 增加 12.6%，RPM 增加 5.1%，ROI 增加 11.4%。
+  fields:
+  - version_note
 - key: measurement
   q_en: Can the MUSE lift be attributed to longer histories alone?
   a_en: Table 6 in §7.5 compares MUSE on 100K events with SIM on 5K in Taobao display ads. Both model and history changed, so the 12.6% CTR gain measures their joint effect. The authors describe incremental latency as negligible without giving milliseconds.

@@ -8,19 +8,21 @@ era_reason: "End-to-end joint training of discriminative bidirectional multimoda
 first_public: "2025-11"
 venue: "CIKM 2026"
 venue_year: 2026
-published_version_checked: false
+published_version_checked: true
 primary_source: "https://doi.org/10.1145/3799682.3840084"
 added_on: "2026-11-02"
-last_verified: "2026-12-03"
+last_verified: "2026-12-26"
 updates:
 - date: "2026-11-26"
   note: Corrected the query-change result by separating the Douyin and TikTok tests and disclosing the conflicting Douyin wording.
 - date: "2026-12-03"
   note: Linked the CIKM program abstract and distinguished its stay-time result from the offline accuracy and training cost of the deployed sampling strategy.
+- date: '2026-12-26'
+  note: Separated the Douyin and TikTok results and added serving overhead.
 system_type: search
 evidence_level: production_described
-tldr: LEMUR trains multimodal encoders jointly with the Douyin Search ranker and reuses history from a memory bank. A 14-day Douyin test reported fewer query changes.
-summary: "LEMUR is presented as the first large-scale fully end-to-end multimodal recommender system deployed on an industrial platform. Instead of pretraining a multimodal model and feeding frozen embeddings to the ranker, ByteDance trains bidirectional transformers over raw query and document text jointly with the RankMixer ranking model on Douyin Search, aligned by a session-masked query-document contrastive loss, SQDC. A memory bank stores document representations during training and serves user-history multimodal sequences by document ID, removing the prohibitive cost of recomputing sequence representations and the online transmission bottleneck; a LONGER-style decoder with cross-attention and a similarity module consumes these sequences. Sampling and cross-worker deduplication keep training tractable. After a 14-day A/B, LEMUR was fully deployed on Douyin Search and has run for over one month, with additional offline gains on the Douyin ads platform and an online gain on TikTok Search."
+tldr: LEMUR jointly trains a multimodal encoder and ranker for Douyin Search. Query changes dropped 0.843% over 14 days.
+summary: LEMUR trains content representations with the ranker and caches document embeddings in a memory bank. The live test measured how often users changed a query. The paper reports over six months of full deployment on Douyin Search.
 paradigms:
 - dlrm
 - sequential-transformer
@@ -47,29 +49,28 @@ serving_infra: "At inference the multimodal embeddings are retrieved from the me
 scale:
 - metric: Offline dataset
   value: 3 billion samples over 70 consecutive days
-  note: "paper, Sec 4.1.1"
+  note: paper, Sec 4.1.1
 - metric: Feature space
   value: billions of user IDs and hundreds of millions of document IDs
-  note: "paper, Sec 4.1.1"
+  note: paper, Sec 4.1.1
 - metric: Longest user sequence
   value: 1000 items
-  note: "paper, Sec 3.5"
+  note: paper, Sec 3.5
 - metric: Deployment
-  value: fully deployed on Douyin Search, operating over one month
-  note: "paper, Sec 4.3"
-results_reported: "Offline on 70 days of Douyin Search logs, against DLRM-MLP at AUC 0.74071 and QAUC 0.63760: adding RankMixer gives +0.49% AUC and +0.59% QAUC, adding LONGER +0.89% and +1.04%, LEMUR-SQDC +1.22% and +1.51%, and LEMUR-SQDC with the memory bank +1.44% and +1.85%, Table 2; against the online baseline RankMixer+LONGER the final LEMUR gains AUC +0.55% and QAUC +0.81%, where 0.1% is already significant in this setting. Against a two-stage pretrained-then-frozen variant, Table 3, baseline QAUC 0.64393, two-stage 0.64470 at +0.12%, LEMUR 0.64914 at +0.81%, a 0.69% edge. Ablations, Table 5: stop-gradient -0.31%, without the long multimodal sequence -0.25%, without SQDC -0.17%, without cosine similarity -0.12%, without the session mask -0.10%, without the short sequence -0.09%, with the CIC loss -0.02%. Table 4 counts dense parameters and training FLOPs at batch size 2048. The baseline uses 92M dense parameters and 1673G FLOPs. LEMUR uses 139M dense parameters across the sampling settings. Without sampling it uses 4303G FLOPs for +0.81% QAUC. The p=100, q=20 setting uses 3232G for +0.78%. The deployed p=20, q=20 setting uses 2439G for +0.76%, and p=10, q=10 uses 2262G for +0.75%. SQDC temperature sweep, Table 6: 0.64831 at temperature 1, 0.64857 at 5, 0.64914 at 50 and 0.64869 at 100. Section 4.3 reports a significant decrease in the query change rate in a 14-day Douyin Search A/B. The preprint abstract describes a 0.843% reduction in query change rate decay, while Section 4.3 gives 0.843% as the rate. The CIKM program abstract also describes 0.843% as a reduction and reports a 0.558% increase in stay time. LEMUR was fully deployed for over one month at the time of writing. The Douyin ads platform reports +0.1% offline AUC and TikTok Search about 0.843% query change rate reduction. Memory-bank staleness similarity stabilizes around 0.95 and sequence coverage exceeds 90%, with current-document coverage above 98%."
+  value: Fully deployed on Douyin Search for over six months
+  note: Section 5.3
+results_reported: The 14-day Douyin Search test reduced query changes by 0.843% and increased stay time by 0.558%, with 12% serving latency overhead. TikTok Search separately reported a 0.7% reduction in query changes. Douyin also reports finish rate +1.543%, likes +1.119% and shares +1.165%. Douyin Ads reports an offline AUC gain of 0.1%. The 20% sampling choice in Table 4 concerns training. On 70 days of logs, QAUC improved 1.85% over DLRM-MLP at 0.63760 and 0.81% over RankMixer with LONGER. The two-stage comparison was 0.64914 versus 0.64470. Table 4 reports a 0.76% QAUC gain for the chosen training configuration.
 caveats:
-- "The arXiv v2 text read is a preprint in a placeholder ACM template; the final CIKM 2026 text was not read."
-- "The online A/B reports no traffic share, bucket counts or user numbers, and the query change rate is a search-experience proxy, not the five-second watch CTR the model optimizes."
-- "Table 2 reports offline QAUC gains of 0.81% over RankMixer+LONGER and 1.85% over DLRM-MLP. The sampling ablation in Table 4 reports +0.76% for the strategy chosen for deployment."
-- "The Douyin ads result is offline AUC only; no online numbers are given for that scenario."
-- "No code release is cited, and none was found in the ByteDance GitHub organization or web search on 2026-11-02."
+- The published text describes a decline in query changes. The TikTok experiment has its own baseline and outcome.
+- The online A/B reports no traffic share, bucket counts or user numbers, and the query change rate is a search-experience proxy, not the five-second watch CTR the model optimizes.
+- Table 2 reports offline QAUC gains of 0.81% over RankMixer+LONGER and 1.85% over DLRM-MLP. The sampling ablation in Table 4 reports +0.76% for the strategy chosen for deployment.
+- The Douyin ads result is offline AUC only; no online numbers are given for that scenario.
+- No code release is cited, and none was found in the ByteDance GitHub organization or web search on 2026-11-02.
 unknown_fields:
 - A/B traffic share and bucket counts
-- Serving latency and QPS
+- Absolute serving latency and QPS
 - Serving hardware
 - Total parameter count including sparse embeddings
-- CIKM 2026 final text
 sources:
 - title: "LEMUR: Large scale End-to-end MUltimodal Recommendation, arXiv 2511.10962"
   url: https://arxiv.org/abs/2511.10962
@@ -86,14 +87,14 @@ sources:
 - title: LEMUR arXiv v2, Table 4, training cost and offline QAUC by sampling strategy
   url: https://arxiv.org/html/2511.10962v2#S4.T4
   type: paper
-version_note: "arXiv v2 (2025-11-17) is the full text used here. Its Section 4.3 describes 0.843% as a rate. The author abstract in the CIKM 2026 Applied Research program describes it as a reduction in query change rate decay and additionally reports +0.558% stay time in the 14-day Douyin Search test. The proceedings full text was unavailable."
+version_note: ACM pp. 8281–8282. The 14-day Douyin Search test reduced query changes by 0.843% and increased stay time by 0.558%, with 12% serving latency overhead. TikTok Search separately reported a 0.7% reduction in query changes.
 needs_fulltext: false
 fulltext:
-  pdf_url: https://arxiv.org/pdf/2511.10962
-  local_pdf: "full text read into local notes; file not redistributed"
-  sections_read: "Abstract, introduction, related work, methods including SQDC, memory bank, sequential modeling and efficiency, experiments with Tables 1 to 6 and Figure 3, other scenarios, discussion, appendix"
-  verified_on: "2026-11-02"
-  published_pdf: "not read; arXiv v2 preprint only, read 2026-11-02"
+  pdf_url: https://dl.acm.org/doi/pdf/10.1145/3799682.3840084
+  local_pdf: ACM proceedings PDF, not redistributed
+  sections_read: Abstract, method, evaluation and deployment. Main evidence on pp. 8281–8282.
+  verified_on: '2026-12-26'
+  published_pdf: ACM proceedings, 8276–8284, checked 2026-12-26.
 code:
   status: none
   checked_on: "2026-11-02"
@@ -102,59 +103,66 @@ code:
 core_idea: "Train the multimodal encoders jointly with the ranker and serve history from a memory bank, removing the frozen two-stage pipeline."
 deployed_in: "Douyin Search video ranking, fully deployed"
 scale_short: "3 billion samples over 70 days, hundreds of millions of documents"
-key_result: Douyin Search reported fewer query changes in its 14-day A/B. The 20% training-sampling configuration chosen for deployment gained 0.76% offline QAUC in Table 4.
+key_result: Douyin Search over 14 days, query changes −0.843%, stay time +0.558%, serving latency +12%.
 results_table:
   online:
-  - setting: "Douyin Search, 14-day A/B in arXiv v2"
+  - setting: Douyin Search, 14 days
     method: LEMUR
     metric: Query change rate
-    result: Statistically significant decrease
+    result: −0.843%
     versus: Control configuration undisclosed
-  - setting: "TikTok Search, online A/B"
+  - setting: TikTok Search, online A/B
     method: LEMUR
     metric: Query change rate
-    result: "about -0.843%"
+    result: −0.7%
     versus: Control configuration undisclosed
   offline:
-  - setting: "Douyin Search logs, 70 days"
-    method: "LEMUR-SQDC-MB"
+  - setting: Douyin Search logs, 70 days
+    method: LEMUR-SQDC-MB
     metric: QAUC
-    result: "+1.85%"
-    versus: "DLRM-MLP 0.63760"
-  - setting: "Douyin Search logs, 70 days"
-    method: "Final LEMUR"
+    result: +1.85%
+    versus: DLRM-MLP 0.63760
+  - setting: Douyin Search logs, 70 days
+    method: Final LEMUR
     metric: QAUC
-    result: "+0.81%"
-    versus: "Online baseline RankMixer+LONGER"
-  - setting: "Two-stage comparison"
+    result: +0.81%
+    versus: Online baseline RankMixer+LONGER
+  - setting: Two-stage comparison
     method: LEMUR
     metric: QAUC
-    result: "0.64914"
-    versus: "Two-stage 0.64470"
-  - setting: "Douyin Search, training-sampling ablation (Table 4)"
-    method: "LEMUR, 20% forward and backward sampling"
+    result: '0.64914'
+    versus: Two-stage 0.64470
+  - setting: Douyin Search, training-sampling ablation (Table 4)
+    method: LEMUR, 20% forward and backward sampling
     metric: QAUC
-    result: "+0.76%"
-    versus: "Table 4 baseline"
+    result: +0.76%
+    versus: Table 4 baseline
 deployment:
-  online_evidence: online_qualitative
-  scenario: "Video ranking in Douyin Search, where CTR is watching a returned video for more than five seconds after a query; fully deployed and running over one month"
+  online_evidence: online_numbers
+  scenario: Video ranking on Douyin Search, fully deployed for over six months
   ab_traffic: not_reported
-  ab_duration: "14 days"
+  ab_duration: 14 days
   baseline: not_reported
-  online_lifts: not_reported
-  training_compute: "At batch size 2048, the baseline uses 92M dense parameters and 1673G training FLOPs. LEMUR uses 139M dense parameters and 2439G FLOPs with the deployed 20% sampling strategy, or 4303G without sampling."
-  serving_latency: not_reported
+  online_lifts:
+  - metric: Douyin query change rate
+    value: −0.843%
+  - metric: Douyin stay time
+    value: +0.558%
+  - metric: Douyin finish rate
+    value: +1.543%
+  training_compute: At batch size 2048, the baseline uses 92M dense parameters and 1673G training FLOPs. LEMUR uses 139M dense parameters and 2439G FLOPs with the deployed 20% sampling strategy, or 4303G without sampling.
+  serving_latency: 12% latency overhead. Absolute time unreported.
   serving_qps: not_reported
   inference_cost: not_reported
   hardware: not_reported
   notes:
-  - The Douyin A/B result is significant by t-test. This deployment entry follows the arXiv v2 full text. The CIKM program abstract gives a separate stay-time result, described in the version note.
-  - "The Douyin ads platform reports +0.1% offline AUC; TikTok Search about 0.843% query change rate reduction."
-  - "At inference embeddings are fetched from the memory bank by document ID without activating the transformer; current-document coverage stays above 98%"
+  - The 14-day Douyin result was significant by t-test.
+  - TikTok Search separately reported a 0.7% drop in query changes.
+  - At inference embeddings are fetched from the memory bank by document ID without activating the transformer; current-document coverage stays above 98%
   fulltext_refs:
-  - Section 4.3 reports the 14-day Douyin A/B and subsequent rollout. Section 4.7 reports the separate TikTok result.
-  - "Sections 4.1.3 and 4.6.3 and Table 4 give the dense parameter counts and training FLOPs at batch size 2048. The p=20, q=20 row chosen for deployment has 139M dense parameters, 2439G FLOPs and +0.76% offline QAUC."
-  - "Fig 3: staleness similarity about 0.95, sequence coverage above 90%, current-document coverage above 98%"
+  - ACM pp. 8281–8282. The 14-day Douyin Search test reduced query changes by 0.843% and increased stay time by 0.558%, with 12% serving latency overhead. TikTok Search separately reported a 0.7% reduction in query changes.
+  - Table 4, baseline 92M and 1673G, LEMUR 4303G before sampling.
+  - Sections 5.1.3 and 5.6.3 and Table 4 give the dense parameter counts and training FLOPs at batch size 2048. The p=20, q=20 row chosen for deployment has 139M dense parameters, 2439G FLOPs and +0.76% offline QAUC.
+  - 'Fig 3: staleness similarity about 0.95, sequence coverage above 90%, current-document coverage above 98%'
   basis: full_text
-  checked_on: "2026-12-03"
+  checked_on: '2026-12-26'

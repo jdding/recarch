@@ -8,13 +8,15 @@ era_reason: "A single decoder-only Transformer autoregressively generates the wh
 first_public: "2026-06"
 venue: "RecSys 2026"
 venue_year: 2026
-published_version_checked: false
+published_version_checked: true
 primary_source: "https://doi.org/10.1145/3773078.3831915"
 added_on: "2026-10-30"
-last_verified: "2026-12-03"
+last_verified: "2026-12-26"
 updates:
 - date: "2026-12-03"
   note: Scoped the online result to homepage construction from existing candidates and identified the accepted manuscript used for verification.
+- date: '2026-12-26'
+  note: Checked the published results and linked the FAQ to p. 1135.
 system_type: recommendation
 evidence_level: production_described
 tldr: "In a 14-day Netflix homepage A/B using existing candidates, the best WBC variant lifted core engagement 0.24% and end-to-end serving latency was 20% lower than in production."
@@ -76,14 +78,14 @@ sources:
 - title: daiwk/auto-research GenPage reproduction, third-party
   url: https://github.com/daiwk/auto-research/tree/main/src/auto_research/reproductions/genpage/
   type: source_code
-version_note: "The 2026-10-30 check used the three-author arXiv v2, which the authors identify as their accepted RecSys manuscript. Its first page carries the ACM DOI. Section 8, Figure 6 and Table 1 agree with the four-author arXiv v3 on the figures quoted here. The ACM version of record remains unverified."
+version_note: ACM p. 1135. The best variant lifted the core engagement metric by 0.24% relative to production. The 95% confidence interval was 0.17% to 0.30%.
 needs_fulltext: false
 fulltext:
-  pdf_url: https://arxiv.org/pdf/2606.31031v2
-  local_pdf: full text read, file not redistributed
-  sections_read: 'Abstract, introduction, data and tokenization, reward system, architecture, training recipe (pretraining, WBC, RL), production challenges, offline experiments 7.1-7.4, online evaluation, conclusion'
-  verified_on: '2026-12-03'
-  published_pdf: "Author-accepted arXiv v2 PDF checked on 2026-10-30 and compared with arXiv v3 on 2026-12-03. The ACM version of record has not been checked."
+  pdf_url: https://dl.acm.org/doi/pdf/10.1145/3773078.3831915
+  local_pdf: ACM proceedings PDF, not redistributed
+  sections_read: Abstract, method, evaluation and deployment. Main evidence on p. 1135.
+  verified_on: '2026-12-26'
+  published_pdf: ACM proceedings, 1128–1137, checked 2026-12-26.
 code:
   status: third_party_only
   checked_on: '2026-10-30'
@@ -146,4 +148,6 @@ deployment:
   - The authors leave the traffic allocation and full rollout status undisclosed.
   - The reported confidence interval and significance tests apply to engagement. Section 8 gives a relative change for end-to-end serving latency.
   basis: full_text
-  checked_on: '2026-12-03'
+  checked_on: '2026-12-26'
+  fulltext_refs:
+  - ACM p. 1135. The best variant lifted the core engagement metric by 0.24% relative to production. The 95% confidence interval was 0.17% to 0.30%.

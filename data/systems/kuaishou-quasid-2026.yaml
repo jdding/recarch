@@ -8,13 +8,15 @@ era_reason: "A semantic-ID tokenizer built for generative recommendation, deploy
 first_public: "2026-02"
 venue: "KDD 2026"
 venue_year: 2026
-published_version_checked: false
+published_version_checked: true
 primary_source: "https://doi.org/10.1145/3770855.3818486"
 added_on: "2026-10-30"
-last_verified: "2026-12-03"
+last_verified: "2026-12-26"
 updates:
 - date: "2026-12-03"
   note: Specified the treatment-group size and the first 48 hours used to define the two cold-start retrieval cohorts in Table 4.
+- date: '2026-12-26'
+  note: Checked the published results and linked the FAQ to pp. 7407–7408.
 system_type: recommendation
 evidence_level: production_described
 tldr: "Kuaishou’s QuaSID tokenizer raised ranking GMV-S2 by 2.38% in a five-day test. Retrieval orders rose 6.42% for videos with fewer than 100 views in their first 48 hours."
@@ -55,11 +57,11 @@ scale:
   note: About 1 million interactions each
 results_reported: 'Kuaishou randomly assigned about 5% of e-commerce traffic (over 20 million users) to treatment for five days. Table 4 reports relative gains against the previous tokenizer. In generative retrieval, completed orders rose 0.21%, GMV-S1 1.03% and GMV-S2 0.55%. In ranking, the corresponding gains were 0.20%, 1.44% and 2.38%. For conventional retrieval, completed orders rose 1.09% overall, 6.42% for videos with fewer than 100 views in their first 48 hours and 4.69% for videos with fewer than 600 views in that window. Overall retrieval GMV rose 1.69%. The authors report that all online results were statistically significant. Offline on Amazon Beauty with the TIGER backbone, HR@10 is 0.0392 against 0.0379 for RQ-Kmeans and 0.0300 for RQ-VAE, and NDCG@10 is 0.0230 against 0.0211; the paper reports 5.9% better top-K ranking quality than the best baseline. Adding the repulsion loss to other tokenizers lifts NDCG@10 by up to 15.3% on Beauty and 20.1% on Toys.'
 caveats:
-- 'The paper describes replacing the production tokenizer. It gives no name or configuration for the control tokenizer.'
-- 'The arXiv v1 PDF used here carries a template conference placeholder, so it is not confirmed as the camera-ready KDD text; the DOI is registered.'
-- 'Public offline tests use small Amazon datasets and a TIGER backbone, not the industrial setup.'
-- 'Table 4 gives relative changes for orders and GMV. The control-group levels and the number of additional orders are undisclosed.'
-- 'The system is a tokenizer, so the online lifts mix tokenizer quality with the downstream model that consumes it.'
+- The paper describes replacing the production tokenizer. It gives no name or configuration for the control tokenizer.
+- Completed orders rose 6.42% for the cold-start retrieval group below 100 views. Ranking GMV-S2 rose 2.38%. About 5% of traffic went to treatment for 5 days.
+- Public offline tests use small Amazon datasets and a TIGER backbone, not the industrial setup.
+- Table 4 gives relative changes for orders and GMV. The control-group levels and the number of additional orders are undisclosed.
+- The system is a tokenizer, so the online lifts mix tokenizer quality with the downstream model that consumes it.
 unknown_fields:
 - online control tokenizer
 - corpus size
@@ -75,14 +77,14 @@ sources:
 - title: QuaSID arXiv v1, Table 4 and Section 5.4, online test and cold-start cohorts
   url: https://arxiv.org/html/2603.00632v1#S5.T4
   type: paper
-version_note: 'Numbers checked against arXiv v1 of 28 February 2026, which still has a template conference line. The KDD 2026 DOI 10.1145/3770855.3818486 comes from the paper record and is registered per a doi.org redirect check; the camera-ready PDF was not retrievable, so the published version was not checked.'
+version_note: ACM pp. 7407–7408. Completed orders rose 6.42% for the cold-start retrieval group below 100 views. Ranking GMV-S2 rose 2.38%. About 5% of traffic went to treatment for 5 days.
 needs_fulltext: false
 fulltext:
-  pdf_url: https://arxiv.org/pdf/2603.00632v1
-  local_pdf: full text read, file not redistributed
-  sections_read: 'Abstract, introduction, method 4.1-4.3, experiments 5.1-5.5, appendix A.2, deployment figure'
-  verified_on: '2026-10-30'
-  published_pdf: null
+  pdf_url: https://dl.acm.org/doi/pdf/10.1145/3770855.3818486
+  local_pdf: ACM proceedings PDF, not redistributed
+  sections_read: Abstract, method, evaluation and deployment. Main evidence on pp. 7407–7408.
+  verified_on: '2026-12-26'
+  published_pdf: ACM proceedings, 7401–7411, checked 2026-12-26.
 code:
   status: none
   checked_on: '2026-10-30'
@@ -141,6 +143,7 @@ deployment:
   inference_cost: not_reported
   hardware: not_reported
   fulltext_refs:
-  - 'arXiv v1, Table 4 and Section 5.4. The generative retrieval row and the two cold-start retrieval rows cover different settings.'
+  - ACM pp. 7407–7408. Completed orders rose 6.42% for the cold-start retrieval group below 100 views. Ranking GMV-S2 rose 2.38%. About 5% of traffic went to treatment for 5 days.
+  - arXiv v1, Table 4 and Section 5.4. The generative retrieval row and the two cold-start retrieval rows cover different settings.
   basis: full_text
-  checked_on: '2026-12-03'
+  checked_on: '2026-12-26'

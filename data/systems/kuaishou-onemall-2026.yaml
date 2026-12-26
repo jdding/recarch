@@ -8,13 +8,15 @@ era_reason: "An autoregressive semantic-ID retriever with a decoder-style Sparse
 first_public: "2026-01"
 venue: "CIKM 2026"
 venue_year: 2026
-published_version_checked: false
+published_version_checked: true
 primary_source: "https://doi.org/10.1145/3799682.3840095"
 added_on: "2026-11-03"
-last_verified: "2026-12-24"
+last_verified: "2026-12-26"
 updates:
 - date: "2026-12-24"
   note: "Clarified the replay comparators, RL training sample and per-sample FLOPs. Kept the business A/B design fields unreported."
+- date: '2026-12-26'
+  note: Checked the published results and linked the FAQ to p. 8774.
 system_type: recommendation
 evidence_level: production_described
 tldr: "OneMall unifies Kuaishou e-commerce retrieval with a business-aware Semantic ID tokenizer, a sparse MoE decoder and ranking-reward RL; A/B lifts GMV up to +14.71% and serves over 400 million DAU."
@@ -70,14 +72,14 @@ sources:
 - title: "OneMall: One Architecture, More Scenarios -- End-to-End Generative Recommender Family at Kuaishou E-Commerce, arXiv 2601.21770"
   url: https://arxiv.org/abs/2601.21770
   type: paper
-version_note: "The CIKM 2026 proceedings record lists pp. 8768–8775. The results follow arXiv:2601.21770v2, checked against the PDF body and Tables 1–6. An earlier abstract gives other Table 3 cells as GMV or orders. The proceedings full text could not be read."
+version_note: ACM p. 8774. GMV rose 14.71% on product cards, 10.33% on short videos and 4.90% on live streams. The paper reports separate comparisons.
 needs_fulltext: false
 fulltext:
-  pdf_url: https://arxiv.org/pdf/2601.21770
-  local_pdf: "full text read, file not redistributed"
-  sections_read: "Abstract, Sec 1 introduction, Sec 2 preliminary and Res-Kmeans tokenizer, Sec 3 e-commerce tokenizer, decoder-only architecture and RL policy, Sec 4 experiments with Tables 1-6, Sec 5 conclusion, references"
-  verified_on: "2026-12-24"
-  published_pdf: "ACM version registered in Crossref with DOI 10.1145/3799682.3840095 and pages 8768-8775, not opened; card based on arXiv v2"
+  pdf_url: https://dl.acm.org/doi/pdf/10.1145/3799682.3840095
+  local_pdf: ACM proceedings PDF, not redistributed
+  sections_read: Abstract, method, evaluation and deployment. Main evidence on p. 8774.
+  verified_on: '2026-12-26'
+  published_pdf: ACM proceedings, 8768–8775, checked 2026-12-26.
 code:
   status: none
   checked_on: "2026-11-03"
@@ -155,10 +157,11 @@ deployment:
   - "Section 4.4 samples 2% of training traffic for RL with beam size 768. Section 4.3 does not specify the online control, traffic allocation or test duration."
   - "The paper identifies the deployed variant as 0.5B-A0.1B. Table 2 compares it with SASRec and TIGER in logged-traffic replay using identical inputs. Table 3 gives separate business A/B results with an unspecified control."
   fulltext_refs:
-  - "Abstract and Sec 1: deployed, serving over 400 million daily active users at Kuaishou"
-  - "Sec 4.1: scaling from 0.05B to 1.3B total parameters, activated parameters limited to 0.1B due to computational resource constraints in online serving"
-  - "Table 3 and Sec 4.3: Product-Card +2.851% Exposure, +13.01% Click, +8.35% Order, +14.71% GMV; Short-Video +15.32% Exposure, +5.76% Click, +11.65% Order, +10.33% GMV; Live-Streaming +2.78% Exposure, +2.53% Click, +4.47% Order, +4.90% GMV"
-  - "Sec 4.4: RL on 2% of training traffic with beam size 768 for candidate generation"
-  - "Table 6: QFormer SeqLen 160 at 9.2 GFLOPs against SeqLen 1205 at 34.4 GFLOPs"
+  - ACM p. 8774. GMV rose 14.71% on product cards, 10.33% on short videos and 4.90% on live streams. The paper reports separate comparisons.
+  - 'Abstract and Sec 1: deployed, serving over 400 million daily active users at Kuaishou'
+  - 'Sec 4.1: scaling from 0.05B to 1.3B total parameters, activated parameters limited to 0.1B due to computational resource constraints in online serving'
+  - 'Table 3 and Sec 4.3: Product-Card +2.851% Exposure, +13.01% Click, +8.35% Order, +14.71% GMV; Short-Video +15.32% Exposure, +5.76% Click, +11.65% Order, +10.33% GMV; Live-Streaming +2.78% Exposure, +2.53% Click, +4.47% Order, +4.90% GMV'
+  - 'Sec 4.4: RL on 2% of training traffic with beam size 768 for candidate generation'
+  - 'Table 6: QFormer SeqLen 160 at 9.2 GFLOPs against SeqLen 1205 at 34.4 GFLOPs'
   basis: full_text
-  checked_on: "2026-12-24"
+  checked_on: '2026-12-26'

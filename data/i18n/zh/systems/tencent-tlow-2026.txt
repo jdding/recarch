@@ -38,7 +38,7 @@ unknown_fields.1|绝对服务延迟与 QPS
 unknown_fields.2|流训练算力
 code.repos.0.owner|清华与腾讯论文作者
 code.repos.0.note|论文说明代码在该仓库提供；不含生产服务栈与微信数据。
-version_note|数字核自 arXiv 2608.24176 v1。尚未核对 ACM 出版全文。UCTR 提升 10.32% 对应单域路径比较，全站 24 小时 CTR 提升 0.78%。
+version_note|ACM 论文集第 8367 页。新发布图片的全站 CTR 增加 1.94%。表 6 中单域通道内 UCTR 增加 10.32%，该通道新品增加 11.64%。
 deployment.scenario|Tlow token ID 驱动的 Transformer 解码器检索通路，与主 DSSM 检索并行于微信图片推荐
 deployment.baseline|同一序列模型使用随机分配的物品 ID 嵌入
 deployment.training_compute|流在约 100 万物品嵌入上训练；每日数千万新物品 tokenization 在单张 GPU 数分钟完成
@@ -48,3 +48,4 @@ deployment.notes.1|新物品通路收益达单域 UCTR +11.64%、跨域 +9.45%�
 deployment.notes.2|跨域头部账号曝光份额下降 1.15%，论文解读为长尾受益。
 deployment.notes.0|两个模型分别在相同数据上训练了两周。
 updates.0.note|区分通路 UCTR 和整体 CTR，把训练时长移出 A/B 时长字段。
+updates.1.note|按出版版复核实验结果，问答标出论文集第 8367 页。

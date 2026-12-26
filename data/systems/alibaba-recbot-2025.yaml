@@ -8,13 +8,15 @@ era_reason: A language model generates structured user preferences and an execut
 first_public: '2025-09'
 venue: KDD 2026
 venue_year: 2026
-published_version_checked: false
+published_version_checked: true
 primary_source: https://doi.org/10.1145/3770855.3817619
 added_on: '2026-11-26'
-last_verified: "2026-12-24"
+last_verified: "2026-12-26"
 updates:
 - date: "2026-12-24"
   note: "Identified the option-based feedback control and separated student optimization compute from production serving cost."
+- date: '2026-12-26'
+  note: Checked the published results and linked the FAQ to p. 4587.
 system_type: recommendation
 evidence_level: production_described
 tldr: RecBot interprets commands about what to show next and uses domain tools to filter, match, downweight and combine candidate scores for the feed.
@@ -40,7 +42,7 @@ training:
   notes: Simulated user interactions enlarge the training data for smaller models.
 serving_infra: The parser and planner are used with a recommendation tool suite. The paper reports a production homepage deployment.
 scale: []
-results_reported: "Section 4.3 and Table 5 report a three-month homepage A/B: negative feedback frequency −0.71%, exposed item category diversity +0.88%, clicked item category diversity +1.44%, page views +0.56%, add-to-cart +1.28%, and GMV +1.40%. Figure 6 uses normalized time series. The control uses option-based negative feedback and the treatment offers natural-language commands."
+results_reported: 'Section 4.3 and Table 4 report a three-month homepage A/B: negative feedback frequency −0.71%, exposed item category diversity +0.88%, clicked item category diversity +1.44%, page views +0.56%, add-to-cart +1.28%, and GMV +1.40%. Figure 6 uses normalized time series. The control uses option-based negative feedback and the treatment offers natural-language commands.'
 caveats:
 - The paper names the product surface as an e-commerce homepage and leaves the platform unnamed.
 - The online result covers the full RecBot treatment. The comparisons between individual tools are offline.
@@ -57,7 +59,7 @@ sources:
 - title: KDD 2026 accepted papers
   url: https://kdd2026.kdd.org/papers/
   type: documentation
-version_note: "The KDD 2026 proceedings record lists pp. 4580–4591. Sections 4.2–4.3 were rechecked in arXiv:2509.21317v2. The proceedings full text could not be read."
+version_note: ACM p. 4587. Table 4 reports a 0.71% drop in negative feedback frequency and a 1.40% GMV gain over three months. It does not give the traffic split.
 code:
   status: none
   checked_on: '2026-11-26'
@@ -77,22 +79,33 @@ deployment:
   scenario: Homepage recommendation feed at an unnamed Asian e-commerce platform
   ab_traffic: not_reported
   ab_duration: Three months
-  baseline: "Existing homepage recommendations with option-based negative feedback. The treatment adds the language-command interface and RecBot as one product change."
+  baseline: Existing homepage recommendations with option-based negative feedback. The treatment adds the language-command interface and RecBot as one product change.
   online_lifts:
-  - {metric: Negative feedback frequency, value: '-0.71%'}
-  - {metric: GMV, value: '+1.40%'}
-  - {metric: Add-to-cart, value: '+1.28%'}
-  - {metric: Click item category diversity, value: '+1.44%'}
-  training_compute: "Section 4.2 reports LoRA optimization of the Qwen3-14B-Instruct student with 8 NVIDIA A100 GPUs for 3 epochs. Production inference hardware and cost are unreported."
+  - metric: Negative feedback frequency
+    value: -0.71%
+  - metric: GMV
+    value: +1.40%
+  - metric: Add-to-cart
+    value: +1.28%
+  - metric: Click item category diversity
+    value: +1.44%
+  training_compute: Section 4.2 reports LoRA optimization of the Qwen3-14B-Instruct student with 8 NVIDIA A100 GPUs for 3 epochs. Production inference hardware and cost are unreported.
   serving_latency: not_reported
   serving_qps: not_reported
   inference_cost: not_reported
   hardware: not_reported
   notes:
-  - Table 5 compares the complete RecBot treatment with the incumbent feed.
-  - "The paper reports controlled traffic allocation over three months and omits per-arm shares and the randomization unit. The A/B compares the complete interaction with option-based feedback, without isolating each RecBot component."
+  - Table 4 compares the complete RecBot treatment with the incumbent feed.
+  - The paper reports controlled traffic allocation over three months and omits per-arm shares and the randomization unit. The A/B compares the complete interaction with option-based feedback, without isolating each RecBot component.
   fulltext_refs:
+  - ACM p. 4587. Table 4 reports a 0.71% drop in negative feedback frequency and a 1.40% GMV gain over three months. It does not give the traffic split.
   - Sections 3.2 and 3.3 describe the parser, planner and recommendation tools.
-  - "Sections 4.2 and 4.3: LoRA optimization of Qwen3-14B-Instruct on 8 A100 GPUs for 3 epochs. Table 5 reports homepage A/B lifts. Section 4.3.2 describes the option-based control and language-command treatment."
+  - 'Sections 4.2 and 4.3: LoRA optimization of Qwen3-14B-Instruct on 8 A100 GPUs for 3 epochs. Table 4 reports homepage A/B lifts. Section 4.3.2 describes the option-based control and language-command treatment.'
   basis: full_text
-  checked_on: "2026-12-24"
+  checked_on: '2026-12-26'
+fulltext:
+  pdf_url: https://dl.acm.org/doi/pdf/10.1145/3770855.3817619
+  local_pdf: ACM proceedings PDF, not redistributed
+  sections_read: Abstract, method, evaluation and deployment. Main evidence on p. 4587.
+  verified_on: '2026-12-26'
+  published_pdf: ACM proceedings, 4580–4591, checked 2026-12-26.

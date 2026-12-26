@@ -8,13 +8,15 @@ era_reason: Gemini agents generate executable model and training changes. The de
 first_public: '2026-02'
 venue: RecSys 2026
 venue_year: 2026
-published_version_checked: false
+published_version_checked: true
 primary_source: https://doi.org/10.1145/3773078.3831919
 added_on: '2026-11-26'
-last_verified: "2026-12-24"
+last_verified: "2026-12-26"
 updates:
 - date: "2026-12-24"
   note: "Separated launches on different surfaces, model training time and the agent workflow's token bill."
+- date: '2026-12-26'
+  note: Checked the published results and linked the FAQ to p. 1468.
 system_type: training_infrastructure
 evidence_level: production_described
 tldr: YouTube uses a fast offline agent to propose and screen ranker changes, and a slower online agent to test promising candidates and feed results back into the next round.
@@ -59,7 +61,7 @@ sources:
 - title: Google Research publication record
   url: https://research.google/pubs/self-evolving-recommendation-system-end-to-end-autonomous-model-optimization-with-llm-agents/
   type: documentation
-version_note: "The RecSys 2026 proceedings record lists pp. 1462–1470. The launches, training time and workflow costs were rechecked in arXiv:2602.10226v3. The proceedings full text could not be read."
+version_note: ACM p. 1468. The same launch increased the YouTube-wide metric by 0.06% and the surface-specific metric by 0.14%. The two scopes overlap.
 code:
   status: none
   checked_on: '2026-11-26'
@@ -92,7 +94,14 @@ deployment:
   - The Gated Path results in Table 1 have reported intervals of +0.02% to +0.11% and +0.08% to +0.21%, respectively.
   - "The reported 8× training speedup applies to ranking-model training. The approximately $20,000 over six months is the agent experimentation workflow's LLM token bill. The authors say infrastructure costs scale with the number of models tested. Serving latency and cost are unreported."
   fulltext_refs:
+  - ACM p. 1468. The same launch increased the YouTube-wide metric by 0.06% and the surface-specific metric by 0.14%. The two scopes overlap.
   - Section 4 explains the fast and slow loops and the Experiment Journal.
-  - "Tables 1 and 2 report different launches. Table 1 gives Gated Path +0.06% with interval +0.02% to +0.11% and +0.14% with interval +0.08% to +0.21%. Sections 5.2 and 5.5 report 8× faster training and approximately $20,000 in workflow LLM tokens over six months."
+  - Tables 1 and 2 report different launches. Table 1 gives Gated Path +0.06% with interval +0.02% to +0.11% and +0.14% with interval +0.08% to +0.21%. Sections 5.2 and 5.5 report 8× faster training and approximately $20,000 in workflow LLM tokens over six months.
   basis: full_text
-  checked_on: "2026-12-24"
+  checked_on: '2026-12-26'
+fulltext:
+  pdf_url: https://dl.acm.org/doi/pdf/10.1145/3773078.3831919
+  local_pdf: ACM proceedings PDF, not redistributed
+  sections_read: Abstract, method, evaluation and deployment. Main evidence on p. 1468.
+  verified_on: '2026-12-26'
+  published_pdf: ACM proceedings, 1462–1470, checked 2026-12-26.

@@ -49,7 +49,7 @@ unknown_fields.1|总算力与训练成本
 unknown_fields.2|GMV 与 UCTCVR 的绝对值
 unknown_fields.3|线上粗排截断的具体配置
 code.note|论文无代码链接；2026-11-03 的 GitHub 与网络检索未发现此处所述 CQ-SID 与 EG-GRPO 的官方或第三方实现，名为 EG-GRPO 的仓库属于另一篇不相关的自回归图像生成论文。
-version_note|带 DOI 的 arXiv v2 补明了线上对照和部署后通道贡献的归因口径，ACM 托管的正式全文待核。
+version_note|ACM 论文集第 8807 页。天猫用两周比较多路召回加入该方法前后的表现。GMV 增加 1.15%，UCTCVR 增加 0.40%。
 updates.0.note|核对带 DOI 的作者新版，补明线上对照和通道贡献可重叠的归因口径。
 updates.1.note|明确延迟和吞吐数字的测量对象为生成式召回服务。
 deployment.scenario|天猫 App 搜索多路召回阶段的生成式召回通道，已全量部署于搜索产品线
@@ -65,3 +65,4 @@ deployment.notes.1|对照组使用未加入 CQ-SID 的生产多路召回，论�
 deployment.notes.2|线上部署后的曝光、点击与购买通道占比按允许重叠的方式归因。
 deployment.notes.4|§4.5 在天猫应用的多路召回中加入 CQ-SID，两周实验测得 GMV 提升 1.15%。上线后，72.63% 的购买可归因到该通道，同一笔购买可同时归给多路，因此这个比例不能当作增量。
 updates.2.note|区分多路归因与 GMV 增量。
+updates.3.note|按出版版复核实验结果，问答标出论文集第 8807 页。

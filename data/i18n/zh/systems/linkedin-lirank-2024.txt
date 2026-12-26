@@ -7,7 +7,7 @@ deployed_in|LinkedIn Feed、职位和广告 CTR 排序
 scale_short|来源中未说明
 key_result|广告 CTR +4.3%，是摘要中给出的相对 A/B 提升
 results_reported|Feed 线上 A/B 中，成员会话数增加 0.5%。论文报告两个职位入口的合格申请数合计提升 1.76%。表 7 分列职位搜索和「你可能感兴趣的职位」，增幅分别为 0.89% 和 0.87%。广告 CTR 相对原有 MLP 提升 4.3%。表 6 单独考察 Feed 中的 TransAct，加入后离线回放的互动指标提高 1.66%，p90 延迟增加 52%，p95 CPU 用量增加 44%。
-version_note|卡片数据核自 KDD 的 13 页作者稿 arXiv v2，稿件列有正式 DOI。会议录页码为 4804–4815，ACM 出版全文待比对。
+version_note|ACM 论文集第 4812 页。4.3% 是广告线上实验的 CTR 相对增幅。信息流和职位推荐各有自己的评估指标。
 serving_infra|用于服务的量化和词表压缩
 stages.0.model_family|Feed 排序器：对每个成员与帖子的组合，做 point-wise 多任务预测，包括点赞、评论、分享、投票、长停留和点击；广告 CTR 模型；职位推荐排序器
 stages.0.details|Feed 模型使用两层交叉网络，并通过查表取得嵌入。表 1 以硬参数共享为对照，按任务分组、MMoE、PLE 的离线互动指标分别提高 0.75%、1.19%、1.34%。
@@ -38,3 +38,4 @@ deployment.online_lifts.2.metric|Feed 成员会话数
 results_table.online.1.setting|职位搜索与「你可能感兴趣的职位」，作者报告的跨入口结果
 deployment.serving_latency|表 6 的 Feed 组件比较中，加入 TransAct 后 p90 延迟增加 52%。
 updates.1.note|对照作者稿更正表 1 中三种多任务方法对应的结果，补齐两个职位入口的数据及 Feed 延迟对照。出版全文待比对。
+updates.2.note|按出版版复核实验结果，问答标出论文集第 4812 页。

@@ -8,13 +8,15 @@ era_reason: "A CLIP-family multimodal encoder is fine-tuned as a feature provide
 first_public: "2026-08"
 venue: "CIKM 2026"
 venue_year: 2026
-published_version_checked: false
+published_version_checked: true
 primary_source: "https://doi.org/10.1145/3799682.3840096"
 added_on: "2026-11-03"
 last_verified: "2026-12-26"
 updates:
 - date: "2026-12-26"
   note: "Distinguished the offline encoder comparison from the online test of its representations."
+- date: '2026-12-26'
+  note: Checked the published results and linked the FAQ to p. 8710.
 system_type: ads
 evidence_level: production_described
 tldr: "Mine-Then-Train fine-tunes a multimodal encoder on triplets mined from Taobao ad clicks. In a long-running online test, CTR rose 1.5% and RPM rose 0.5%."
@@ -80,14 +82,14 @@ sources:
 - title: "CIKM 2026 program, session 2A Industrial Recommender Systems II, Applied Research"
   url: https://cikm2026.diag.uniroma1.it/program
   type: press
-version_note: "Results checked against arXiv 2608.24091 v2. The proceedings entry matches the paper. The publisher’s full text remains unverified."
+version_note: ACM p. 8710. Section 6.3 reports 1.5% higher CTR and 0.5% higher RPM in a long-term A/B test. It gives no exact duration.
 needs_fulltext: false
 fulltext:
-  pdf_url: "https://arxiv.org/pdf/2608.24091v2"
-  local_pdf: "full text read from arXiv HTML v2, file not redistributed"
-  sections_read: "Abstract, Sec 1 introduction, Sec 2 preliminaries, Sec 3 E2EM experiments with Figure 2 and Tables 1-2, Sec 4 failure analysis with Tables 3-5, Sec 5 Mine-Then-Train method with Figures 5-6, Sec 6 experiments with Table 6 and Sec 6.3 online A/B, Sec 7 related work, Sec 8 conclusion, GenAI usage disclosure"
-  verified_on: "2026-12-26"
-  published_pdf: "ACM published version not opened; Crossref record for the DOI checked with matching title and pages 8704-8711"
+  pdf_url: https://dl.acm.org/doi/pdf/10.1145/3799682.3840096
+  local_pdf: ACM proceedings PDF, not redistributed
+  sections_read: Abstract, method, evaluation and deployment. Main evidence on p. 8710.
+  verified_on: '2026-12-26'
+  published_pdf: ACM proceedings, 8704–8711, checked 2026-12-26.
 code:
   status: none
   checked_on: "2026-11-03"
@@ -162,11 +164,12 @@ deployment:
   - "Table 5 training-cost figures belong to the E2EM diagnosis, the rejected alternative, not to Mine-Then-Train's own training."
   - "Section 6.3 reports CTR up 1.5% and RPM up 0.5% in the Taobao display ads test. It gives no control configuration, split or exact duration. Table 5 measures E2EM training and Table 6 compares SCL offline. Neither establishes the deployed model’s serving cost."
   fulltext_refs:
-  - "Sec 6.3: NMR integrated into Taobao's display advertising system in early 2026, long-term A/B test, 1.5% CTR improvement and 0.5% RPM improvement"
-  - "Sec 6.2 Table 6: Add Annotation Score GAUC +0.13% AUC +0.08%, NMRL GAUC +0.22% AUC +0.11% relative to baseline"
-  - "Sec 4.3 Table 5: E2EM peak GPU memory 3.37 to 84.56 GB and step time 1.02 to 7.32 s at batch 32, sequence length 50"
-  - "Sec 1: SCL representations brought a percentage-level GAUC improvement, and a 0.1% GAUC lift is recognized as a convincing result at this scale"
-  - "§6.3 CTR 1.5% RPM 0.5%, Tables 5 and 6 are separate experiments."
-  - "arXiv:2608.24091v2, p. 7, Sections 6.1–6.3, Table 6. Offline GAUC +0.22%, AUC +0.11%. The online paragraph calls the representation NMR."
+  - ACM p. 8710. Section 6.3 reports 1.5% higher CTR and 0.5% higher RPM in a long-term A/B test. It gives no exact duration.
+  - 'Sec 6.3: NMR integrated into Taobao''s display advertising system in early 2026, long-term A/B test, 1.5% CTR improvement and 0.5% RPM improvement'
+  - 'Sec 6.2 Table 6: Add Annotation Score GAUC +0.13% AUC +0.08%, NMRL GAUC +0.22% AUC +0.11% relative to baseline'
+  - 'Sec 4.3 Table 5: E2EM peak GPU memory 3.37 to 84.56 GB and step time 1.02 to 7.32 s at batch 32, sequence length 50'
+  - 'Sec 1: SCL representations brought a percentage-level GAUC improvement, and a 0.1% GAUC lift is recognized as a convincing result at this scale'
+  - §6.3 CTR 1.5% RPM 0.5%, Tables 5 and 6 are separate experiments.
+  - arXiv:2608.24091v2, p. 7, Sections 6.1–6.3, Table 6. Offline GAUC +0.22%, AUC +0.11%. The online paragraph calls the representation NMR.
   basis: full_text
-  checked_on: "2026-12-26"
+  checked_on: '2026-12-26'

@@ -2,7 +2,7 @@
 id: alibaba-bar-2025
 reviewed: true
 generated_by: templates and editorial questions over card fields
-content_hash: a12de7f904b9c48c
+content_hash: 96c41a8278d4fcda
 drop: []
 items:
 - key: experiment_scope
@@ -14,13 +14,14 @@ items:
   - deployment.notes.0
 - key: evidence
   q_en: How do BAR's retrieval throughput and index-write latency compare?
-  a_en: Under a 40 ms request budget, BAR sustained 500 QPS and the incumbent sustained 600 QPS. The authors do not give the instance count or measured request latency. The P99.9 time of at most 0.5 ms covers writing one updated ad embedding and its neighbors into the index.
+  a_en: Under a 40 ms request budget, BAR sustained 500 QPS and the incumbent sustained 600 QPS. The authors do not give the instance count or measured request latency. The P99.9 time of at most 0.5 ms covers writing one updated ad embedding and its neighbors into the index. See ACM pp. 8382–8383.
   q_zh: BAR 的召回吞吐和索引写入延迟各衡量什么？
-  a_zh: 在同一 40 ms 请求预算下，BAR 达到 500 QPS，原有系统达到 600 QPS。论文未给出实例数和实测请求延迟。P99.9 不超过 0.5 ms 指将一条更新后的广告嵌入及其邻居写入索引所用的时间。
+  a_zh: 在同一 40 ms 请求预算下，BAR 达到 500 QPS，原有系统达到 600 QPS。论文未给出实例数和实测请求延迟。P99.9 不超过 0.5 ms 指将一条更新后的广告嵌入及其邻居写入索引所用的时间。见 ACM 论文集第 8382–8383 页。
   fields:
   - deployment.serving_qps
   - deployment.serving_latency
   - deployment.notes.1
+  - version_note
 - key: what
   q_en: What is BAR, in one sentence?
   a_en: BAR brings bid signals into ad retrieval scoring with near-line embedding refreshes; a month-long A/B on Alibaba display advertising lifted platform revenue 4.32%.

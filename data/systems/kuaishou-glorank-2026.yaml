@@ -8,7 +8,7 @@ era_reason: "Reranking is reformulated as autoregressive generation of Semantic-
 first_public: "2026-04"
 venue: "CIKM 2026"
 venue_year: 2026
-published_version_checked: false
+published_version_checked: true
 primary_source: "https://doi.org/10.1145/3799682.3840950"
 added_on: "2026-11-02"
 last_verified: "2026-12-26"
@@ -17,6 +17,8 @@ updates:
   note: Added the CIKM proceedings title and DOI, and recorded the author lab's confirmation of deployment at Kuaishou.
 - date: "2026-12-26"
   note: "Identified both arms and the active-device metric."
+- date: '2026-12-26'
+  note: Checked the published results and linked the FAQ to p. 1809.
 system_type: recommendation
 evidence_level: production_described
 tldr: "GloRank reranks by generating global Semantic IDs with constrained decoding and GRPO post-training; a 14-day A/B beats the deployed GoalRank with Comment +0.462% and Watch Time +0.095%."
@@ -46,20 +48,20 @@ serving_infra: "Per-request Trie constrained decoding over candidate Semantic ID
 scale:
 - metric: A/B platform
   value: over 400 million DAU and tens of millions of items
-  note: "paper, Sec 4.10"
+  note: ACM, experimental setup and online evaluation
 - metric: A/B traffic
-  value: "7.8% of live traffic, equal-size control"
-  note: "paper, Sec 4.10"
+  value: 7.8% of live traffic, equal-size control
+  note: ACM, experimental setup and online evaluation
 - metric: Industrial offline dataset
-  value: "200,775 users, 17,014 items, 5,173,698 interactions, 589,751 lists"
-  note: "paper, Table 1"
-results_reported: "Offline, generating a list of length 6 from 50 candidates, Table 2: on the industrial e-commerce dataset GloRank reaches Precision 62.56, NDCG 90.15, MAP 84.84 and F1 74.32, with relative improvements over the best baseline of 3.99%, 2.35%, 3.39% and 3.97%; on Amazon Books 83.75, 90.08, 85.10 and 86.97, improving 4.23%, 6.13%, 9.23% and 4.23%; on MovieLens-1M 75.79, 87.56, 81.19 and 82.57, improving 3.03%, 4.95%, 6.60% and 3.02%. Ablation, Table 3: without pre-training, NDCG collapses to 24.13 on Amazon Books; without post-training, MAP falls to 83.68 on Amazon Books, while on MovieLens-1M post-training adds 2.34% MAP from 78.85 to 81.19 and 1.62% NDCG from 85.94 to 87.56. A local action space variant degrades sharply, and under a cold start on Amazon Books with 5% of items removed from training, GoalRank MAP drops by over 88.4% while GloRank loses only 4.9%. Online, Table 4: over 14 days on 7.8% of live traffic with an equal-size GoalRank control on a content platform serving over 400 million DAU, Watch Time +0.095%, Effective View +0.111%, Like +0.286%, Comment +0.462% and Forward +0.447%, all significant at p < 0.05 by t-test, with Active Devices +0.030% in the text."
+  value: 200,775 users, 17,014 items, 5,173,698 interactions, 589,751 lists
+  note: ACM, experimental setup and online evaluation
+results_reported: Each arm received 7.8% of live traffic for 14 days. Table 3 reports 0.095% more watch time and 0.462% more comments with GloRank. Watch time rose 0.095%, effective views 0.111%, likes 0.286% and forwards 0.447%. Table 1 reports offline performance on industrial data, Amazon Books and MovieLens. Table 2 isolates training choices. The online test reports p < 0.05. Offline, selecting 6 out of 50 candidates gave industrial NDCG of 90.15, up 2.35%.
 caveats:
 - The author lab confirms deployment at Kuaishou. The author paper leaves the A/B surface unnamed and the rollout scope unquantified.
-- The online numbers come from arXiv v1. The CIKM proceedings full text remains unchecked.
-- "The industrial offline dataset is collected from a real-world e-commerce platform and has 200,775 users; it is not the content platform used online."
-- "Online gains are relative percentages below 0.5%, and no serving latency, throughput or cost numbers are given."
-- "No official code is cited; only a third-party reproduction exists."
+- The five engagement outcomes in Table 3 do not establish a change in retention.
+- The industrial offline dataset is collected from a real-world e-commerce platform and has 200,775 users; it is not the content platform used online.
+- Online gains are relative percentages below 0.5%, and no serving latency, throughput or cost numbers are given.
+- No official code is cited; only a third-party reproduction exists.
 unknown_fields:
 - Name of the A/B platform
 - Rollout status beyond the A/B
@@ -76,14 +78,14 @@ sources:
 - title: CityUHK Applied Machine Learning Lab publications
   url: https://aml-cityu.github.io/publications/
   type: documentation
-version_note: The CIKM 2026 proceedings use the GloRank title. A/B numbers were rechecked against arXiv v1, available under the original title. The proceedings full text remains unchecked.
+version_note: ACM p. 1809. Each arm received 7.8% of live traffic for 14 days. Table 3 reports 0.095% more watch time and 0.462% more comments with GloRank.
 needs_fulltext: false
 fulltext:
-  pdf_url: https://arxiv.org/pdf/2604.25291v1
-  local_pdf: "full text read into local notes; file not redistributed"
-  sections_read: "Abstract, introduction, theoretical analysis, methodology, experiments with Tables 1 to 4 and Figures 3 to 6, online experiments, related work, conclusion"
-  verified_on: "2026-11-25"
-  published_pdf: CIKM proceedings DOI verified. Online results are sourced to the arXiv v1 author copy.
+  pdf_url: https://dl.acm.org/doi/pdf/10.1145/3799682.3840950
+  local_pdf: ACM proceedings PDF, not redistributed
+  sections_read: Abstract, method, evaluation and deployment. Main evidence on p. 1809.
+  verified_on: '2026-12-26'
+  published_pdf: ACM proceedings, 1801–1812, checked 2026-12-26.
 code:
   status: third_party_only
   checked_on: "2026-11-02"
@@ -121,33 +123,33 @@ results_table:
     versus: "Best baseline, relative +2.35%"
 deployment:
   online_evidence: online_numbers
-  scenario: "List-wise reranking on a leading content platform serving over 400 million DAU with tens of millions of items"
-  ab_traffic: "7.8% of total traffic per arm"
-  ab_duration: "14 days to cover weekly fluctuations"
-  baseline: "GoalRank, the state-of-the-art reranker deployed in the production system"
+  scenario: List-wise reranking on a leading content platform serving over 400 million DAU with tens of millions of items
+  ab_traffic: 7.8% of total traffic per arm
+  ab_duration: 14 days to cover weekly fluctuations
+  baseline: GoalRank, the state-of-the-art reranker deployed in the production system
   online_lifts:
-  - metric: "Watch Time"
-    value: "+0.095%"
-  - metric: "Effective View"
-    value: "+0.111%"
+  - metric: Watch Time
+    value: +0.095%
+  - metric: Effective View
+    value: +0.111%
   - metric: Like
-    value: "+0.286%"
+    value: +0.286%
   - metric: Comment
-    value: "+0.462%"
+    value: +0.462%
   - metric: Forward
-    value: "+0.447%"
+    value: +0.447%
   training_compute: not_reported
   serving_latency: not_reported
   serving_qps: not_reported
   inference_cost: not_reported
   hardware: not_reported
   notes:
-  - "All Table 4 improvements are statistically significant with student t-test p < 0.05."
-  - "Active Devices grew +0.030% in the text."
-  - "Trie constrained decoding over candidate Semantic IDs; construction and masking overhead described as negligible because the candidate set is much smaller than the item universe"
-  - "In §4.10, GloRank received 7.8% of total traffic for 14 days and GoalRank received an equal share. The text reports a 0.030% rise in active devices. Table 4 gives the ranking metrics. Device counts alone cannot establish retention."
+  - Table 3 reports significance at p < 0.05.
+  - The paper does not quantify the serving cost of this comparison.
+  - Trie constrained decoding over candidate Semantic IDs; construction and masking overhead described as negligible because the candidate set is much smaller than the item universe
+  - Each arm received 7.8% of live traffic for 14 days. Table 3 reports 0.095% more watch time and 0.462% more comments with GloRank.
   fulltext_refs:
-  - "Table 4 and Sec 4.10: Watch Time +0.095%, Effective View +0.111%, Like +0.286%, Comment +0.462%, Forward +0.447%, Active Devices +0.030%, 7.8% traffic, 14 days, over 400 million DAU"
-  - "§4.10, 7.8% per arm for 14 days, active devices 0.030%, Table 4."
+  - ACM p. 1809. Each arm received 7.8% of live traffic for 14 days. Table 3 reports 0.095% more watch time and 0.462% more comments with GloRank.
+  - Table 3, p < 0.05.
   basis: full_text
-  checked_on: "2026-12-26"
+  checked_on: '2026-12-26'

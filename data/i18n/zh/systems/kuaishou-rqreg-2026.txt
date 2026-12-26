@@ -38,7 +38,7 @@ unknown_fields.1|服务延迟与 QPS
 unknown_fields.2|训练算力
 code.repos.0.owner|快手论文作者
 code.repos.0.note|仓库随论文提供；不含生产服务栈与广告主数据。
-version_note|结果核自 arXiv 2602.23012 v2。已核对会议条目，尚未核对出版社全文。
+version_note|ACM 论文集第 882 页。RQ-Reg 和 WLR 各占 10% 流量，每组约 四千万用户，持续七天。ADVV 总体增加 4.19%，长尾增加 4.76%。
 deployment.scenario|快手广告系统第二阶段排序中的 GMV 预测，与购买概率模型并行
 deployment.ab_traffic|每臂 10% 流量，每模型约 4000 万独立用户
 deployment.ab_duration|七天，随后切回基线再做 5 天 A/A 留白
@@ -48,3 +48,4 @@ deployment.notes.0|七天 A/B 的逐日 ADVV 增益全部统计显著。
 deployment.notes.1|第 8 天切回与 5 天 A/A 回落是论文的因果检验。
 deployment.notes.3|§4.3 表 7 中 RQReg 和 WLR 各占 10% 流量。整体 ADVV 提升 4.19%，长尾部分提升 4.76%。七天 A/B 后，第 8 天切回。推理复杂度随码长线性增长，无法据此推算单请求延迟。
 updates.0.note|区分整体和长尾 ADVV，注明推理复杂度的适用范围。
+updates.1.note|按出版版复核实验结果，问答标出论文集第 882 页。

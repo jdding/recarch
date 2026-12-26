@@ -7,7 +7,7 @@ deployed_in|高德 App 首页「猜你想去」卡片，取代四阶段级联
 scale_short|离线一千万用户和 3.8 亿条交互，线上 0.5B 模型，一个月 A/B
 key_result|对比线上级联做一个月 A/B：P-CTR +5.83%，U-CTR +6.20%
 results_reported|高德数据集上的离线 Acc@1：已部署的 0.5B 变体为 0.2820，7B 变体为 0.3071，线上级联为 0.2675，7B 模型相对提升 14.8%。表 4 将 Gwhere-7B 与已发表的 GNPR-SID 基线对照，Acc@1 在 NYC、TKY、CA 三个数据集上分别相对提高 11.3%、8.1%、13.2%。去掉 Semantic ID 的消融使 Acc@1 下降 16.01%；SFT 加新的对齐方法达到 0.2820，SFT 加 GRPO 为 0.2759，SFT 加 DPO 为 0.2634。在高德首页与线上级联做一个月 A/B，P-CTR 提升 5.83%，U-CTR 提升 6.20%，用户活跃率提升 9.67%，负反馈率下降 11.11%。表 6 还报告，部署的 0.5B 模型使滚动率提高 2.18%，用户留存率提高 2.60%。训练时去掉 EAKTO 的变体与同一线上级联相比，负反馈率下降 5.85%。
-version_note|表格数值与服务测量取自 2026-07-13 的 arXiv v1。RecSys 官网的工业论文摘要也报告长期实验 P-CTR 提升 5.83%、U-CTR 提升 6.20%。本次未能读取会议正式全文。
+version_note|ACM 论文集第 1155 页。一个月的实验中 P-CTR 增加 5.83%，U-CTR 增加 6.20%。50 QPS 来自另一次使用两张 H20 的压测。
 serving_infra|模型引擎位于数据服务引擎之后，采用 continuous batching、PagedAttention、prefill 与 decoding 解耦以及 multi-token prediction。在 2 张 H20 GPU 上做 50 QPS 压测，已部署变体的 P99 约 30 ms，级联约 20 ms。
 stages.0.model_family|Qwen2.5 大模型生成 POI 的 Semantic ID，取代召回、粗排、精排和认知重排的级联
 stages.0.details|根据由画像、最近打卡、时间、位置和天气组成的指令 prompt，以 Semantic ID 的形式预测下一个 POI，再映射回可读的地点。
@@ -43,7 +43,7 @@ results_table.offline.0.method|Gwhere 已部署变体
 results_table.offline.0.versus|线上级联 0.2675
 results_table.offline.1.method|Gwhere 最大变体
 results_table.offline.1.versus|线上级联 0.2675
-caveats.0|这里使用的 arXiv v1 PDF 仍带有占位的 ACM 元数据，因此无法确认它就是定稿版文本；DOI 已注册。
+caveats.0|一个月的实验中 P-CTR 增加 5.83%，U-CTR 增加 6.20%。50 QPS 来自另一次使用两张 H20 的压测。
 caveats.1|除了服务数百万活跃用户之外，论文没有说明 A/B 的流量占比和用户数。
 caveats.2|已部署的 0.5B 模型比级联慢，压测中 P99 约 30 ms，对比约 20 ms。
 caveats.3|表 6 的两行都给出相对线上级联的增幅，一行对应部署模型，另一行对应训练时去掉 EAKTO 的变体。表中未按一周和一个月分别列数。
@@ -71,3 +71,4 @@ results_table.online.4.versus|线上级联排序
 deployment.online_lifts.4.metric|滚动率
 deployment.online_lifts.5.metric|用户留存率
 updates.0.note|从表 6 补入滚动率和用户留存率的增幅，并标清与线上级联的对照条件及部署前压测的条件。
+updates.1.note|按出版版复核实验结果，问答标出论文集第 1155 页。

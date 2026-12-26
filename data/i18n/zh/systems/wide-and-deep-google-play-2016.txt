@@ -46,6 +46,7 @@ deployment.online_lifts.0.metric|应用获取，Wide & Deep
 deployment.online_lifts.1.metric|应用获取，只用 deep
 results_table.online.0.method|Wide 加 Deep 联合模型
 results_table.offline.0.method|Wide 加 Deep 联合模型
-version_note|已按 arXiv:1606.07792v1 核对表 1 和表 2，尚未核对论文集全文。
+version_note|ACM 论文集第 10 页。三个组各占 1% 用户，持续三周。表 1 以 Wide 为共同对照，Deep 和 Wide & Deep 的应用获取量分别增加 2.9% 和 3.9%。
 deployment.notes.0|表 1 的共同对照是 Wide。Deep 的相对增幅为 2.9%，Wide & Deep 为 3.9%。两个相对增幅相差 1 个百分点，论文未给出各组的绝对获取率。
 updates.0.note|明确两组增幅共用 Wide 对照，补充各档延迟对应的批大小和线程数。
+updates.1.note|按出版版复核实验结果，问答标出论文集第 10 页。

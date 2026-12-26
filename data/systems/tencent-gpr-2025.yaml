@@ -8,8 +8,8 @@ era_reason: "Generative pre-trained one-model paradigm for ads"
 first_public: "2025-11"
 venue: "KDD 2026"
 venue_year: 2026
-published_version_checked: false
-version_note: "Checked Tables 4 and 5 in arXiv:2511.10138v3. The proceedings text remains unverified."
+published_version_checked: true
+version_note: ACM pp. 7484–7485. The first full-scale launch combined HSD, NTP and DPO. GMV rose 2.11% and the advertising Costs metric rose 3.29%. Costs here measures ad spend.
 primary_source: "https://doi.org/10.1145/3770855.3818425"
 added_on: "2026-10-29"
 last_verified: "2026-12-26"
@@ -18,9 +18,11 @@ updates:
   note: Disclosed the disagreement between Table 4 and the prose about the v0.4 GMV result.
 - date: "2026-12-26"
   note: "Clarified the control for each launch and the ad-age breakdown in the first test."
+- date: '2026-12-26'
+  note: Aligned the five launch labels with Table 4 and added the duration and traffic per test.
 system_type: ads
 evidence_level: production_described
-tldr: "One generative model replaces Weixin Channels ads' retrieval, pre-rank and rank cascade, using multi-level semantic IDs; five online launches each lifted GMV, with +2.11% for v0.1."
+tldr: One generative model replaces Weixin Channels ads' retrieval, pre-rank and rank cascade, using multi-level semantic IDs; five online launches each lifted GMV, with +2.11% for v1.
 summary: 'Generative Pre-trained Recommender: a one-model generative framework for advertising recommendation that replaces the retrieval-pre-rank-rank
   cascade. It uses a unified U/O/E/I token schema with multi-level semantic IDs (RQ-Kmeans+), a Heterogeneous Hierarchical Decoder made of a user-intent decoder and an ad-generation decoder, and multi-stage training with Multi-Token Prediction, Value-Aware Fine-Tuning and HEPO. Reported as fully
   deployed in the Tencent Weixin Channels advertising system.'
@@ -30,36 +32,30 @@ paradigms:
 - rl-alignment
 stages:
 - stage: single-stage
-  model_family: 'GPR: unified generative model that outputs top-K ads with values directly; U-Token (user), O-Token (organic), E-Token
-    (environment), I-Token (item) sequences; dual-decoder HHD'
-  details: 'Offline architecture study (Table 2, relative to HSTU decoder-only 18.98): OneRec-style encoder-decoder +4.6%; hybrid attention
-    +8.3%; token-aware FFN +15.8%; full GPR 27.32 = +43.9%. Alignment study per Table 3: MTP base avg final_value 0.3868; +VAFT 0.3925;
-    +DPO 0.4383; +HEPO 0.4413 (simulated environment).'
+  model_family: 'GPR: unified generative model that outputs top-K ads with values directly; U-Token (user), O-Token (organic), E-Token (environment), I-Token (item) sequences; dual-decoder HHD'
+  details: Table 2 compares architectures. In the simulated alignment study in Table 3, nDCG was 0.3868 for MTP, 0.4383 with DPO and 0.4413 with HEPO.
 id_tokenization:
   approach: Multi-level Semantic IDs for ads and organic content
   details: null
 features_signals:
 - Unified input schema
 training:
-  mode: 'Multi-stage: pre-training with Multi-Token Prediction, Value-Aware Fine-Tuning, then post-training with DPO / HEPO (Hierarchy
-    Enhanced Policy Optimization)'
+  mode: Token prediction followed by preference optimization with DPO or HEPO
   objectives:
   - Next/multi-token item prediction over semantic IDs
   - Value-aligned (eCPM-oriented) fine-tuning
   - Policy optimization against a simulation environment
-  notes: Offline experiments use a large Tencent advertising dataset; one year of anonymized interactions for training and the next
-    calendar day for validation.
+  notes: Offline experiments use a large Tencent advertising dataset; one year of anonymized interactions for training and the next calendar day for validation.
 serving_infra: null
 scale: []
-results_reported: "Table 4 reports a 2.11% GMV lift for v0.1 against the production cascade. Versions v0.2, v0.3, v0.4 and v0.5 improved GMV by 0.70%, 0.63%, 0.71% and 0.58% against their respective predecessors. For v0.4 the text gives 0.58% while Table 4 gives 0.71%. Table 5 breaks down the first launch by user activity and ad age."
+results_reported: Table 4 reports a 2.11% GMV lift for v1 against the production cascade. Versions v2, v3, v4 and v5 improved GMV by 0.70%, 0.63%, 0.71% and 0.58% against their respective predecessors. For v4 the text gives 0.58% while Table 4 gives 0.71%. Table 5 breaks down the first launch by user activity and ad age. Each test ran on 20% of traffic for at least 14 days.
 caveats:
-- Table 4 has additional columns (GMV-Normal, Costs); the mapping of numbers to columns was read from extracted text and should be confirmed
-  in the PDF before quoting beyond GMV.
-- Offline final_value comes from the authors' simulation environment, not live traffic.
+- Table 4 separates GMV, GMV-Normal and Costs. In v1 these rose 2.11%, 2.42% and 3.29% respectively.
+- Table 3 reports simulated alignment metrics. Table 4 reports live business metrics.
 - Per-version lifts are incremental launches and are not summed in this card.
-- Online traffic share and duration not stated in the sections read.
+- All five experiments used 20% of total traffic for at least 14 days each. The authors report p < 0.05 without specifying the split within each test.
 unknown_fields:
-- A/B traffic share and duration
+- Allocation between control and treatment within each experiment
 - serving latency and GPU count
 - total parameter count of the deployed model
 sources:
@@ -71,10 +67,11 @@ sources:
   type: paper
 needs_fulltext: false
 fulltext:
-  pdf_url: "https://arxiv.org/pdf/2511.10138v3"
-  sections_read: Abstract, intro, input schema/tokenization, HHD architecture summary, Table 2 (architecture study), Table 3 (training
-    and alignment), Tables 4-5 (online A/B) text
-  verified_on: "2026-12-26"
+  pdf_url: https://dl.acm.org/doi/pdf/10.1145/3770855.3818425
+  sections_read: Abstract, method, evaluation and deployment. Main evidence on pp. 7484–7485.
+  verified_on: '2026-12-26'
+  local_pdf: ACM proceedings PDF, not redistributed
+  published_pdf: ACM proceedings, 7477–7488, checked 2026-12-26.
 code:
   status: none
   checked_on: '2026-10-30'
@@ -84,31 +81,31 @@ code:
       not proof that no code exists.'
 core_idea: One generative model with a unified token schema and a hierarchical decoder replaces the retrieval, pre-rank and rank cascade.
 deployed_in: Tencent Weixin Channels advertising system, reported as fully deployed
-scale_short: Not stated in the sources
-key_result: GMV +2.11% in the first online A/B launch, v0.1, against the mature cascade
+scale_short: 20% of platform traffic per experiment, at least 14 days each
+key_result: GMV +2.11% in the first online A/B launch, v1, against the mature cascade
 results_table:
   online:
-  - setting: Online A/B, v0.1
+  - setting: Online A/B, v1
     method: HSD+NTP+DPO
     metric: GMV
     result: +2.11%
     versus: Mature cascade
-  - setting: Online A/B, v0.2
+  - setting: Online A/B, v2
     method: Add HEPO without ARR
     metric: GMV
     result: +0.70%
     versus: Previous version
-  - setting: Online A/B, v0.3
+  - setting: Online A/B, v3
     method: Add MTP and Thinking
     metric: GMV
     result: +0.63%
     versus: Previous version
-  - setting: Online A/B, v0.4, Table 4
+  - setting: Online A/B, v4, Table 4
     method: Add PTD
     metric: GMV
     result: +0.71%
     versus: Previous version
-  - setting: Online A/B, v0.5
+  - setting: Online A/B, v5
     method: Add HEPO with ARR
     metric: GMV
     result: +0.58%
@@ -116,11 +113,11 @@ results_table:
 deployment:
   online_evidence: online_numbers
   scenario: Tencent Weixin Channels advertising system
-  ab_traffic: not_reported
-  ab_duration: not_reported
-  baseline: "The first launch compared GPR with the production cascade. Each later launch compared with the preceding version."
+  ab_traffic: 20% of total platform traffic for each version
+  ab_duration: At least 14 days per version
+  baseline: The first launch compared GPR with the production cascade. Each later launch compared with the preceding version.
   online_lifts:
-  - metric: GMV, first launch v0.1
+  - metric: GMV, first launch v1
     value: +2.11%
   training_compute: not_reported
   serving_latency: not_reported
@@ -128,9 +125,10 @@ deployment:
   inference_cost: not_reported
   hardware: not_reported
   notes:
-  - Table 4 reports +0.70%, +0.63%, +0.71% and +0.58% GMV for successive later launches. The prose gives +0.58% for v0.4 (PTD).
-  - "In Table 5, v0.1 increased GMV by 2.97% for ads up to 3 days old and by 1.65% for older ads, against the production cascade. The overall increase was 2.11%. These are subgroups of the same launch."
+  - Table 4 reports +0.70%, +0.63%, +0.71% and +0.58% GMV for successive later launches. The prose gives +0.58% for v4 (PTD).
+  - In Table 5, v1 increased GMV by 2.97% for ads up to 3 days old and by 1.65% for older ads, against the production cascade. The overall increase was 2.11%. These are subgroups of the same launch.
   fulltext_refs:
-  - "arXiv:2511.10138v3, p. 9, Tables 4–5. v0.1 GMV +2.11%, ad age up to 3 days +2.97%, above 3 days +1.65%. Later changes compare with the previous release."
+  - ACM pp. 7484–7485. The first full-scale launch combined HSD, NTP and DPO. GMV rose 2.11% and the advertising Costs metric rose 3.29%. Costs here measures ad spend.
+  - ACM pp. 7484–7485. Each of five tests lasted at least 14 days on 20% of total traffic. Table 5, up to 3 days +2.97%, older ads +1.65%.
   basis: full_text
-  checked_on: "2026-12-26"
+  checked_on: '2026-12-26'

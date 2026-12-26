@@ -8,15 +8,17 @@ era_reason: Lattice consolidates neural ad rankers across domains and prediction
 first_public: "2023-05"
 venue: "KDD 2026"
 venue_year: 2026
-published_version_checked: false
+published_version_checked: true
 primary_source: "https://doi.org/10.1145/3770854.3783952"
 added_on: "2026-10-29"
-last_verified: "2026-11-26"
+last_verified: "2026-12-26"
 updates:
 - date: "2026-10-30"
   note: First-public year corrected to 2023 based on Meta's 2023-05 announcement.
 - date: "2026-11-26"
   note: Verified the deployment baseline, ads-quality metric, power-capacity savings and the KTAP comparison in the author revision.
+- date: '2026-12-26'
+  note: Checked the published results and linked the FAQ to p. 2343.
 system_type: ads
 evidence_level: production_described
 tldr: Lattice consolidates Meta Ads models across domains and objectives. Meta reports a 10% gain in revenue-driving metrics and 20% power-capacity savings.
@@ -61,12 +63,14 @@ sources:
 - title: Meta Lattice, author revision on arXiv
   url: https://arxiv.org/html/2512.09200v2
   type: paper
-version_note: Meta first disclosed Lattice in its 2023-05 engineering announcement. The deployment and KTAP details were checked against arXiv v2.
+version_note: ACM p. 2343. Meta reports a 10% improvement in metrics that drive revenue and a 20% saving in power capacity. It does not quantify the change in revenue itself.
 needs_fulltext: false
 fulltext:
-  pdf_url: https://arxiv.org/pdf/2512.09200v2
-  sections_read: Architecture in Section 3, KTAP and hardware experiments in Sections 4.5 and 4.6, and deployment in Section 5
-  verified_on: '2026-11-26'
+  pdf_url: https://dl.acm.org/doi/pdf/10.1145/3770854.3783952
+  sections_read: Abstract, method, evaluation and deployment. Main evidence on p. 2343.
+  verified_on: '2026-12-26'
+  local_pdf: ACM proceedings PDF, not redistributed
+  published_pdf: ACM proceedings, 2335–2346, checked 2026-12-26.
 code:
   status: none
   checked_on: '2026-10-30'
@@ -128,8 +132,9 @@ deployment:
   notes:
   - The deployment reports 20% power-capacity savings after accounting for the cost of tuning Lattice.
   fulltext_refs:
+  - ACM p. 2343. Meta reports a 10% improvement in metrics that drive revenue and a 20% saving in power capacity. It does not quantify the change in revenue itself.
   - Section 3.4 describes the cache and fallback. Section 4.5 and Table 5 give the CTR loss comparison.
   - Section 4.6 and Figure 6 report an 8-layer Lattice Network training-throughput experiment on 128 NVIDIA A100 GPUs.
   - Sections 5.1 and 5.2 describe the production baseline, business metrics and 20% power-capacity savings.
   basis: full_text
-  checked_on: '2026-11-26'
+  checked_on: '2026-12-26'

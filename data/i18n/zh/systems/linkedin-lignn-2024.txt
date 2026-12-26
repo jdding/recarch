@@ -38,7 +38,7 @@ results_table.offline.3.method|成员、广告素材、广告活动的 embedding
 caveats.0|论文把主要指标的增幅描述为近似的相对提升，并非全部来自同一个 A/B；每个产品有自己的 A/B 和自己的指标。
 caveats.1|论文的消融数字是 Follow Feed 上的验证 AUC 提升，且是增量的，即每一行都叠加在上一行之上。
 caveats.2|论文提到一条线上经验：曝光折扣组件放在召回之后，丢弃了相关的更新，所以离线收益在线上消失，直到把它移到召回之前。
-caveats.3|arXiv 文本中的 ACM 引用块里仍是占位的 DOI；会议 KDD 2024，巴塞罗那，取自页眉。
+caveats.3|广告模型加入图嵌入后，线上 CTR 相对增加约 2%。表 8 列的是离线模型指标。
 unknown_fields.0|模型维度和参数量
 unknown_fields.1|在线延迟
 unknown_fields.2|A/B 流量占比和时长
@@ -51,3 +51,5 @@ deployment.online_lifts.1.metric|Follow Feed 互动 DAU
 deployment.online_lifts.2.metric|7 天内收到积极回复的求职申请比例
 deployment.online_lifts.3.metric|人的推荐新增成员连接
 updates.0.note|根据第 6.5 节区分了广告线上 CTR 与表 8 的离线 AUC，并按第 6.3 节、表 5 补充职位回复率的七天观察窗口。
+version_note|ACM 论文集第 4801 页。广告模型加入图嵌入后，线上 CTR 相对增加约 2%。表 8 列的是离线模型指标。
+updates.1.note|按出版版复核实验结果，问答标出论文集第 4801 页。

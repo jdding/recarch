@@ -2,18 +2,19 @@
 id: youtube-self-evolving-recsys-2026
 reviewed: true
 generated_by: templates and editorial questions over card fields
-content_hash: 1dcab04cf2c8d9a1
+content_hash: 68956440a0d1cce6
 drop: []
 items:
 - key: evidence
   q_en: Which change do the YouTube online lifts describe?
-  a_en: They come from the Gated Path launch against its control. The paper reports one YouTube-level metric and one for the product surface, with both metric names anonymized.
+  a_en: They come from the Gated Path launch against its control. The paper reports one YouTube-level metric and one for the product surface, with both metric names anonymized. See ACM p. 1468.
   q_zh: YouTube 的两项线上结果对应哪次改动？
-  a_zh: 这两项结果来自 Gated Path 上线实验，使用该次上线的对照组。一项是 YouTube 层面的指标，另一项是该产品场景的指标。原文未公开指标名称。
+  a_zh: 这两项结果来自 Gated Path 上线实验，使用该次上线的对照组。一项是 YouTube 层面的指标，另一项是该产品场景的指标。原文未公开指标名称。见 ACM 论文集第 1468 页。
   fields:
   - deployment.baseline
   - results_table.online
   - caveats.0
+  - version_note
 - key: review_protocol
   q_en: What costs did YouTube report for the self-evolving workflow?
   q_zh: YouTube 自演化流程披露了哪些成本？

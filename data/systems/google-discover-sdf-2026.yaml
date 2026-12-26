@@ -8,15 +8,17 @@ era_reason: Learned pairwise and item-level classifiers filter the candidate poo
 first_public: "2026-08"
 venue: CIKM 2026 Applied Research
 venue_year: 2026
-published_version_checked: false
+published_version_checked: true
 primary_source: https://doi.org/10.1145/3799682.3840082
 added_on: "2026-11-25"
-last_verified: "2026-12-24"
+last_verified: "2026-12-26"
 updates:
 - date: "2026-11-26"
   note: Added the definition of the sampled staleness metric and confidence intervals for the joint holdback.
 - date: "2026-12-24"
   note: "Separated the initial locale experiment, joint holdback and longitudinal monitoring, and scoped savings to serving CPU and TPU hours."
+- date: '2026-12-26'
+  note: Checked the published results and linked the FAQ to p. 8135.
 system_type: recommendation
 evidence_level: production_described
 tldr: Google Discover filters outdated candidates before ranking. In a two-month holdback with both filters disabled for the control group, SDF lifted positive feed engagement by 0.26%.
@@ -60,7 +62,7 @@ sources:
 - title: SDF author full text, arXiv 2608.15780v1
   url: https://arxiv.org/html/2608.15780v1
   type: paper
-version_note: "The CIKM 2026 proceedings record lists pp. 8129–8136. Sections 4.2–4.3 were rechecked in arXiv:2608.15780v1, the DOI-bearing author full text. The proceedings full text could not be read."
+version_note: ACM p. 8135. Both filters were disabled for two months. The joint gain in positive feed engagement was 0.26% with a 95% confidence interval of ±0.18%.
 code:
   status: none
   checked_on: "2026-11-25"
@@ -97,8 +99,15 @@ deployment:
   - "Table 3 compares filter configurations with an age-cutoff plus engagement-cliff baseline over 4 weekly samples. The separate joint user holdback lasted two months with both filters disabled for controls. Per-arm traffic shares are unreported."
   - "The 54.9% decline in reports is longitudinal monitoring across two years of deployment, spanning model upgrades and locale expansion. Its reference is the pre-deployment start of that window."
   fulltext_refs:
+  - ACM p. 8135. Both filters were disabled for two months. The joint gain in positive feed engagement was 0.26% with a 95% confidence interval of ±0.18%.
   - Section 3.4 describes cached serving.
   - Section 4.2 and Table 3 separate the A/B sampling from the joint holdback.
   - Section 4.3 and Figure 4 report longitudinal complaint monitoring and serving-hour savings.
   basis: full_text
-  checked_on: "2026-12-24"
+  checked_on: '2026-12-26'
+fulltext:
+  pdf_url: https://dl.acm.org/doi/pdf/10.1145/3799682.3840082
+  local_pdf: ACM proceedings PDF, not redistributed
+  sections_read: Abstract, method, evaluation and deployment. Main evidence on p. 8135.
+  verified_on: '2026-12-26'
+  published_pdf: ACM proceedings, 8129–8136, checked 2026-12-26.

@@ -43,13 +43,13 @@ results_table.offline.2.versus|ID embedding 基线 0.6356
 results_table.offline.3.versus|Target Attention 基线 0.6301
 caveats.0|离线对比为加速实验把生产序列从 100K 截断到 5K，线上系统则运行 100K，见表 5 说明。
 caveats.1|线上测试仅描述为长期 A/B；论文未给出流量占比、分桶或时长。
-caveats.2|开源数据集统计在论文内部不一致：表 4 为 99.0M 样本、8.79M 用户、35.4M 个去重物品，而 6.2 节正文为 107M 样本、8.86M 用户、275M 个去重物品。
+caveats.2|表 4 的公开数据集包含 99M 条样本、8.79M 名用户和 35.4M 件不同物品。线上实验流量占比未披露。
 caveats.3|SCL embedding 在训练与推理中均保持冻结，物品表示不随 CTR 任务更新；这是论文自己选择并推荐的设计。
 unknown_fields.0|A/B 流量占比、时长与分桶
 unknown_fields.1|训练算力与硬件
 unknown_fields.2|服务延迟、QPS 或成本数字
 unknown_fields.3|生产部署使用的 top-K 取值
-version_note|结果核自 arXiv 2512.07216 v1。已核对会议条目，尚未核对出版社全文。
+version_note|ACM 论文集第 8652 页。长期 A/B 实验以线上 SIM 为对照，MUSE 的 CTR 增加 12.6%，RPM 增加 5.1%，ROI 增加 11.4%。
 code.repos.0.owner|阿里妈妈 Alimama tech，论文作者团队
 code.repos.0.note|论文在 TaoBao-MM/MUSE 命名的官方 PyTorch 实现，现重定向到本仓库；含开源数据集的训练推理代码、配置与预处理。不含生产数据与 SCL embedding 训练流程。README 链接的 Hugging Face 数据集在 TaoBao-MM/Taobao-MM，而论文脚注写的是 Taobao-MM2，该页不可访问。
 deployment.scenario|淘宝展示广告排序阶段，建模最长 100K 次交互的终身行为序列；自 2025 年年中起部署并承担大部分流量
@@ -60,3 +60,4 @@ deployment.notes.0|论文对线上测试仅描述为长期 A/B；未给出流量
 deployment.notes.1|离线实验为加速实验把生产序列从 100K 截断到 5K，线上系统运行 100K。
 deployment.notes.2|§7.5 表 6 在淘宝展示广告中比较使用 100K 行为的 MUSE 和使用 5K 行为的 SIM。模型和历史长度同时改变，CTR 提升 12.6% 衡量的是联合效果。作者只定性说明增量延迟可忽略，未给毫秒数。
 updates.0.note|明确模型与历史长度同时变化。
+updates.1.note|按出版版复核实验结果，问答标出论文集第 8652 页。

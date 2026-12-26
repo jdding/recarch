@@ -2,7 +2,7 @@
 id: alibaba-mine-then-train-2026
 reviewed: true
 generated_by: templates and editorial questions over card fields
-content_hash: dc884516e10b6263
+content_hash: d1e01b8b16224655
 drop: []
 items:
 - key: experiment_scope
@@ -14,11 +14,12 @@ items:
   - deployment.notes.1
 - key: measurement
   q_en: What does Mine-Then-Train disclose about control and cost?
-  a_en: Section 6.3 reports CTR up 1.5% and RPM up 0.5% in the Taobao display ads test. It gives no control configuration, split or exact duration. Table 5 measures E2EM training and Table 6 compares SCL offline. Neither establishes the deployed model’s serving cost.
+  a_en: Section 6.3 reports CTR up 1.5% and RPM up 0.5% in the Taobao display ads test. It gives no control configuration, split or exact duration. Table 5 measures E2EM training and Table 6 compares SCL offline. Neither establishes the deployed model’s serving cost. See ACM p. 8710.
   q_zh: Mine-Then-Train 披露了哪些线上对照和成本信息？
-  a_zh: §6.3 报告淘宝展示广告实验 CTR 提升 1.5%、RPM 提升 0.5%，未披露对照配置、分流和具体时长。表 5 衡量 E2EM 的训练成本，表 6 是 SCL 的离线比较，两者都无法说明上线模型的服务成本。
+  a_zh: §6.3 报告淘宝展示广告实验 CTR 提升 1.5%、RPM 提升 0.5%，未披露对照配置、分流和具体时长。表 5 衡量 E2EM 的训练成本，表 6 是 SCL 的离线比较，两者都无法说明上线模型的服务成本。见 ACM 论文集第 8710 页。
   fields:
   - deployment.notes.3
+  - version_note
 - key: what
   q_en: What is Mine-Then-Train, in one sentence?
   a_en: Mine-Then-Train fine-tunes a multimodal encoder on triplets mined from Taobao ad clicks. In a long-running online test, CTR rose 1.5% and RPM rose 0.5%.

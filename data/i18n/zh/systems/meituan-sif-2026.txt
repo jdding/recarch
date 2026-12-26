@@ -7,7 +7,7 @@ deployed_in|美团外卖推荐
 scale_short|离线评估使用 90 天内超过 10 亿条曝光
 key_result|相比线上 HyFormer，CTR +2.03%，CVR +1.21%
 results_reported|第 4.5 节和表 5 记录了为期 7 天、保留流量占比 5% 的线上实验。相对线上 HyFormer，CTR +2.03%，CVR +1.21%，每会话 GMV +1.35%。历史交互少于 10 次的用户 CTR 提升 0.53%，至少有 500 次交互的用户提升 3.12%。
-version_note|RecSys 2026 正式书目页码为 1453–1461。已重核带 DOI 的 arXiv:2604.15650v3 作者全文第 4.1 节和第 4.4–4.5 节。论文集正式全文未能直读。
+version_note|ACM 论文集第 1460 页。作者披露 7 天实验留出了 5% 的流量。CTR 增加 2.03%，CVR 增加 1.21%，GMV 增加 1.35%。
 updates.0.note|补入离线实验的训练 GPU 配置，并单独标明测量范围。
 serving_infra|历史样本存为紧凑的码本索引。线上将当前请求送入学习得到的投影层，跳过分词器的前向计算。
 stages.0.model_family|同时做 token 级和样本级注意力的 SIF-Mixer
@@ -44,3 +44,4 @@ deployment.online_lifts.2.metric|每会话 GMV
 deployment.notes.0|表 5 根据每位用户可用的历史交互次数分层。论文给出 5% 保留组规模，未披露各层流量比例。
 deployment.notes.1|图 2b 是离线模型深度对比。在相同的 0.87 TFLOPs 下，SIF、HyFormer 和 OneTrans 的 CTR GAUC 分别为 0.7803、0.7715、0.7710。生产服务延迟、QPS 和硬件未报告。
 updates.1.note|明确 5% 保留组的披露范围，补等 FLOPs 离线对照，并把离线 GPU 和生产硬件分开。
+updates.2.note|按出版版复核实验结果，问答标出论文集第 1460 页。

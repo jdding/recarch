@@ -8,13 +8,15 @@ era_reason: "Pretrained foundation model over user activity sequences"
 first_public: "2025-07"
 venue: "RecSys 2025"
 venue_year: 2025
-published_version_checked: false
+published_version_checked: true
 primary_source: "https://doi.org/10.1145/3705328.3748050"
 added_on: "2026-10-29"
-last_verified: "2026-11-26"
+last_verified: "2026-12-26"
 updates:
 - date: "2026-11-26"
   note: Replaced the headline estimate with the per-surface A/B and separated it from the offline cold-start study.
+- date: '2026-12-26'
+  note: Checked the published results and linked the FAQ to p. 389.
 system_type: recommendation
 evidence_level: production_described
 tldr: "An activity-sequence foundation model feeds Pinterest rankers. Fresh Saves rose 5.70% in Home Feed and fell 0.82% in Related Items, where the cold-start changes were absent."
@@ -74,9 +76,11 @@ sources:
   type: paper
 needs_fulltext: false
 fulltext:
-  pdf_url: https://arxiv.org/pdf/2507.12704
-  sections_read: Abstract, intro, modeling/pretraining objectives, Tables 3-4 text, efficiency (DCAT, int4), serving infrastructure
-  verified_on: '2026-10-30'
+  pdf_url: https://dl.acm.org/doi/pdf/10.1145/3705328.3748050
+  sections_read: Abstract, method, evaluation and deployment. Main evidence on p. 389.
+  verified_on: '2026-12-26'
+  local_pdf: ACM proceedings PDF, not redistributed
+  published_pdf: ACM proceedings, 381–390, checked 2026-12-26.
 code:
   status: none
   checked_on: '2026-10-30'
@@ -130,7 +134,9 @@ deployment:
   notes:
   - A two-week online test of int4 embedding quantization was statistically neutral against full precision.
   fulltext_refs:
-  - "Table 2: offline Home Feed cold-start Save HIT@3 by item age"
-  - "Sec. 5.2 and Table 7: online Home Feed and Related Items results"
+  - ACM p. 389. Table 7 reports a 5.70% increase in Home Feed and a 0.82% decline in Related Items. Combining them would hide the reversal.
+  - 'Table 2: offline Home Feed cold-start Save HIT@3 by item age'
+  - 'Sec. 5.2 and Table 7: online Home Feed and Related Items results'
   basis: full_text
-  checked_on: "2026-11-26"
+  checked_on: '2026-12-26'
+version_note: ACM p. 389. Table 7 reports a 5.70% increase in Home Feed and a 0.82% decline in Related Items. Combining them would hide the reversal.

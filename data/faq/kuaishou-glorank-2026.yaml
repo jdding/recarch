@@ -2,16 +2,23 @@
 id: kuaishou-glorank-2026
 reviewed: true
 generated_by: templates and editorial questions over card fields
-content_hash: 52c79778337fd597
+content_hash: e7c6017936a5b482
 drop: []
 items:
-- key: measurement
-  q_en: How was traffic split in the GloRank test?
-  a_en: In §4.10, GloRank received 7.8% of total traffic for 14 days and GoalRank received an equal share. The text reports a 0.030% rise in active devices. Table 4 gives the ranking metrics. Device counts alone cannot establish retention.
-  q_zh: GloRank 的流量比例指哪一组？
-  a_zh: §4.10 中 GloRank 实验组占总流量 7.8%，GoalRank 对照组等量，持续 14 天。正文报告活跃设备数增加 0.030%，表 4 列出排序指标。仅凭活跃设备数无法推断留存。
+- key: published_evidence
+  q_en: How much traffic did GoalRank retain?
+  q_zh: GoalRank 对照组分到了多少流量？
+  a_en: ACM p. 1809. Each arm received 7.8% of live traffic for 14 days. Table 3 reports 0.095% more watch time and 0.462% more comments with GloRank.
+  a_zh: ACM 论文集第 1809 页。两组各占线上流量的 7.8%，持续 14 天。表 3 报告 GloRank 的观看时长增加 0.095%，评论率增加 0.462%。
   fields:
-  - deployment.notes.3
+  - version_note
+- key: measurement
+  q_en: Which online outcomes reached significance?
+  a_en: Table 3 reports p < 0.05 for all five engagement outcomes.
+  q_zh: 线上结果的显著性如何？
+  a_zh: 表 3 中五项互动指标均达到 p < 0.05。
+  fields:
+  - deployment.notes.0
 - key: what
   q_en: What is GloRank, in one sentence?
   a_en: GloRank reranks by generating global Semantic IDs with constrained decoding and GRPO post-training; a 14-day A/B beats the deployed GoalRank with Comment +0.462% and Watch Time +0.095%.
@@ -35,12 +42,12 @@ items:
   fields:
   - core_idea
 - key: results
-  q_en: What is a key reported result for GloRank?
-  a_en: '14-day A/B at 7.8% traffic per arm against the deployed GoalRank: Like +0.286%, Comment +0.462%, Watch Time +0.095%, all p < 0.05.'
-  q_zh: GloRank 报告了哪些主要结果？
-  a_zh: 每组 7.8% 流量的 14 天 A/B 对比已上线 GoalRank：点赞 +0.286%、评论 +0.462%、观看时长 +0.095%，全部 p < 0.05。
+  q_en: What results does GloRank report?
+  a_en: Each arm received 7.8% of live traffic for 14 days. Table 3 reports 0.095% more watch time and 0.462% more comments with GloRank. Watch time rose 0.095%, effective views 0.111%, likes 0.286% and forwards 0.447%. Table 1 reports offline performance on industrial data, Amazon Books and MovieLens. Table 2 isolates training choices. The online test reports p < 0.05. Offline, selecting 6 out of 50 candidates gave industrial NDCG of 90.15, up 2.35%.
+  q_zh: GloRank 报告了哪些结果？
+  a_zh: 两组各占线上流量的 7.8%，持续 14 天。表 3 报告 GloRank 的观看时长增加 0.095%，评论率增加 0.462%。有效观看增加 0.111%，点赞率增加 0.286%，转发率增加 0.447%。表 1 报告工业数据、Amazon Books 和 MovieLens 的离线表现。表 2 比较不同训练方法。线上检验 p < 0.05。工业数据离线从 50 个候选中选 6 个时，NDCG 为 90.15，提升 2.35%。
   fields:
-  - key_result
+  - results_reported
 - key: online
   q_en: What live evidence, control, duration and traffic split are reported for GloRank?
   a_en: 'Online numbers. Control: GoalRank, the state-of-the-art reranker deployed in the production system. Duration: 14 days to cover weekly fluctuations. Traffic: 7.8% of total traffic per arm.'
@@ -53,9 +60,9 @@ items:
   - deployment.ab_traffic
 - key: caveats
   q_en: What should I keep in mind when reading the results of GloRank?
-  a_en: The author lab confirms deployment at Kuaishou. The author paper leaves the A/B surface unnamed and the rollout scope unquantified. The online numbers come from arXiv v1. The CIKM proceedings full text remains unchecked.
+  a_en: The author lab confirms deployment at Kuaishou. The author paper leaves the A/B surface unnamed and the rollout scope unquantified. The five engagement outcomes in Table 3 do not establish a change in retention.
   q_zh: 读 GloRank 的结果时要注意什么？
-  a_zh: 作者团队确认在快手部署。论文未披露 A/B 的具体场景，也未量化推广范围。 线上数字来自 arXiv v1。CIKM 正式全文待核。
+  a_zh: 作者团队确认在快手部署。论文未披露 A/B 的具体场景，也未量化推广范围。 表 3 的五项互动指标无法证明留存率变化。
   fields:
   - caveats.0
   - caveats.1

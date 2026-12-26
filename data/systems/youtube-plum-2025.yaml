@@ -8,13 +8,15 @@ era_reason: "Adapting pretrained LMs with semantic IDs for generative retrieval"
 first_public: "2025-10"
 venue: "WWW 2026"
 venue_year: 2026
-published_version_checked: false
+published_version_checked: true
 primary_source: "https://doi.org/10.1145/3774904.3792802"
 added_on: "2026-10-30"
-last_verified: "2026-12-03"
+last_verified: "2026-12-26"
 updates:
 - date: '2026-12-03'
   note: Added the equal-quota live comparison for long-form videos and Shorts from Table 3.
+- date: '2026-12-26'
+  note: Checked the published results and linked the FAQ to p. 8098.
 system_type: recommendation
 evidence_level: production_described
 tldr: "PLUM raised panel CTR by 0.76% on long-form videos and 4.96% on Shorts in YouTube’s live test. The control gave the strongest existing retrieval model the same extra candidate quota."
@@ -58,9 +60,11 @@ sources:
   type: paper
 needs_fulltext: false
 fulltext:
-  pdf_url: https://arxiv.org/pdf/2510.07784v1
-  sections_read: Sections 2.3 and 3.1 on retrieval and the live experiment (Tables 2–3), and Section 3.4.1 on the scaling study
-  verified_on: '2026-12-03'
+  pdf_url: https://dl.acm.org/doi/pdf/10.1145/3774904.3792802
+  sections_read: Abstract, method, evaluation and deployment. Main evidence on p. 8098.
+  verified_on: '2026-12-26'
+  local_pdf: ACM proceedings PDF, not redistributed
+  published_pdf: ACM proceedings, 8093–8104, checked 2026-12-26.
 code:
   status: none
   checked_on: '2026-10-30'
@@ -117,7 +121,9 @@ deployment:
   notes:
   - The authors report the live comparison by surface. Traffic allocation, test duration and confidence intervals are undisclosed.
   fulltext_refs:
+  - ACM p. 8098. The strongest production retriever received the same extra quota as PLUM. Against this LEM+ control, panel CTR rose 0.76% for long videos and 4.96% for Shorts.
   - 'Section 3.1.2, Table 3 gives the live percentage changes against LEM+. The adjacent sample-efficiency paragraph gives training FLOPs below 0.55× LEM for the 900M model: https://arxiv.org/pdf/2510.07784v1#page=6'
   - Section 3.4.1 reports 1,024 TPU v6e chips with 32 GB HBM each, divided among four trainers of 256 chips each for the scaling study.
   basis: full_text
-  checked_on: '2026-12-03'
+  checked_on: '2026-12-26'
+version_note: ACM p. 8098. The strongest production retriever received the same extra quota as PLUM. Against this LEM+ control, panel CTR rose 0.76% for long videos and 4.96% for Shorts.

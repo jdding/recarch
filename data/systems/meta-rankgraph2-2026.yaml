@@ -8,13 +8,15 @@ era_reason: "Heterogeneous graph neural network embeddings with PPR pre-computed
 first_public: "2026-06"
 venue: "RecSys 2026"
 venue_year: 2026
-published_version_checked: false
+published_version_checked: true
 primary_source: "https://doi.org/10.1145/3773078.3831843"
 added_on: "2026-10-30"
-last_verified: "2026-12-03"
+last_verified: "2026-12-26"
 updates:
 - date: '2026-12-03'
   note: Completed both surfaces’ conversion results and identified the U2U2I serving baseline for the 83% cost reduction in Section 5.4.
+- date: '2026-12-26'
+  note: Checked the published results and linked the FAQ to p. 1424.
 system_type: recommendation
 evidence_level: production_described
 tldr: "In a 14-day test, adding RankGraph-2 raised Surface 1 U2I2I CTR by 0.96% and CVR by 2.75%. In a separate U2U2I test, its learned index cut serving cost by 83% against online approximate KNN."
@@ -67,14 +69,14 @@ sources:
 - title: RankGraph-2, arXiv v4, Section 5.4 and Table 8
   url: https://arxiv.org/abs/2606.18379
   type: paper
-version_note: 'RecSys 2026 DOI confirmed via Crossref but the ACM version was not read. Numbers are from the full-text PDF (arXiv v2, 26 Jun 2026, Meta format) and were compared against the latest arXiv versions v3 of 11 Jul and v4 of 24 Jul 2026: all headline numbers and Tables 2, 3 and 8 are identical. v3 and v4 only change affiliation footnotes naming Meta MRS, Meta Training Data Infra and FB Monetization.'
+version_note: ACM p. 1424. Table 8 places the 2.75% CVR gain on Surface 1 with U2I2I. The comparison ran for 14 days across two surfaces.
 needs_fulltext: false
 fulltext:
-  pdf_url: https://arxiv.org/pdf/2606.18379v4
-  local_pdf: full text read, file not redistributed
-  sections_read: 'Abstract, introduction, related work, problem setup, method (construction, training, learned index), experiments 5.1-5.4 with Tables 2-8, discussion, limitations, conclusion'
-  verified_on: '2026-12-03'
-  published_pdf: null
+  pdf_url: https://dl.acm.org/doi/pdf/10.1145/3773078.3831843
+  local_pdf: ACM proceedings PDF, not redistributed
+  sections_read: Abstract, method, evaluation and deployment. Main evidence on p. 1424.
+  verified_on: '2026-12-26'
+  published_pdf: ACM proceedings, 1417–1426, checked 2026-12-26.
 code:
   status: none
   checked_on: '2026-10-30'
@@ -146,6 +148,7 @@ deployment:
   notes:
   - Graph rebuild takes about 1 hour on a 3-hour cycle, and embeddings refresh about 2 hours after engagement.
   fulltext_refs:
+  - ACM p. 1424. Table 8 places the 2.75% CVR gain on Surface 1 with U2I2I. The comparison ran for 14 days across two surfaces.
   - 'Section 5.4, Table 8 for the additional retrieval source and the following paragraph for the U2U2I index comparison: https://arxiv.org/pdf/2606.18379v4#page=10'
   basis: full_text
-  checked_on: '2026-12-03'
+  checked_on: '2026-12-26'

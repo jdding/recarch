@@ -7,7 +7,7 @@ deployed_in|Meta 广告推荐
 scale_short|数千个领域目标组合，称为 portfolio
 key_result|Meta 广告部署报告驱动收入的指标 +10%，节省 20% 电力容量。
 results_reported|第 5 节比较 Lattice 和此前的 Meta 广告系统。此前每个领域与目标组合单独建模，训练数据互相隔离。整套改造的结果为驱动收入的指标 +10%，广告质量 +11.5%，广告转化最高 +6%，节省 20% 电力容量。第 4.5 节还有单独的 CTR 实验。表 5 显示，缓存命中率为 0.6、有效期为六小时时，KTAP 的损失改善为 0.24%，软标签蒸馏为 0.12%。
-version_note|Meta 于 2023-05 在官方工程公告首次公开 Lattice。线上部署和 KTAP 细节已核对 arXiv v2。
+version_note|ACM 论文集第 2343 页。Meta 报告收入驱动指标改善 10%，电力容量节省 20%。论文未量化收入本身的变化。
 stages.0.model_family|Lattice Networks：在整合后的数据集和特征上的 MDMO 排序模型，目标涵盖点击、转化和广告质量
 stages.0.details|Lattice Zipper 把每次广告曝光关联到随机选取的归因窗口，以平衡新鲜度和正确性。按表 3，在复杂度相当时，Lattice Networks 在每个任务上都优于 Wukong。
 features_signals.0|跨领域的广告数据
@@ -50,3 +50,4 @@ deployment.online_lifts.1.metric|广告质量
 deployment.online_lifts.2.metric|广告转化
 deployment.online_lifts.2.value|最高 +6%
 deployment.notes.0|论文计入调优 Lattice 的开销后，报告部署节省 20% 电力容量。
+updates.2.note|按出版版复核实验结果，问答标出论文集第 2343 页。

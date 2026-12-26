@@ -8,13 +8,15 @@ era_reason: "A multimodal LLM runs offline to write text descriptions of each li
 first_public: "2026-02"
 venue: "CIKM 2026"
 venue_year: 2026
-published_version_checked: false
+published_version_checked: true
 primary_source: "https://doi.org/10.1145/3799682.3840099"
 added_on: "2026-11-02"
-last_verified: "2026-12-03"
+last_verified: "2026-12-26"
 updates:
 - date: "2026-12-03"
   note: Added the Kuaishou Watch Time row alongside Kuaishou Lite and identified the Table 5 throughput measurements as single-server QPS.
+- date: '2026-12-26'
+  note: Checked the published results and linked the FAQ to p. 8694.
 system_type: recommendation
 evidence_level: production_described
 tldr: "Kuaishou's SARM lets an offline multimodal LLM write semantic anchors for each live stream and trains them end to end inside the ranker; a two-week A/B shows Watch Time +0.962% on Kuaishou Lite."
@@ -41,7 +43,7 @@ training:
   - 'Sum of binary cross-entropy losses over the engagement targets, which are click, follow, long view and gift'
   - 'Auxiliary CTR binary cross-entropy on the author-side representation, weighted by a tunable coefficient'
   notes: 'Anchor generation by the multimodal LLM runs daily for each author. The SAE encoding and the end-to-end ranking train continuously, and the author representations are written to a memory bank that new observations overwrite.'
-serving_infra: 'A memory bank keyed by author ID holds the [CLS] and [TAR] author representations, so inference fetches precomputed vectors for the candidate authors by constant-time lookup and skips the LLM and the text encoder. The user side retrieves bank vectors for the effective-view history and encodes them in both training and serving. The paper reports training CPU and GPU utilization and inference QPS in Table 5.'
+serving_infra: A memory bank keyed by author ID holds the [CLS] and [TAR] author representations, so inference fetches precomputed vectors for the candidate authors by constant-time lookup and skips the LLM and the text encoder. The user side retrieves bank vectors for the effective-view history and encodes them in both training and serving. The paper reports training CPU and GPU utilization and inference QPS in Table 4.
 scale:
 - metric: Users served
   value: over 400 million users daily
@@ -52,13 +54,13 @@ scale:
 - metric: Encoder depth
   value: four blocks
   note: paper, Sec 3.2
-results_reported: 'Offline, with the deployed HoME as the base ranker, CTR AUC and GAUC go from 0.8387 and 0.6453 to 0.8411 and 0.6485 with SARM, and LVTR AUC and GAUC from 0.8928 and 0.7542 to 0.8959 and 0.7580. The two-stage baselines with tags, SIDs, or MLLM embeddings from MMBee and SIM reach CTR AUC 0.8390, 0.8389, 0.8385 and 0.8394. Gated fusion after every layer was the best fusion variant, and the stratified analysis shows larger relative gains for low-exposure authors. Replacing the Qwen2.5-VL-7B anchors with Qwen3-VL-8B raises the CTR AUC increment over the base from +0.19% to +0.24%. A two-week online A/B on key pages reports, for Kuaishou, Exposure +0.424%, Watch Count +0.189%, Watch Time +0.092%, Click +0.982%, Gift +0.482%, Effective View +0.070% and Follow +0.805%; for Kuaishou Lite, Exposure +1.190%, Watch Count +0.397%, Watch Time +0.962%, Click +0.562%, Gift +1.287%, Effective View +0.340% and Follow +0.522%. Table 5 puts training CPU at 51.71% against 48.69% for the base, GPU at 80.29% against 77.54%, training time per pass at 1.08x, single-server inference QPS at 271.30 against 280.71 and time per query at 1.02x, with no statistically significant degradation reported.'
+results_reported: Table 5 reports two weeks of online results. On Kuaishou, exposure rose 0.424%, watch time 0.092%, clicks 0.982%, gifts 0.482% and follows 0.805%. On Kuaishou Lite, these gains were 1.190%, 0.962%, 0.562%, 1.287% and 0.522%. Table 4 reports 271.30 QPS per server with SARM against 280.71 for the base and a time per query ratio of 1.02. Table 1 gives CTR AUC of 0.8411 versus 0.8387 for the base. LVTR GAUC rose from 0.7542 to 0.7580.
 caveats:
-- 'The arXiv version read is a preprint in a placeholder ACM template, with the conference line still reading Conference acronym XX; the final CIKM 2026 text was not read.'
-- 'Online results are relative percentage changes against the production ranker over two weeks, with no traffic share, user count or confidence intervals given.'
-- 'The offline gains are fractions of a point of AUC and GAUC on an internal dataset, and the paper does not give confidence intervals or repeated runs.'
-- 'Table 5 measures throughput on a single server and gives time per query relative to HoME. The paper omits latency in milliseconds, the serving hardware and the cost of daily anchor generation.'
-- 'The CIKM program lists SARM in the Applied Research track. The paper gives no code link.'
+- The published comparison lists five outcomes per app. Watch count and effective views are absent from Table 5.
+- Online results are relative percentage changes against the production ranker over two weeks, with no traffic share, user count or confidence intervals given.
+- The offline gains are fractions of a point of AUC and GAUC on an internal dataset, and the paper does not give confidence intervals or repeated runs.
+- Table 4 measures throughput on a single server and gives time per query relative to HoME. The paper omits latency in milliseconds, the serving hardware and the cost of daily anchor generation.
+- The CIKM program lists SARM in the Applied Research track. The paper gives no code link.
 unknown_fields:
 - A/B traffic share
 - Absolute latency and serving hardware
@@ -81,14 +83,14 @@ sources:
 - title: CIKM 2026 Applied Research program, SARM
   url: https://cikm2026.diag.uniroma1.it/cikm-program/program.html#:~:text=SARM%3A%20LLM-Augmented
   type: documentation
-version_note: 'The online and serving figures come from arXiv v1 (2026-02-10), Tables 3 and 5. The CIKM program confirms the Applied Research track and deployment. The proceedings full text was unavailable.'
+version_note: ACM p. 8694. Table 5 reports a two-week lift of 0.092% on Kuaishou and 0.962% on Kuaishou Lite. Table 4 separately compares serving costs.
 needs_fulltext: false
 fulltext:
-  pdf_url: https://arxiv.org/pdf/2602.09401
-  local_pdf: full text read, file not redistributed
-  sections_read: 'Abstract, introduction, methodology, offline experiments, component replacement, stratified analysis, online A/B test and Table 5, conclusion, appendix prompt'
-  verified_on: '2026-11-02'
-  published_pdf: 'not read; arXiv v1 preprint only, read 2026-11-02'
+  pdf_url: https://dl.acm.org/doi/pdf/10.1145/3799682.3840099
+  local_pdf: ACM proceedings PDF, not redistributed
+  sections_read: Abstract, method, evaluation and deployment. Main evidence on p. 8694.
+  verified_on: '2026-12-26'
+  published_pdf: ACM proceedings, 8688–8695, checked 2026-12-26.
 code:
   status: none
   checked_on: '2026-11-02'
@@ -157,8 +159,9 @@ deployment:
   - 'Anchor generation by the multimodal LLM runs daily for each author, outside the request path.'
   - "The memory bank turns author-side encoding into a constant-time lookup at inference; no LLM runs per request"
   fulltext_refs:
+  - ACM p. 8694. Table 5 reports a two-week lift of 0.092% on Kuaishou and 0.962% on Kuaishou Lite. Table 4 separately compares serving costs.
   - 'Table 3 and Sec 4.4: two-week online A/B on key pages of Kuaishou and Kuaishou Lite; Kuaishou Exposure +0.424%, Watch Count +0.189%, Watch Time +0.092%, Click +0.982%, Gift +0.482%, Effective View +0.070%, Follow +0.805%; Kuaishou Lite Exposure +1.190%, Watch Count +0.397%, Watch Time +0.962%, Click +0.562%, Gift +1.287%, Effective View +0.340%, Follow +0.522%'
-  - 'Table 5: training CPU 51.71% against 48.69%, GPU 80.29% against 77.54%, time per pass 1.08x, single-server inference QPS 271.30 against 280.71, time per query 1.02x'
+  - 'Table 4: training CPU 51.71% against 48.69%, GPU 80.29% against 77.54%, time per pass 1.08x, single-server inference QPS 271.30 against 280.71, time per query 1.02x'
   - 'Sec 3.4 and abstract: memory bank lookup at inference, daily anchor generation, serves over 400 million users daily'
   basis: full_text
-  checked_on: '2026-12-03'
+  checked_on: '2026-12-26'

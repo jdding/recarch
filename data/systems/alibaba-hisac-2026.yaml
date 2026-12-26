@@ -8,13 +8,15 @@ era_reason: "Semantic-ID tokenization with RQ-VAE hierarchical codebooks is the 
 first_public: "2026-02"
 venue: "CIKM 2026"
 venue_year: 2026
-published_version_checked: false
+published_version_checked: true
 primary_source: "https://doi.org/10.1145/3799682.3840124"
 added_on: "2026-11-03"
-last_verified: "2026-11-26"
+last_verified: "2026-12-26"
 updates:
 - date: "2026-11-26"
   note: Separated the serving workload and cache measurements from the production experiment and inference cost.
+- date: '2026-12-26'
+  note: Checked the published results and linked the FAQ to p. 8726.
 system_type: recommendation
 evidence_level: production_described
 tldr: HiSAC compresses histories of up to 10,000 interactions into personalized semantic-ID interest agents. The Taobao homepage A/B reported CTR +1.65%.
@@ -36,12 +38,12 @@ features_signals:
 - "Time-decay feature"
 - "Vote counts over the semantic tree as agent weights"
 training:
-  mode: "Offline training; SIDs and agents are constructed offline daily with only newly added items processed"
+  mode: Offline training; SIDs and agents are constructed offline daily with only newly added items processed
   objectives:
-  - "Symmetric InfoNCE contrastive training of the multimodal encoder"
-  - "RQ-VAE reconstruction with commitment loss and EMA codebook updates"
-  - "CTR prediction for the trainable ranking embeddings used as aggregation content"
-  notes: "Adam for dense and Adagrad for sparse parameters, initial learning rate 1e-3; all compression methods produce 200 groups; industrial data uses 13 training days and one validation day; NVIDIA H20 GPUs; offline metrics averaged over 3 seeds with standard deviation below 0.0003."
+  - Symmetric InfoNCE contrastive training of the multimodal encoder
+  - RQ-VAE reconstruction with commitment loss and EMA codebook updates
+  - CTR prediction for the trainable ranking embeddings used as aggregation content
+  notes: Adam for dense and Adagrad for sparse parameters, initial learning rate 1e-3; all compression methods produce 200 groups; industrial data uses 13 training days and one validation day; NVIDIA H20 GPUs; offline metrics averaged over 3 seeds with negligible standard deviations.
 serving_infra: "Deployed with MHA for cross modeling between the compressed sequence and candidates, with three production optimizations: offline agent construction daily at no additional online cost, request-level compression of N to K once per request, and cache-enhanced MHA with candidate queries precomputed offline and refreshed every 2 hours. With 2,000 candidates and 10k-length histories, per-request latency drops from over 100 ms for vanilla MHA to about 35 ms with compression alone and about 21 ms with all three optimizations, a 40% reduction over the compressed baseline."
 scale:
 - metric: Deployment
@@ -56,7 +58,7 @@ scale:
 - metric: Serving latency
   value: "About 21 ms per request at 2,000 candidates with 10k-length histories, versus over 100 ms for vanilla MHA"
   note: "paper, Sec 3.5"
-results_reported: "Online A/B, Sec 4.7 Table 3: a controlled two-week test on Taobao's \"Guess What You Like\" homepage against the strongest prior compression method in production gives IPV +1.93%, CTR +1.65%, CTCVR +2.24% and orders +2.56%, all reported statistically significant, serving hundreds of millions of daily active users. Soft-routing long-tail effect, Sec 4.7: in production the top 10% most frequent items capture over 90% of exposure; under HiSAC the CTR of items outside this top 10% improves by 12.6% and the average number of distinct item categories surfaced per user increases by 5.7%. Offline, Sec 4.2 Table 1, industrial dataset of 14 days of Taobao logs with 200M users, 1B items and 30B interaction records: at sequence length 10k HiSAC reaches AUC 0.6444 and GAUC 0.5525 versus uncompressed MHA 0.6419/0.5503 and the best generic baseline Aggregator 0.6438/0.5518; on Taobao-MM, a public multimodal benchmark with 8.79M users, 35.4M items and maximum sequence length 1,000, HiSAC reaches AUC 0.6704 and GAUC 0.6114 versus MHA 0.6692/0.6096 and Aggregator 0.6699/0.6101. Integrated into state-of-the-art architectures by replacing their native compression: HiSAC + Longer reaches AUC 0.6455 and GAUC 0.5537 at 10k versus Longer 0.6448/0.5529, and on Taobao-MM 0.6733/0.6135 versus Longer 0.6714/0.6122. Ablations, Sec 4.4 Table 2 at 10k: removing the multimodal encoder drops AUC by 0.20 p.p. to 0.6424, replacing soft with hard routing drops AUC by 0.15 p.p. to 0.6429, collapsing the two embedding spaces into one drops AUC to 0.6253; on long-tail items soft routing improves AUC by 18.4% over hard routing. Serving, Sec 3.5: with 2,000 candidates and 10k-length histories vanilla MHA exceeds 100 ms per request, HiSAC compression alone reduces this to about 35 ms, and the three production optimizations together reach about 21 ms, a 40% reduction over the compressed baseline, with no measurable loss in recommendation quality; cache-enhanced MHA cuts projection FLOPs by about 72% and per-request latency by 38% at a cache hit rate above 99%. Offline metrics are averaged over 3 seeds with standard deviation below 0.0003."
+results_reported: 'Online A/B, Sec 4.7 Table 3: a controlled two-week test on Taobao''s "Guess What You Like" homepage against the strongest prior compression method in production gives IPV +1.93%, CTR +1.65%, CTCVR +2.24% and orders +2.56%, all reported statistically significant, serving hundreds of millions of daily active users. Soft-routing long-tail effect, Sec 4.7: in production the top 10% most frequent items capture over 90% of exposure; under HiSAC the CTR of items outside this top 10% improves by 12.6% and the average number of distinct item categories surfaced per user increases by 5.7%. Offline, Sec 4.2 Table 1, industrial dataset of 14 days of Taobao logs with 200M users, 1B items and 30B interaction records: at sequence length 10k HiSAC reaches AUC 0.6444 and GAUC 0.5525 versus uncompressed MHA 0.6419/0.5503 and the best generic baseline Aggregator 0.6438/0.5518; on Taobao-MM, a public multimodal benchmark with 8.79M users, 35.4M items and maximum sequence length 1,000, HiSAC reaches AUC 0.6704 and GAUC 0.6114 versus MHA 0.6692/0.6096 and Aggregator 0.6699/0.6101. Integrated into state-of-the-art architectures by replacing their native compression: HiSAC + Longer reaches AUC 0.6455 and GAUC 0.5537 at 10k versus Longer 0.6448/0.5529, and on Taobao-MM 0.6733/0.6135 versus Longer 0.6714/0.6122. Ablations, Sec 4.4 Table 2 at 10k: removing the multimodal encoder drops AUC by 0.20 p.p. to 0.6424, replacing soft with hard routing drops AUC by 0.15 p.p. to 0.6429, collapsing the two embedding spaces into one drops AUC to 0.6253; on long-tail items soft routing improves AUC by 18.4% over hard routing. Serving, Sec 3.5: with 2,000 candidates and 10k-length histories vanilla MHA exceeds 100 ms per request, HiSAC compression alone reduces this to about 35 ms, and the three production optimizations together reach about 21 ms, a 40% reduction over the compressed baseline, with no measurable loss in recommendation quality; cache-enhanced MHA cuts projection FLOPs by about 72% and per-request latency by 38% at a cache hit rate above 99%. Offline metrics are averaged over 3 seeds with negligible standard deviations.'
 caveats:
 - "The online baseline is described only as the strongest prior compression method in production; the paper does not name it."
 - "The paper reports no traffic share, bucket counts or user counts for the two-week A/B test."
@@ -78,14 +80,14 @@ sources:
 - title: "HiSAC, arXiv full text HTML v2"
   url: https://arxiv.org/html/2602.21009v2
   type: paper
-version_note: Figures follow arXiv 2602.21009 v2. Its title page matches the CIKM record despite a wording difference on the abstract page. The ACM full text remains unverified.
+version_note: ACM p. 8726. In the two-week Taobao homepage test, CTR rose 1.65% and orders rose 2.56%. Table 3 reports the two metrics separately.
 needs_fulltext: false
 fulltext:
-  pdf_url: https://arxiv.org/pdf/2602.21009v2
-  local_pdf: "full text read, file not redistributed"
-  sections_read: "Abstract, Sections 1 to 5, Tables 1 to 3, Figures 1 to 6, GenAI usage disclosure"
-  verified_on: "2026-11-03"
-  published_pdf: "Crossref record for DOI 10.1145/3799682.3840124 verified with pages 8720-8727; ACM full text not opened, print publication 2026-11-07"
+  pdf_url: https://dl.acm.org/doi/pdf/10.1145/3799682.3840124
+  local_pdf: ACM proceedings PDF, not redistributed
+  sections_read: Abstract, method, evaluation and deployment. Main evidence on p. 8726.
+  verified_on: '2026-12-26'
+  published_pdf: ACM proceedings, 8720–8727, checked 2026-12-26.
 code:
   status: none
   checked_on: "2026-11-03"
@@ -97,48 +99,48 @@ scale_short: "Serves hundreds of millions of daily active users with histories u
 key_result: "Two-week A/B on Taobao homepage: CTR +1.65%, IPV +1.93%, CTCVR +2.24% and orders +2.56%"
 results_table:
   online:
-  - setting: "Taobao homepage \"Guess What You Like\", two-week A/B"
+  - setting: Taobao homepage "Guess What You Like", two-week A/B
     method: HiSAC
     metric: CTR
-    result: "+1.65%"
-    versus: "Strongest prior compression method in production"
-  - setting: "Taobao homepage \"Guess What You Like\", two-week A/B"
+    result: +1.65%
+    versus: Strongest prior compression method in production
+  - setting: Taobao homepage "Guess What You Like", two-week A/B
     method: HiSAC
     metric: IPV
-    result: "+1.93%"
-    versus: "Strongest prior compression method in production"
-  - setting: "Taobao homepage \"Guess What You Like\", two-week A/B"
+    result: +1.93%
+    versus: Strongest prior compression method in production
+  - setting: Taobao homepage "Guess What You Like", two-week A/B
     method: HiSAC
     metric: CTCVR
-    result: "+2.24%"
-    versus: "Strongest prior compression method in production"
-  - setting: "Taobao homepage \"Guess What You Like\", two-week A/B"
+    result: +2.24%
+    versus: Strongest prior compression method in production
+  - setting: Taobao homepage "Guess What You Like", two-week A/B
     method: HiSAC
     metric: Orders
-    result: "+2.56%"
-    versus: "Strongest prior compression method in production"
+    result: +2.56%
+    versus: Strongest prior compression method in production
   offline:
-  - setting: "Industrial dataset, sequence length 10k"
+  - setting: Industrial dataset, sequence length 10k
     method: HiSAC
     metric: AUC
-    result: "0.6444"
-    versus: "Uncompressed MHA 0.6419, Aggregator 0.6438"
-  - setting: "Industrial dataset, sequence length 10k"
+    result: '0.6444'
+    versus: Uncompressed MHA 0.6419, Aggregator 0.6438
+  - setting: Industrial dataset, sequence length 10k
     method: HiSAC
     metric: GAUC
-    result: "0.5525"
-    versus: "Uncompressed MHA 0.5503, Aggregator 0.5518"
-  - setting: "Taobao-MM public benchmark"
+    result: '0.5525'
+    versus: Uncompressed MHA 0.5503, Aggregator 0.5518
+  - setting: Taobao-MM public benchmark
     method: HiSAC
     metric: AUC
-    result: "0.6704"
-    versus: "Uncompressed MHA 0.6692, Aggregator 0.6699"
-  - setting: "Taobao-MM public benchmark, native compression replaced in Longer"
-    method: "HiSAC + Longer"
+    result: '0.6704'
+    versus: Uncompressed MHA 0.6692, Aggregator 0.6699
+  - setting: Taobao-MM public benchmark, native compression replaced in Longer
+    method: HiSAC + Longer
     metric: AUC
-    result: "0.6733"
-    versus: "Longer 0.6714"
-  note: "Table 1 spans sequence lengths from 1k to 10k on the industrial dataset plus Taobao-MM and KuaiRec, and gains widen with length. Offline metrics are averaged over 3 seeds with standard deviation below 0.0003."
+    result: '0.6733'
+    versus: Longer 0.6714
+  note: Table 1 spans sequence lengths from 1k to 10k on the industrial dataset plus Taobao-MM and KuaiRec, and gains widen with length. Offline metrics are averaged over 3 seeds with negligible standard deviations.
 deployment:
   online_evidence: online_numbers
   scenario: "Ranking-stage user behavior sequence compression on Taobao's \"Guess What You Like\" homepage, deployed with MHA for cross modeling between compressed sequences and candidates"
@@ -165,9 +167,10 @@ deployment:
   - "The paper reports no traffic share or bucket counts for the A/B test."
   - Cache-enhanced MHA cuts projection FLOPs by about 72% and per-request latency by 38% at a cache hit rate above 99%. Candidate queries refresh every 2 hours.
   fulltext_refs:
-  - "Sec 4.7: a controlled two-week A/B test on Taobao's \"Guess What You Like\" homepage against the strongest prior compression method in production; Table 3: IPV +1.93%, CTR +1.65%, CTCVR +2.24%, Orders +2.56%, all statistically significant"
-  - "Sec 4.7: top 10% of items capture over 90% of exposure; CTR outside the top 10% improves by 12.6%; distinct categories per user +5.7%"
-  - "Sec 3.5: with 2,000 candidates and 10k-length histories vanilla MHA exceeds 100 ms, HiSAC compression alone about 35 ms, all three optimizations about 21 ms, a 40% reduction; projection FLOPs cut by about 72%, per-request latency by 38%, cache hit rate above 99%, candidate queries refreshed every 2 hours"
-  - "Sec 4.1: NVIDIA H20 GPUs, Adam and Adagrad, initial learning rate 1e-3, 3 seeds with standard deviation below 0.0003"
+  - ACM p. 8726. In the two-week Taobao homepage test, CTR rose 1.65% and orders rose 2.56%. Table 3 reports the two metrics separately.
+  - 'Sec 4.7: a controlled two-week A/B test on Taobao''s "Guess What You Like" homepage against the strongest prior compression method in production; Table 3: IPV +1.93%, CTR +1.65%, CTCVR +2.24%, Orders +2.56%, all statistically significant'
+  - 'Sec 4.7: top 10% of items capture over 90% of exposure; CTR outside the top 10% improves by 12.6%; distinct categories per user +5.7%'
+  - 'Sec 3.5: with 2,000 candidates and 10k-length histories vanilla MHA exceeds 100 ms, HiSAC compression alone about 35 ms, all three optimizations about 21 ms, a 40% reduction; projection FLOPs cut by about 72%, per-request latency by 38%, cache hit rate above 99%, candidate queries refreshed every 2 hours'
+  - 'Sec 4.1: NVIDIA H20 GPUs, Adam and Adagrad, initial learning rate 1e-3, 3 seeds with negligible standard deviations'
   basis: full_text
-  checked_on: "2026-11-26"
+  checked_on: '2026-12-26'

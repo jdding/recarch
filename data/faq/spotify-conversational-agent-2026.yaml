@@ -2,18 +2,19 @@
 id: spotify-conversational-agent-2026
 reviewed: true
 generated_by: templates and editorial questions over card fields
-content_hash: 6fc44e3047829eee
+content_hash: 1e9d3aafc8478a58
 drop: []
 items:
 - key: evidence
   q_en: What does the Spotify listening gain compare?
-  a_en: The +14% listening result compares the complete multi-turn DJ experience with the previous version, which supported only refining the current session. The test does not isolate the effect of any one recommendation tool.
+  a_en: The +14% listening result compares the complete multi-turn DJ experience with the previous version, which supported only refining the current session. The test does not isolate the effect of any one recommendation tool. See ACM p. 1002.
   q_zh: Spotify 的收听提升是跟哪个版本比的？
-  a_zh: 收听指标提升 +14%，对照是只能调整当前播放会话的旧版 DJ。实验比较完整的产品体验，未单独测量某项推荐工具的贡献。
+  a_zh: 收听指标提升 +14%，对照是只能调整当前播放会话的旧版 DJ。实验比较完整的产品体验，未单独测量某项推荐工具的贡献。见 ACM 论文集第 1002 页。
   fields:
   - results_table.online.0
   - deployment.baseline
   - caveats.0
+  - version_note
 - key: review_protocol
   q_en: How was traffic allocated in the Spotify DJ experiment?
   q_zh: Spotify DJ 的 A/B 披露了多少流量？

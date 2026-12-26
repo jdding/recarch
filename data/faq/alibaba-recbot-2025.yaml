@@ -2,19 +2,16 @@
 id: alibaba-recbot-2025
 reviewed: true
 generated_by: templates and editorial questions over card fields
-content_hash: d07baa2c6f88aa33
+content_hash: 9076852747348f14
 drop: []
 items:
 - key: evidence
-  q_en: What did the RecBot homepage A/B test measure?
-  a_en: The three-month A/B compared the full RecBot experience with the incumbent homepage recommender. The paper compares individual tools offline and does not disclose the online traffic split.
-  q_zh: RecBot 的首页 A/B 测到了什么？
-  a_zh: 三个月的 A/B 对比了完整 RecBot 体验与原有首页推荐系统。各工具单独的比较在线下进行，原文未公布线上分流比例。
+  q_en: How did negative feedback and sales move together?
+  a_en: ACM p. 4587. Table 4 reports a 0.71% drop in negative feedback frequency and a 1.40% GMV gain over three months. It does not give the traffic split.
+  q_zh: 负反馈与成交额如何变化？
+  a_zh: ACM 论文集第 4587 页。表 4 报告三个月内负反馈频率下降 0.71%，GMV 增加 1.40%，未给出分流比例。
   fields:
-  - caveats.1
-  - deployment.baseline
-  - deployment.ab_duration
-  - deployment.ab_traffic
+  - version_note
 - key: review_protocol
   q_en: What did the RecBot homepage A/B compare?
   q_zh: RecBot 首页 A/B 对比了什么？
@@ -48,9 +45,9 @@ items:
   - core_idea
 - key: results
   q_en: What results does RecBot report?
-  a_en: 'Section 4.3 and Table 5 report a three-month homepage A/B: negative feedback frequency −0.71%, exposed item category diversity +0.88%, clicked item category diversity +1.44%, page views +0.56%, add-to-cart +1.28%, and GMV +1.40%. Figure 6 uses normalized time series. The control uses option-based negative feedback and the treatment offers natural-language commands.'
+  a_en: 'Section 4.3 and Table 4 report a three-month homepage A/B: negative feedback frequency −0.71%, exposed item category diversity +0.88%, clicked item category diversity +1.44%, page views +0.56%, add-to-cart +1.28%, and GMV +1.40%. Figure 6 uses normalized time series. The control uses option-based negative feedback and the treatment offers natural-language commands.'
   q_zh: RecBot 报告了哪些结果？
-  a_zh: 第 4.3 节表 5 报告三个月首页 A/B。负反馈频率 −0.71%，曝光商品类目多样性 +0.88%，点击商品类目多样性 +1.44%，浏览量 +0.56%，加购 +1.28%，GMV +1.40%。图 6 使用归一化时间序列。对照用选项式负反馈，实验组提供自然语言指令。
+  a_zh: 第 4.3 节表 4 报告三个月首页 A/B。负反馈频率 −0.71%，曝光商品类目多样性 +0.88%，点击商品类目多样性 +1.44%，浏览量 +0.56%，加购 +1.28%，GMV +1.40%。图 6 使用归一化时间序列。对照用选项式负反馈，实验组提供自然语言指令。
   fields:
   - results_reported
 - key: online

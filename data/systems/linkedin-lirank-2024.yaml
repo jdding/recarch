@@ -8,16 +8,18 @@ era_reason: "Large DCN-V2-style ranking stack; not generative"
 first_public: "2024-02"
 venue: "KDD 2024"
 venue_year: 2024
-published_version_checked: false
-version_note: "The results were checked in the 13-page KDD author manuscript, arXiv v2. It carries the final DOI. The proceedings entry spans pages 4804–4815. The ACM copy remains to be compared."
+published_version_checked: true
+version_note: ACM p. 4812. The 4.3% relative CTR improvement comes from online ads experiments. Feed and job recommendations have separate metrics.
 primary_source: "https://doi.org/10.1145/3637528.3671561"
 added_on: "2026-10-29"
-last_verified: "2026-12-03"
+last_verified: "2026-12-26"
 updates:
 - date: '2026-10-30'
   note: Checked against the KDD '24 camera-ready PDF arXiv-hosted with the final DOI; all card numbers confirmed, no changes.
 - date: '2026-12-03'
   note: Corrected the Table 1 multi-task results against the author manuscript. Added the Jobs breakdown and Feed latency comparison. The published copy remains to be checked.
+- date: '2026-12-26'
+  note: Checked the published results and linked the FAQ to p. 4812.
 system_type: recommendation
 evidence_level: production_described
 tldr: "How LinkedIn productionized large ranking models with Residual DCN, calibration and transformer history; A/B: Feed sessions +0.5%, qualified job applications +1.76%, Ads CTR +4.3%."
@@ -65,11 +67,11 @@ sources:
   type: paper
 needs_fulltext: false
 fulltext:
-  pdf_url: "https://arxiv.org/pdf/2402.06859v2"
-  local_pdf: full text read, file not redistributed
-  sections_read: "Sections 3.10, 4 and 5.1–5.4, Tables 1–8 and Appendix A.4"
-  verified_on: "2026-12-03"
-  published_pdf: "Author manuscript checked 2026-10-30 and 2026-12-03. ACM proceedings full text pending comparison."
+  pdf_url: https://dl.acm.org/doi/pdf/10.1145/3637528.3671561
+  local_pdf: ACM proceedings PDF, not redistributed
+  sections_read: Abstract, method, evaluation and deployment. Main evidence on p. 4812.
+  verified_on: '2026-12-26'
+  published_pdf: ACM proceedings, 4804–4815, checked 2026-12-26.
 code:
   status: none
   checked_on: '2026-10-30'
@@ -119,7 +121,7 @@ deployment:
   notes:
   - "In the same Feed comparison, p95 CPU usage rose 44%. Absolute platform-wide serving latency and QPS are undisclosed."
   fulltext_refs:
-  - 'Training scalability section: 4D model parallelism cut end-to-end training time by 71%; model parallelism reduced
-    training time from 70 hours to 20 hours'
+  - ACM p. 4812. The 4.3% relative CTR improvement comes from online ads experiments. Feed and job recommendations have separate metrics.
+  - 'Training scalability section: 4D model parallelism cut end-to-end training time by 71%; model parallelism reduced training time from 70 hours to 20 hours'
   basis: full_text
-  checked_on: "2026-12-03"
+  checked_on: '2026-12-26'

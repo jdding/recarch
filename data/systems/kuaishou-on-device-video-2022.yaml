@@ -8,10 +8,10 @@ era_reason: A compact multitask neural model scores candidates for context-aware
 first_public: '2022-08'
 venue: CIKM 2022
 venue_year: 2022
-published_version_checked: false
+published_version_checked: true
 primary_source: https://doi.org/10.1145/3511808.3557065
 added_on: '2026-11-26'
-last_verified: '2026-11-26'
+last_verified: "2026-12-26"
 system_type: recommendation
 evidence_level: production_described
 tldr: The phone uses a self-contained ranker to rescore a small slate of cloud videos after each swipe. It combines fresh behavior and playback context with server predictions.
@@ -49,7 +49,7 @@ unknown_fields:
 sources:
   - {title: Real-time Short Video Recommendation on Mobile Devices at CIKM, url: 'https://doi.org/10.1145/3511808.3557065', type: paper}
   - {title: Real-time Short Video Recommendation author full text, url: 'https://arxiv.org/pdf/2208.09577v2', type: paper}
-version_note: The CIKM proceedings list ten pages. Architecture and numbers were checked in the author full text.
+version_note: ACM p. 3110. Table 6 compares one week of mobile reranking with no mobile reranking. Effective views rose 1.277% and follows rose 13.598%.
 code:
   status: none
   checked_on: '2026-11-26'
@@ -81,7 +81,17 @@ deployment:
   notes:
     - The paper reports CPU and memory changes in Table 7 on Android and iOS.
   fulltext_refs:
-    - Section 6.2 and Table 6 give the experiment arms, candidate counts, mobile model size and online lifts.
-    - Table 7 reports mobile computation with beam search.
+  - ACM p. 3110. Table 6 compares one week of mobile reranking with no mobile reranking. Effective views rose 1.277% and follows rose 13.598%.
+  - Section 6.2 and Table 6 give the experiment arms, candidate counts, mobile model size and online lifts.
+  - Table 7 reports mobile computation with beam search.
   basis: full_text
-  checked_on: '2026-11-26'
+  checked_on: '2026-12-26'
+fulltext:
+  pdf_url: https://dl.acm.org/doi/pdf/10.1145/3511808.3557065
+  local_pdf: ACM proceedings PDF, not redistributed
+  sections_read: Abstract, method, evaluation and deployment. Main evidence on p. 3110.
+  verified_on: '2026-12-26'
+  published_pdf: ACM proceedings, 3103–3112, checked 2026-12-26.
+updates:
+- date: '2026-12-26'
+  note: Checked the published results and linked the FAQ to p. 3110.

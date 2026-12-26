@@ -8,13 +8,15 @@ era_reason: "Continuous targets are decomposed into a coarse-to-fine hierarchy o
 first_public: "2026-02"
 venue: "CIKM 2026"
 venue_year: 2026
-published_version_checked: false
+published_version_checked: true
 primary_source: "https://doi.org/10.1145/3799682.3840900"
 added_on: "2026-11-03"
 last_verified: "2026-12-26"
 updates:
 - date: "2026-12-26"
   note: "Separated overall and long-tail ADVV and clarified inference cost."
+- date: '2026-12-26'
+  note: Checked the published results and linked the FAQ to p. 882.
 system_type: ads
 evidence_level: production_described
 tldr: "RQ-Reg turns GMV prediction into coarse-to-fine code generation; a 7-day 10% A/B on Kuaishou ads lifted advertiser value +4.19% and long-tail +4.76%."
@@ -68,14 +70,14 @@ sources:
 - title: "RQ-Reg code repository"
   url: https://github.com/rpcui/RQ-Reg
   type: source_code
-version_note: "Results checked against arXiv 2602.23012 v2. The proceedings entry matches the paper. The publisher’s full text remains unverified."
+version_note: ACM p. 882. RQ-Reg and WLR each received 10% of traffic for seven days, about 40 million users per arm. ADVV rose 4.19% overall and 4.76% on the long tail.
 needs_fulltext: false
 fulltext:
-  pdf_url: https://arxiv.org/pdf/2602.23012
-  local_pdf: "full text read, file not redistributed"
-  sections_read: "Abstract, introduction, GMV distribution analysis, RQ decomposition, sequential regression, representation objective, offline experiments with Tables 1 to 6 and Figures 1 to 4, online experiment with Table 7 and Figure 5, conclusion, hyperparameter appendix"
-  verified_on: "2026-11-03"
-  published_pdf: "not read; CIKM 2026 proceedings not yet published, arXiv v2 read on 2026-11-03"
+  pdf_url: https://dl.acm.org/doi/pdf/10.1145/3799682.3840900
+  local_pdf: ACM proceedings PDF, not redistributed
+  sections_read: Abstract, method, evaluation and deployment. Main evidence on p. 882.
+  verified_on: '2026-12-26'
+  published_pdf: ACM proceedings, 875–884, checked 2026-12-26.
 code:
   status: official_full
   checked_on: "2026-11-03"
@@ -132,9 +134,10 @@ deployment:
   - "Shorter fixed code length than the quadratic-scaling Generative Regression baseline at lower reconstruction error"
   - "In §4.3 Table 7, RQReg and WLR each received 10% of traffic. ADVV rose 4.19% overall and 4.76% on the long tail. The authors switched back on day 8 after seven A/B days. Linear scaling with code length gives no measured request latency."
   fulltext_refs:
-  - "Table 7: AUC +0.12% overall, +0.23% long-tail; ADVV +4.19% overall, +4.76% long-tail"
-  - "Sec 4.3.1: 10% per arm, 40 million users per model, 7 days, 3x32 codebook, LSTM backbone, WLR baseline"
-  - "Figure 5: days 1-7 consistent gains, day 8 switch, days 9-13 A/A drop"
-  - "§4.3 Table 7, 10% per arm, 4.19% and 4.76%, switch-back on day 8."
+  - ACM p. 882. RQ-Reg and WLR each received 10% of traffic for seven days, about 40 million users per arm. ADVV rose 4.19% overall and 4.76% on the long tail.
+  - 'Table 7: AUC +0.12% overall, +0.23% long-tail; ADVV +4.19% overall, +4.76% long-tail'
+  - 'Sec 4.3.1: 10% per arm, 40 million users per model, 7 days, 3x32 codebook, LSTM backbone, WLR baseline'
+  - 'Figure 5: days 1-7 consistent gains, day 8 switch, days 9-13 A/A drop'
+  - §4.3 Table 7, 10% per arm, 4.19% and 4.76%, switch-back on day 8.
   basis: full_text
-  checked_on: "2026-12-26"
+  checked_on: '2026-12-26'

@@ -7,7 +7,7 @@ deployed_in|Netflix 首页，WBC 变体已做线上测试，未说明是否全�
 scale_short|线上约 200M 参数
 key_result|14 天线上 A/B 中，五个 WBC 变体中最佳者比原生产首页的核心互动指标高 0.24%，95% 置信区间为 0.17% 至 0.30%。
 results_reported|第 8 节和图 6 比较了五个 WBC 变体与原有多阶段首页系统，为期 14 天。五组在用于上线决策的核心互动指标上均有提升，各组 p < 0.001。最佳变体提升 0.24%，95% 置信区间为 0.17% 至 0.30%。五个变体的区别是训练数据配置，线上都使用原有候选行和实体。端到端服务延迟降低 20%。表 1 比较 WBC 后训练前是否先进行下一 token 预训练。有、无预训练时的损失分别为 0.321 和 0.333，行 AUC 为 0.884 和 0.879，实体 AUC 为 0.920 和 0.910。在各自的离线实验中，模型参数从 120M 增至 900M 后 WBC 损失减少约 1.3%，增加上下文信息后损失减少约 6.9%。RL 后训练在离线评估中提高了页面奖励和首页多样性。
-version_note|2026-10-30核读的是三位作者署名的 arXiv v2。作者将其标为 RecSys 接受稿，首页载有 ACM DOI。本次复核的第 8 节、图 6 与表 1 中，卡片引用的数字与四位作者署名的 arXiv v3 一致。ACM 出版全文仍待核对。
+version_note|ACM 论文集第 1135 页。最佳方案相对生产首页的核心互动指标增加 0.24%，95% 置信区间为 0.17% 至 0.30%。
 serving_infra|用单个 Transformer 实时生成页面；自定义 tokenization 和混合 row 解码减少了解码步数；推理引擎针对每个请求动态的 token 掩码做了定制；分页请求会把之前的 row 和会话内最新的互动追加到 prompt 中。
 stages.0.model_family|输入和输出 embedding 不共享的 decoder-only Transformer；线上测试约 200M 参数；离线在约 120M 到 900M 之间扫描。
 stages.0.details|解码按 token 值做贪心；混合 row 解码只自回归地生成一个 row 的前几个 entity，其余通过一次前向计算补齐；约束解码按每个请求的业务规则屏蔽 token。A/B 测试中，模型在现有线上的 row 和 entity 候选集上解码。
@@ -62,3 +62,4 @@ deployment.online_lifts.0.metric|核心互动指标，五个变体中的最佳
 deployment.online_lifts.1.metric|端到端在线服务延迟
 deployment.notes.2|置信区间和显著性检验针对互动指标。第 8 节报告端到端服务延迟的相对变化。
 updates.0.note|明确线上 WBC 在既有候选上生成首页，并区分已核读的作者接受稿与 ACM 出版版。
+updates.1.note|按出版版复核实验结果，问答标出论文集第 1135 页。

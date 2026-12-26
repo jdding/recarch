@@ -2,18 +2,19 @@
 id: google-recevolve-2026
 reviewed: true
 generated_by: templates and editorial questions over card fields
-content_hash: 93a03966a366f52a
+content_hash: 7acfbd44aef99ba9
 drop: []
 items:
 - key: evidence
   q_en: What went into the live RecEvolve test?
-  a_en: The experiment compared one selected, trained retrieval model with the incumbent production retriever. Its satisfaction and cold-start results apply to that model. How much any individual edit contributed was not isolated.
+  a_en: The experiment compared one selected, trained retrieval model with the incumbent production retriever. Its satisfaction and cold-start results apply to that model. How much any individual edit contributed was not isolated. See ACM p. 1441.
   q_zh: RecEvolve 的线上实验测的是哪个模型？
-  a_zh: 实验把一个筛选并训练完成的召回模型，与现有线上召回模型对比。满意度和冷启动结果对应这次模型替换，单项修改的贡献没有单独测量。
+  a_zh: 实验把一个筛选并训练完成的召回模型，与现有线上召回模型对比。满意度和冷启动结果对应这次模型替换，单项修改的贡献没有单独测量。见 ACM 论文集第 1441 页。
   fields:
   - caveats.0
   - deployment.baseline
   - results_table.online
+  - version_note
 - key: review_protocol
   q_en: What compute did the RecEvolve research loop use?
   q_zh: RecEvolve 的研发循环用了多少算力？

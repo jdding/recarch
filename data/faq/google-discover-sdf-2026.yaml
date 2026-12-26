@@ -2,9 +2,16 @@
 id: google-discover-sdf-2026
 reviewed: true
 generated_by: templates and editorial questions over card fields
-content_hash: 200ab896c2de90f8
+content_hash: c9ce66adc562f057
 drop: []
 items:
+- key: published_evidence
+  q_en: What was switched off in the holdback?
+  q_zh: 留出组关闭了哪些功能？
+  a_en: ACM p. 8135. Both filters were disabled for two months. The joint gain in positive feed engagement was 0.26% with a 95% confidence interval of ±0.18%.
+  a_zh: ACM 论文集第 8135 页。留出组同时关闭两种过滤器，为期两个月。两者合计带来的信息流正向互动增幅为 0.26%，95% 置信区间的半宽为 0.18%。
+  fields:
+  - version_note
 - key: review_protocol
   q_en: What does the reported SDF serving-cost reduction measure?
   q_zh: SDF 报告的服务成本节省衡量什么？

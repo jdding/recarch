@@ -1,13 +1,13 @@
 surface|LinkedIn AI Job Search 与 AI People Search 的检索与排序
 era_reason|从 LLM 相关性裁判到蒸馏出的 SLM 排序模型再到仅预填充的 LLM 推理设施，全栈以 LLM 为中心。
-tldr|LinkedIn 把 LLM 相关性与互动教师蒸馏进紧凑的 SLM 排序模型服务 Semantic Search；Job Search NDCG@10 +7.73%，Poor Match Rate@10 -46.88%，上线后 DAU 超 +1.2%。
-summary|Semantic Search 是 LinkedIn 面向 AI Job Search 与 AI People Search 的基于 LLM 的搜索栈。Query Understanding 层把短查询转成确定性信号；8B 相关性 oracle 裁判在 SAGE 评估框架治理下为训练数据打分级相关性标签，并监督检索与排序。检索在带属性预过滤的 GPU 穷举栈上跑对比式 LLM 双塔编码器，语料最多 1.3B 文档，取前 1000 候选；GPU retrieval-as-ranking 打分加入个性化与互动特征，在 People Search 中把原来按网络距离拆分的多条检索路径并为一次检索调用。生产排序模型是 0.6B decoder-only SLM，重排前 250 条结果，从相关性特化模型热启动，经多教师蒸馏从相关性与互动教师联合蒸馏，再剪枝到 375M 参数，以 MixLM 文本-嵌入混合输入部署在已开源进 sglang 项目的仅预填充打分优化推理栈上。第 3 节报告，与此前的 DLRM 式排序器相比，求职搜索的 NDCG@10 提升 7.73%，Poor Match Rate@10 下降 46.88%，人搜的 NDCG@10 提升超过 10%。论文另报告上线以来 DAU 提升超过 1.2%，未说明前三项质量指标的测量方式。
+tldr|LinkedIn 将向量召回与蒸馏后的小语言模型排序器结合。职位与人员搜索联合上线后，DAU 增加 1.2%。
+summary|语义搜索先按嵌入相似度召回，再用相关性与互动教师蒸馏出的小模型重排。上线内容还包括推理优化。LinkedIn 在全球按会员分组，流量按 50/50 分配，每个实验窗口为 14 天。
 core_idea|把相关性与互动教师蒸馏进一个紧凑的 SLM 排序模型，用仅预填充的 GPU 推理服务，让基于 LLM 的语义搜索能在生产规模运行。
 deployed_in|LinkedIn AI Job Search 与 AI People Search 的检索与排序
 scale_short|语料库最多 1.3B 文档，召回 1000 条，重排 250 条。单张 H100 上，MixLM 在 500 ms 预算下每秒打分 22000 条。
-key_result|上线后 DAU 超 +1.2%；Job Search NDCG@10 +7.73%，Poor Match Rate@10 -46.88%，对比此前的 DLRM 风格基线
-results_reported|第 3 节报告：对比此前的 DLRM 风格排序基线，Job Search NDCG@10 提升 +7.73%，Poor Match Rate@10 即 PMR@10 降低 -46.88%；People Search NDCG@10 提升超过 10%；上线以来 Semantic Search 带来 +1.2% 以上的 DAU 提升。服务运营见 2.5.5 节：超过 50% 的打分请求由分布式缓存直接服务，中位与平均延迟降低约 8-10%；中间层重试策略增加约 10% 吞吐；Dynamic Scoring Depth 控制器在高峰把平均打分深度从 250 降到 130，每查询 GPU 计算省 48%；流量整形把有效 GPU 吞吐提高约 25%。离线排序质量：Job Search 仅相关性学生 SLM 从 ordinal 标签 SFT 的 NDCG@10 0.7583 出发，经软标签蒸馏、chat 模板、排序损失、0.6B 底座升级、相关性教师蒸馏与 40× 数据量达到 0.9432，加职位描述摘要加模型剪枝后为 0.9218，见表 1；多教师蒸馏学生 NDCG@10 达 0.9150，对其相关性教师为 0.9484，见表 5；按位置条件的校准把 Click AUROC 从 0.6704 提到 0.7095，见 2.1.4 节。检索见表 8：4B 微调双塔编码器 NDCG@50 达 0.834，对比 8B 全参数变体 0.842；People Search 中 GPU RAR 把 Click AUC 从 0.595 升至 0.603，相关性 NDCG@10 提升 1.28%，从 0.78 升至 0.79，见第 2.2.5 节。单张 H100 上固定 500 毫秒延迟预算的吞吐：全文 SLM 每秒每 GPU 290 条，摘要加剪枝 2200 条即 7.5×，MixLM 每秒每 GPU 22000 条、NDCG@10 0.9239，约为摘要模型的 10×、约为原文模型的 76×，见 2.3.3 节，摘要写的是超过 75×；表 12 单独比较推理栈优化。375M 剪枝模型的吞吐从每秒每 GPU 750 条升至 2200 条，达到原来的 2.93×。测试使用单张 H100，约束为 P99 ≤500 ms，批大小为 50，查询和物品分别为 50 和 150 个 token。
-serving_infra|在 SGLang 上做打分优化的仅预填充推理，并已开源进 sglang 项目：单次前向、无解码无采样、只返回末位 token logits；批内前缀缓存与 Multi-Item Scoring 摊销共享查询前缀；分段 CUDA graph 执行；多进程 gRPC 服务并用 gc.freeze 稳住尾延迟；为 MixLM 嵌入 token 提供原生混合输入推理。中间层把已打分实体 ID 缓存进分布式 Couchbase 存储，用重试执行延迟预算，用基于 PID 的控制器按查询调整打分深度，并把流量整形进空闲窗口。检索服务把查询与文档双塔部署在带属性预过滤的 GPU 穷举栈上，降低嵌入维度，支持双槽多模型部署做受控 A/B 灰度。
+key_result|职位与人员搜索合计 DAU +1.2%。职位搜索 NDCG@10 +7.73%，Poor Match Rate@10 −46.88%。
+results_reported|第 4 节报告全球会员按 50/50 分组，窗口为 14 天，显著性检验采用 p < 0.01。相对原 DLRM 风格排序器，职位搜索 NDCG@10 增加 7.73%，Poor Match Rate@10 下降 46.88%。人员搜索 NDCG@10 增加超过 10%。联合上线的 DAU 增幅为 1.2%。表 7 在单张 H100 上固定 500 毫秒预算，原文、摘要加剪枝、MixLM 的吞吐分别为每秒 290、2200 和 22000 个物品。GPU RAR 的点击 AUC 从 0.595 升至 0.603，相对提升 1.34%。职位搜索相关性 NDCG@10 从 0.7583 升至 0.9432。另一项初始化实验为 0.9150，教师为 0.9484。表 8 中 375M 模型在 P99 ≤500 毫秒时，每张 GPU 每秒打分物品数从 750 升至 2200，达到原来的 2.93 倍。
+serving_infra|打分只执行预填充，通过前缀复用与 CUDA 图加速。分布式缓存处理重复查询。峰值时动态调整打分深度，平均打分物品数从 250 降至 130，节省 48% 的 GPU 计算量。
 stages.0.model_family|对比式 LLM 双塔编码器嵌入，由 GPU retrieval-as-ranking 距离模型打分，部署在带属性预过滤的 GPU 穷举检索栈上
 stages.0.details|检索从最多 1.3B 文档的语料中取前 1000 候选。GPU RAR 用个性化与互动特征对全语料打分并联合优化相关性与互动；在 People Search 中它把原来按不同网络距离分开调用的多条生产检索路径并为一次检索调用。
 stages.1.model_family|decoder-only SLM 重排器，学生 0.6B、剪枝到 375M 参数，由 8B 相关性 oracle 教师与 1.7B 多任务互动教师经多教师蒸馏得到
@@ -27,7 +27,7 @@ training.objectives.0|相关性蒸馏：oracle 等级映射出的软标签 Yes/N
 training.objectives.1|多任务互动分类，Job Search 五个动作或 People Search 四个动作，用对教师分布的加权 KL 散度
 training.objectives.2|检索：双塔编码器的全局 InfoNCE 加成对间隔损失，GPU RAR 打分对相关性与互动标签做多任务 BCE
 training.objectives.3|摘要器用 GRPO 训练，奖励合并动作预测、长度惩罚与事实性得分
-training.notes|标注数据量为 People Search 扩到 10×、Job Search 扩到 40×，后者从 200k 到 8M 查询-文档对，此后继续加大数据不再有相关性收益。互动教师自定义损失权重为 click 0.4、apply 0.4、badfit 0.05、shortlist 0.05、dismiss 0.1。摘要器用开源 1.7B 模型做 actor，互动教师做奖励模型，事实性得分来自 32B 模型。训练设施：LiGer 支持大 2× 的批量，多节点训练达 3.5× 加速，FSDP2 再加 20%，H200 集群再降最多 30%；FP8 对 8B 以下模型无收益。基于 SGLang 的在线多教师蒸馏加速 3×；离线缓存版省约 35% 训练时间与约 25% GPU 小时；GPU 优化 agent 把 MixLM 训练时间砍 13%，在 64 张 H100 上省 256 GPU 小时。
+training.notes|人员搜索标注数据扩大至原来的 10 倍，职位搜索扩大至 40 倍，从 200k对查询与文档增加到 8M对。蒸馏时采用教师模型本地副本，速度达到原来的 3 倍。
 scale.0.metric|语料
 scale.0.value|可检索语料库最多包含 1.3B 文档
 scale.1.metric|重排深度
@@ -40,46 +40,50 @@ scale.4.metric|排序吞吐
 scale.4.value|MixLM 在单张 H100 上、固定 500 毫秒延迟预算下每秒每 GPU 22000 条
 scale.5.metric|评估裁判
 scale.5.value|SAGE 相关性评估每天数千万次
-results_table.note|Job Search 与 People Search 的质量收益来自 Online Deployment 一节；论文未说明是线上还是离线测得。
+results_table.note|第 4 节将三项质量指标列在线上 A/B 实验中。DAU 增加 1.2% 对应整套系统上线。
 results_table.online.0.setting|LinkedIn AI 求职搜索与 AI 人搜，自上线起
-results_table.online.0.versus|上线前水平
+results_table.online.0.versus|此前的 DLRM 风格排序系统
 results_table.offline.0.setting|求职搜索相关性学生模型消融
 results_table.offline.0.versus|序数标签 SFT 下为 0.7583
 results_table.offline.1.setting|MTD 学生模型初始化消融
 results_table.offline.1.versus|相关性教师 0.9484
-results_table.offline.2.setting|检索双编码器，求职搜索
-results_table.offline.2.versus|8B 全参数微调为 0.842
+results_table.offline.2.setting|人员搜索召回
 results_table.offline.3.setting|单卡 H100 固定 500 ms 延迟预算
 results_table.offline.3.versus|全文 SLM 为 290
-results_table.offline.4.setting|单张 H100 上 P99 ≤500 ms，批大小为 50，查询和物品分别为 50 和 150 个 token
+results_table.offline.4.setting|单张 H100，P99 ≤500 毫秒，表 8
 results_table.offline.4.method|打分专用推理栈，使用剪枝后的 375M 排序模型
 results_table.offline.4.versus|未调优基线为 750，累计 2.93×
-results_table.other.0.setting|求职搜索，提升见线上部署一节
-results_table.other.0.versus|此前的 DLRM 式排序基线
-results_table.other.1.setting|求职搜索，提升见线上部署一节
-results_table.other.1.versus|此前的 DLRM 式排序基线
-results_table.other.2.setting|人搜，提升见线上部署一节
-results_table.other.2.versus|此前的 DLRM 式排序基线
-caveats.0|上线收益在 Online Deployment 一节给出，但没有实验设计细节；论文未给 A/B 流量占比、时长或置信区间。
-caveats.1|摘要写的是固定延迟约束下排序吞吐超过 75×，2.3.3 节写的是 MixLM 对原文 SLM 约 76×、对摘要 SLM 约 10×；两个比较的基线不同。
-caveats.2|表 10 中剪枝加摘要模型 NDCG@10 为 0.9218，对全文模型 0.9432，7.5× 吞吐收益伴随实测质量损失；MixLM 回到 0.9239。
+caveats.0|1.2% 的 DAU 增幅覆盖职位和人员搜索。LinkedIn 同时上线召回、重排和推理系统，未分离各组件的贡献。
+caveats.1|单张 H100 每秒打分的物品数无法直接换算成线上请求量。
+caveats.2|表 7 中剪枝加摘要模型 NDCG@10 为 0.9218，对全文模型 0.9432，7.5× 吞吐收益伴随实测质量损失；MixLM 回到 0.9239。
 caveats.3|损失掩码按设计保持排序指标中性；论文报告带与不带掩码的排序差异不具统计显著性，同时稀有事件的预测分数升高。
 caveats.4|sglang 开源的是打分专用推理栈；训练好的排序模型与生产数据未发布。
-caveats.5|第 2.2.5 节报告人搜 GPU RAR 的 Click AUC 从 0.595 升至 0.603。这两个端点无法复算出原文标注的 +1.7% 相对提升。
-unknown_fields.0|上线收益的 A/B 流量占比、时长与实验设计
+caveats.5|出版版的点击 AUC 起止值与文中 1.34% 的相对变化一致。
+unknown_fields.0|各组件分别贡献的 DAU 增幅
 unknown_fields.1|实测线上 QPS 与端到端绝对服务延迟
 unknown_fields.2|相关性教师参数量与服务集群规模
 unknown_fields.3|嵌入维度取值
 unknown_fields.4|总训练算力
-version_note|全文证据来自 2026-02-07 发布的 arXiv 2602.07309 v1。CIKM 2026 应用研究议程确认了论文及作者摘要。ACM 论文集记录的 DOI 为 10.1145/3799682.3840152，页码为 8178-8186。出版版全文仍未复核。
+version_note|ACM 论文集第 8184 页。1.2% 的 DAU 增幅覆盖职位和人员搜索。LinkedIn 同时上线召回、重排和推理系统，未分离各组件的贡献。
 code.repos.0.owner|SGLang 项目，含 LinkedIn 的打分专用推理贡献
 code.repos.0.note|论文脚注说明打分专用 LLM 推理栈已开源进 sglang；训练好的排序模型与生产数据不在其中。
 deployment.scenario|LinkedIn AI Job Search 与 AI People Search：GPU 穷举嵌入检索加 SLM 重排前 250 条结果，自上线起服务生产流量
-deployment.baseline|此前的 DLRM 风格排序基线，即 LiRank 排序模型，DCNv2 加 TransAct 加 GNN
-deployment.training_compute|教师与学生训练用多节点 H200 集群；GPU 优化 agent 单独把 MixLM 训练时间砍 13%，在 64 张 H100 上省 256 GPU 小时
-deployment.inference_cost|按摘要，固定延迟下排序吞吐超过 75×；MixLM 约为摘要 SLM 的 10×、约为原文 SLM 的 76×；缓存直接服务超过 50% 的打分请求，中位与平均延迟降约 8-10%；重试策略约 10% 吞吐；高峰打分深度从 250 降到 130，每查询 GPU 计算省 48%；流量整形约 25% 有效 GPU 吞吐
-deployment.hardware|效率测量用单张 H100；训练用多节点 H200 集群
-deployment.notes.0|摘要写超过 75×，2.3.3 节写对原文 SLM 约 76×，两个数字按各自出处保留。
-deployment.notes.1|上线质量收益未给实验设计细节；论文未给 A/B 流量占比与时长。
-deployment.notes.2|表 10 在单张 H100、500 ms 延迟预算下比较排序吞吐。表 12、13 在 P99 不超过 500 ms 的条件下测推理基础设施。第 1 节描述的每秒数十万次查询是设计规模。生产请求的端到端绝对延迟与实测 QPS 未披露。
+deployment.baseline|此前的 DLRM 风格排序系统
+deployment.inference_cost|在 500 毫秒预算下，MixLM 每张 GPU 每秒打分 22000 个物品，原文模型为 290 个。
+deployment.hardware|服务基准使用单张 H100。训练对比包括 H100 和 H200。
+deployment.notes.0|表 7 在单张 H100 上比较三种打分配置。
+deployment.notes.1|第 4 节给出的显著性检验门槛为 p < 0.01。
+deployment.notes.2|召回、排序和推理优化同时上线。
 updates.0.note|明确语料规模和单 GPU 排序基准的条件，把未披露的生产服务实测值标为未报告。
+updates.1.note|补入会员分组、实验时间与 DAU 增幅的归属。
+results_table.online.1.setting|求职搜索，提升见线上部署一节
+results_table.online.1.versus|此前的 DLRM 式排序基线
+results_table.online.2.setting|求职搜索，提升见线上部署一节
+results_table.online.2.versus|此前的 DLRM 式排序基线
+results_table.online.3.setting|人搜，提升见线上部署一节
+results_table.online.3.versus|此前的 DLRM 式排序基线
+deployment.ab_traffic|全球按会员 50/50 分组，覆盖数亿名会员
+deployment.ab_duration|每个窗口 14 天
+deployment.online_lifts.0.metric|DAU
+deployment.online_lifts.1.metric|职位搜索 NDCG@10
+deployment.online_lifts.2.metric|职位搜索 Poor Match Rate@10

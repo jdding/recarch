@@ -8,13 +8,15 @@ era_reason: "A fine-tuned Qwen3-30B-A3B LLM generates personalized query lists f
 first_public: "2026-03"
 venue: "KDD 2026"
 venue_year: 2026
-published_version_checked: false
+published_version_checked: true
 primary_source: "https://doi.org/10.1145/3770855.3818317"
 added_on: "2026-10-30"
-last_verified: "2026-12-03"
+last_verified: "2026-12-26"
 updates:
 - date: "2026-12-03"
   note: Corrected the offline data split and distinguished asynchronous LLM inference time from online serving latency.
+- date: '2026-12-26'
+  note: Checked the published results and linked the FAQ to p. 8331.
 system_type: search
 evidence_level: production_described
 tldr: "Taobao serves its 30B AIGQ model’s HintQ queries from a user cache and a daily index, with attributed GMV up 10.68% and attributed orders up 10.31% in a 30-day A/B."
@@ -54,10 +56,10 @@ scale:
   note: HintQ on the Taobao homepage
 results_reported: "Table 3 gives relative changes in the 30-day Taobao HintQ A/B. Attributed GMV rose 10.68%, attributed orders 10.31%, HintQ UCTR 7.42%, 7-day retention 3.73% and search UV 0.20%. Separately, 79.3% of AIGQ queries and 37.3% of its leaf categories were unique to this channel. In the offline evaluation on days 31–32 (Table 1), AIGQ-Think after IL-GRPO reached 0.4704 on Cate HR@30 and 0.0745 on Query HR@30. The production two-tower EBR scored 0.1998 and 0.0100 on the same test set."
 caveats:
-- "The 30-day A/B report omits the control configuration, traffic split, confidence intervals and p-values. The two-tower EBR comparison in Table 1 is offline."
-- 'Real-time generation is not used; personalization from the nearline cache lags behind the latest behavior until the next visit.'
-- 'The PDF read is arXiv v1 with ACM template placeholders, not the KDD camera-ready.'
-- 'Query HR@30 values are low in absolute terms for all methods.'
+- The 30-day A/B report omits the control configuration, traffic split, confidence intervals and p-values. The two-tower EBR comparison in Table 1 is offline.
+- Real-time generation is not used; personalization from the nearline cache lags behind the latest behavior until the next visit.
+- Table 3 reports 10.31% more attributed orders and 10.68% more GMV in the 30-day Taobao homepage HintQ test. The scope is the query recommendation feature.
+- Query HR@30 values are low in absolute terms for all methods.
 unknown_fields:
 - A/B control, traffic split, confidence intervals and p-values
 - production QPS
@@ -74,14 +76,14 @@ sources:
 - title: "AIGQ, arXiv v1, Table 3 and Section 5.4. Online A/B results"
   url: https://arxiv.org/html/2603.19710v1#S5.T3
   type: paper
-version_note: "The original PDF review used the arXiv v1 dated 2026-03-20 with ACM template placeholders. The data split, serving description and results were rechecked in that version. The KDD publication PDF remains unverified."
+version_note: ACM p. 8331. Table 3 reports 10.31% more attributed orders and 10.68% more GMV in the 30-day Taobao homepage HintQ test. The scope is the query recommendation feature.
 needs_fulltext: false
 fulltext:
-  pdf_url: https://arxiv.org/pdf/2603.19710v1
-  local_pdf: full text read, file not redistributed
-  sections_read: 'Abstract, introduction, method including IL-SFT, IL-GRPO and AIGQ-Think, deployment, experimental settings, offline evaluation, ablation, online A/B, conclusion'
-  verified_on: '2026-12-03'
-  published_pdf: null
+  pdf_url: https://dl.acm.org/doi/pdf/10.1145/3770855.3818317
+  local_pdf: ACM proceedings PDF, not redistributed
+  sections_read: Abstract, method, evaluation and deployment. Main evidence on p. 8331.
+  verified_on: '2026-12-26'
+  published_pdf: ACM proceedings, 8324–8333, checked 2026-12-26.
 code:
   status: none
   checked_on: '2026-10-30'
@@ -145,8 +147,9 @@ deployment:
   notes:
   - "Section 4.1 describes several seconds for asynchronous LLM inference and a sub-second budget for online serving. The authors give no measured end-to-end latency."
   fulltext_refs:
-  - "Section 4.1. Asynchronous LLM calls with several hundred input tokens take several seconds. The online budget is sub-second."
-  - "Section 5.1.1 and Table 1. The dataset contains about 1 million page views across training and testing. EBR is the offline comparator."
-  - "Section 5.4, Table 3 and Figure 3. The main HintQ experiment ran for 30 days. The daily RL update ablation ran for 10 days."
+  - ACM p. 8331. Table 3 reports 10.31% more attributed orders and 10.68% more GMV in the 30-day Taobao homepage HintQ test. The scope is the query recommendation feature.
+  - Section 4.1. Asynchronous LLM calls with several hundred input tokens take several seconds. The online budget is sub-second.
+  - Section 5.1.1 and Table 1. The dataset contains about 1 million page views across training and testing. EBR is the offline comparator.
+  - Section 5.4, Table 3 and Figure 3. The main HintQ experiment ran for 30 days. The daily RL update ablation ran for 10 days.
   basis: full_text
-  checked_on: '2026-12-03'
+  checked_on: '2026-12-26'

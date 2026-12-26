@@ -2,9 +2,16 @@
 id: airbnb-maps-ranking-2024
 reviewed: true
 generated_by: templates and editorial questions over card fields
-content_hash: ef3eda717111b77d
+content_hash: def5174524795c8a
 drop: []
 items:
+- key: published_evidence
+  q_en: How large was the follow-up test?
+  q_zh: 复验的样本有多大？
+  a_en: ACM pp. 5064–5065. Airbnb assigned 34 million searchers to each arm. At a threshold of 1.0 the gain in uncanceled bookings amounted to 1.9% of global bookings.
+  a_zh: ACM 论文集第 5064–5065 页。Airbnb 的大规模复验每组有 三千四百万名搜索用户。过滤阈值设为 1.0 时，未取消预订的增量占全球预订量的 1.9%。
+  fields:
+  - version_note
 - key: experiment_scope
   q_en: Why does Airbnb report two booking lifts at the same filter setting?
   q_zh: Airbnb 在同一个过滤参数下为什么报告两种预订增幅？

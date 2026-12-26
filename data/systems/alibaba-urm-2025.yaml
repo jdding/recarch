@@ -1,17 +1,17 @@
 id: alibaba-urm-2025
 name: URM
 company: Alibaba
-surface: Retrieval for the Alibaba advertising platform, generating candidate sets asynchronously in 10-minute windows
+surface: Ad retrieval on Alibaba’s advertising platform
 year: 2025
 era: generative
 era_reason: "An LLM generates retrieval results over the full candidate space driven by text-described objectives; the generative LLM stack is the central mechanism."
 first_public: "2025-02"
 venue: "CIKM 2026"
 venue_year: 2026
-published_version_checked: false
+published_version_checked: true
 primary_source: "https://doi.org/10.1145/3799682.3840090"
 added_on: "2026-10-29"
-last_verified: "2026-12-07"
+last_verified: "2026-12-26"
 updates:
 - date: "2026-11-03"
   note: "Full rewrite against arXiv v2 with the CIKM 2026 venue and DOI, complete offline and online numbers, serving and training details; the earlier card lacked the venue and had empty tokenizer fields."
@@ -19,10 +19,12 @@ updates:
   note: Separated the asynchronous refresh, component benchmark and production A/B. Marked the experiment control and backbone as undisclosed.
 - date: "2026-12-07"
   note: Distinguished the industrial candidate pool from the sampling benchmark and added H20 model latency at three input lengths.
+- date: '2026-12-26'
+  note: Replaced the earlier experiment with the equal-quota 7-day comparison and separated impressions from revenue.
 system_type: ads
 evidence_level: production_described
-tldr: URM uses a fine-tuned language model to retrieve items for text-specified objectives. An online ad test reports revenue growth of 3.01%.
-summary: URM takes serialized user features, a text retrieval objective and learnable query tokens. It samples from a candidate pool of tens of millions of items using a mapping with discriminative and transferable components. The main experiments use Qwen-7B. The implementation refreshes candidates asynchronously in 10-minute windows and stores them for online retrieval.
+tldr: URM adds a text-conditioned retrieval channel to Alibaba ads. Revenue rose 3.13% at a fixed serving quota.
+summary: URM encodes user features and a retrieval objective in one language model pass. Multiple query vectors score candidate items. The system adds a retrieval channel to the incumbent ad platform while keeping the serving quota fixed.
 paradigms:
 - llm-based
 - generative-retrieval
@@ -39,43 +41,28 @@ features_signals:
 - "Fixed learnable query tokens appended to the input sequence"
 - "Item-side serialized text features through a General Text Embedding"
 training:
-  mode: "Offline supervised fine-tuning on a 5% sample of daily data, aggregated hourly to fit a 24-hour budget"
+  mode: Supervised fine-tuning for multiple retrieval objectives
   objectives:
-  - "Noise Contrastive Estimation loss over the max of M query-representation scores, with 10,000 negatives per batch sampled by the 3/4 power of item frequency"
-  notes: "AdamW, learning rate 2e-5 with cosine decay, weight decay 0.05, batch size 8192, one epoch; pretrained-layer learning rate set to 1/10 of the rest; Vdis initialized from the two-tower ID embedding; Qwen-7B on 64 NVIDIA H20 GPUs processes 50 million training examples in 25 hours."
-serving_infra: "Asynchronous workflow per Figure 2: user actions trigger URM inference; the engine service concatenates user features with the objective text; the inference service reads item embeddings from the distributed hashtable and calls vLLM for a single prefill; probabilistic sampling produces the final retrieval results, which are stored persistently for the online retrieval phase. Behavior is aggregated in a configurable 10-minute online window; hashtable lookup lands within a few milliseconds and sampling under 10 ms."
+  - Contrastive training on scores aggregated over multiple learned queries
+  notes: Qwen-7B is the default experimental backbone. The paper compares model sizes separately from the live test.
+serving_infra: A single prefill produces multiple query vectors. Probabilistic sampling reduces scoring work across tens of millions of items. A single H20 node achieved 45 QPS, P99 latency of 51 ms and 53% model FLOPs utilization.
 scale:
 - metric: Deployment
-  value: "Retrieval on the Alibaba advertising platform, online A/B April 28 to May 14, 2025"
-  note: "paper, Sec 5.5"
+  value: 7 days on 5% of live traffic, billions of requests per day
+  note: Section 5.5
 - metric: Industrial candidate set
-  value: "Tens of millions of items, exact count undisclosed"
-  note: "Appendix B.1 describes the industrial dataset. Section 3.3 uses approximately 10^7 items for its mapping FLOP calculation."
-- metric: Industrial dataset
-  value: "hundreds of millions of samples, more than one billion distinct items in user behavior sequences"
-  note: "paper, Sec 5.2 and Appendix B.1"
-- metric: Training
-  value: "Qwen-7B on 64 NVIDIA H20 GPUs, 25 hours for 50 million examples"
-  note: "paper, Appendix B.3"
-- metric: Model inference benchmark latency
-  value: "p99 50 ms at input length 1024 for the 1.5B model, 233 ms for 7B"
-  note: "paper, Appendix B.4 Table 7"
-- metric: Sampling module benchmark
-  value: "Under 10 ms in a 10^7-item database"
-  note: "Appendix B.4. This measures probabilistic sampling."
-results_reported: "Online, Sec 5.5 Table 6, April 28 to May 14, 2025: advertising revenue, the core metric that only the full text names, +3.01%; CTR +0.78%; CVR +1.24%; proportion of long-tail items +2.23%. The abstract states 3% and the introduction over 3% for the same key metric. Public datasets, Sec 5.1 Table 1, four datasets: URM beats the strongest baseline by an average of 46% HR@5 and 29% NDCG@5; per-dataset relative improvement: Sports +70.9% HR@5 and +49.7% NDCG@5, Beauty +50.3% and +38.1%, Toys +35.6% and +9.2%, Yelp +26.1% and +18.1%; on Beauty, URM reaches HR@5 0.0929 against 0.0618 for the strongest baseline IDGenRec. Industrial data, Sec 5.2 Table 2, R@1000 averaged over 9 objectives: URM 0.403 against 0.363 for the strongest baseline, the multi-task Attention-DNN with PLE, best on 66 out of 99 model-objective cells, an average relative improvement of 11.0%; on Retrieval with Query URM reaches 0.835 without task-specific design against 0.822 for a dedicated three-tower model. Universal retrieval, Sec 5.4 Table 5: scenario objectives raise performance by over 20%, with RSA +20.5%, RSB +31.0% and RSC +30.2%; the serendipity objective lifts the share of new-category items from 18.8% to 46.2% and SR R@1000 by 82.3% relative. Ablations: Table 4, the retrieval precision of probabilistic sampling converges at T=4 with 91.0%, 91.1% at T=5 and 0.2% at T=1; Table 3, CPR R@1000 with Vdis alone 0.256, Vtrans alone 0.152 and Vdis+Vtrans 0.263 on all items and 0.130 on unseen items. Efficiency: Sec 3.3, sampling cuts the mapping FLOPS from 5000G to 2G in the paper's setting; Appendix B.4 Table 7, p99 latency at input length 1024 is 50 ms for the 1.5B model, the paper's stated online limit, and 233 ms for the default 7B backbone. Backbones, Appendix C.2: LLaMA2-13B reaches Beauty HR@5 0.0905 and DeepSeek-V2-Lite an industrial average of 0.394, close to Qwen-7B."
+  value: Tens of millions of items, exact count undisclosed
+  note: Section 5
+results_reported: Section 5.5 reports user-ID hash assignment over 7 days on 5% of live traffic. The treatment added URM at the same quota. Table 6 reports ad revenue +3.13%, CTR +0.88% and CVR +1.64%, with two-sided tests at p < 0.0001. Ads recalled exclusively by URM accounted for 7.5% of revenue. In Table 7, long-tail impressions rose 2.23% and GMV rose 2.46%. Cold-start impressions rose 0.80% and GMV rose 3.09%.
 caveats:
-- URM precomputes candidates using an asynchronous 10-minute window. Online retrieval reads the stored results.
-- "The abstract states the core metric improved by 3% and the introduction says over 3%; Sec 5.5 Table 6 gives the exact +3.01% for advertising revenue."
-- Table 7 measures model inference on H20 GPUs. Section 3.2 gives a 50 ms online retrieval budget. The paper leaves the A/B backbone and end-to-end production latency undisclosed.
-- "Appendix A.1 Limitations: LLMs increase training and inference cost, mitigated by hourly aggregation, 5% data sampling and the 10-minute async window; URM adapts to new objectives only when they are close to the training objectives, and entirely new objectives remain hard."
-- "The exact candidate-set size is withheld for data security, and the platform is described only as our advertising platform."
-- "The paper states the public-dataset code will be released upon acceptance."
+- The earlier arXiv comparison reported 3.01% higher revenue. The proceedings describe a different window and control. Use the published 3.13% for the 7-day experiment.
+- The 5% figure covers the experiment as a whole. The allocation within that traffic is unspecified.
+- The H20 result measures single-node serving. Table 3 varies input length and model size separately.
 unknown_fields:
-- A/B traffic share, bucketing, control configuration and deployed backbone
-- "Serving QPS and the GPU fleet for online inference"
-- "Whether URM retrieval serves full traffic after the A/B"
-- "Exact candidate-set size"
+- Per-arm allocation and deployed backbone
+- Production fleet size and end-to-end request latency
+- Whether URM retrieval serves full traffic after the A/B
+- Exact candidate-set size
 sources:
 - title: "Large Language Model as Universal Retriever in Industrial-Scale Recommender System, CIKM 2026"
   url: "https://doi.org/10.1145/3799682.3840090"
@@ -89,14 +76,14 @@ sources:
 - title: "URM author manuscript v2, inference benchmark and Table 7"
   url: "https://arxiv.org/html/2502.03041v2#A2.SS4"
   type: paper
-version_note: The CIKM 2026 proceedings list the paper on pages 8319-8327. The deployment evidence was rechecked in arXiv v2. The ACM-hosted full text remains unchecked.
+version_note: ACM p. 8325. Both arms had the same serving quota. Adding URM to the existing system raised ad revenue by 3.13% in a 7-day test on 5% of traffic. Table 7 reports 2.23% more long-tail impressions.
 needs_fulltext: false
 fulltext:
-  pdf_url: https://arxiv.org/pdf/2502.03041v2
-  local_pdf: "full text read from arXiv HTML v2, file not redistributed"
-  sections_read: "Abstract, Secs 1-6, Appendix A limitations and broader impacts, Appendix B implementation and latency Table 7, Appendix C.1-C.2 backbone comparisons"
-  verified_on: "2026-11-26"
-  published_pdf: ACM proceedings metadata was verified. The hosted full text remains unchecked.
+  pdf_url: https://dl.acm.org/doi/pdf/10.1145/3799682.3840090
+  local_pdf: ACM proceedings PDF, not redistributed
+  sections_read: Abstract, method, evaluation and deployment. Main evidence on p. 8325.
+  verified_on: '2026-12-26'
+  published_pdf: ACM proceedings, 8319–8327, checked 2026-12-26.
 code:
   status: none
   checked_on: "2026-11-03"
@@ -105,84 +92,68 @@ code:
 core_idea: "One fine-tuned LLM generates retrieval results for any text-described objective over the full candidate set."
 deployed_in: "Retrieval on the Alibaba advertising platform"
 scale_short: "Tens of millions of industrial candidates"
-key_result: "Online A/B, April 28 to May 14, 2025: advertising revenue +3.01%, CTR +0.78%, CVR +1.24%, long-tail items +2.23%"
+key_result: 7 days on 5% of traffic at equal quota, ad revenue +3.13%, CTR +0.88%, CVR +1.64%.
 results_table:
   online:
-  - setting: "Alibaba advertising platform, online A/B, April 28 to May 14, 2025"
+  - setting: Alibaba ads, 7 days on 5% of traffic
     method: URM
-    metric: Advertising revenue, the core metric
-    result: "+3.01%"
-    versus: Control configuration undisclosed
-  - setting: "Alibaba advertising platform, online A/B, April 28 to May 14, 2025"
+    metric: Ad revenue
+    result: +3.13%
+    versus: Existing retrieval system at equal quota
+  - setting: Alibaba ads, 7 days on 5% of traffic
     method: URM
     metric: CTR
-    result: "+0.78%"
-    versus: Control configuration undisclosed
-  - setting: "Alibaba advertising platform, online A/B, April 28 to May 14, 2025"
+    result: +0.88%
+    versus: Existing retrieval system at equal quota
+  - setting: Alibaba ads, 7 days on 5% of traffic
     method: URM
     metric: CVR
-    result: "+1.24%"
-    versus: Control configuration undisclosed
-  - setting: "Alibaba advertising platform, online A/B, April 28 to May 14, 2025"
+    result: +1.64%
+    versus: Existing retrieval system at equal quota
+  - setting: Alibaba ads, 7 days on 5% of traffic
     method: URM
-    metric: Proportion of long-tail items
-    result: "+2.23%"
-    versus: Control configuration undisclosed
-  offline:
-  - setting: "Sports, Beauty, Toys, Yelp, Table 1"
+    metric: Long-tail impressions
+    result: +2.23%
+    versus: Existing retrieval system at equal quota
+  - setting: Alibaba ads, 7 days on 5% of traffic
     method: URM
-    metric: "HR@5, average across 4 datasets"
-    result: "+46%"
-    versus: "Strongest baseline"
-  - setting: "Sports, Beauty, Toys, Yelp, Table 1"
+    metric: Long-tail GMV
+    result: +2.46%
+    versus: Existing retrieval system at equal quota
+  - setting: Alibaba ads, 7 days on 5% of traffic
     method: URM
-    metric: "NDCG@5, average across 4 datasets"
-    result: "+29%"
-    versus: "Strongest baseline"
-  - setting: "Industrial data, Table 2, R@1000 averaged over 9 objectives"
+    metric: Cold-start impressions
+    result: +0.80%
+    versus: Existing retrieval system at equal quota
+  - setting: Alibaba ads, 7 days on 5% of traffic
     method: URM
-    metric: "R@1000, average"
-    result: "0.403"
-    versus: "Attention-DNN multi-task with PLE 0.363"
-  other:
-  - setting: "Industrial data, Table 5, serendipity retrieval"
-    method: URM with the SR objective
-    metric: Share of new-category items
-    result: "46.2%"
-    versus: "18.8% with the CPR objective"
-  note: Table 7 measures p99 model inference at input length 1024. The 1.5B model takes 50 ms and the 7B model takes 233 ms. Table 6 separately reports the +3.01% revenue result.
+    metric: Cold-start GMV
+    result: +3.09%
+    versus: Existing retrieval system at equal quota
+  note: Tables 6 and 7 give relative changes. The 7.5% share of revenue from exclusive retrieval is a composition measure.
 deployment:
   online_evidence: online_numbers
-  scenario: "Retrieval on the Alibaba advertising platform: URM retrieval results are generated asynchronously in 10-minute windows and stored for the online retrieval stage"
-  ab_traffic: not_reported
-  ab_duration: "April 28 to May 14, 2025"
-  baseline: not_reported
+  scenario: URM as an additional channel on Alibaba ads
+  ab_traffic: 5% of live traffic, bucketed by user ID hash
+  ab_duration: 7 consecutive days
+  baseline: Original retrieval system with the same serving quota
   online_lifts:
-  - metric: Advertising revenue
-    value: "+3.01%"
+  - metric: Ad revenue
+    value: +3.13%
   - metric: CTR
-    value: "+0.78%"
+    value: +0.88%
   - metric: CVR
-    value: "+1.24%"
-  - metric: Proportion of long-tail items
-    value: "+2.23%"
-  training_compute: "Qwen-7B on 64 NVIDIA H20 GPUs, 25 hours for 50 million training examples, after 5% data sampling"
-  serving_latency: "H20 model inference benchmark, Table 7. At 256, 1024 and 4096 input tokens, P99 was 18, 50 and 197 ms for 1.5B, and 63, 233 and 947 ms for 7B, respectively."
-  serving_qps: not_reported
+    value: +1.64%
+  training_compute: not_reported
+  serving_latency: Single-node P99 of 51 ms
+  serving_qps: 45 QPS per node
   inference_cost: not_reported
-  hardware: "NVIDIA H20 GPUs for training and latency measurement"
+  hardware: NVIDIA H20 for the serving benchmark
   notes:
-  - Candidates refresh asynchronously in a 10-minute window. The production backbone and end-to-end latency are undisclosed.
-  - "The abstract gives 3% for the core metric; Table 6 gives +3.01%."
-  - "The exact candidate-set size is withheld for data security."
-  - Section 3.3 reports a reduction from 5000G to 2G FLOPs for the item-mapping calculation in its benchmark.
+  - The 5% figure covers the experiment as a whole. The allocation within that traffic is unspecified.
+  - The H20 result measures single-node serving. Table 3 varies input length and model size separately.
   fulltext_refs:
-  - "Sec 5.5 Table 6: online results April 28 to May 14, 2025: revenue +3.01%, CTR +0.78%, CVR +1.24%, long-tail items +2.23%"
-  - "Sec 3.2 and Sec 4: 50 ms online retrieval budget, and 10-minute asynchronous candidate refresh."
-  - "Appendices B.1 and B.4: industrial pool in the tens of millions with exact count undisclosed. Sampling in a 10^7-item database takes under 10 ms."
-  - "Appendix B.4, Table 7: H20 model inference P99 at 256, 1024 and 4096 input tokens is 18, 50 and 197 ms for 1.5B and 63, 233 and 947 ms for 7B."
-  - "Sec 3.3: FLOPS from 5000G to 2G with tau=0.07, M=128, T=4, H=128, D=4096, K=1000, up to 32 neighbors"
-  - "Appendix B.3: 64 NVIDIA H20 GPUs, 25 hours, 50 million examples, 5% sampling"
-  - "Appendix A.1: hourly aggregation and 5% sampling within a 24-hour budget, 10-minute async window"
+  - ACM p. 8325. Both arms had the same serving quota. Adding URM to the existing system raised ad revenue by 3.13% in a 7-day test on 5% of traffic. Table 7 reports 2.23% more long-tail impressions.
+  - ACM p. 8322, H20 serving benchmark.
   basis: full_text
-  checked_on: "2026-12-07"
+  checked_on: '2026-12-26'
