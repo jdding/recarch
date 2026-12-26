@@ -707,6 +707,14 @@ def carousel_select(cards, today, size=6, window=7):
             slides[-1] = addition
     return slides
 
+def event_links(event, root, cards, topics):
+    if not event.get("topics") and not event.get("cards"): return ""
+    titles = {t["slug"]: t["title"] for t in topics}
+    names = {c["id"]: c["name"] for c in cards or []}
+    links = [f'<a href="{root}topics/{E(slug)}/">{E(titles[slug])}</a>' for slug in event.get("topics", [])]
+    links.extend(f'<a href="{root}systems/{E(card_id)}/">{E(names[card_id])}</a>' for card_id in event.get("cards", []))
+    return " &middot; ".join(links)
+
 def strip(ev, root, today, cards=None, topics=()):
     """Home carousel of recently added/updated cards (replaces the old text list). Pure HTML; static/carousel.js adds the behaviour."""
     size = int((SITE or {}).get("carousel_size", 6)); window = int((SITE or {}).get("carousel_window_days", 7))
@@ -721,11 +729,7 @@ def strip(ev, root, today, cards=None, topics=()):
     linked_event = next((e for e in recent if e.get("topics") or e.get("cards")), None)
     linked_update = ""
     if linked_event:
-        titles = {t["slug"]: t["title"] for t in topics}
-        names = {c["id"]: c["name"] for c in cards or []}
-        links = [f'<a href="{root}topics/{E(slug)}/">{E(titles[slug])}</a>' for slug in linked_event.get("topics", [])]
-        links.extend(f'<a href="{root}systems/{E(card_id)}/">{E(names[card_id])}</a>' for card_id in linked_event.get("cards", []))
-        linked_update = f'<p class="car-topics"><strong>{E(linked_event["title"])}</strong> &middot; ' + " &middot; ".join(links) + "</p>"
+        linked_update = f'<p class="car-topics"><strong>{E(linked_event["title"])}</strong> &middot; ' + event_links(linked_event, root, cards, topics) + "</p>"
     sel = carousel_select(cards or [], today, size, window); n = len(sel)
     slides = ""
     for i, it in enumerate(sel):
@@ -738,12 +742,18 @@ def strip(ev, root, today, cards=None, topics=()):
 {linked_update}<div class="car-body"><button type="button" class="car-btn car-prev" aria-label="{E(T('car.prev'))}">&#8249;</button><div class="car-view" tabindex="0" aria-live="off"><div class="car-track">{slides}</div></div><button type="button" class="car-btn car-next" aria-label="{E(T('car.next'))}">&#8250;</button></div>
 <div class="car-foot"><div class="car-dots">{dots}</div><button type="button" class="car-pause" aria-pressed="false">{E(T('js.pause'))}</button></div></section>"""
 
-def changelog_page(ev):
+def changelog_page(ev, cards, topics):
     root = "../"; by = {}
     for e in ev: by.setdefault(e["date"], []).append(e)
     sec = ""
     for d, items in by.items():
-        lis = "".join(f'<li><span class="k k-{e["kind"]}">{E(KIND_LABEL[e["kind"]])}</span> <a href="{root}{E(e["path"])}">{E(e["title"])}</a><div class="unk" style="font-style:normal">{E(e["note"])}</div></li>' for e in items)
+        lis = ""
+        for e in items:
+            links = event_links(e, root, cards, topics)
+            title = E(e["title"])
+            if e["kind"] != "site":
+                title = f'<a href="{root}{E(e["path"])}">{title}</a>'
+            lis += f'<li><span class="k k-{e["kind"]}">{E(KIND_LABEL[e["kind"]])}</span> {title}<div class="unk" style="font-style:normal">{E(e["note"])}</div>{links}</li>'
         sec += f'<section class="blk"><h2><time datetime="{d}">{d}</time></h2><ul class="clean changelog">{lis}</ul></section>'
     body = f"""<div class="wrap"><article class="sys"><h1>{E(T('nav.changelog'))}</h1><p class="lead">{T('changelog.lead', rss=f'<a href="{root}feed.xml">{E(T("changelog.rss_text"))}</a>', digest=f'<a href="{root}newsletter/">{E(T("changelog.digest_text"))}</a>')}</p>
 {sec}</article></div>"""
@@ -1045,8 +1055,9 @@ def deployment_html(c):
             (T("dep.qps"), v("serving_qps")), (T("dep.cost"), v("inference_cost")), (T("dep.hardware"), v("hardware"))]
     t = '<div class="tbl-scroll"><table class="cmp dep"><tbody>' + "".join(f'<tr><th scope="row">{E(a)}</th><td>{b}</td></tr>' for a, b in rows) + '</tbody></table></div>'
     notes = '<ul class="clean">' + "".join(f"<li>{E(n)}</li>" for n in d["notes"]) + '</ul>' if d.get("notes") else ""
+    edition = T("js.edition_verified" if c["published_version_checked"] else "js.edition_pending") if c.get("venue") else T("js.edition_source")
     how = T("dep.how_full") if d["basis"] == "full_text" else T("dep.how_card")
-    return f'<section class="blk" id="deployment"><h2>{E(T("dep.h2"))}</h2>{t}{notes}<p class="stage-d">{E(T("dep.foot", date=d["checked_on"], how=how))}</p></section>'
+    return f'<section class="blk" id="deployment"><h2>{E(T("dep.h2"))}</h2><p class="stage-d">{E(edition)}</p>{t}{notes}<p class="stage-d">{E(T("dep.foot", date=d["checked_on"], how=how))}</p></section>'
 
 # ---- topic pages: data/topics/<slug>.yaml (English) + data/i18n/zh/topics/<slug>.yaml (Chinese), see schema/schema.md "Topics" ----
 def load_topics(by_id):
@@ -1363,9 +1374,17 @@ def card_page(c):
 NAMES = {}
 def by_id_name(i): return NAMES.get(i, i)
 
+def compare_data(card):
+    """Keep verification material out of the public comparison feed."""
+    row = {k: v for k, v in card.items() if k not in ("fulltext", "needs_fulltext", "fulltext_note")}
+    row["deployment"] = {k: v for k, v in card["deployment"].items() if k not in ("fulltext_refs", "basis")}
+    return row
+
 def compare_page():
     root = "../"
     body = f"""<div class="wrap"><article class="sys"><h1>{E(T('compare.h1'))}</h1><p class="lead">{E(T('compare.lead'))}</p>
+<p><a href="?ids=bytedance-hap-2026,tencent-hit-2025,instagram-explore-2023">{E(T("compare.pre"))}</a> · <a href="?ids=kuaishou-nar4rec-2024,taobao-nextgen-2026,alibaba-degre-2026">{E(T("compare.rerank"))}</a></p>
+<p class="stage-d">{E(T("compare.scope"))}</p>
 <div id="picker" class="controls"></div><p id="cmpmsg" class="cmp-note" role="status" aria-live="polite" hidden></p><div id="out"></div></article></div>"""
     return page(T("compare.title"), T("compare.desc"), body, root, "compare/", scripts=f'{js_l10n()}<script>window.RECARCH_ROOT="{root}"</script><script src="{sroot(root)}static/compare.js"></script>')
 
@@ -1497,11 +1516,11 @@ def main():
         for t in topics_l: w(f"topics/{t['slug']}/index.html", topic_page(t, by_idl, topics_l))
         w("compare/index.html", compare_page()); w("newsletter/index.html", newsletter_page(issues_l))
         for i in issues_l: w(f"newsletter/{i['slug']}/index.html", issue_page(i, by_idl))
-        w("changelog/index.html", changelog_page(ev)); w("feed.xml", feed_xml(ev))
+        w("changelog/index.html", changelog_page(ev, cards, topics)); w("feed.xml", feed_xml(ev))
         w("about/index.html", about_page(len(cards)))
         w("ai/index.html", ai_page(len(cards), len(topics_l)))
         ailayer.build_ai_outputs(w, lang, cards, topics_l, {"era": ERAS, "evid": EVID, "code": CODE_STATUS, "depev": DEP_EVID, "stage": STAGE_LABEL}, SITE_URL, T("nr"))
-        w("data/systems.json", json.dumps(cards, ensure_ascii=False))   # active only: compare picker
+        w("data/systems.json", json.dumps([compare_data(c) for c in cards], ensure_ascii=False))   # active only: compare picker
         if lang == "zh":
             lastmod = {"home": ev[0]["date"] if ev else today, "ev": ev[0]["date"], "issue": issues[0]["date"] if issues else ev[0]["date"], "cards": {c["id"]: c["last_verified"] for c in cards}}
             urls = [("", lastmod["home"])] + [(f"systems/{c['id']}/", c["last_verified"]) for c in cards] + [("changelog/", lastmod["ev"]), ("newsletter/", lastmod["issue"])] + [(f"newsletter/{i['slug']}/", i["date"]) for i in issues] + [("topics/", lastmod["ev"])] + [(f"topics/{t['slug']}/", lastmod["ev"]) for t in topics] + [("compare/", lastmod["ev"]), ("about/", lastmod["ev"]), ("ai/", lastmod["ev"])]

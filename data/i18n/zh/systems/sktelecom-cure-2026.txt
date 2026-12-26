@@ -1,0 +1,50 @@
+surface|SK Telecom 与 KAIST 研究团队开展的跨域商品推荐生产试点
+era_reason|语言模型根据一个业务域内的用户行为，在另一个业务域选出商品并生成推荐理由。
+tldr|CURE 将同一用户的真实样本与合成样本分组训练。生产试点展示一件商品和推荐理由，定制模型 CTR 为 14.07%，传统机器学习对照为 9.04%。
+summary|不同服务的用户很少重叠，真实购买记录难以把跨域行为连起来。CURE 在离线构建跨域样本，将其奖励与同一用户真实域内行为的奖励一起比较。线上使用训练好的策略，试点按业务约束做了定制。
+stages.0.model_family|离线伪标签构建
+stages.0.details|利用来源域的历史和目标域的候选，生成供训练使用的商品选择和推荐理由。
+stages.1.model_family|CURE 推荐策略
+stages.1.details|试点向用户展示一件商品及简短理由。离线构造训练样本的流程不进入线上请求。
+features_signals.0|真实域内行为与目标域候选商品
+features_signals.1|合成的跨域标签与推荐理由
+training.mode|监督微调与按用户分组的强化学习
+training.objectives.0|先用域内样本进行监督微调。
+training.objectives.1|优化策略时，在同一用户分组内比较来自不同域的奖励。
+serving_infra|表 4 报告线上定制模型每次调用耗时 138 ms。附录 H.3 分别评估离线构造数据和使用 vLLM 推理的开销。
+scale.0.metric|试点曝光规模
+scale.0.value|CURE 获得 112.77K 次曝光，传统机器学习对照获得 177.44K 次曝光
+scale.1.metric|另外两组
+scale.1.value|热门度组曝光 243.95K 次，GRPO 组曝光 9.55K 次
+results_reported|表 4 和附录 I 报告了 2025 年八月至十二月的生产试点。CURE、传统机器学习、热门度和 GRPO 的 CTR 分别为 14.07%、9.04%、9.37% 和 12.88%。相对传统机器学习对照，CTR 提高 5.03 个百分点，论文给出的 95% 区间为 4.79 至 5.27 个百分点。每次曝光对应的购买率分别为 2.90% 和 1.93%。
+caveats.0|已确认的是定制版本的生产试点，试点后是否持续运行或推广至全量用户未披露。
+caveats.1|各组分配的流量不同，不能用曝光数推算各组用户比例。
+unknown_fields.0|各组用户分配比例和试点结束后的覆盖范围
+unknown_fields.1|端到端请求延迟和生产 GPU 数量
+version_note|NeurIPS 2026 名录确认收录。数字核自 arXiv v1，尚未核对会议出版全文。
+code.repos.0.owner|CURE 作者团队
+code.repos.0.note|作者提供训练脚本和评测说明，数据需要申请访问。生产试点使用单独的定制配置。
+core_idea|在同一用户的样本组内归一化奖励，用真实域内反馈约束带噪声的跨域监督。
+deployed_in|SK Telecom 与 KAIST 研究团队开展的跨域商品推荐生产试点
+scale_short|CURE 获得 112.77K 次曝光，传统机器学习对照获得 177.44K 次曝光
+key_result|试点 CTR 从传统机器学习对照的 9.04% 提高至 14.07%，相差 5.03 个百分点。
+results_table.online.0.setting|生产交叉销售试点，表 4
+results_table.online.0.metric|相对传统机器学习对照的 CTR 差值
+results_table.online.0.result|+5.03 个百分点
+results_table.online.0.versus|传统机器学习推荐模型
+results_table.online.1.setting|生产交叉销售试点，表 4
+results_table.online.1.metric|同样提供理由时的 CTR
+results_table.online.1.versus|仅用 GRPO
+results_table.online.2.setting|生产交叉销售试点，表 4
+results_table.online.2.metric|每次曝光的购买率
+results_table.online.2.versus|传统机器学习推荐模型
+deployment.scenario|SK Telecom 与 KAIST 研究团队开展的跨域商品推荐生产试点
+deployment.ab_traffic|按用户稳定哈希随机分为四个大小不同的组，具体比例未披露。
+deployment.ab_duration|2025 年八月至十二月
+deployment.baseline|热门度、传统机器学习和同样提供理由的纯 GRPO 模型。
+deployment.online_lifts.0.metric|相对传统机器学习对照的 CTR 差值
+deployment.online_lifts.0.value|+5.03 个百分点
+deployment.online_lifts.1.metric|同样提供理由时的 CTR
+deployment.online_lifts.2.metric|每次曝光的购买率
+deployment.serving_latency|表 4 中 CURE、传统机器学习、GRPO 和热门度模型的单次调用耗时分别为 138 ms、120 ms、132 ms 和 94 ms。
+deployment.notes.0|CURE 和纯 GRPO 对照都展示商品与推荐理由，CTR 分别为 14.07% 和 12.88%。提高 5.03 个百分点对应另一组传统机器学习对照，其 CTR 为 9.04%。

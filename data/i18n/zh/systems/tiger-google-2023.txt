@@ -23,4 +23,5 @@ caveats.0|没有被描述为在 Google 产品中部署。
 unknown_fields.0|线上部署
 code.repos.0.note|PyTorch 实现，自称非官方。论文没有链接代码。
 deployment.scenario|在公开的 Amazon Reviews 数据集上的研究系统
-deployment.notes.0|论文指出推理的成本比 ANN 查找更高。
+deployment.notes.0|论文的推理成本讨论指出，自回归束搜索可能比近似近邻召回消耗更多计算。评估采用公开数据集，未给生产延迟。
+updates.0.note|说明与近邻召回比较推理开销的条件。

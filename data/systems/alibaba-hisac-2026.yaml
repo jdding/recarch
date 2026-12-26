@@ -78,7 +78,7 @@ sources:
 - title: "HiSAC, arXiv full text HTML v2"
   url: https://arxiv.org/html/2602.21009v2
   type: paper
-version_note: "Card based on arXiv 2602.21009 v2, posted 2026-07-03; full text read from the arXiv HTML rendering of v2 and the same-version PDF. The arXiv abs metadata titles the paper \"...Ultra-long Sequence Modeling in Recommenders\" while the v2 title block, the CIKM 2026 program entry and the Crossref record read \"...in Recommendation Systems\". The CIKM 2026 DOI 10.1145/3799682.3840124 is registered on Crossref with pages 8720-8727 and print publication 2026-11-07; the ACM full text was not readable before the proceedings release, and the card should be re-verified against the ACM version after the conference, 2026-11-07 to 11, then marked as checked against the published version."
+version_note: Figures follow arXiv 2602.21009 v2. Its title page matches the CIKM record despite a wording difference on the abstract page. The ACM full text remains unverified.
 needs_fulltext: false
 fulltext:
   pdf_url: https://arxiv.org/pdf/2602.21009v2

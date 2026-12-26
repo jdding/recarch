@@ -1,0 +1,48 @@
+title: Generative reranking
+summary: How four production systems choose an ordered list from a known candidate pool under latency and diversity constraints.
+problem: Choosing an item changes the value of every remaining position. A page still has to fit the request budget and respect eligibility rules.
+question: How should a generator select from an existing pool, and which decisions can move off the request path?
+framing:
+  - Consider a page with two near-identical items near the top. A sequential decoder can condition its next choice on the first. A parallel scorer can propose several lists and let an evaluator judge them together.
+  - Here retrieval has already finished. Even when the model generates a global identifier, the result must belong to this request’s candidates. The key choices are how to enforce that rule and how much search to do online.
+decisions:
+  - when: Candidate positions change meaning from one request to another.
+    then: Compare pointing to a candidate in the current set with generating a stable identifier. Verify that every decoded item is eligible and that repeated choices are masked.
+    cards:
+      - kuaishou-glorank-2026
+      - taobao-nextgen-2026
+  - when: Sequential search is too expensive online.
+    then: Time both proposal and evaluation for parallel generation. For distillation, measure how often greedy decoding preserves the teacher’s choices.
+    cards:
+      - kuaishou-nar4rec-2024
+      - alibaba-degre-2026
+  - when: The existing page has diversity rules.
+    then: Keep the coefficient and hard constraints fixed in both arms before attributing any change to the generator.
+    cards:
+      - taobao-nextgen-2026
+members:
+  - id: kuaishou-nar4rec-2024
+    approach: Score positions in parallel and evaluate proposed video lists together.
+  - id: kuaishou-glorank-2026
+    approach: Restrict decoding to a trie built from candidate Semantic IDs.
+  - id: taobao-nextgen-2026
+    approach: Select from the full candidate set step by step with diversity constraints.
+  - id: alibaba-degre-2026
+    approach: Distill offline lookahead into a generator that makes greedy selections online.
+differences:
+  - heading: How the generator stays inside the pool
+    text: NextGen selects a candidate at each step. GloRank emits Semantic IDs, using a request-specific trie to prune invalid prefixes. The trie constrains the search space but supplies no end-to-end latency measurement.
+    cards:
+      - kuaishou-glorank-2026
+      - taobao-nextgen-2026
+  - heading: Where list quality is evaluated
+    text: NAR4Rec evaluates proposed lists during serving. DeGRe spends lookahead computation on offline supervision. A faster generator can still leave a costly evaluator on the request path, so time the whole reranking stage.
+    cards:
+      - kuaishou-nar4rec-2024
+      - alibaba-degre-2026
+  - heading: A batch time, a stage time and an increment
+    text: NAR4Rec reports offline Avito batch timing. NextGen averages 26 ms for reranking against 24 ms for Sort-gen under the same diversity rules. DeGRe adds 14.8 ms to its pointwise baseline. These measurements cannot establish which system serves a page fastest.
+    cards:
+      - kuaishou-nar4rec-2024
+      - taobao-nextgen-2026
+      - alibaba-degre-2026

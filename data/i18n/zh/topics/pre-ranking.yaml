@@ -1,0 +1,46 @@
+title: 工业预排序
+summary: Instagram、今日头条、腾讯与 Google Discover 如何决定哪些候选值得交给精排。
+problem: 提前淘汰候选能节省计算，也可能把精排原本会选中的物品挡在门外。
+question: 哪些候选值得多算一次，怎样知道预排序错删了什么？
+framing:
+  - 先看精排原本会把哪些物品排在前面。固定送入精排的数量，检查这些物品有多少能通过预排序。如果误删集中在特定的用户与物品组合上，再检查轻量模型能否表达这种交互。
+  - 相关性高的旧闻可能已经被后续报道取代。Discover 的例子说明，判断内容是否过时与估计用户是否喜欢，适合分开处理。
+decisions:
+  - when: 物品向量需要长期复用。
+    then: 先检查与后级排序入选集合的重合度。如果少见的用户与物品组合容易消失，固定服务预算，测试在训练中加入交叉特征。
+    cards:
+      - instagram-explore-2023
+      - tencent-hit-2025
+  - when: 每次请求只有一部分候选用得起更大的模型。
+    then: 调整交给强模型的候选比例，逐档测量漏掉的精排优选物品和延迟。线上实验的用户分流另记。
+    cards:
+      - bytedance-hap-2026
+  - when: 过时内容仍能吸引点击。
+    then: 同时观察过时曝光、用户点踩和互动。想估计各过滤器的贡献，需要逐个关闭测试。
+    cards:
+      - google-discover-sdf-2026
+members:
+  - id: instagram-explore-2023
+    approach: 让双塔模型学习后级排序的选择，复用预计算的物品向量。
+  - id: bytedance-hap-2026
+    approach: 轻量模型先过全部候选，强模型只处理短名单。
+  - id: tencent-hit-2025
+    approach: 在训练时学习交叉特征，线上仍然分开计算两座塔。
+  - id: google-discover-sdf-2026
+    approach: 排序前过滤已有更新报道的内容和自身时效性衰减的内容。
+differences:
+  - heading: 轻量模型从哪里获得额外信息
+    text: Explore 学后级会留下哪些候选。HIT 学独立双塔难以表达的用户与广告交互。腾讯实验中两组的下游模块相同，因此与 MVKE 的差异更容易归到上游改动。
+    cards:
+      - instagram-explore-2023
+      - tencent-hit-2025
+  - heading: 延迟比较的对象是谁
+    text: 今日头条称 HAP 的线上延迟与原预排序相当。203 毫秒与 225 毫秒来自另一组实验，比较 HAP 与统一大模型。HIT 的吞吐门槛用于性能测试。两篇论文没有给出可直接比较的请求预算。
+    cards:
+      - bytedance-hap-2026
+      - tencent-hit-2025
+  - heading: 实验能解释哪一步
+    text: HAP 在一次请求内分配计算。Discover 的对照组同时关闭两种时效过滤器，因此线上互动变化衡量两者的合计作用，无法拆给其中一个。
+    cards:
+      - bytedance-hap-2026
+      - google-discover-sdf-2026

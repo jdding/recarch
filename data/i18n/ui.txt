@@ -335,6 +335,16 @@ car.week_added || This week: {na} added || 本周新增 {na} 个
 car.week_updated || This week: {nu} updated || 本周更新 {nu} 个
 js.cmp_full || You can compare up to 3 systems. Remove one before adding another. || 最多同时对比 3 个系统。要添加新的，请先移除一个。
 js.row_scenario || Scenario || 场景
+js.edition_verified || Published full text checked || 已核对出版全文
+js.edition_pending || Published full text not yet checked || 尚未核对出版全文
+js.edition_source || No separate publication recorded || 未另列出版版本
+js.cmp_limits || These reports have different controls or omit a control. Compare design choices, not the size of the lifts. || 各列的对照不同或未披露。可比较设计选择，不能据此给收益排高低。
+js.row_edition || Publication check || 出版版本核对
+js.row_checked || Deployment checked || 部署复核日期
+js.row_notes || Measurement notes || 测量范围与限制
+compare.pre || Pre-ranking under a serving budget || 给定服务预算，怎样做预排序
+compare.rerank || Which reranking delays can we compare? || 哪些重排耗时可以比较？
+compare.scope || Check the control, traffic and measurement unit before comparing lifts. A batch time and an increase over a baseline cannot be ranked together. || 比较收益前先看对照、分流与测量单位。整批耗时和相对基线的增量不能直接排快慢。
 js.row_baseline || Compared with || 对比基线
 js.row_compute || Training compute || 训练算力
 js.row_qps || Serving throughput || 服务吞吐

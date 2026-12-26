@@ -35,4 +35,5 @@ scale_short|每帖子六层、每层 256 个码，生产流量未披露
 key_result|有官方架构和训练及服务代码，生产提升未披露。
 results_table.note|信息流和 Phoenix 的 README 给出了系统设计，未披露 A/B 结果。
 deployment.scenario|X For You 首页信息流
-deployment.notes.0|项目说明了在线实验的机制，未披露本快照的对比结果。
+deployment.notes.0|固定版本的代码库说明了如何配置实验。文档中举例的实验记录门槛不能用作该版本信息流的实验组比例。
+updates.2.note|说明代码库中实验示例的适用范围。

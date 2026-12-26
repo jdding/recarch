@@ -65,7 +65,7 @@ sources:
 - title: "Tlow code repository"
   url: https://github.com/wjjln/Tlow
   type: source_code
-version_note: "Read from arXiv 2608.24176 v1, which carries the CIKM 2026 ACM citation with DOI 10.1145/3799682.3840087; Crossref confirms that DOI with pages 8361-8368, but the ACM published full text was not read. Recheck every number against the ACM version after the conference, then mark the card as checked against the published version. The abstract's 10.32% figure is the single-domain UCTR pathway comparison; the sitewide 24-hour CTR gain is 0.78%."
+version_note: Figures follow arXiv 2608.24176 v1. The ACM full text remains unverified. The 10.32% UCTR figure concerns a single-domain pathway. The sitewide 24-hour CTR gain is 0.78%.
 needs_fulltext: false
 fulltext:
   pdf_url: https://arxiv.org/pdf/2608.24176

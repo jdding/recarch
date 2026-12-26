@@ -23,4 +23,6 @@ unknown_fields.0|参数量
 unknown_fields.1|A/B 结果
 code.note|没有找到官方代码：论文和博客文本中没有代码链接，公司的 GitHub 组织下没有匹配的仓库，2026-10-30 通过 GitHub 搜索和网页搜索也没有找到。这只是记录了一次搜索结果，不能证明代码不存在。
 deployment.scenario|Netflix 个性化，包括首页和其他应用
-deployment.notes.0|推理时用 KV 缓存做多步解码。博客没有给出数字。
+deployment.notes.0|Netflix 介绍了供下游使用的批量向量，以及多步解码时可选的 KV 缓存。工程文章未报告缓存的实测延迟。
+version_note|生产模型依据 Netflix 工程文章。相关的 RecSys 论文单独研究滑动窗口训练。
+updates.0.note|明确服务细节来自 Netflix 工程文章。

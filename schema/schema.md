@@ -173,7 +173,7 @@ When merging cards that have separate published URLs, create the merged card wit
 
 ## Deployment block (added 2026-10-31)
 
-Every active card has one `deployment:` mapping that records what the sources say about the online test and the cost of running the system. It renders as the "Deployment and cost" table between Results and Subscribe, feeds the compare view, and is part of `data/systems.json`. A field the sources do not state is the exact string `not_reported`. Free text such as "unknown", "n/a", "none" or "not reported" in a field is rejected so that coverage can be counted by machine.
+Every active card has one `deployment:` mapping that records what the sources say about the online test and the cost of running the system. It renders as the "Deployment and cost" table after Results, feeds the compare view, and is part of `data/systems.json`. A field the sources do not state is the exact string `not_reported`. Free text such as "unknown", "n/a", "none" or "not reported" in a field is rejected so that coverage can be counted by machine.
 
 | field | type | rule |
 |---|---|---|

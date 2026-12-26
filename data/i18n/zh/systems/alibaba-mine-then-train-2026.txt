@@ -56,10 +56,11 @@ unknown_fields.1|所提方法的训练算力、GPU 数量与微调时长
 unknown_fields.2|展示广告系统的服务延迟、QPS 与硬件
 unknown_fields.3|NMRL 实验的绝对 AUC 与 GAUC，论文只给相对提升
 unknown_fields.4|更新后编码器在生产中的推理成本变化
-version_note|读的是 arXiv 2608.24091 v2，2026-09-12 更新，页眉已带 CIKM 2026 论文集条目与 DOI 10.1145/3799682.3840096。Crossref 已注册该 DOI，CIKM 2026 页码 8704-8711、标题一致，但会前 ACM 正式全文尚不可读；CIKM 2026 于 2026 年 11 月 7 至 11 日举办，会后应按 camera-ready 复核数字，正式版页码可能不同，复核后应标记为已核对正式版。
+version_note|结果核自 arXiv 2608.24091 v2。已核对会议条目，尚未核对出版社全文。
 code.note|截至核对日未找到官方或第三方实现；论文未提及代码发布。
 deployment.scenario|淘宝展示广告 CTR 预测模型中的物品多模态表征；编码器经 Mine-Then-Train 微调并于 2026 年初接入，用长期 A/B 测试评估
-deployment.baseline|同一长期 A/B 测试的对照组；对照配置在论文中未说明
 deployment.notes.0|论文说明只优化多模态编码器、其余模块不动，线上沿用 SCL 编码器部署链路。
 deployment.notes.1|线上章节未给出长期 A/B 的流量占比、分桶数或持续时长。
 deployment.notes.2|表 5 的训练成本数字属于 E2EM 诊断即被否决的方案，不是 Mine-Then-Train 自己的训练成本。
+deployment.notes.3|§6.3 报告淘宝展示广告实验 CTR 提升 1.5%、RPM 提升 0.5%，未披露对照配置、分流和具体时长。表 5 衡量 E2EM 的训练成本，表 6 是 SCL 的离线比较，两者都无法说明上线模型的服务成本。
+updates.0.note|区分未披露的线上对照与离线比较。

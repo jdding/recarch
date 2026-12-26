@@ -11,8 +11,10 @@ venue_year: 2026
 published_version_checked: false
 primary_source: "https://doi.org/10.1145/3799682.3840125"
 added_on: "2026-11-03"
-last_verified: "2026-11-03"
-updates: []
+last_verified: "2026-12-26"
+updates:
+- date: "2026-12-26"
+  note: "Qualified the joint model and history change."
 system_type: ads
 evidence_level: production_described
 tldr: "MUSE brings frozen multimodal embeddings into both stages of lifelong interest modeling; Taobao display advertising A/B: CTR +12.6%, RPM +5.1%, ROI +11.4%."
@@ -78,7 +80,7 @@ sources:
 - title: "TAOBAO-MM open-source dataset on Hugging Face"
   url: https://huggingface.co/datasets/TaoBao-MM/Taobao-MM
   type: documentation
-version_note: "Card written from arXiv 2512.07216 v1, first posted on 2025-12-08 and still the only version; the published full text was not readable at card time. Recheck every number against the ACM version after the conference, then mark the card as checked against the published version."
+version_note: "Results checked against arXiv 2512.07216 v1. The proceedings entry matches the paper. The publisher’s full text remains unverified."
 needs_fulltext: false
 fulltext:
   pdf_url: https://arxiv.org/pdf/2512.07216
@@ -157,9 +159,11 @@ deployment:
   notes:
   - "The paper describes the online test only as a long-term A/B test; no traffic share or duration is given."
   - "Offline experiments truncate production sequences from 100K to 5K interactions to accelerate experimentation, while the online system runs 100K."
+  - "Table 6 in §7.5 compares MUSE on 100K events with SIM on 5K in Taobao display ads. Both model and history changed, so the 12.6% CTR gain measures their joint effect. The authors describe incremental latency as negligible without giving milliseconds."
   fulltext_refs:
   - "Sec 7.5 and Table 6: long-term A/B, MUSE at 100K versus a production baseline based on SIM with 5K behavior length, CTR +12.6%, RPM +5.1%, ROI +11.4%, implemented mid-2025"
   - "Sec 5: ranking-stage deployment, asynchronous GSU pre-fetch in parallel with matching cached in GPU memory, negligible incremental latency, majority of traffic since mid-2025"
   - "Sec 1: deployed since mid-2025, up to 100K-length sequences, negligible latency overhead"
+  - "§7.5 Table 6, 100K vs 5K and 12.6% CTR."
   basis: full_text
-  checked_on: "2026-11-03"
+  checked_on: "2026-12-26"

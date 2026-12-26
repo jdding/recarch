@@ -86,7 +86,7 @@ code:
 core_idea: "Let the LLM draft its own semantic-ID continuations and verify them against a hash set of valid items, so generative retrieval fits a 30 ms budget."
 deployed_in: "Taobao Search Advertising recall, all slots including the first page"
 scale_short: "Serves hundreds of millions of DAU at billion-level revenue scale"
-key_result: "7-day A/B revenue +1.2% for a billion-level business; latency from over 1000 ms to below the 30 ms first-page threshold"
+key_result: "7-day reverse A/B revenue +1.2% for a billion-level business; latency from over 1000 ms to below the 30 ms first-page threshold"
 results_table:
   online:
   - setting: "Taobao Search Advertising, 7-day A/B, first-page slots"

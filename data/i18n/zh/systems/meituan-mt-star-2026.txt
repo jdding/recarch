@@ -1,0 +1,43 @@
+surface|美团酒店推荐，作者报告已在酒店业务全量部署
+era_reason|主召回通道根据请求生成酒店标识。
+tldr|美团结合地理信息生成酒店候选，合并补充召回后直接送入精排。线上实验中订单量提升 1.74%，访客转化率相对提升 0.26%。
+summary|邻近的酒店可能面向不同需求，而风格相近的酒店也可能距离太远。CoGeo-SID 在编码时结合行为和位置。训练时，MT-STAR 将束搜索漏掉的真实正样本补回，比较不同解码路径。线上省去预排序，将节省的时间用于扩大搜索范围。
+stages.0.model_family|CoGeo-SID 与束搜索解码
+stages.0.details|按请求生成酒店标识，再把主通道结果与小规模补充召回合并。
+stages.1.model_family|精排模型
+stages.1.details|合并后的候选跳过预排序。论文未披露精排模型的具体配置。
+id_tokenization.approach|结合地理信息的 CoGeo-SID
+id_tokenization.details|量化器融合协同文本特征和多尺度地理向量，通过约束粗粒度编码保留位置邻近关系。
+features_signals.0|酒店文本及协同行为信号
+features_signals.1|多尺度位置信息及请求上下文
+training.mode|分阶段训练后用束搜索候选优化偏好
+training.objectives.0|联合学习标识生成和属性预测。
+training.objectives.1|比较完整路径及首次分叉的词元，对超出预期范围的候选施加惩罚，同时保护真实正样本。
+serving_infra|SLM 引擎使用 FP8 混合精度和编译后的执行图，束宽为 100。图 4 展示候选进入精排的路径。
+scale.0.metric|线上解码
+scale.0.value|酒店召回服务的束宽为 100
+scale.1.metric|推理测试
+scale.1.value|L40 在 60 QPS 下运行 SLM，平均 19 ms，P90 为 33 ms
+results_reported|表 7 报告完成订单量相对提升 1.74%，访客转化率相对提升 0.26%，两项均为 p < 0.05。图 5 中，列表前五位超过 97% 的订单来自 MT-STAR 召回的候选。表 6 单独评估推理引擎。
+caveats.0|线上实验衡量整套系统的效果，无法分离跳过预排序的贡献。
+caveats.1|线上对照未具名，不能将离线稠密召回模型当成线上对照。
+unknown_fields.0|线上对照配置、分流及实验时长
+unknown_fields.1|完整请求延迟与服务费用
+version_note|核对了 arXiv v1 全文。论文报告已在酒店业务全量部署，未确认独立的会议出版版本。
+code.note|论文未给出生产系统的公开实现链接。
+core_idea|让地理信息同时影响酒店编码和候选比较。即使真实正样本超出预期区域，也保留其监督信号。
+deployed_in|美团酒店推荐，作者报告已在酒店业务全量部署
+scale_short|酒店召回服务的束宽为 100
+key_result|相对线上对照，订单量提升 1.74%，访客转化率相对提升 0.26%。
+results_table.online.0.setting|酒店列表线上实验，表 7
+results_table.online.0.metric|完成订单量
+results_table.online.0.versus|未披露对照配置
+results_table.online.1.setting|酒店列表线上实验，表 7
+results_table.online.1.metric|访客转化率
+results_table.online.1.versus|未披露对照配置
+deployment.scenario|美团酒店推荐，作者报告已在酒店业务全量部署
+deployment.online_lifts.0.metric|完成订单量
+deployment.online_lifts.1.metric|访客转化率
+deployment.serving_latency|在 60 QPS 的引擎测试中，SLM 平均耗时 19 ms，P90 为 33 ms。原文称端到端延迟基本不变，未给绝对值。
+deployment.hardware|推理测试使用 NVIDIA L40
+deployment.notes.0|图 5 的超过 97% 是列表前五位订单中来自 MT-STAR 候选的占比。表 7 对比实验组和对照组，完成订单量的增幅为 1.74%。

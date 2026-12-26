@@ -1,0 +1,46 @@
+title: Industrial pre-ranking
+summary: How Instagram, Toutiao, Tencent and Google Discover decide what reaches the expensive ranker.
+problem: A cheap early pass saves work but can discard the very items that the final ranker would promote.
+question: Which candidates deserve expensive scoring, and how can we measure what the early stage loses?
+framing:
+  - Start with the items the downstream ranker would have promoted. At a fixed shortlist size, check how many survive. If misses cluster around particular user and item combinations, look at what the cheap scorer cannot represent.
+  - A relevance score answers a different question from a freshness filter. A once popular story can score well even after a newer report supersedes it. Discover illustrates why some decisions belong before scoring.
+decisions:
+  - when: Item embeddings must remain cacheable.
+    then: Check agreement with the downstream shortlist. If rare user and item combinations disappear, test training with cross features while holding the serving budget fixed.
+    cards:
+      - instagram-explore-2023
+      - tencent-hit-2025
+  - when: A larger scorer is affordable for only part of each request.
+    then: Vary the fraction sent to the stronger scorer. Measure lost downstream winners and latency at each setting, separately from the user split in the live experiment.
+    cards:
+      - bytedance-hap-2026
+  - when: Obsolete items still attract clicks.
+    then: Measure stale impressions and dismissals alongside engagement. Hold each filter back separately to estimate its own contribution.
+    cards:
+      - google-discover-sdf-2026
+members:
+  - id: instagram-explore-2023
+    approach: Distill the later ranker into a two-tower model that can reuse item embeddings.
+  - id: bytedance-hap-2026
+    approach: Run a cheap model on the whole pool and reserve a stronger model for the shortlist.
+  - id: tencent-hit-2025
+    approach: Learn feature interactions during training while keeping the towers separate at serving time.
+  - id: google-discover-sdf-2026
+    approach: Filter superseded stories and items whose relevance has faded before ranking.
+differences:
+  - heading: Where the additional signal comes from
+    text: Explore learns which candidates the second stage would keep. HIT learns user and ad interactions that independent towers struggle to capture. In the Tencent test both arms used the same downstream modules, so the comparison with MVKE isolates the upstream change more closely.
+    cards:
+      - instagram-explore-2023
+      - tencent-hit-2025
+  - heading: What the latency comparison actually measures
+    text: Toutiao reports similar live latency to its previous pre-ranker. The 203 ms and 225 ms figures compare HAP with a unified large model in a separate experiment. HIT reports a throughput requirement for its benchmark. Neither comparison supplies a common request budget.
+    cards:
+      - bytedance-hap-2026
+      - tencent-hit-2025
+  - heading: Which decision the experiment can explain
+    text: HAP allocates work within a request. Discover switches off both freshness filters together in the holdback. Its engagement change measures the pair, so attributing all of it to either filter would overstate the evidence.
+    cards:
+      - bytedance-hap-2026
+      - google-discover-sdf-2026

@@ -63,3 +63,5 @@ deployment.notes.0|论文说明离线 top-1K 截断与线上实际采用粗排�
 deployment.baseline|未加入 CQ-SID 的生产多路召回
 deployment.notes.1|对照组使用未加入 CQ-SID 的生产多路召回，论文未披露分流比例。
 deployment.notes.2|线上部署后的曝光、点击与购买通道占比按允许重叠的方式归因。
+deployment.notes.4|§4.5 在天猫应用的多路召回中加入 CQ-SID，两周实验测得 GMV 提升 1.15%。上线后，72.63% 的购买可归因到该通道，同一笔购买可同时归给多路，因此这个比例不能当作增量。
+updates.2.note|区分多路归因与 GMV 增量。

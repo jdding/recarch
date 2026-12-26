@@ -25,7 +25,7 @@ caveats.0|生产实验评估完整的 EdgeRec，包括云侧候选载荷和端�
 caveats.1|延迟来自文中的线上环境。论文未说明具体机型、CPU 和能耗影响。
 unknown_fields.0|各组流量比例、设备规格与每次请求的载荷大小
 unknown_fields.1|电量消耗与请求尾延迟
-version_note|CIKM 正式书目共八页。架构与数字已核作者全文。
+version_note|已核 CIKM 论文集第 2477–2484 页。第 4.2.1 节报告线上实验，第 2484 页表 3 报告流量高峰按用户取平均的系统指标。
 code.note|论文给出 MNN 推理框架名称，未确认有 EdgeRec 推荐系统的公开实现。
 core_idea|云端下发候选嵌入，手机在新行为发生时更新展示顺序。
 deployed_in|手机淘宝首页信息流
@@ -49,5 +49,6 @@ deployment.ab_duration|2019-10-26 至 2019-11-08
 deployment.baseline|未接入 EdgeRec 的原手机淘宝推荐系统
 deployment.online_lifts.0.metric|GMV
 deployment.online_lifts.1.metric|CTR
-deployment.serving_latency|业务高峰系统响应 ≤100 ms，基线 ≤1 s
+deployment.serving_latency|业务高峰按用户平均的系统响应 ≤100 ms，基线 ≤1 s
 deployment.notes.0|表 3 中行为感知延迟单列，EdgeRec 不超过 300 ms，对照不超过 1 min。
+updates.0.note|核对会议出版全文，明确高峰时延按用户取平均。

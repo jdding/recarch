@@ -11,7 +11,10 @@ venue_year: null
 published_version_checked: null
 primary_source: "https://engineering.fb.com/2025/11/10/ml-applications/metas-generative-ads-model-gem-the-central-brain-accelerating-ads-recommendation-ai-innovation/"
 added_on: "2026-10-30"
-last_verified: "2026-10-30"
+last_verified: "2026-12-26"
+updates:
+- date: "2026-12-26"
+  note: "Separated per-surface results from later aggregate figures."
 system_type: ads
 evidence_level: production_described
 tldr: "Meta's large foundation model for ads ranking acts as a central brain that transfers knowledge to surface-specific models; 2025 post: +5% conversions on Instagram."
@@ -109,6 +112,6 @@ deployment:
   inference_cost: not_reported
   hardware: Thousands of GPUs for training; serving not described
   notes:
-  - An Oct 2026 post reports +18.9% conversion and +12% CTR for the new generation, with no baseline stated.
-  basis: card_content
-  checked_on: '2026-10-31'
+  - "Meta’s October 2026 article aggregates conversion and click-through changes across ad surfaces and objectives. The earlier Instagram and Facebook Feed figures describe separate surfaces. The reports do not establish a shared control."
+  basis: full_text
+  checked_on: "2026-12-26"

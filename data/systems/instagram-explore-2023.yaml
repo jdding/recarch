@@ -11,7 +11,10 @@ venue_year: null
 published_version_checked: null
 primary_source: "https://engineering.fb.com/2023/08/09/ml-applications/scaling-instagram-explore-recommendations-system/"
 added_on: "2026-10-30"
-last_verified: "2026-10-30"
+last_verified: "2026-12-26"
+updates:
+- date: "2026-12-26"
+  note: "Removed the previous system’s prediction rate from current service QPS."
 system_type: recommendation
 evidence_level: production_described
 tldr: "Instagram Explore uses a four-stage funnel of retrieval, two ranking stages and final re-ranking, built on caching and pre-computation, with two-tower networks early on."
@@ -67,10 +70,10 @@ deployment:
   online_lifts: not_reported
   training_compute: not_reported
   serving_latency: not_reported
-  serving_qps: 'Earlier system, from a 2019 Meta AI post: 90 million model predictions per second'
+  serving_qps: "not_reported"
   inference_cost: not_reported
   hardware: not_reported
   notes:
-  - Caching and off-peak pre-computation are used heavily; no latency numbers.
-  basis: card_content
-  checked_on: '2026-10-31'
+  - "The Explore engineering article describes caching and off-peak computation. The earlier system counted model predictions per second. One request can require many predictions, so that count cannot give current request throughput."
+  basis: full_text
+  checked_on: "2026-12-26"

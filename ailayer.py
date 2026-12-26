@@ -75,7 +75,7 @@ def public_card(c, L, lang, site_url, nr_label):
     """Whitelist of published fields. L = label tables of the language (era, evid, code, depev, stage)."""
     pre = "" if lang == "zh" else "en/"
     d = c.get("deployment") or {}
-    dep = {}
+    dep = {"checked_on": d["checked_on"]} if d.get("checked_on") else {}
     for k in ("online_evidence", "scenario", "ab_traffic", "ab_duration", "baseline", "training_compute", "serving_latency", "serving_qps", "inference_cost", "hardware"):
         if k in d: dep[k] = _nr(d[k], nr_label)
     if dep.get("online_evidence") in L["depev"]: dep["online_evidence_label"] = L["depev"][dep["online_evidence"]]
@@ -85,7 +85,7 @@ def public_card(c, L, lang, site_url, nr_label):
     cd = c.get("code") or {}
     card = {
         "id": c["id"], "name": c["name"], "company": c["company"], "surface": c.get("surface"), "year": c["year"], "first_public": c.get("first_public"),
-        "venue": c.get("venue"), "system_type": c["system_type"],
+        "venue": c.get("venue"), "published_version_checked": c.get("published_version_checked"), "system_type": c["system_type"],
         "era": c["era"], "era_label": L["era"][c["era"]], "era_reason": c.get("era_reason"),
         "evidence_level": c["evidence_level"], "evidence_label": L["evid"][c["evidence_level"]],
         "tldr": c["tldr"].strip(), "summary": c["summary"].strip(), "core_idea": c.get("core_idea"), "deployed_in": c.get("deployed_in"),
@@ -147,6 +147,10 @@ def card_md(card, lang):
     a(f'# {card["name"]}'); a(""); a(f'> {card["tldr"]}'); a("")
     a(f'- {m["by"]}: {card["company"]}'); a(f'- {m["year"]}: {card["year"]} ({card["first_public"]})' if lang == "en" else f'- {m["year"]}: {card["year"]}，{card["first_public"]}')
     a(f'- {m["venue"]}: {card.get("venue") or m["preprint"]}'); a(f'- {m["era"]}: {card["era_label"]}'); a(f'- {m["evid"]}: {card["evidence_label"]}')
+    if card.get("venue"):
+        verified = card["published_version_checked"]
+        a("- " + (("已核对出版全文" if verified else "尚未核对出版全文") if lang == "zh" else
+                  ("Published full text checked" if verified else "Published full text not yet checked")))
     a(f'- {m["page"]}: {card["url"]}'); a(f'- {m["verified"]}: {card["last_verified"]}'); a("")
     if card.get("core_idea"): a(f'**{m["key"]}**: {card["core_idea"]}'); a("")
     a(f'## {m["summary"]}'); a(""); a(card["summary"]); a("")
@@ -187,6 +191,8 @@ def card_md(card, lang):
     if dep:
         a(f'## {m["deploy"]}'); a("")
         a(f'- {m["evid"]}: {dep.get("online_evidence_label", "")}')
+        if dep.get("checked_on"):
+            a("- " + ("部署复核日期" if lang == "zh" else "Deployment checked") + " · " + dep["checked_on"])
         if dep.get("scenario"): a(f'- {m["dep"]}: {dep["scenario"]}')
         for k in ("ab_duration", "ab_traffic", "baseline", "training_compute", "serving_latency", "serving_qps", "inference_cost", "hardware"):
             if k in dep: a(f'- {DEP_LABEL[lang][k]}: {dep[k]}')
@@ -360,6 +366,10 @@ def ai_page_body(lang, site_url, E, cards, topics):
     edge_md = "cards/alibaba-edgerec-2020.md"
     mobile_md = "cards/taobao-recgpt-mobile.md"
     prompt = f'{p["prompt"]}\n\n{site_files}{edge_md}\n{site_files}{mobile_md}'
+    timing = ("比较 NAR4Rec、NextGen 和 DeGRe。分别列出对照、分流、耗时单位与测量范围。哪些是整批、阶段或相对基线的增量？缺项写未报告，并给出卡片和原文链接。" if lang == "zh" else
+              "Compare NAR4Rec, NextGen and DeGRe. Give the control, traffic split, timing unit and scope. Which times cover batches, stages or increments over a baseline? Mark missing values as unreported. Link the cards and original sources.")
+    timing_files = ("kuaishou-nar4rec-2024", "taobao-nextgen-2026", "alibaba-degre-2026")
+    timing_prompt = timing + "\n\n" + "\n".join(f"{site_files}cards/{cid}.md" for cid in timing_files)
     skill = "skill/recarch/SKILL.md"
     install_cmd = f"mkdir -p ~/.claude/skills/recarch && curl -fsSL {site_url}/{skill} -o ~/.claude/skills/recarch/SKILL.md"
     files = (("llms.txt", "llms.txt", "ls"), (edge_md, p["card_md"], "lm"),
@@ -400,7 +410,11 @@ def ai_page_body(lang, site_url, E, cards, topics):
   </section>
 </div>
 <div class="ai-access">
-  <section class="blk" id="nomcp"><h2>{E(p["data_h"])}</h2><ul class="ai-files">{links}</ul></section>
+  <section class="blk" id="nomcp"><h2>{E(p["data_h"])}</h2><ul class="ai-files">{links}</ul>
+    <details class="faq-i"><summary>{"实战示例 · 比较重排耗时" if lang == "zh" else "Worked example · Comparing reranking latency"}</summary>
+      {code(timing_prompt)}
+      <a href="../compare/?ids={','.join(timing_files)}">{"查看三张卡的对照" if lang == "zh" else "Inspect the three cards side by side"}</a>
+    </details></section>
   <section class="blk ai-skill" id="skill">
     <h2>{E(p["skill_h"])}</h2><p>{E(p["skill"])}</p>
     <p><a class="btn btn-alt" href="../{'../' if pre else ''}{skill}" download>{E(p["skill_link"])}</a></p>

@@ -35,9 +35,12 @@ for (const lang of ["zh", "en"]) {
   ok(cj.schema_version === "1.0" && cj.count === ids.length && cj.cards.length === ids.length, L("cards.json has schema_version 1.0 and every active card"));
   ok(eq(cj.cards.map((c) => c.id).sort(), ids), L("cards.json ids equal the active card ids"));
   const NRW = lang === "zh" ? "未报告" : "not reported";
+  ok(sys.every(c => !("fulltext" in c || "needs_fulltext" in c || "fulltext_refs" in c.deployment)), L("compare JSON excludes source audit fields"));
   const byId = Object.fromEntries(sys.map((c) => [c.id, c]));
   for (const c of cj.cards) {
     ok(Array.isArray(c.facts) && c.facts.length > 0, L(`${c.id}: facts present`));
+    ok(c.deployment.checked_on === byId[c.id].deployment.checked_on, L(c.id + ": deployment check date"));
+    ok(c.published_version_checked === (byId[c.id].published_version_checked ?? undefined), L(c.id + ": preserves true, false and no publication"));
     for (const f of c.facts) {
       const v = get(c, f.source);
       ok(typeof f.source === "string" && v !== undefined, L(`${c.id}: fact source ${f.source} resolves in the entry`));
@@ -51,6 +54,15 @@ for (const lang of ["zh", "en"]) {
     ok(bad.length === 0, L(`${c.id}: cards.json numbers all in card fields, extra ${bad}`));
     ok(c.url === `${SITE}/${pre}systems/${c.id}/` && c.md_url === `${SITE}/${pre}cards/${c.id}.md`, L(`${c.id}: page and md URLs`));
   }
+  // Queries in the AI guide. Ensure an agent can recover the boundaries from public exports alone.
+  const record = id => cj.cards.find(c => c.id === id);
+  const nar = record("kuaishou-nar4rec-2024"), next = record("taobao-nextgen-2026"), degre = record("alibaba-degre-2026");
+  ok(nar.deployment.serving_latency === NRW && nar.deployment.notes.some(n => n.includes("Avito") && n.includes("0.037")), L("offline batch time is not a response time"));
+  ok(/26/.test(next.deployment.serving_latency) && /24/.test(next.deployment.serving_latency) && /Sort-gen/.test(next.deployment.baseline), L("NextGen stage times and named control"));
+  ok(/14\.8/.test(degre.deployment.serving_latency) && /增|增加|increase/i.test(degre.deployment.serving_latency), L("DeGRe increment has a reference point"));
+  const cq = record("taobao-cq-sid-2026").deployment;
+  ok(cq.ab_traffic === NRW && cq.notes.some(n => n.includes("72.63%") && n.includes("1.15%")), L("attribution and lift remain distinct when allocation is missing"));
+  ok(record("alibaba-mine-then-train-2026").deployment.baseline === NRW, L("offline control never substituted for missing live control"));
   // --- cards/<id>.md
   const mds = fs.readdirSync(`${d}/cards`).filter((f) => f.endsWith(".md")).map((f) => f.slice(0, -3)).sort();
   ok(eq(mds, ids), L("one .md per active card"));
@@ -59,6 +71,7 @@ for (const lang of ["zh", "en"]) {
     const md = fs.readFileSync(`${d}/cards/${id}.md`, "utf8");
     pool[id] = NUM(JSON.stringify(clean(byId[id]))); pool[id].forEach((x) => all.add(x));
     ok(md.startsWith(`# ${byId[id].name}\n`), L(`${id}.md: H1 is the card name`));
+    ok(md.includes(byId[id].deployment.checked_on) && (byId[id].deployment.notes || []).every(note => md.includes(note)), L(id + ": Markdown keeps the deployment context"));
     const bad = sub(NUM(stripUrls(md)), pool[id]);
     ok(bad.length === 0, L(`${id}.md: numbers not on the card: ${bad}`));
     ok(/RecArch/.test(md) && (lang === "zh" ? /与论文作者无关/.test(md) : /not affiliated with the paper authors/.test(md)), L(`${id}.md: carries the unaffiliated notice`));
@@ -106,6 +119,7 @@ for (const lang of ["zh", "en"]) {
 function eq(a, b) { return JSON.stringify(a) === JSON.stringify(b); }
 // shared files
 const skill = fs.readFileSync(`${root}/skill/recarch/SKILL.md`, "utf8");
+ok(["published_version_checked", "deployment.checked_on", "deployment.notes"].every(k => skill.includes(k)), "skill explains edition and measurement scope");
 ok(/^---\nname: recarch\ndescription: .+\n---/.test(skill) && !/zotero/i.test(skill), "skill/recarch/SKILL.md has frontmatter and no zotero");
 ok(!/mcp\.recarch\.example/.test(skill) && !/MCP_LIVE_START|STATIC_ONLY_START/.test(skill), "built SKILL.md has no placeholder MCP URL or build markers");
 const sm = fs.readFileSync(`${root}/sitemap.xml`, "utf8");

@@ -8,15 +8,18 @@ era_reason: "Random walks on a graph, no learned model, so graph random-walk CF"
 first_public: "2017-11"
 venue: "WWW 2018"
 venue_year: 2018
-published_version_checked: false
+published_version_checked: true
+version_note: Checked the WWW 2018 proceedings, pages 1775–1784. Table 1 measures offline hit rates. Table 2 on page 1781 gives separate production comparisons for each surface.
 primary_source: "https://doi.org/10.1145/3178876.3186183"
 added_on: "2026-10-29"
-last_verified: "2026-10-30"
+last_verified: "2026-12-26"
 updates:
 - date: "2026-10-30"
   note: "Paradigm tags corrected: random-walk replaces graph-neural-network, since Pixie is a random-walk system, not a GNN; embedding-based-retrieval is replaced by item-cf, as graph random-walk CF with no learned embeddings."
 - date: "2026-10-30"
   note: "First-public year corrected from 2018 to 2017 based on the arXiv preprint of 2017-11."
+- date: "2026-12-26"
+  note: Verified offline and online tables in the WWW proceedings.
 system_type: recommendation
 evidence_level: production_described
 tldr: "Pixie runs biased random walks on an in-memory pin-board graph with 2B pins and 17B edges for real-time candidates; offline top-1000 hit rate 52.2% vs 10.5% for content-based."
@@ -162,7 +165,7 @@ deployment:
   scenario: Pinterest real-time candidate generation for Homefeed, Related Pins, boards and Explore
   ab_traffic: not_reported
   ab_duration: not_reported
-  baseline: Old systems
+  baseline: Prior production systems for each surface, largely based on offline computation
   online_lifts:
   - metric: Homefeed engagement per pin
     value: +48%
@@ -178,4 +181,4 @@ deployment:
   inference_cost: not_reported
   hardware: AWS r3.8xlarge machines with 244 GB RAM, each holding the pruned graph of about 120 GB
   basis: full_text
-  checked_on: '2026-10-31'
+  checked_on: "2026-12-26"

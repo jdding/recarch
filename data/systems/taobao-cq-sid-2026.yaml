@@ -11,12 +11,14 @@ venue_year: 2026
 published_version_checked: false
 primary_source: "https://doi.org/10.1145/3799682.3840110"
 added_on: "2026-11-03"
-last_verified: "2026-11-26"
+last_verified: "2026-12-26"
 updates:
 - date: "2026-11-25"
   note: Checked the DOI-bearing author revision and clarified the online control and overlapping channel attribution.
 - date: "2026-11-26"
   note: Identified the latency and throughput figures as measurements of the generative recall service.
+- date: "2026-12-26"
+  note: "Distinguished channel attribution from incremental GMV."
 system_type: search
 evidence_level: production_described
 tldr: "Taobao's CQ-SID turns semantic IDs into category-constrained cluster identifiers and aligns recall with ranking via EG-GRPO; two-week TmallAPP A/B: GMV +1.15%, UCTCVR +0.40%."
@@ -144,10 +146,12 @@ deployment:
   - The paper describes the control as production multi-channel recall without CQ-SID and gives no traffic split.
   - The deployed channel shares of exposure, clicks and purchases use attribution that allows overlap across channels.
   - "Beam search with dynamic beam sizes in [20, 50, 100]; offline, cluster SIDs cut beam search size by more than half at comparable recall"
+  - "In §4.5, a two-week TmallAPP test added CQ-SID to multichannel retrieval and measured a 1.15% GMV gain. After rollout, 72.63% of purchases matched the channel under overlapping attribution. Multiple channels can receive credit for the same purchase."
   fulltext_refs:
   - "Sec 4.5: deployed in production search on TmallAPP; two-week online A/B with GMV +1.15% and UCTCVR +0.40%; dynamic beam sizes in [20, 50, 100], over 200 QPS across 8 GPUs, 99.9% availability, approximately 40 ms average end-to-end latency; 50.25% of exposures, 58.96% of clicks, 72.63% of purchases"
   - "Sec 4.1: 37.5M samples for CQ-SID, 21.0M Item2SID, 90.3M Query2SID, 73.7M personalized UQ2SID, test sets 201k and 170k"
   - "Sec 3.1.2: 1,711 valid categories; three-level codebook sizes 2048x1024x1024"
   - "Sec 3.4: pool of approximately 21 million items filtered from hundreds of millions, dynamically updated daily"
+  - "§4.5, GMV 1.15%, overlapping purchase credit 72.63%."
   basis: full_text
-  checked_on: "2026-11-26"
+  checked_on: "2026-12-26"

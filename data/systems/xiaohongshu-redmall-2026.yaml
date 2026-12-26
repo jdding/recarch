@@ -1,0 +1,127 @@
+id: xiaohongshu-redmall-2026
+name: RedMall
+company: Xiaohongshu
+surface: Production retrieval for e-commerce recommendations and ads at Xiaohongshu
+year: 2026
+era: generative
+era_reason: An autoregressive retriever generates hierarchical item identifiers before resolving them to products.
+first_public: 2026-11
+venue: null
+venue_year: null
+published_version_checked: null
+primary_source: https://arxiv.org/pdf/2611.08519v1
+added_on: '2026-12-26'
+last_verified: '2026-12-26'
+updates: []
+system_type: recommendation
+evidence_level: production_described
+tldr: RedMall limits how many products one generated identifier can contribute to retrieval. Separate online tests reported GMV up 1.08% for recommendations and advertiser value up 2.24% for ads.
+summary: An identifier shared by many products can consume the retrieval quota before other identifiers contribute candidates. RedMall predicts several targets from the session, then ranks products within each generated identifier by historical order and sales rates. It keeps at most 40 products per identifier in production.
+paradigms:
+- generative-retrieval
+- semantic-id
+- rl-alignment
+stages:
+- stage: retrieval
+  model_family: Hierarchical identifier generator
+  details: A lightweight encoder models dependencies between identifier levels. The decoder uses a sparse mixture of experts and dual gated attention.
+- stage: retrieval
+  model_family: Selection within a semantic identifier
+  details: Rank the matching products by a weighted sum of log-transformed GMV and orders per thousand impressions. Keep the top 40 for each identifier.
+id_tokenization:
+  approach: Hierarchical semantic IDs
+  details: Residual quantization converts multimodal representations to codes refined with behavior supervision.
+features_signals:
+- Multimodal product features and interaction history
+- Exposed but unclicked items and observed user actions
+training:
+  mode: Session-level prediction followed by preference alignment
+  objectives:
+  - Predict multiple session targets and learn from exposed items that received no click.
+  - Combine GRPO and an auxiliary LambdaRank loss to improve ordering among positive items.
+serving_infra: The service uses KV caching and batched beam decoding on 24 NVIDIA L20 GPUs. The paper reports beam width 50 online and 10 in public benchmarks.
+scale:
+- metric: Serving volume
+  value: About 120 million inference requests per day on 24 L20 GPUs
+- metric: Throughput
+  value: Up to 420 QPS per GPU
+results_reported: Section 4.3 and Table 2 report separate retrieval tests. The recommendation test ran 7 days with 10% of traffic per arm. GMV increased 1.08% and daily active buyers increased 0.95%. The advertising test ran at least 7 days with 10% per arm and limited candidates to items posted within 24 hours. Advertiser value rose 2.24%, CTR rose 0.59% and advertising cost rose 0.56%.
+caveats:
+- The advertising experiment restricts item age. Do not apply that restriction to the recommendation result.
+- Peak per-GPU throughput cannot establish request latency or average utilization.
+unknown_fields:
+- Control models and full rollout coverage
+- Request latency and monetary inference cost
+sources:
+- title: 'RedMall: Generative Recommendation for Large-Scale E-commerce'
+  url: https://arxiv.org/pdf/2611.08519v1
+  type: paper
+version_note: The arXiv v1 report describes a production serving cluster and online retrieval experiments. No separate proceedings edition was verified.
+fulltext:
+  pdf_url: https://arxiv.org/pdf/2611.08519v1
+  sections_read: Section 3.3, page 9, intra-SID cap 40, 24 L20 GPUs and 420 QPS per GPU. Sections 4.1 and 4.3, Table 2, page 10. The experiments list 56 H800 GPUs.
+  verified_on: '2026-12-26'
+code:
+  status: none
+  checked_on: '2026-12-26'
+  repos: []
+  note: The paper does not link a public implementation of the production system.
+core_idea: Separate the choice of semantic identifiers from the allocation of retrieval slots among items sharing an identifier.
+deployed_in: Production retrieval for e-commerce recommendations and ads at Xiaohongshu
+scale_short: About 120 million inference requests per day on 24 L20 GPUs
+key_result: Recommendation GMV +1.08% and daily active buyers +0.95%. In the separate advertising test, advertiser value rose 2.24%.
+results_table:
+  online:
+  - setting: E-commerce recommendation, Table 2
+    method: RedMall
+    metric: Recommendation GMV
+    result: +1.08%
+    versus: Control configuration undisclosed
+  - setting: E-commerce recommendation, Table 2
+    method: RedMall
+    metric: Daily active buyers
+    result: +0.95%
+    versus: Control configuration undisclosed
+  - setting: Advertising, items posted in the last 24 hours, Table 2
+    method: RedMall
+    metric: Advertiser value
+    result: +2.24%
+    versus: Control configuration undisclosed
+  - setting: Advertising, items posted in the last 24 hours, Table 2
+    method: RedMall
+    metric: Ad CTR
+    result: +0.59%
+    versus: Control configuration undisclosed
+  - setting: Advertising, items posted in the last 24 hours, Table 2
+    method: RedMall
+    metric: Advertising cost
+    result: +0.56%
+    versus: Control configuration undisclosed
+deployment:
+  online_evidence: online_numbers
+  scenario: Production retrieval for e-commerce recommendations and ads at Xiaohongshu
+  ab_traffic: Each experiment assigned 10% of traffic to each arm.
+  ab_duration: 7 days for recommendations and at least 7 days for advertising.
+  baseline: not_reported
+  online_lifts:
+  - metric: Recommendation GMV
+    value: +1.08%
+  - metric: Daily active buyers
+    value: +0.95%
+  - metric: Advertiser value
+    value: +2.24%
+  - metric: Ad CTR
+    value: +0.59%
+  - metric: Advertising cost
+    value: +0.56%
+  training_compute: not_reported
+  serving_latency: not_reported
+  serving_qps: Up to 420 QPS per GPU
+  inference_cost: not_reported
+  hardware: 24 NVIDIA L20 GPUs for production serving. The experimental setup separately lists 56 H800 GPUs.
+  notes:
+  - Table 2 reports a 0.56% rise in advertising cost for the ad experiment. Section 3.3 reports up to 420 QPS per GPU for production serving. Neither figure gives the cost of an inference request.
+  fulltext_refs:
+  - Section 3.3, page 9, intra-SID cap 40, 24 L20 GPUs and 420 QPS per GPU. Sections 4.1 and 4.3, Table 2, page 10. The experiments list 56 H800 GPUs.
+  basis: full_text
+  checked_on: '2026-12-26'

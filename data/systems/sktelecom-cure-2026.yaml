@@ -1,0 +1,118 @@
+id: sktelecom-cure-2026
+name: CURE
+company: SK Telecom
+surface: Cross-domain product recommendation in a production cross-sell pilot by SK Telecom and KAIST researchers
+year: 2026
+era: generative
+era_reason: A language model selects a target-domain item and generates a rationale from activity in another domain.
+first_public: 2026-12
+venue: NeurIPS 2026
+venue_year: 2026
+published_version_checked: false
+primary_source: https://arxiv.org/pdf/2612.04785v1
+added_on: '2026-12-26'
+last_verified: '2026-12-26'
+updates: []
+system_type: recommendation
+evidence_level: production_described
+tldr: CURE learns from real and synthetic examples grouped by user. In a production pilot, a customized policy showed one item with a reason and achieved 14.07% CTR against 9.04% for the ML baseline.
+summary: When services share few users, observed purchases rarely connect histories across domains. CURE constructs cross-domain examples offline. It compares rewards from those examples with rewards from observed behavior for the same user, then serves a single trained policy. The live pilot used a version adapted to business constraints.
+paradigms:
+- llm-based
+- rl-alignment
+stages:
+- stage: other
+  model_family: Offline pseudo-label generation
+  details: Use source history and target candidates to construct a recommendation and rationale for training.
+- stage: single-stage
+  model_family: CURE policy
+  details: The pilot displayed one recommended product with a short explanation. The offline generation workflow stays outside the serving path.
+id_tokenization:
+  approach: null
+  details: null
+features_signals:
+- Observed in-domain interactions and target-domain candidates
+- Synthetic cross-domain labels and rationales
+training:
+  mode: Supervised fine-tuning and user-grouped reinforcement learning
+  objectives:
+  - Start with in-domain supervised examples.
+  - Compare rewards across domains within each user group during policy optimization.
+serving_infra: Table 4 reports 138 ms per call for the deployed variant. Appendix H.3 separately measures offline data construction and model inference with vLLM.
+scale:
+- metric: Pilot exposure
+  value: 112.77K impressions for CURE and 177.44K for the ML baseline
+- metric: Other arms
+  value: 243.95K popularity impressions and 9.55K GRPO impressions
+results_reported: Table 4 and Appendix I describe a production pilot from August through December 2025. CTR was 14.07% for CURE, 9.04% for ML, 9.37% for popularity and 12.88% for GRPO. Against ML the difference was 5.03 percentage points with a reported 95% interval of 4.79 to 5.27 points. Purchases per impression were 2.90% for CURE and 1.93% for ML.
+caveats:
+- Only the customized pilot is confirmed. Continued operation and rollout to all users are unreported.
+- The arms received different amounts of traffic. Exposure counts do not establish the percentage of users assigned to each arm.
+unknown_fields:
+- Exact user allocation percentages and post-pilot coverage
+- End-to-end request latency and production GPU count
+sources:
+- title: 'CURE: Coupled User-Grouped Reinforcement Learning for Cross-Domain Recommendation with Non-Overlapping Users'
+  url: https://arxiv.org/pdf/2612.04785v1
+  type: paper
+- title: NeurIPS 2026 accepted papers
+  url: https://neurips.cc/Downloads/2026
+  type: documentation
+version_note: The NeurIPS 2026 listing confirms acceptance. Figures were checked against arXiv v1. The proceedings edition has not been checked.
+fulltext:
+  pdf_url: https://arxiv.org/pdf/2612.04785v1
+  sections_read: Sections 3–5, Table 4, Appendix H.3 Table 15 and Appendix I, pages 23–24. Production ML 120 ms, popularity 94 ms, GRPO 132 ms and CURE 138 ms per call. CTR +5.03 percentage points over ML.
+  verified_on: '2026-12-26'
+code:
+  status: official_partial
+  checked_on: '2026-12-26'
+  repos:
+  - url: https://github.com/cpark88/CURE
+    official: true
+    owner: CURE authors
+    note: The authors provide training scripts and evaluation instructions. Data access is gated. The commercial pilot configuration is separate.
+core_idea: Anchor noisy cross-domain supervision to observed in-domain feedback by normalizing rewards within each user group.
+deployed_in: Cross-domain product recommendation in a production cross-sell pilot by SK Telecom and KAIST researchers
+scale_short: 112.77K impressions for CURE and 177.44K for the ML baseline
+key_result: Pilot CTR rose from 9.04% with ML to 14.07% with CURE, a difference of 5.03 percentage points.
+results_table:
+  online:
+  - setting: Production cross-sell pilot, Table 4
+    method: CURE
+    metric: CTR difference vs ML
+    result: +5.03 percentage points
+    versus: Conventional ML recommender
+  - setting: Production cross-sell pilot, Table 4
+    method: CURE
+    metric: CTR with a rationale
+    result: 14.07% vs 12.88%
+    versus: GRPO only
+  - setting: Production cross-sell pilot, Table 4
+    method: CURE
+    metric: Purchases per impression
+    result: 2.90% vs 1.93%
+    versus: Conventional ML recommender
+deployment:
+  online_evidence: online_numbers
+  scenario: Cross-domain product recommendation in a production cross-sell pilot by SK Telecom and KAIST researchers
+  ab_traffic: Stable user-level hashing into four unequal groups. Exact allocation percentages were not disclosed.
+  ab_duration: August through December 2025
+  baseline: Popularity, conventional ML and a GRPO-only model that also supplies explanations.
+  online_lifts:
+  - metric: CTR difference vs ML
+    value: +5.03 percentage points
+  - metric: CTR with a rationale
+    value: 14.07% vs 12.88%
+  - metric: Purchases per impression
+    value: 2.90% vs 1.93%
+  training_compute: not_reported
+  serving_latency: Table 4 reports 138 ms per call for CURE, 120 ms for ML, 132 ms for GRPO and 94 ms for popularity.
+  serving_qps: not_reported
+  inference_cost: not_reported
+  hardware: not_reported
+  notes:
+  - Both CURE and the GRPO-only baseline showed a recommendation with a rationale. Their CTRs were 14.07% and 12.88%. The 5.03 percentage point difference uses the separate ML baseline at 9.04% CTR.
+  fulltext_refs:
+  - Sections 3–5, Table 4, Appendix H.3 Table 15 and Appendix I, pages 23–24. Production ML 120 ms, popularity 94 ms, GRPO 132 ms and CURE 138 ms per call. CTR +5.03 percentage points over ML.
+  basis: full_text
+  checked_on: '2026-12-26'

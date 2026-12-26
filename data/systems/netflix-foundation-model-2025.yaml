@@ -6,12 +6,16 @@ year: 2025
 era: generative
 era_reason: "Foundation model with next-token style objective over member interactions"
 first_public: "2025-03"
-venue: "RecSys 2024 (Sliding Window Training paper, related)"
-venue_year: 2024
-published_version_checked: false
-primary_source: "https://doi.org/10.1145/3640457.3688051"
+version_note: The Netflix engineering article describes the production model. The related RecSys paper studies sliding-window training separately.
+venue: null
+venue_year: null
+published_version_checked: null
+primary_source: "https://netflixtechblog.com/foundation-model-for-personalized-recommendation-1a0bd8e02d39"
 added_on: "2026-10-30"
-last_verified: "2026-10-30"
+last_verified: "2026-12-26"
+updates:
+- date: "2026-12-26"
+  note: "Identified the engineering article as the source for serving details."
 system_type: recommendation
 evidence_level: production_described
 tldr: "A large Transformer trained on hundreds of billions of member interactions with next-token objectives; downstream models reuse it via embeddings or fine-tuning."
@@ -67,6 +71,6 @@ deployment:
   inference_cost: not_reported
   hardware: not_reported
   notes:
-  - KV caching is used for multi-step decoding at inference. The blog gives no numbers.
-  basis: card_content
-  checked_on: '2026-10-31'
+  - "Netflix describes batch embeddings for downstream applications and KV caching as an option for multi-step decoding. The engineering article gives no measured latency for the cache."
+  basis: full_text
+  checked_on: "2026-12-26"

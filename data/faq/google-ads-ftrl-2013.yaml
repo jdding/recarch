@@ -2,24 +2,23 @@
 id: google-ads-ftrl-2013
 reviewed: true
 generated_by: templates over card fields
-content_hash: e3071f591891f681
+content_hash: a4c43edfba4d0640
 drop: []
 items:
 - key: what
   q_en: What is Google Ads CTR prediction, in one sentence?
   a_en: 'Lessons from a deployed Google Ads CTR system: FTRL-Proximal online logistic regression with per-coordinate learning rates, L1 sparsity, calibration and memory savings.'
-  q_zh: Google Ads CTR prediction 一句话是什么？
+  q_zh: 如何用一句话介绍 Google Ads CTR prediction？
   a_zh: 来自已部署的 Google Ads CTR 系统的经验：FTRL-Proximal 在线逻辑回归，带每坐标学习率、L1 稀疏、校准和内存节省。
   fields:
   - tldr
 - key: who
-  q_en: Who built Google Ads CTR prediction and where does it run?
-  a_en: 'Google Ads CTR prediction comes from Google, 2013. Deployed in: Google sponsored search ad click prediction.'
-  q_zh: Google Ads CTR prediction 是谁做的，用在哪里？
-  a_zh: Google Ads CTR prediction 来自 Google，2013 年。上线位置：Google 搜索广告点击预估。
+  q_en: Who developed Google Ads CTR prediction and for which task?
+  a_en: Google · Google sponsored search ad click prediction.
+  q_zh: Google Ads CTR prediction 由谁开发，用于什么场景？
+  a_zh: 开发团队 · Google。Google 搜索广告点击预估。
   fields:
   - company
-  - year
   - deployed_in
 - key: core
   q_en: What is the core idea of Google Ads CTR prediction?
@@ -30,20 +29,19 @@ items:
   - core_idea
 - key: results
   q_en: What results does Google Ads CTR prediction report?
-  a_en: Paper reports offline/online improvements from each technique; no single headline number captured.
+  a_en: In the learning-rate experiment, a separate rate for each coordinate reduced AucLoss by 11.2% relative to a tuned global rate on a representative dataset. Section 5 defines AucLoss as one minus AUC. The paper gives no corresponding change in live ad CTR.
   q_zh: Google Ads CTR prediction 报告了哪些结果？
-  a_zh: 论文报告了每项技术带来的离线和线上提升；没有抓取到单一的头条数字。
+  a_zh: 在代表性数据集的学习率实验中，相比调优后的全局学习率，逐坐标学习率使 AucLoss 降低 11.2%。第 5 节将 AucLoss 定义为一减 AUC。论文未给出对应的线上广告 CTR 变化。
   fields:
   - results_reported
 - key: online
-  q_en: Does Google Ads CTR prediction have online evidence, and how long was the A/B?
-  a_en: 'Online evidence: Online, no figures. A/B duration: not reported. A/B traffic: not reported.'
-  q_zh: Google Ads CTR prediction 有线上证据吗，A/B 做了多久？
-  a_zh: 线上证据：有线上描述，无具体数字。A/B 时长：未报告。A/B 流量：未报告。
+  q_en: Does Google Ads CTR prediction report a live result?
+  a_en: Deployed, no online results. AucLoss fell 11.2% relative to a tuned global learning rate on logged data.
+  q_zh: Google Ads CTR prediction 报告了线上效果吗？
+  a_zh: 已部署，无线上结果。日志实验相对调优后的全局学习率，AucLoss 降低 11.2%。
   fields:
   - deployment.online_evidence
-  - deployment.ab_duration
-  - deployment.ab_traffic
+  - key_result
 - key: serving
   q_en: What serving latency, QPS, cost or hardware does Google Ads CTR prediction report?
   a_en: 'Serving latency: not reported. Serving QPS: not reported. Inference cost: not reported. Hardware: not reported.'
@@ -69,3 +67,4 @@ items:
   a_zh: 代码状态：仅有第三方代码。
   fields:
   - code.status
+profile: experiment

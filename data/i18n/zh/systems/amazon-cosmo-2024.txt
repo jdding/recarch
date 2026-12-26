@@ -30,9 +30,12 @@ results_table.online.1.versus|对照配置未披露
 caveats.0|线上提升限于受试的搜索导航功能和流量。搜索相关性与会话推荐另有离线结果。
 caveats.1|作者描述了每日更新流程，也说明它对限时促销等短期变化存在局限。
 unknown_fields.0|每组流量、确切实验日期与对照组详细配置
-unknown_fields.1|生产延迟毫秒数、QPS、硬件配置及推理费用
+unknown_fields.1|生产延迟、QPS、具体 GPU 型号和货币成本
 deployment.scenario|Amazon 美国流量中的商品搜索导航
 deployment.ab_traffic|各次测试整体覆盖约 10% 的 Amazon 美国流量
 deployment.ab_duration|各次测试合计数月
 deployment.online_lifts.0.metric|商品销售指标
 deployment.online_lifts.1.metric|导航交互率
+deployment.hardware|SageMaker 与 EC2 GPU 集群，未披露 GPU 型号
+deployment.notes.0|§4.3.2 汇总持续数月的搜索导航实验，多次测试合计覆盖约 10% 的美国流量。在这一场景下商品销售额提升 0.7%，导航互动提升 8%。图 5 显示缓存未命中的请求转入异步批处理。
+updates.0.note|注明多次导航实验的合计范围和缓存未命中路径。

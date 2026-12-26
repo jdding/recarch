@@ -11,7 +11,7 @@ venue_year: null
 published_version_checked: null
 primary_source: https://github.com/xai-org/x-algorithm/tree/52d45989090e63992ba04e4f6cfccd73bf8cc05c
 added_on: '2026-10-30'
-last_verified: '2026-12-21'
+last_verified: "2026-12-26"
 version: Phoenix
 versions:
 - name: Twitter For You
@@ -28,6 +28,8 @@ updates:
   note: Documented the separate like and dwell targets in Phoenix retrieval and clarified which tokens ranking candidates can attend to.
 - date: '2026-11-25'
   note: Consolidated the Twitter and Phoenix snapshots, checked the current Phoenix retrieval and ranking code documentation, and corrected the architecture classification.
+- date: "2026-12-26"
+  note: "Clarified the scope of the repository’s experiment example."
 system_type: recommendation
 evidence_level: open_source_reference
 tldr: X assembles the For You feed from follower and outside-network sources. Phoenix retrieves by embedding similarity, then scores each candidate by predicted user actions.
@@ -109,6 +111,6 @@ deployment:
   inference_cost: not_reported
   hardware: not_reported
   notes:
-  - The project describes live experimentation and reports no comparative metrics for this feed snapshot.
-  basis: card_content
-  checked_on: '2026-11-25'
+  - "The pinned repository explains how experiments are configured. Its threshold for documenting experiments does not identify a treatment allocation for this version of the feed."
+  basis: full_text
+  checked_on: "2026-12-26"

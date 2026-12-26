@@ -49,7 +49,7 @@ unknown_fields.0|A/B 流量占比、时长与分桶
 unknown_fields.1|训练算力与硬件
 unknown_fields.2|服务延迟、QPS 或成本数字
 unknown_fields.3|生产部署使用的 top-K 取值
-version_note|写卡读的是 arXiv 2512.07216 v1，首发于 2025-12-08 且仍是唯一版本；写卡时正式版全文尚不可读。会后逐数字复核正式版，复核后标记为已核对正式版。
+version_note|结果核自 arXiv 2512.07216 v1。已核对会议条目，尚未核对出版社全文。
 code.repos.0.owner|阿里妈妈 Alimama tech，论文作者团队
 code.repos.0.note|论文在 TaoBao-MM/MUSE 命名的官方 PyTorch 实现，现重定向到本仓库；含开源数据集的训练推理代码、配置与预处理。不含生产数据与 SCL embedding 训练流程。README 链接的 Hugging Face 数据集在 TaoBao-MM/Taobao-MM，而论文脚注写的是 Taobao-MM2，该页不可访问。
 deployment.scenario|淘宝展示广告排序阶段，建模最长 100K 次交互的终身行为序列；自 2025 年年中起部署并承担大部分流量
@@ -58,3 +58,5 @@ deployment.serving_latency|增量延迟可忽略；GSU 拉取在 matching 期间
 deployment.hardware|GSU embedding 缓存放在 GPU 显存；论文未指明具体加速卡型号
 deployment.notes.0|论文对线上测试仅描述为长期 A/B；未给出流量占比或时长。
 deployment.notes.1|离线实验为加速实验把生产序列从 100K 截断到 5K，线上系统运行 100K。
+deployment.notes.2|§7.5 表 6 在淘宝展示广告中比较使用 100K 行为的 MUSE 和使用 5K 行为的 SIM。模型和历史长度同时改变，CTR 提升 12.6% 衡量的是联合效果。作者只定性说明增量延迟可忽略，未给毫秒数。
+updates.0.note|明确模型与历史长度同时变化。

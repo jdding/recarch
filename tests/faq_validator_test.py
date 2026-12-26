@@ -57,6 +57,17 @@ items, fields = gen_faq.editorial_items(en[cid], zh[cid], [dict(key="what"), edi
 edited = dict(en[cid], core_idea="Revised account of the core idea.")
 ok(items == [editorial] and gen_faq.editorial_items(edited, zh[cid], items)[1] != fields, "keep editorial questions and detect changes to their grounding")
 
+# An offline result must not acquire an A/B control from the FAQ template.
+offline = stored[("esmm-alibaba-2018", "online")]
+ok(offline["fields"] == ["deployment.online_evidence", "key_result"] and
+   "离线" in offline["a_zh"] and "Control:" not in offline["a_en"], "offline FAQ scope")
+pilot = stored[("sktelecom-cure-2026", "online")]
+ok(all("deployment." + key in pilot["fields"] for key in ("baseline", "ab_duration", "ab_traffic")),
+   "pilot FAQ keeps control, duration and split")
+diff = stored[("sktelecom-cure-2026", "evidence")]
+ok("5.03 个百分点" in diff["a_zh"] and "5.03 percentage point" in diff["a_en"] and
+   "9.04%" in diff["a_en"], "CURE absolute CTR difference against ML")
+
 # reviewed gate
 saved = copy.deepcopy(ailayer.FAQ)
 try:

@@ -97,7 +97,7 @@ code:
 core_idea: "Anchor nearest-neighbor search on each candidate to mine lifelong, real-time and impression sequences, and add a next-action loss so one small transformer serves both ranking and behavior forecasting."
 deployed_in: "Pinterest Homefeed ranking, serving production traffic"
 scale_short: "6.9 billion training instances; serving over 500 million users"
-key_result: "A/B at 1.5% traffic vs production TransAct: Repin Volume +6.35%, Hide Volume -12.80%, Time Spent +1.41%"
+key_result: "A/B with 1.5% of Homefeed visitors per arm vs production TransAct: Repin Volume +6.35%, Hide Volume -12.80%, Time Spent +1.41%"
 results_table:
   online:
   - setting: "Pinterest Homefeed A/B, 1.5% of visitors per group"

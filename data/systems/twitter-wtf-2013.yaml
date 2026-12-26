@@ -12,10 +12,12 @@ deployed_year: 2010
 published_version_checked: true
 primary_source: "https://doi.org/10.1145/2488388.2488433"
 added_on: "2026-10-30"
-last_verified: "2026-10-30"
+last_verified: "2026-12-26"
 updates:
 - date: "2026-10-30"
   note: "Paradigm tag corrected: random-walk replaces graph-neural-network, since WTF uses personalized PageRank and SALSA random walks, not a GNN."
+- date: "2026-12-26"
+  note: "Distinguished daily volume from an experimental lift."
 system_type: recommendation
 evidence_level: production_described
 tldr: "Twitter's Who-To-Follow runs on one in-memory server, Cassovary, with personalized PageRank and SALSA random walks; in production since 2010."
@@ -52,7 +54,7 @@ sources:
   url: https://doi.org/10.1145/2488388.2488433
   type: paper
 - title: 'WTF: The Who to Follow Service at Twitter, WWW 2013'
-  url: https://stanford.edu/~rezab/papers/wtf_overview.pdf
+  url: https://cs.uwaterloo.ca/~jimmylin/publications/Gupta_etal_WWW2013.pdf
   type: paper
 code:
   status: official_partial
@@ -87,6 +89,6 @@ deployment:
   inference_cost: not_reported
   hardware: Single large-memory server per replica holding the whole follow graph
   notes:
-  - Reports millions of connections created per day. This is volume, not a lift against a baseline.
-  basis: card_content
-  checked_on: '2026-10-31'
+  - "The service creates millions of connections per day. This measures volume. The architecture section describes graph computation and cached results separately from the user request path."
+  basis: full_text
+  checked_on: "2026-12-26"

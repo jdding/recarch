@@ -1,0 +1,48 @@
+title: 生成式重排
+summary: 比较四个已上线系统如何在延迟与多样性约束下，从给定候选中生成有序列表。
+problem: 每选中一个物品，剩余位置的价值都会变化。整页还要在请求时限内生成，并且只能展示符合约束的物品。
+question: 生成器怎样从已有候选中选择，哪些决策可以提前到离线完成？
+framing:
+  - 假设两个相似商品同时排在前面。逐步解码可以在选中第一个后调整下一步，位置并行打分则可以先提出多张列表，再由评估器判断整页效果。
+  - 这里召回已经完成。即使生成的是全局标识，也只能选本次请求里的候选。关键在于怎样保证这一点，以及线上还要做多少搜索。
+decisions:
+  - when: 相同的候选位置在不同请求中代表不同物品。
+    then: 比较指向当前候选与生成稳定标识两种做法。逐步检查输出是否属于本次候选，已选物品是否被屏蔽。
+    cards:
+      - kuaishou-glorank-2026
+      - taobao-nextgen-2026
+  - when: 线上逐步搜索的开销过大。
+    then: 并行生成要把提案和评估都计入耗时。做蒸馏时，检查贪心解码保留了多少教师的选择。
+    cards:
+      - kuaishou-nar4rec-2024
+      - alibaba-degre-2026
+  - when: 现有页面已有多样性规则。
+    then: 比较时固定两组的多样性系数和硬约束，再判断生成器本身的影响。
+    cards:
+      - taobao-nextgen-2026
+members:
+  - id: kuaishou-nar4rec-2024
+    approach: 并行为各位置打分，再评估完整视频列表。
+  - id: kuaishou-glorank-2026
+    approach: 用本次候选的 Semantic ID 构建前缀树，限制解码范围。
+  - id: taobao-nextgen-2026
+    approach: 每一步从完整候选集选择，并施加多样性约束。
+  - id: alibaba-degre-2026
+    approach: 把离线前瞻搜索的结果蒸馏给线上贪心生成器。
+differences:
+  - heading: 怎样避免生成候选集之外的物品
+    text: NextGen 每一步直接选候选。GloRank 生成 Semantic ID，用每次请求构建的前缀树剪掉非法前缀。前缀树限制搜索范围，论文没有给出端到端延迟。
+    cards:
+      - kuaishou-glorank-2026
+      - taobao-nextgen-2026
+  - heading: 什么时候评估整张列表
+    text: NAR4Rec 在线上评估备选列表。DeGRe 用前瞻搜索生成离线监督信号。即使生成很快，线上评估器仍可能耗时，因此要测整个重排阶段。
+    cards:
+      - kuaishou-nar4rec-2024
+      - alibaba-degre-2026
+  - heading: 整批耗时、阶段耗时与增量
+    text: NAR4Rec 报告 Avito 离线整批耗时。NextGen 与 Sort-gen 使用相同多样性约束，平均重排耗时分别为 26 毫秒和 24 毫秒。DeGRe 的 14.8 毫秒是相对逐点基线的增量。仅凭这些数字无法判断哪个系统整页响应最快。
+    cards:
+      - kuaishou-nar4rec-2024
+      - taobao-nextgen-2026
+      - alibaba-degre-2026

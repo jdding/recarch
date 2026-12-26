@@ -47,3 +47,5 @@ deployment.online_lifts.1.metric|完整播放量
 deployment.online_lifts.2.metric|点赞
 deployment.online_lifts.3.metric|关注
 deployment.online_lifts.4.metric|长播放
+deployment.notes.0|§5.3.1 将应用流量均分为十桶，其中两桶用 NAR4Rec，其余用 Edge-rerank，持续 10 天。表 4 在 Avito 上用 Tesla T4 测每批 1024 条的离线推理，NAR4Rec 和 Seq2Slate 分别耗时 0.037 秒和 0.186 秒。生产单请求延迟未披露。
+updates.0.note|区分线上分流与离线整批耗时。

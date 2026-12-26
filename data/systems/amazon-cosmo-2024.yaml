@@ -11,7 +11,10 @@ venue_year: 2024
 published_version_checked: true
 primary_source: https://doi.org/10.1145/3626246.3653398
 added_on: "2026-11-25"
-last_verified: "2026-11-25"
+last_verified: "2026-12-26"
+updates:
+- date: "2026-12-26"
+  note: "Specified the combined test coverage and cache miss path."
 system_type: search
 evidence_level: production_described
 tldr: Amazon generates shopping-intent knowledge offline and serves it from a cache to refine product searches. Product sales rose 0.7% in the tested search navigation segment.
@@ -44,7 +47,7 @@ caveats:
 - The authors describe daily updates and explain their limitations for short-lived changes such as flash sales.
 unknown_fields:
 - Per-arm traffic allocation, precise test dates and detailed control configuration
-- Production latency in milliseconds, serving QPS, hardware configuration and monetary cost
+- "Production latency, QPS, specific GPU model and monetary cost"
 sources:
 - title: 'COSMO: A Large-Scale E-commerce Common Sense Knowledge Generation and Serving System at Amazon'
   url: https://doi.org/10.1145/3626246.3653398
@@ -78,9 +81,13 @@ deployment:
   serving_latency: not_reported
   serving_qps: not_reported
   inference_cost: not_reported
-  hardware: not_reported
+  hardware: "SageMaker and an EC2 GPU fleet, GPU model unspecified"
   fulltext_refs:
+  - "Section 3.5 and Figure 5 describe SageMaker and EC2 GPU serving."
   - Section 3.5 and Figure 5 describe batched generation, the feature store and the asynchronous cache.
   - Section 4.3 and Figure 9 describe search navigation. Section 4.3.2 gives the online test scope and gains.
+  - "Section 4.3.2, 10% US traffic, 0.7% sales, 8% navigation, Figure 5."
+  notes:
+  - "Section 4.3.2 aggregates search navigation tests over several months, covering about 10% of US traffic across the tests. Product sales rose 0.7% and navigation engagement rose 8% in this setting. Figure 5 shows cache misses routed to asynchronous batches."
   basis: full_text
-  checked_on: "2026-11-25"
+  checked_on: "2026-12-26"

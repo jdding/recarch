@@ -35,7 +35,7 @@ results_table.offline.1.setting|时序消融，表 1，Feed
 results_table.offline.1.method|全部组合
 results_table.offline.3.setting|广告离线评估，表 8
 results_table.offline.3.method|成员、广告素材、广告活动的 embedding
-caveats.0|论文把头条收益描述为近似的相对提升，并非全部来自同一个 A/B；每个产品有自己的 A/B 和自己的指标。
+caveats.0|论文把主要指标的增幅描述为近似的相对提升，并非全部来自同一个 A/B；每个产品有自己的 A/B 和自己的指标。
 caveats.1|论文的消融数字是 Follow Feed 上的验证 AUC 提升，且是增量的，即每一行都叠加在上一行之上。
 caveats.2|论文提到一条线上经验：曝光折扣组件放在召回之后，丢弃了相关的更新，所以离线收益在线上消失，直到把它移到召回之前。
 caveats.3|arXiv 文本中的 ACM 引用块里仍是占位的 DOI；会议 KDD 2024，巴塞罗那，取自页眉。

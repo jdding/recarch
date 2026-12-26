@@ -11,7 +11,10 @@ venue_year: 2024
 published_version_checked: false
 primary_source: https://doi.org/10.1145/3637528.3671645
 added_on: "2026-11-25"
-last_verified: "2026-11-25"
+last_verified: "2026-12-26"
+updates:
+- date: "2026-12-26"
+  note: "Separated the traffic split from the offline batch timing."
 system_type: recommendation
 evidence_level: production_described
 tldr: Kuaishou computes the item distribution for each output position in parallel and evaluates the resulting slates. Views rose 1.161% against Edge-rerank in the production A/B.
@@ -91,5 +94,8 @@ deployment:
   fulltext_refs:
   - Section 4.1 through 4.4 describe position scoring, decoding, training and evaluation.
   - Section 5.3 and Table 5 give the online test and Table 4 gives the separate Avito timing.
+  - "§5.3.1 and Table 5, 10 days. Table 4, Avito batch 1024 on T4, 0.037 and 0.186 seconds."
+  notes:
+  - "In §5.3.1, two of ten equal app buckets ran NAR4Rec for 10 days against Edge-rerank. Table 4 times a batch of 1024 on Avito with a Tesla T4. The 0.037 s and 0.186 s figures compare NAR4Rec and Seq2Slate offline. Production request latency is undisclosed."
   basis: full_text
-  checked_on: "2026-11-25"
+  checked_on: "2026-12-26"

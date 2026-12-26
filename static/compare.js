@@ -7,7 +7,7 @@
   function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   fetch(root+'data/systems.json').then(function(r){return r.json()}).then(function(all){
     var by={};all.forEach(function(c){by[c.id]=c});
-    var ids=(new URLSearchParams(location.search).get('ids')||'').split(',').filter(function(i){return by[i]}).slice(0,3);
+    var ids=(new URLSearchParams(location.search).get('ids')||'').split(',').filter(function(i,n,a){return Object.prototype.hasOwnProperty.call(by,i)&&a.indexOf(i)===n}).slice(0,3);
     pick.innerHTML='<div class="group"><b>'+esc(L('cmp_add','Add'))+'</b><select id="add" class="search" style="max-width:420px"><option value="">'+esc(L('cmp_choose','Choose a system\u2026'))+'</option>'+
       all.map(function(c){return '<option value="'+esc(c.id)+'">'+esc(L('cmp_option','{name} ({company})',{name:c.name,company:c.company}))+'</option>'}).join('')+'</select></div>';
     document.getElementById('add').addEventListener('change',function(e){
@@ -22,6 +22,8 @@
     var rows=[
       [L('row_company','Company'),function(c){return esc(c.company)}],[L('row_surface','Surface'),function(c){return esc(c.surface)}],[L('row_year','Year (first public)'),function(c){return esc(L('year_fmt','{y} ({m})',{y:c.year,m:c.first_public}))}],[L('row_venue','Venue'),function(c){return c.venue?esc(c.venue):'<span class="unk">'+esc(L('preprint','preprint / blog only'))+'</span>'}],[L('row_era','Era'),function(c){return esc(M('era',c.era,c.era))+'<div class="unk">'+esc(c.era_reason)+'</div>'}],
       [L('row_evidence','Evidence'),function(c){return esc(M('evid',c.evidence_level,c.evidence_level.replace(/_/g,' ')))}],
+      [L('row_edition','Publication check'),function(c){return esc(!c.venue?L('edition_source','No separate publication recorded'):c.published_version_checked?L('edition_verified','Published full text checked'):L('edition_pending','Published full text not yet checked'))}],
+      [L('row_checked','Deployment checked'),function(c){return dep(c,'checked_on')}],
       [L('row_paradigms','Paradigms'),function(c){return c.paradigms.map(function(p){return '<span class="tag">'+esc(M('tag',p,p))+'</span>'}).join(' ')}],
       [L('row_stages','Stages'),function(c){return c.stages.map(function(s){return '<div><b>'+esc(M('stage',s.stage,s.stage))+':</b> '+(s.model_family?esc(s.model_family):esc(L('unknown','unknown')))+'</div>'}).join('')}],
       [L('row_idtok','ID / tokenization'),function(c){return (c.id_tokenization.approach?esc(c.id_tokenization.approach):esc(L('unknown','unknown')))+(c.id_tokenization.details?'<div class="unk">'+esc(c.id_tokenization.details)+'</div>':'')}],
@@ -35,13 +37,17 @@
       [L('row_ab_traffic','A/B traffic'),function(c){return dep(c,'ab_traffic')}],[L('row_ab_duration','A/B duration'),function(c){return dep(c,'ab_duration')}],
       [L('row_compute','Training compute'),function(c){return dep(c,'training_compute')}],[L('row_qps','Serving throughput'),function(c){return dep(c,'serving_qps')}],
       [L('row_latency','Serving latency'),function(c){return dep(c,'serving_latency')}],[L('row_cost','Inference cost'),function(c){return dep(c,'inference_cost')}],[L('row_hardware','Hardware'),function(c){return dep(c,'hardware')}],
+      [L('row_notes','Measurement notes'),function(c){var notes=c.deployment&&c.deployment.notes;return notes&&notes.length?'<ul class="clean">'+notes.map(function(n){return '<li>'+esc(n)+'</li>'}).join('')+'</ul>':nr}],
       [L('row_results','Results'),function(c){return c.results_reported?esc(c.results_reported):unk}],
       [L('row_code','Code'),function(c){var d=c.code;return '<div>'+esc(M('code',d.status,d.status.replace(/_/g,' ')))+'</div>'+d.repos.map(function(r){return '<div><a target="_blank" rel="noopener nofollow" href="'+esc(r.url)+'">'+esc(r.url.replace('https://github.com/',''))+'</a>'+(r.official?'':' <span class="unk">'+esc(L('unofficial_tag','(unofficial)'))+'</span>')+'</div>'}).join('')}],
       [L('row_caveats','Caveats'),function(c){return c.caveats.length?'<ul class="clean">'+c.caveats.map(function(s){return '<li>'+esc(s)+'</li>'}).join('')+'</ul>':'-'}],
       [L('row_sources','Sources'),function(c){return '<ul class="clean">'+c.sources.map(function(s){return '<li><a target="_blank" rel="noopener nofollow" href="'+esc(s.url)+'">'+esc(s.title)+'</a></li>'}).join('')+'</ul>'}]
     ];
     var cs=ids.map(function(i){return by[i]});
-    out.innerHTML='<div style="overflow-x:auto"><table class="cmp"><thead><tr><th></th>'+cs.map(function(c){return '<th scope="col"><a href="'+root+'systems/'+esc(c.id)+'/">'+esc(c.name)+'</a> <button type="button" class="rm" data-id="'+esc(c.id)+'" aria-label="'+esc(L('cmp_remove','Remove {name}',{name:c.name}))+'">\u00d7</button></th>'}).join('')+'</tr></thead><tbody>'+
+    var controls=cs.map(function(c){return c.deployment.baseline});
+    var warning=cs.length>1&&controls.some(function(v){return v==='not_reported'||v!==controls[0]});
+    var notice=warning?'<p class="cmp-note" id="cmp-scope">'+esc(L('cmp_limits','Check the control before comparing lifts.'))+'</p>':'';
+    out.innerHTML=notice+'<div style="overflow-x:auto"><table class="cmp"><thead><tr><th></th>'+cs.map(function(c){return '<th scope="col"><a href="'+root+'systems/'+esc(c.id)+'/">'+esc(c.name)+'</a> <button type="button" class="rm" data-id="'+esc(c.id)+'" aria-label="'+esc(L('cmp_remove','Remove {name}',{name:c.name}))+'">\u00d7</button></th>'}).join('')+'</tr></thead><tbody>'+
       rows.map(function(r){return '<tr><th scope="row">'+esc(r[0])+'</th>'+cs.map(function(c){return '<td>'+r[1](c)+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div>';
     out.addEventListener('click',function(e){var b=e.target.closest('.rm');if(!b)return;ids=ids.filter(function(i){return i!==b.getAttribute('data-id')});go()});
     document.title=L('cmp_title','Compare: {names} | RecArch',{names:cs.map(function(c){return c.name}).join(' vs ')});

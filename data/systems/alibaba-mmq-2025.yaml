@@ -11,11 +11,13 @@ venue_year: 2026
 published_version_checked: false
 primary_source: "https://doi.org/10.1145/3773966.3777923"
 added_on: "2026-11-02"
-last_verified: "2026-11-02"
-updates: []
+last_verified: "2026-12-26"
+updates:
+- date: "2026-12-26"
+  note: "Clarified user assignment and flagged conflicting test dates."
 system_type: ads
 evidence_level: production_described
-tldr: "MMQ tokenizes multimodal item content into semantic IDs with shared and specific experts; a 30-day A/B lifted advertising revenue +0.90% and CVR +4.33%."
+tldr: "MMQ tokenizes multimodal item content into semantic IDs with shared and specific experts; an online A/B lifted advertising revenue +0.90% and CVR +4.33%."
 summary: "MMQ, from Alibaba Group with Peking University, BUAA and Wuhan University co-authors, is a multimodal mixture-of-quantization tokenizer that generates semantic IDs for recommendation. A multi-expert encoder keeps modality-shared and modality-specific experts so textual, visual and behavioral signals fuse without forcing a single shared space, and a two-stage recipe trains the tokenizer: multimodal shared-specific pretraining followed by behavior-aware fine-tuning that aligns the semantic space with the behavioral space of the downstream tasks. The generated semantic IDs were deployed in the generative retrieval system of a leading e-commerce advertising platform in Southeast Asia, replacing an Item ID-based system in an online A/B test."
 paradigms:
 - semantic-id
@@ -46,9 +48,9 @@ scale:
   value: 10% of random user traffic
   note: "paper, Sec 5"
 - metric: A/B duration
-  value: 30 days, July 6 to August 6, 2025
+  value: Reported as 30 days despite a stated range of 2025-7-6 to 2025-8-6
   note: "paper, Sec 5"
-results_reported: "Online A/B, Sec 5, 30 days from July 6 to August 6, 2025 with 10% of random user traffic against the existing Item ID-based system: Advertising Revenue +0.90%, Conversion Rate +4.33%, Orders +3.52%. Offline ranking, Table 1a, against the best baseline: on the industrial dataset MMQ reaches AUC 0.7184 and GAUC 0.6081 with relative improvements +0.04% and +0.07%, reconstruction loss 0.5529 at +0.32% lower, codebook entropy 7.9560 at +2.08% and utilization 1.00; on Amazon Beauty AUC 0.6503 at +0.33% and GAUC 0.6020 at +0.31%. Offline generative retrieval, Table 1b, MMQ consistently surpasses modality-aligned and modality-separated quantization baselines in Recall and NDCG at 5 and 10 on both datasets. Ablations, Table 2: removing orthogonal regularization sharply lowers codebook utilization and entropy, and removing behavior-aware fine-tuning lowers Recall and NDCG in all settings; Figure 6 shows even a Specific-Only variant with 10 experts fails to match MMQ with 2 shared and 4 specific experts. Methods with semantic IDs achieve significant AUC improvements over the PPNet item-ID backbone on long-tail items."
+results_reported: "Online A/B, Sec 5, reported as 30 days despite a stated range of 2025-7-6 to 2025-8-6, with 10% of random user traffic against the existing Item ID-based system: Advertising Revenue +0.90%, Conversion Rate +4.33%, Orders +3.52%. Offline ranking, Table 1a, against the best baseline: on the industrial dataset MMQ reaches AUC 0.7184 and GAUC 0.6081 with relative improvements +0.04% and +0.07%, reconstruction loss 0.5529 at +0.32% lower, codebook entropy 7.9560 at +2.08% and utilization 1.00; on Amazon Beauty AUC 0.6503 at +0.33% and GAUC 0.6020 at +0.31%. Offline generative retrieval, Table 1b, MMQ consistently surpasses modality-aligned and modality-separated quantization baselines in Recall and NDCG at 5 and 10 on both datasets. Ablations, Table 2: removing orthogonal regularization sharply lowers codebook utilization and entropy, and removing behavior-aware fine-tuning lowers Recall and NDCG in all settings; Figure 6 shows even a Specific-Only variant with 10 experts fails to match MMQ with 2 shared and 4 specific experts. Methods with semantic IDs achieve significant AUC improvements over the PPNet item-ID backbone on long-tail items."
 caveats:
 - "The paper describes the platform as a leading e-commerce advertising platform in Southeast Asia without naming it."
 - "The paper's limitations section states the two-stage framework adds training complexity and the fine-tuning stage is task-dependent."
@@ -64,7 +66,7 @@ sources:
 - title: "MMQ, arXiv 2508.15281"
   url: https://arxiv.org/abs/2508.15281
   type: paper
-version_note: "Read from arXiv 2508.15281 v1, a preprint; the WSDM 2026 DOI 10.1145/3773966.3777923 was verified against Crossref, and the published version itself was not read; Crossref lists pages 788-797."
+version_note: "Results checked against arXiv 2508.15281 v1. The proceedings entry matches the paper. The publisher’s full text remains unverified."
 needs_fulltext: false
 fulltext:
   pdf_url: https://arxiv.org/pdf/2508.15281
@@ -79,16 +81,16 @@ code:
   note: "No official code is cited in the paper, and a web and GitHub search found no release."
 core_idea: "Quantize multimodal item content with shared and modality-specific experts, then fine-tune the codes toward user behavior."
 deployed_in: "Generative retrieval of a Southeast Asian e-commerce advertising platform"
-scale_short: "30-day A/B at 10% traffic on 30 million users"
-key_result: "30-day A/B vs Item ID system: Advertising Revenue +0.90%, CVR +4.33%, Orders +3.52%"
+scale_short: "Offline data from 30 million users. Online treatment received 10% of users."
+key_result: "A/B vs Item ID system: Advertising Revenue +0.90%, CVR +4.33%, Orders +3.52%"
 results_table:
   online:
-  - setting: "E-commerce advertising platform, 30-day A/B, 10% traffic"
+  - setting: "E-commerce advertising platform, 10% treatment"
     method: "MMQ semantic IDs"
     metric: "Advertising Revenue"
     result: "+0.90%"
     versus: "Item ID-based system"
-  - setting: "E-commerce advertising platform, 30-day A/B, 10% traffic"
+  - setting: "E-commerce advertising platform, 10% treatment"
     method: "MMQ semantic IDs"
     metric: "Conversion Rate"
     result: "+4.33%"
@@ -107,8 +109,8 @@ results_table:
 deployment:
   online_evidence: online_numbers
   scenario: "Semantic-ID tokenization for the generative retrieval system of a leading e-commerce advertising platform in Southeast Asia"
-  ab_traffic: "10% of the platform's random user traffic"
-  ab_duration: "30 days, July 6 to August 6, 2025"
+  ab_traffic: "10% random user sample for MMQ, control share unspecified"
+  ab_duration: "30 days according to the authors, with inconsistent dates in §5"
   baseline: "The existing Item ID-based system"
   online_lifts:
   - metric: "Advertising Revenue"
@@ -124,9 +126,11 @@ deployment:
   hardware: not_reported
   notes:
   - "The paper describes the online gains as significant and consistent across key business metrics."
+  - "Section 5 assigns 10% of users at random to MMQ and compares it with the existing item ID system. The control share is unspecified. Section 4.1.1 reports 30,000,000 users in the offline dataset. The authors describe 30 days and give 2025-7-6 to 2025-8-6 as the dates. Those dates span more than 30 days."
   fulltext_refs:
   - "Sec 5: Advertising Revenue +0.90%, CVR +4.33%, Orders +3.52%, 30 days July 6 to August 6 2025, 10% traffic"
   - "Table 1a: industrial AUC 0.7184, GAUC 0.6081, Lrecon 0.5529, entropy 7.9560, utilization 1.00; Beauty AUC 0.6503"
   - "Sec 4.1.1: 30 million users, 40 million advertisements, average length 128"
+  - "Section 4.1.1, 30,000,000 users offline. Section 5, 10% treatment, 30 days, 2025-7-6 to 2025-8-6."
   basis: full_text
-  checked_on: "2026-11-02"
+  checked_on: "2026-12-26"

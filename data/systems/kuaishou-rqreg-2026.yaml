@@ -11,8 +11,10 @@ venue_year: 2026
 published_version_checked: false
 primary_source: "https://doi.org/10.1145/3799682.3840900"
 added_on: "2026-11-03"
-last_verified: "2026-11-03"
-updates: []
+last_verified: "2026-12-26"
+updates:
+- date: "2026-12-26"
+  note: "Separated overall and long-tail ADVV and clarified inference cost."
 system_type: ads
 evidence_level: production_described
 tldr: "RQ-Reg turns GMV prediction into coarse-to-fine code generation; a 7-day 10% A/B on Kuaishou ads lifted advertiser value +4.19% and long-tail +4.76%."
@@ -66,7 +68,7 @@ sources:
 - title: "RQ-Reg code repository"
   url: https://github.com/rpcui/RQ-Reg
   type: source_code
-version_note: "Read from arXiv 2602.23012 v2. The CIKM 2026 full-paper DOI 10.1145/3799682.3840900 is registered on Crossref with pages 875-884, but the ACM published full text was not read. Recheck every number against the ACM version after the conference, then mark the card as checked against the published version."
+version_note: "Results checked against arXiv 2602.23012 v2. The proceedings entry matches the paper. The publisher’s full text remains unverified."
 needs_fulltext: false
 fulltext:
   pdf_url: https://arxiv.org/pdf/2602.23012
@@ -120,7 +122,7 @@ deployment:
   - metric: "AUC, long-tail prices"
     value: "+0.23%"
   training_compute: not_reported
-  serving_latency: "Inference scales linearly with code length; absolute latency not reported"
+  serving_latency: "not_reported"
   serving_qps: not_reported
   inference_cost: not_reported
   hardware: not_reported
@@ -128,9 +130,11 @@ deployment:
   - "Daily ADVV gains stay statistically significant across all seven A/B days."
   - "The day-8 switch-back and 5-day A/A drop serve as the paper's causal check."
   - "Shorter fixed code length than the quadratic-scaling Generative Regression baseline at lower reconstruction error"
+  - "In §4.3 Table 7, RQReg and WLR each received 10% of traffic. ADVV rose 4.19% overall and 4.76% on the long tail. The authors switched back on day 8 after seven A/B days. Linear scaling with code length gives no measured request latency."
   fulltext_refs:
   - "Table 7: AUC +0.12% overall, +0.23% long-tail; ADVV +4.19% overall, +4.76% long-tail"
   - "Sec 4.3.1: 10% per arm, 40 million users per model, 7 days, 3x32 codebook, LSTM backbone, WLR baseline"
   - "Figure 5: days 1-7 consistent gains, day 8 switch, days 9-13 A/A drop"
+  - "§4.3 Table 7, 10% per arm, 4.19% and 4.76%, switch-back on day 8."
   basis: full_text
-  checked_on: "2026-11-03"
+  checked_on: "2026-12-26"

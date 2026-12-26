@@ -18,8 +18,8 @@ scale.0.value|数千万条广告
 scale.1.metric|传给下一阶段的候选
 scale.1.value|数千条
 scale.2.metric|模型容量提升
-scale.3.metric|特征提取加速
-scale.4.metric|端到端 QPS
+scale.3.metric|特征提取相对 CPU 的加速
+scale.4.metric|模型推理全流程 QPS
 results_table.other.0.setting|召回，来自工程文章
 results_table.other.1.setting|选定的细分，来自博客
 results_table.other.0.versus|对照配置未披露
@@ -31,10 +31,12 @@ unknown_fields.1|损失函数
 unknown_fields.2|特征列表
 code.note|没有找到官方代码：论文和博客文本中没有代码链接，公司的 GitHub 组织下没有匹配的仓库，2026-10-30 通过 GitHub 搜索和网页搜索也没有找到。这只是记录了一次搜索结果，不能证明代码不存在。
 deployment.scenario|Facebook 和 Instagram 的广告召回
-deployment.serving_qps|端到端 QPS 提升超过 3x；未报告绝对 QPS
-deployment.notes.1|模型容量提高 10,000x；特征提取快超过 100x
+deployment.serving_qps|模型推理全流程 QPS 提升超过 3 倍，绝对值未披露
+deployment.notes.1|Meta 报告模型容量提升 10,000 倍。
 deployment.hardware|NVIDIA Grace Hopper Superchip；计划集成 MTIA
 deployment.notes.0|博客没有描述召回和广告质量数字背后的 A/B 设置。
 deployment.online_lifts.0.metric|召回
 deployment.online_lifts.1.metric|广告质量，选定的细分
 updates.0.note|按官方工程文章，把选定细分流量的限定放在广告质量指标上。
+deployment.notes.2|Meta 以 CPU 实现为对照，报告特征提取环节的延迟和吞吐改善超过 100 倍。QPS 提升超过 3 倍的范围是模型推理全流程。文章未给广告服务的绝对吞吐。
+updates.1.note|明确 CPU 对照和模型推理吞吐的测量范围。

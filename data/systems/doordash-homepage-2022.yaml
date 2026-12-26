@@ -17,7 +17,7 @@ updates:
   note: Rechecked the engineering account and added the affected population and the scope of UCB exploration.
 system_type: recommendation
 evidence_level: production_described
-tldr: "DoorDash ranks its homepage in three stages; a deep learning-to-rank Universal Ranker scores mixed entity types and UCB adds exploration. No headline number published."
+tldr: "DoorDash ranks its homepage in three stages; a deep learning-to-rank Universal Ranker scores mixed entity types and UCB adds exploration. The authors report improvements without effect sizes."
 summary: >-
   Three-stage pipeline (first-pass, second-pass, final ranking) where a deep learning-to-rank Universal Ranker ranks mixed entity types by conversion probability,
   with an upper-confidence-bound layer adding exploration.
@@ -41,7 +41,7 @@ scale:
 results_reported: DoorDash reports more engagement and conversions in homepage experiments. The reported impact was concentrated among people who had already browsed entities, with little impact among new users.
 caveats:
 - In the 2022 account, exploration applied to vertical ordering. Exploration within carousels is discussed as future work.
-unknown_fields: [model size, latency, headline lift numbers]
+unknown_fields: [model size, latency, numerical changes in engagement and conversions]
 sources:
   - {title: "Homepage Recommendation with Exploitation and Exploration, DoorDash, 2022", url: "https://careersatdoordash.com/blog/homepage-recommendation-with-exploitation-and-exploration/", type: engineering_blog}
 code:
@@ -54,7 +54,7 @@ code:
 core_idea: A Universal Ranker ranks mixed entity types by conversion probability, with an upper-confidence-bound layer for exploration.
 deployed_in: DoorDash homepage of stores, carousels and items
 scale_short: At most 1,200 candidates after retrieval
-key_result: Consistent online experiment improvements, no headline number reported
+key_result: Engagement and conversions improved in homepage experiments. The authors did not quantify the gains.
 results_table:
   note: The engineering account reports more homepage engagement and conversions, mainly among previous browsers, with no lift percentages.
 deployment:

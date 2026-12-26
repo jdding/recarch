@@ -11,10 +11,12 @@ venue_year: null
 published_version_checked: null
 primary_source: "https://engineering.fb.com/2024/12/02/production-engineering/meta-andromeda-advantage-automation-next-gen-personalized-ads-retrieval-engine/"
 added_on: "2026-10-30"
-last_verified: "2026-11-26"
+last_verified: "2026-12-26"
 updates:
 - date: "2026-11-26"
   note: Matched the selected-segment qualifier to the ads-quality metric in the engineering post.
+- date: "2026-12-26"
+  note: "Identified the CPU comparison and the scope of model QPS."
 system_type: ads
 evidence_level: production_described
 tldr: "Meta's ads retrieval engine: a deep network co-designed with Grace Hopper hardware and a hierarchical index; Meta reports +6% retrieval recall and +8% ads quality in selected segments."
@@ -49,10 +51,10 @@ scale:
 - metric: Model capacity increase
   value: 10,000x
   note: blog
-- metric: Feature extraction speedup
+- metric: "Feature extraction vs CPU"
   value: '>100x'
   note: blog
-- metric: End-to-end QPS
+- metric: "End-to-end model inference QPS"
   value: '>3x'
   note: blog
 results_reported: 'Meta reports a 6% improvement in retrieval recall and an 8% improvement in ads quality on selected segments. The post gives no evaluation protocol.'
@@ -102,11 +104,14 @@ deployment:
     value: +8%
   training_compute: not_reported
   serving_latency: not_reported
-  serving_qps: More than 3x end-to-end QPS improvement; absolute QPS not reported
+  serving_qps: "Over 3x higher QPS for end-to-end model inference, absolute QPS undisclosed"
   inference_cost: not_reported
   hardware: NVIDIA Grace Hopper Superchip; MTIA integration planned
   notes:
   - The blog does not describe the A/B setup behind the recall and ads quality figures.
-  - "Model capacity up 10,000x; feature extraction more than 100x faster"
-  basis: card_content
-  checked_on: '2026-10-31'
+  - "Meta reports a 10,000x increase in model capacity."
+  - "Meta compares feature extraction with CPU implementations and reports over 100x better latency and throughput for that component. The over 3x QPS improvement covers end-to-end model inference. Neither figure gives the absolute throughput of the ads service."
+  fulltext_refs:
+  - "Meta Andromeda engineering post, GPU feature extraction vs CPU over 100x, model inference QPS over 3x."
+  basis: full_text
+  checked_on: "2026-12-26"

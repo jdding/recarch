@@ -1,0 +1,57 @@
+surface|小红书电商推荐与广告的生产召回环节
+era_reason|自回归召回模型生成分层标识，再从每个标识下选出商品。
+tldr|RedMall 限制每个生成标识能带入的商品数。两次独立线上实验分别报告推荐 GMV 提升 1.08%、广告主价值提升 2.24%。
+summary|如果某个标识对应大量商品，取回全部商品可能提前耗尽召回配额。RedMall 从会话预测多个目标，再根据历史千次曝光订单量和成交额对同一标识下的商品排序。线上每个标识最多保留 40 件商品。
+stages.0.model_family|分层标识生成模型
+stages.0.details|轻量编码器学习标识各层之间的依赖，解码器使用稀疏混合专家与双门控注意力。
+stages.1.model_family|同一语义标识内的商品筛选
+stages.1.details|将千次曝光成交额和订单量分别取对数后加权，按得分保留每个标识下排名前 40 的商品。
+id_tokenization.approach|分层语义标识
+id_tokenization.details|对多模态表征做残差量化，再用行为监督调整编码。
+features_signals.0|商品多模态特征与用户交互历史
+features_signals.1|曝光未点击的物品与实际用户行为
+training.mode|会话级预测与偏好对齐
+training.objectives.0|预测会话内的多个目标，利用曝光未点击的物品作为负反馈。
+training.objectives.1|结合 GRPO 和辅助 LambdaRank 损失，学习正样本之间的相对顺序。
+serving_infra|服务在 24 块 NVIDIA L20 上使用 KV 缓存与批量束搜索。线上束宽为 50，公开数据集评测为 10。
+scale.0.metric|服务规模
+scale.0.value|24 块 L20 每天处理约 1.2 亿次推理请求
+scale.1.metric|吞吐
+scale.1.value|单卡最高 420 QPS
+results_reported|第 4.3 节与表 2 分开报告两次召回实验。推荐实验持续 7 天，两组各占 10% 流量，GMV 提升 1.08%，日活买家数提升 0.95%。广告实验持续至少 7 天，两组各占 10%，候选限于最近 24 小时发布的物品。广告主价值提升 2.24%，CTR 提升 0.59%，广告成本增加 0.56%。
+caveats.0|广告实验限制了物品发布时间，推荐实验未披露同样的限制。
+caveats.1|单卡最高吞吐无法说明单请求延迟或平均利用率。
+unknown_fields.0|两组实验的对照模型与全量推广范围
+unknown_fields.1|请求延迟与单次推理费用
+version_note|arXiv v1 全文描述了生产集群和线上召回实验，未确认独立的会议出版版本。
+code.note|论文未给出生产系统的公开实现链接。
+core_idea|先生成语义标识，再决定同一标识下的商品如何分配召回名额。
+deployed_in|小红书电商推荐与广告的生产召回环节
+scale_short|24 块 L20 每天处理约 1.2 亿次推理请求
+key_result|推荐实验中 GMV 提升 1.08%，日活买家数提升 0.95%。单独的广告实验中，广告主价值提升 2.24%。
+results_table.online.0.setting|电商推荐，表 2
+results_table.online.0.metric|推荐 GMV
+results_table.online.0.versus|未披露对照配置
+results_table.online.1.setting|电商推荐，表 2
+results_table.online.1.metric|日活买家数
+results_table.online.1.versus|未披露对照配置
+results_table.online.2.setting|电商广告，仅限最近 24 小时发布的物品，表 2
+results_table.online.2.metric|广告主价值
+results_table.online.2.versus|未披露对照配置
+results_table.online.3.setting|电商广告，仅限最近 24 小时发布的物品，表 2
+results_table.online.3.metric|广告 CTR
+results_table.online.3.versus|未披露对照配置
+results_table.online.4.setting|电商广告，仅限最近 24 小时发布的物品，表 2
+results_table.online.4.metric|广告成本
+results_table.online.4.versus|未披露对照配置
+deployment.scenario|小红书电商推荐与广告的生产召回环节
+deployment.ab_traffic|两个实验均为实验组和对照组各占 10% 流量。
+deployment.ab_duration|推荐实验 7 天，广告实验至少 7 天。
+deployment.online_lifts.0.metric|推荐 GMV
+deployment.online_lifts.1.metric|日活买家数
+deployment.online_lifts.2.metric|广告主价值
+deployment.online_lifts.3.metric|广告 CTR
+deployment.online_lifts.4.metric|广告成本
+deployment.serving_qps|单卡最高 420 QPS
+deployment.hardware|生产服务使用 24 块 NVIDIA L20，实验配置另列 56 块 H800。
+deployment.notes.0|表 2 的 0.56% 是广告实验中的广告成本增幅。第 3.3 节报告生产服务单卡最高 420 QPS。两项都无法给出单次推理费用。

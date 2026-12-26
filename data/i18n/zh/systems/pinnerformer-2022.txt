@@ -6,12 +6,12 @@ core_idea|在近期行为上做因果 transformer，按天批量产出用户 emb
 deployed_in|Pinterest 的 Homefeed 和广告排序，作为用户 embedding 特征，以及召回
 scale_short|每个用户最多 256 个行为，256 维的用户 embedding
 key_result|Homefeed 排序 A/B 中，首页收藏量 +7.5%，全站使用时长 +1%
-results_reported|在 Homefeed 排序的 A/B 中，PinnerFormer 替换了聚合后的 PinnerSage 向量。表 7 报告首页收藏量增加 7.5%，全站使用时长增加 1%。
-serving_infra|KV 存储 + HNSW 索引；每天增量推理。
-stages.0.model_family|Transformer 用户 embedding，通过 HNSW 索引提供服务
-stages.0.details|每天增量批量推理；embedding 存在 KV 存储和 HNSW 索引中。
+results_reported|表 7 的首页排序实验将聚合后的 PinnerSage 向量换成 PinnerFormer，首页收藏量增加 7.5%，全站使用时长增加 1%。表 8 的广告实验保留 PinnerSage，再加入 PinnerFormer，相关推荐、搜索和首页三个场景的广告 CTR 分别提升 7.1%、7.3% 和 10.0%。
+serving_infra|用户向量从特征库读取，物品向量另建 HNSW 索引用于召回。
+stages.0.model_family|用用户向量查询物品的 HNSW 索引
+stages.0.details|每天增量更新活跃用户在特征库里的向量，另用物品向量重建 HNSW 索引。
 stages.1.model_family|用户 embedding 作为 Homefeed 和广告排序的特征
-stages.1.details|自 Fall 2021 起在线上取代了 PinnerSage，来自论文。
+stages.1.details|首页排序替换聚合后的 PinnerSage 特征。广告排序保留该特征，再加入 PinnerFormer。
 id_tokenization.approach|输入行为用 PinSage 的 256 维 embedding 加行为类型来表示
 features_signals.0|最多 256 个近期用户行为的序列
 features_signals.1|PinSage 的 item embedding
@@ -22,12 +22,29 @@ training.objectives.1|带 logQ 校正和混合负样本的 sampled softmax
 unknown_fields.0|模型规模
 code.note|没有找到官方代码：论文和博客文本中没有代码链接，公司的 GitHub 组织下没有匹配的仓库，2026-10-30 通过 GitHub 搜索和网页搜索也没有找到。这只是记录了一次搜索结果，不能证明代码不存在。
 deployment.scenario|Pinterest 的 Homefeed 和广告排序，以及召回
-deployment.training_compute|序列长度 512 时在 2 台机器的 16 块 GPU 上训练，长度 1024 时在 4 台机器的 32 块 GPU 上训练
-deployment.notes.0|Embedding 按天批量推理，不是实时，并从带 HNSW 索引的 KV 存储中提供服务。
+deployment.notes.0|第 4.2.7 节讨论了更长序列的扩容选择，长度 512 对应 2 台机器共 16 块 GPU，长度 1024 对应 4 台机器共 32 块 GPU。最终模型选择的长度是 256。
 results_table.online.0.versus|使用聚合 PinnerSage 向量的首页排序器
 results_table.online.1.versus|使用聚合 PinnerSage 向量的首页排序器
 results_table.online.1.setting|Homefeed A/B，全站指标
 results_table.online.1.metric|使用时长
-deployment.baseline|使用聚合 PinnerSage 向量的首页排序器
+deployment.baseline|首页排序对照使用聚合后的 PinnerSage 向量。各广告对照沿用原有特征，未追加 PinnerFormer 向量。
 deployment.online_lifts.1.metric|全站使用时长
 updates.0.note|更正时长的全站统计范围，并写清首页排序对照。
+version_note|斯坦福托管的 KDD 出版全文载有相符的 DOI。第 3709 和 3710 页的表 7、表 8 分别报告两类排序实验。
+updates.1.note|核对 KDD 出版全文，区分首页的特征替换与广告排序的特征追加。
+caveats.0|首页实验替换一项特征，两组使用相同日期范围的训练数据。广告实验保留 PinnerSage 并新增一项特征。
+caveats.1|上线后继续观察数月，不能由此推断随机对照实验的持续时间。
+deployment.notes.1|首页广告 CTR 提升 10.0% 与首页收藏量提升 7.5% 来自不同的排序实验。
+deployment.notes.2|作者在上线后跟踪了数月的首页收益，未披露 A/B 时长和分流。
+results_table.online.2.setting|相关推荐广告，表 8
+results_table.online.2.metric|广告 CTR
+results_table.online.2.versus|保留 PinnerSage、未追加 PinnerFormer 的广告排序器
+deployment.online_lifts.2.metric|相关推荐广告 CTR
+results_table.online.3.setting|搜索广告，表 8
+results_table.online.3.metric|广告 CTR
+results_table.online.3.versus|保留 PinnerSage、未追加 PinnerFormer 的广告排序器
+deployment.online_lifts.3.metric|搜索广告 CTR
+results_table.online.4.setting|首页广告，表 8
+results_table.online.4.metric|广告 CTR
+results_table.online.4.versus|保留 PinnerSage、未追加 PinnerFormer 的广告排序器
+deployment.online_lifts.4.metric|首页广告 CTR

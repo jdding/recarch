@@ -35,6 +35,7 @@ deployment.scenario|Facebook 和 Instagram 的广告
 deployment.baseline|之前的广告模型
 deployment.training_compute|训练用数千块 GPU；后续博客中模型 FLOPs 利用率为 20-25%；12 个月内训练 FLOPs 增长 4x
 deployment.hardware|训练用数千块 GPU；未描述服务
-deployment.notes.0|Oct 2026 的博客报告新一代转化 +18.9%，CTR +12%，没有说明基线。
+deployment.notes.0|Meta 在 2026 年十月的文章中汇总了多个广告场景和目标的转化与点击率变化。早期的 Instagram 和 Facebook Feed 数据分场景报告，文章未给出共同对照。
 deployment.online_lifts.0.metric|Instagram 广告转化，Q2 2025
 deployment.online_lifts.1.metric|Facebook Feed 广告转化，Q2 2025
+updates.0.note|区分分场景结果与后续汇总数据。

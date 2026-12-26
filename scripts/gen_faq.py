@@ -137,16 +137,58 @@ def validate(c, lang, q, a, fields):
         if not ailayer.CJK.search(a): return "no Chinese characters in answer"
     return None
 
-def make_items(ce, cz, report, en_part, zh_part):
+def experiment_answer(c, lang, evidence):
+    """Do not turn a deployment description or an offline test into a live A/B."""
+    d = c["deployment"]
+    zh = lang == "zh"
+    fields = ["deployment.online_evidence"]
+    if d["online_evidence"] in ("deployed_only", "no_online_claim"):
+        return sent_end(evidence, lang) + ("" if zh else " ") + sent_end(c["key_result"], lang), fields + ["key_result"]
+    labels = (("对照", "实验时长", "分流") if zh else ("Control", "Duration", "Traffic"))
+    fields += ["deployment.baseline", "deployment.ab_duration", "deployment.ab_traffic"]
+    parts = [sent_end(evidence, lang)]
+    for label, path in zip(labels, fields[1:]):
+        value = txt(get(c, path), lang)
+        parts.append(sent_end(label + ("：" if zh else ": ") + value, lang))
+    return ("" if zh else " ").join(parts), fields
+
+def make_items(ce, cz, report, en_part, zh_part, experiment=False, previous=()):
     h = int(hashlib.sha256(ce["id"].encode()).hexdigest(), 16)
     rot = ROT[h % len(ROT):] + ROT[:h % len(ROT)]
     items = []
-    for key in CORE + rot:
+    # Preserve existing question IDs when a shorter answer makes another key eligible.
+    preferred = [it["key"] for it in previous if it["key"] in FN] if experiment else []
+    for key in dict.fromkeys(preferred + CORE + rot):
         if len(items) >= PER_CARD: break
         r_en, r_zh = en_part[key], zh_part[key]
         if not r_en or not r_zh: report["discarded"].append({"id": ce["id"], "key": key, "reason": "card has no such field"}); continue
         (a_en, f_en), (a_zh, f_zh) = r_en, r_zh
         q_en, q_zh = Q[key][0].format(n=ce["name"]), Q[key][1].format(n=cz["name"])
+        if experiment:
+            if key == "online":
+                q_en = f'What live evidence, control, duration and traffic split are reported for {ce["name"]}?'
+                q_zh = f'{cz["name"]} 有哪些线上证据？对照、时长和分流如何？'
+                if ce["deployment"]["online_evidence"] in ("deployed_only", "no_online_claim"):
+                    q_en, q_zh = f'Does {ce["name"]} report a live result?', f'{cz["name"]} 报告了线上效果吗？'
+                a_en, f_en = experiment_answer(ce, "en", en_part["evidence_label"])
+                a_zh, f_zh = experiment_answer(cz, "zh", zh_part["evidence_label"])
+            elif key == "who":
+                q_en, q_zh = f'Who developed {ce["name"]} and for which task?', f'{cz["name"]} 由谁开发，用于什么场景？'
+                a_en = sent_end(f'{ce["company"]} · {ce["deployed_in"]}', "en")
+                a_zh = sent_end(f'开发团队 · {cz["company"]}。{cz["deployed_in"]}', "zh")
+                f_en = f_zh = ["company", "deployed_in"]
+            elif key == "results" and (len(a_en) > 600 or len(a_zh) > 300) and ce.get("key_result") and cz.get("key_result"):
+                q_en, q_zh = f'What is a key reported result for {ce["name"]}?', f'{cz["name"]} 报告了哪些主要结果？'
+                a_en, a_zh = sent_end(ce["key_result"], "en"), sent_end(cz["key_result"], "zh")
+                f_en = f_zh = ["key_result"]
+            elif key == "stage":
+                q_en, q_zh = f'Which pipeline stages does {ce["name"]} describe?', f'{cz["name"]} 介绍了哪些处理阶段？'
+                a_en, a_zh = en_part["stage_list"], zh_part["stage_list"]
+                f_en = f_zh = [f"stages.{i}.stage" for i in range(len(ce["stages"]))]
+            elif key == "what":
+                q_zh = f'如何用一句话介绍 {cz["name"]}？'
+            if f_en != f_zh:
+                sys.exit(f'{ce["id"]}/{key}: inconsistent bilingual field paths')
         bad = validate(ce, "en", q_en, a_en, f_en) or validate(cz, "zh", q_zh, a_zh, f_zh)
         if bad: report["discarded"].append({"id": ce["id"], "key": key, "reason": bad}); continue
         items.append({"key": key, "q_en": q_en, "a_en": a_en, "q_zh": q_zh, "a_zh": a_zh, "fields": f_en}); report["kept"] += 1
@@ -248,14 +290,21 @@ def main():
         cz = zc[ce["id"]]
         # label tables are language dependent: templates read build.DEP_EVID at call time, so build each language's answer under its own language
         # the label tables (online evidence, code status, stages) depend on the language, so each language's answers are built under its own language
-        build.set_lang("en"); en_part = {k: FN[k](ce, "en") for k in FN}
-        build.set_lang("zh"); zh_part = {k: FN[k](cz, "zh") for k in FN}
-        items = make_items(ce, cz, report, en_part, zh_part)
         path = f"data/faq/{ce['id']}.yaml"
         old = {}
         if os.path.exists(path):
             with open(path, encoding="utf-8") as f:
                 old = yaml.safe_load(f) or {}
+        experiment = not old or old.get("profile") == "experiment"
+        def parts(c, lang):
+            build.set_lang(lang)
+            result = {k: FN[k](c, lang) for k in FN}
+            if experiment:
+                result["evidence_label"] = build.DEP_EVID[c["deployment"]["online_evidence"]]
+                labels = [build.STAGE_LABEL[s["stage"]] for s in c["stages"]]
+                result["stage_list"] = sent_end(("、" if lang == "zh" else ", ").join(dict.fromkeys(labels)), lang)
+            return result
+        items = make_items(ce, cz, report, parts(ce, "en"), parts(cz, "zh"), experiment, old.get("items") or [])
         editorial, grounding = editorial_items(ce, cz, old.get("items") or [])
         report["kept"] += len(editorial)
         report["candidates"] += len(editorial)
@@ -266,6 +315,7 @@ def main():
         mode = "templates and editorial questions over card fields" if editorial else "templates over card fields"
         docs[path] = {"id": ce["id"], "reviewed": same and old.get("reviewed") is True, "generated_by": mode,
                       "content_hash": h, "drop": (old.get("drop") or []) if same else [], "items": items}
+        if experiment: docs[path]["profile"] = "experiment"
         all_items[ce["id"]] = (ce, cz, items)
     # eval set
     eval_path = "eval/faq_eval.jsonl"

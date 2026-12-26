@@ -57,7 +57,7 @@ unknown_fields.2|GPU 数量与 NVIDIA H20 以外的训练算力
 unknown_fields.3|服务硬件与服务 QPS
 unknown_fields.4|部署起始日期
 unknown_fields.5|显存或内存占用数字
-version_note|卡片基于 arXiv 2602.21009 v2，2026-07-03 发布；全文读自 v2 的 arXiv HTML 渲染版与同版 PDF。arXiv abs 页元数据标题为「...Ultra-long Sequence Modeling in Recommenders」，而 v2 正文标题块、CIKM 2026 程序页条目与 Crossref 记录均为「...in Recommendation Systems」。CIKM 2026 的 DOI 10.1145/3799682.3840124 已在 Crossref 注册，页码 8720-8727，纸本出版 2026-11-07；论文集放出前无法读 ACM 全文，会后 2026-11-07 至 11 期间需按 ACM 正式版复核，复核后标记为已核对正式版。
+version_note|数字核自 arXiv 2602.21009 v2。摘要页的题名措辞略有不同，正文标题与 CIKM 条目一致。尚未核对 ACM 出版全文。
 code.note|2026-11-03 的 GitHub 与网络搜索未找到实现 HiSAC 的仓库；论文脚注给出 HuggingFace 上的公开 Taobao-MM 基准数据集，但没有发布模型代码。
 deployment.scenario|淘宝首页「猜你喜欢」排序阶段的用户行为序列压缩，与 MHA 一起部署做压缩序列与候选物品的交叉建模
 deployment.ab_duration|两周

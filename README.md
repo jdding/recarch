@@ -1,6 +1,6 @@
 # RecArch：工业推荐系统架构图谱
 
-**[jdding.github.io/recarch](https://jdding.github.io/recarch/)** · [English](https://jdding.github.io/recarch/en/) · [订阅周报](https://recarch.beehiiv.com/subscribe) · [反馈与收录建议](https://github.com/jdding/recarch/issues/new/choose)
+**[jdding.github.io/recarch](https://jdding.github.io/recarch/)** · [English](https://jdding.github.io/recarch/en/) · [反馈与收录建议](https://github.com/jdding/recarch/issues/new/choose)
 
 RecArch 收录已在工业界上线的推荐、搜索与排序系统，每个系统整理成一张结构化卡片，帮助做架构选型的工程师快速了解：这个系统解决什么问题，怎么做的，在哪里上线，效果和代价各是多少。
 
@@ -14,7 +14,20 @@ RecArch 收录已在工业界上线的推荐、搜索与排序系统，每个系
 - **元数据**：公司、年份、会议、范式与阶段标签、证据等级、引用数、官方代码情况。
 - **版本历史**：多版本系统只保留一张卡，展示最新版本，旧版本列出名称和论文链接。
 
-站点还提供筛选与时间线视图、系统对比、专题对比页（长用户序列建模、生成式召回、Semantic ID 与物品分词、端云协同推荐、Agent 如何使用推荐能力、推荐算法的递归自我改进）、AI 接入页（`/ai/`、`llms.txt`、`cards.json`、`SKILL.md`）、更新日志和 Atom 订阅。
+## 从一个工程问题开始
+
+| 问题 | 读专题 | 并排查原始条件 |
+|---|---|---|
+| 计算预算有限，哪些候选值得交给更大的模型？ | [工业预排序](https://jdding.github.io/recarch/topics/pre-ranking/) · [English](https://jdding.github.io/recarch/en/topics/pre-ranking/) | [HAP、HIT、Instagram Explore](https://jdding.github.io/recarch/compare/?ids=bytedance-hap-2026,tencent-hit-2025,instagram-explore-2023) |
+| 生成列表的时间是整批、整段还是增量？ | [生成式重排](https://jdding.github.io/recarch/topics/generative-reranking/) · [English](https://jdding.github.io/recarch/en/topics/generative-reranking/) | [NAR4Rec、NextGen、DeGRe](https://jdding.github.io/recarch/compare/?ids=kuaishou-nar4rec-2024,taobao-nextgen-2026,alibaba-degre-2026) |
+
+[全部专题](https://jdding.github.io/recarch/topics/) · [更新日志](https://jdding.github.io/recarch/changelog/) · [AI 接入](https://jdding.github.io/recarch/ai/) · [Agent Skill](https://jdding.github.io/recarch/skill/recarch/SKILL.md)
+
+把下列任一问题发给能读取网页或文件的助手。也可以下载 [cards.json](https://jdding.github.io/recarch/cards.json) 作为输入。
+
+> 读取 https://jdding.github.io/recarch/cards.json ，比较 NAR4Rec、NextGen 和 DeGRe 的延迟。逐项引用对照、分流、测量单位和原文链接。缺项写未报告，说明能否直接排序。
+
+> Read https://jdding.github.io/recarch/en/cards.json and compare CQ-SID’s purchase attribution with its experimental GMV change. Explain whether overlapping attribution can establish incrementality. Cite the card and its primary source.
 
 ## 内容原则
 

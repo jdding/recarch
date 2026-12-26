@@ -8,10 +8,13 @@ era_reason: Neural behavior encoders and an attention reranker jointly score the
 first_public: '2020-05'
 venue: CIKM 2020
 venue_year: 2020
-published_version_checked: false
+published_version_checked: true
 primary_source: https://doi.org/10.1145/3340531.3412700
 added_on: '2026-11-26'
-last_verified: '2026-11-26'
+last_verified: "2026-12-26"
+updates:
+- date: "2026-12-26"
+  note: Verified the proceedings and clarified the aggregation of peak traffic timings.
 system_type: recommendation
 evidence_level: production_described
 tldr: Taobao keeps its candidate service and embedding tables in the cloud. The phone uses fresh activity to reorder unexposed candidates that it has already received.
@@ -48,7 +51,7 @@ unknown_fields:
 sources:
   - {title: EdgeRec at CIKM, url: 'https://doi.org/10.1145/3340531.3412700', type: paper}
   - {title: EdgeRec author full text, url: 'https://arxiv.org/pdf/2005.08416', type: paper}
-version_note: The CIKM proceedings list an eight-page paper. Architecture and numbers were checked in the author full text.
+version_note: Checked the CIKM proceedings, pages 2477–2484. Section 4.2.1 reports the experiment. Table 3 on page 2484 reports peak traffic measurements averaged over users.
 code:
   status: none
   checked_on: '2026-11-26'
@@ -73,7 +76,7 @@ deployment:
     - {metric: GMV, value: '+10.92%'}
     - {metric: CTR, value: '+7.18%'}
   training_compute: not_reported
-  serving_latency: 'System response ≤100 ms at peak traffic, versus ≤1 s'
+  serving_latency: 'System response averaged over users at peak traffic, ≤100 ms versus ≤1 s'
   serving_qps: not_reported
   inference_cost: not_reported
   hardware: not_reported
@@ -83,4 +86,4 @@ deployment:
     - Section 2.1 reports candidate counts and model placement. Section 2.2.2 reports the device model and cloud embedding footprint.
     - Section 4.2.1 dates the live experiment from 2019-10-26 to 2019-11-08. Section 4.2.2 and Table 3 report system measurements.
   basis: full_text
-  checked_on: '2026-11-26'
+  checked_on: "2026-12-26"

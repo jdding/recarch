@@ -1,0 +1,106 @@
+id: meituan-mt-star-2026
+name: MT-STAR
+company: Meituan
+surface: Hotel recommendations across Meituan’s hotel business, fully deployed according to the authors
+year: 2026
+era: generative
+era_reason: The primary retrieval channel generates hotel identifiers conditioned on a request.
+first_public: 2026-11
+venue: null
+venue_year: null
+published_version_checked: null
+primary_source: https://arxiv.org/pdf/2611.36946v1
+added_on: '2026-12-26'
+last_verified: '2026-12-26'
+updates: []
+system_type: recommendation
+evidence_level: production_described
+tldr: Meituan generates hotel candidates with geographic context and passes them directly to final ranking. Orders rose 1.74% and unique visitor conversion rose 0.26% in the online test.
+summary: Nearby hotels can serve different needs, while similar hotels may be too far apart for the same trip. CoGeo-SID combines behavior and location when assigning codes. During training, MT-STAR compares decoded paths with observed positive items that beam search missed. The production system spends the time saved by skipping pre-ranking on a wider search.
+paradigms:
+- semantic-id
+- generative-retrieval
+- rl-alignment
+stages:
+- stage: retrieval
+  model_family: CoGeo-SID and beam decoding
+  details: Generate identifiers for the request and merge the main output with a small supplementary channel.
+- stage: rank
+  model_family: Final ranker
+  details: The combined pool bypasses pre-ranking. The paper does not specify the final scoring model.
+id_tokenization:
+  approach: CoGeo-SID
+  details: The quantizer combines collaborative text features and multiscale location embeddings. Regularization on coarse codes keeps nearby locations close.
+features_signals:
+- Hotel text and collaborative signals
+- Location at multiple scales and request context
+training:
+  mode: Progressive training followed by beam-guided preference optimization
+  objectives:
+  - Jointly learn identifier generation and attribute prediction.
+  - Compare full paths and their first differing tokens. Penalize out-of-range candidates while preserving observed positives.
+serving_infra: The SLM engine uses FP8 mixed precision and a compiled execution graph for beam width 100. Figure 4 shows the path to final ranking.
+scale:
+- metric: Online decoding
+  value: Beam width 100 in the hotel retrieval service
+- metric: Inference benchmark
+  value: L40 at 60 QPS, SLM mean 19 ms and P90 33 ms
+results_reported: Table 7 reports relative changes of +1.74% in completed orders and +0.26% in visitor conversion, both with p < 0.05. Figure 5 attributes over 97% of orders in the first five positions to candidates retrieved by MT-STAR. Table 6 benchmarks the engine separately.
+caveats:
+- The online test measures the integrated system. It cannot isolate the effect of removing pre-ranking.
+- The control is unnamed. The offline dense retriever cannot be assumed to be the live control.
+unknown_fields:
+- Live control, allocation and duration
+- End-to-end request latency and monetary serving cost
+sources:
+- title: 'MT-STAR: Spatio-Temporally Aware Generative Recommendation for Meituan’s Local-Life Services'
+  url: https://arxiv.org/pdf/2611.36946v1
+  type: paper
+version_note: The full text is arXiv v1. The paper reports deployment across the hotel business. No separate proceedings edition was verified.
+fulltext:
+  pdf_url: https://arxiv.org/pdf/2611.36946v1
+  sections_read: Sections 3 and 5.1–5.2, Figures 4–5, Tables 6–7. SLM at 60 QPS on L40, mean 19 ms and P90 33 ms, beam width 100. OC +1.74%, UV_CTCVR +0.26%.
+  verified_on: '2026-12-26'
+code:
+  status: none
+  checked_on: '2026-12-26'
+  repos: []
+  note: The paper does not link a public implementation of the production system.
+core_idea: Use geography in both the hotel codes and the comparison of decoded candidates. Preserve observed positives even when they fall outside the expected area.
+deployed_in: Hotel recommendations across Meituan’s hotel business, fully deployed according to the authors
+scale_short: Beam width 100 in the hotel retrieval service
+key_result: Orders +1.74% and unique visitor conversion +0.26% relative to the online control.
+results_table:
+  online:
+  - setting: Hotel list A/B, Table 7
+    method: MT-STAR
+    metric: Completed orders
+    result: +1.74%
+    versus: Control configuration undisclosed
+  - setting: Hotel list A/B, Table 7
+    method: MT-STAR
+    metric: Visitor conversion rate
+    result: +0.26%
+    versus: Control configuration undisclosed
+deployment:
+  online_evidence: online_numbers
+  scenario: Hotel recommendations across Meituan’s hotel business, fully deployed according to the authors
+  ab_traffic: not_reported
+  ab_duration: not_reported
+  baseline: not_reported
+  online_lifts:
+  - metric: Completed orders
+    value: +1.74%
+  - metric: Visitor conversion rate
+    value: +0.26%
+  training_compute: not_reported
+  serving_latency: SLM inference at 60 QPS averaged 19 ms with P90 of 33 ms. The paper describes end-to-end latency as nearly unchanged without an absolute value.
+  serving_qps: not_reported
+  inference_cost: not_reported
+  hardware: NVIDIA L40 in the inference benchmark
+  notes:
+  - In Figure 5, over 97% is the share of orders in the first five positions attributed to MT-STAR candidates. Table 7 measures the incremental change in completed orders against the control, +1.74%.
+  fulltext_refs:
+  - Sections 3 and 5.1–5.2, Figures 4–5, Tables 6–7. SLM at 60 QPS on L40, mean 19 ms and P90 33 ms, beam width 100. OC +1.74%, UV_CTCVR +0.26%.
+  basis: full_text
+  checked_on: '2026-12-26'

@@ -11,7 +11,10 @@ venue_year: 2023
 published_version_checked: true
 primary_source: "https://proceedings.neurips.cc/paper_files/paper/2023/hash/20dcab0f14046a5c6b02b61da9f13229-Abstract-Conference.html"
 added_on: "2026-10-30"
-last_verified: "2026-10-30"
+last_verified: "2026-12-26"
+updates:
+- date: "2026-12-26"
+  note: "Qualified the inference cost comparison with nearest-neighbor retrieval."
 system_type: research
 evidence_level: research_only
 tldr: "Items get Semantic IDs via RQ-VAE and a Transformer decodes the next item's ID, replacing embedding-table ANN retrieval; helps cold-start items on public datasets."
@@ -69,6 +72,6 @@ deployment:
   inference_cost: not_reported
   hardware: not_reported
   notes:
-  - The paper notes that inference costs more than an ANN lookup.
-  basis: card_content
-  checked_on: '2026-10-31'
+  - "The paper’s inference cost discussion says autoregressive beam search can require more computation than approximate nearest-neighbor retrieval. The evaluation uses public datasets and gives no production latency."
+  basis: full_text
+  checked_on: "2026-12-26"

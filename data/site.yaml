@@ -86,3 +86,10 @@ events:
     note: "The topics clarify what the reported experiments compared and how serving costs were measured. The 10 revised system cards and their bilingual FAQs add details on controls, traffic and cost."
     note_zh: "本次补充专题里的实验对照和服务开销口径，并同步更新 10 张系统卡及其双语问答，明确对照、分流和成本。"
     topics: [generative-retrieval, long-user-sequence-modeling, recommendation-rsi, semantic-id-tokenization, agentic-recommendation]
+  - date: "2026-12-26"
+    title: "3 new systems and 2 new topics"
+    title_zh: "新增 3 张系统卡和 2 个专题"
+    note: "MT-STAR, CURE and RedMall join the collection. The new topics compare industrial pre-ranking and generative reranking. We revisited 10 systems in depth and updated bilingual FAQs on 74 existing cards to clarify controls, traffic splits and measurement scope."
+    note_zh: "新增 MT-STAR、CURE 和 RedMall。两个新专题对比工业预排序和生成式重排的做法。本轮重点复审 10 张系统卡，更新 74 张已有卡片的双语问答，说明线上对照、分流与测量范围。"
+    topics: [pre-ranking, generative-reranking]
+    cards: [meituan-mt-star-2026, sktelecom-cure-2026, xiaohongshu-redmall-2026]

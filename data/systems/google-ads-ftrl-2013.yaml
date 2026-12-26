@@ -11,7 +11,10 @@ venue_year: 2013
 published_version_checked: true
 primary_source: "https://doi.org/10.1145/2487575.2488200"
 added_on: "2026-10-30"
-last_verified: "2026-10-30"
+last_verified: "2026-12-26"
+updates:
+- date: "2026-12-26"
+  note: "Distinguished prediction error from an online business lift."
 system_type: ads
 evidence_level: production_described
 tldr: "Lessons from a deployed Google Ads CTR system: FTRL-Proximal online logistic regression with per-coordinate learning rates, L1 sparsity, calibration and memory savings."
@@ -36,7 +39,7 @@ training:
   notes: Per-coordinate learning rates; techniques for memory savings and calibration.
 serving_infra: null
 scale: []
-results_reported: Paper reports offline/online improvements from each technique; no single headline number captured.
+results_reported: "In the learning-rate experiment, a separate rate for each coordinate reduced AucLoss by 11.2% relative to a tuned global rate on a representative dataset. Section 5 defines AucLoss as one minus AUC. The paper gives no corresponding change in live ad CTR."
 caveats: []
 unknown_fields:
 - serving infra
@@ -63,11 +66,11 @@ code:
 core_idea: Online logistic regression with FTRL-Proximal, per-coordinate learning rates and L1 sparsity.
 deployed_in: Google sponsored search ad click prediction
 scale_short: Not stated in the sources
-key_result: No single headline number captured, the paper reports offline and online gains per technique
+key_result: "AucLoss fell 11.2% relative to a tuned global learning rate on logged data"
 results_table:
-  note: The paper reports offline and online improvements from each technique. No single headline number is captured in the card sources.
+  note: "The comparison varies the learning-rate schedule. It does not measure incremental ad clicks."
 deployment:
-  online_evidence: online_qualitative
+  online_evidence: "deployed_only"
   scenario: Google sponsored search ad click prediction
   ab_traffic: not_reported
   ab_duration: not_reported
@@ -79,6 +82,6 @@ deployment:
   inference_cost: not_reported
   hardware: not_reported
   notes:
-  - The paper reports online gains per technique. This card holds no single headline number.
-  basis: card_content
-  checked_on: '2026-10-31'
+  - "Section 5 distinguishes progressive validation on logged examples from a live traffic experiment. The learning-rate comparison measures prediction error."
+  basis: full_text
+  checked_on: "2026-12-26"
