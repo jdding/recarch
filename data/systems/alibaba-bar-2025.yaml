@@ -11,10 +11,12 @@ venue_year: 2026
 published_version_checked: false
 primary_source: "https://doi.org/10.1145/3799682.3840091"
 added_on: "2026-11-03"
-last_verified: "2026-12-03"
+last_verified: "2026-12-26"
 updates:
 - date: "2026-12-03"
   note: Corrected the data split for 3 billion sessions and the scope of the throughput and index-write measurements.
+- date: "2026-12-26"
+  note: "Separated the A/B traffic share from the candidate quota for bid-aware retrieval."
 version_note: "The accepted arXiv v2 of 2026-08-22 carries the CIKM DOI. The 2026-12-03 check used its dataset description, ablation tables and production results. The publisher PDF remains unverified."
 system_type: ads
 evidence_level: production_described
@@ -70,7 +72,7 @@ sources:
   url: "https://doi.org/10.1145/3799682.3840091"
   type: paper
 - title: "Bidding-Aware Retrieval for Multi-Stage Consistency in Online Advertising, arXiv 2508.05206"
-  url: "https://arxiv.org/abs/2508.05206"
+  url: "https://arxiv.org/pdf/2508.05206v2#page=6"
   type: paper
 - title: "BAR, arXiv v2, Section 4.3. Online controls, latency budget and throughput comparison"
   url: https://arxiv.org/html/2508.05206v2#S4.SS3
@@ -82,10 +84,10 @@ code:
   note: "GitHub and web search on 2026-11-03 found no official or third-party implementation; the paper does not mention a code release."
 needs_fulltext: false
 fulltext:
-  pdf_url: https://arxiv.org/pdf/2508.05206v2
+  pdf_url: "https://arxiv.org/pdf/2508.05206v2"
   local_pdf: "full text read from arXiv HTML v2, file not redistributed"
   sections_read: "Abstract, Sec 1 introduction, Sec 2 related work with Table 1, Sec 3 methodology with Figures 3 and 4, Sec 4 experiments with Tables 2-6 and Figures 5-6, Sec 5 conclusion"
-  verified_on: "2026-12-03"
+  verified_on: "2026-12-26"
   published_pdf: "ACM version not opened; DOI and pages 8377-8385 verified via Crossref on 2026-11-03"
 core_idea: "Score retrieval on predicted eCPM and keep ad embeddings fresh so the first funnel stage agrees with bid-driven ranking."
 deployed_in: "Alibaba display advertising platform retrieval stage, full deployment"
@@ -122,7 +124,7 @@ results_table:
 deployment:
   online_evidence: online_numbers
   scenario: "Retrieval stage of Alibaba's display advertising platform; the bid-agnostic primary ad value channel of the multi-channel retriever was replaced by BAR, all other settings identical"
-  ab_traffic: "10% of online traffic randomly partitioned into two groups; corroborated over the same month by a 50% scaled comparison and a 5% reverse holdout"
+  ab_traffic: "The main A/B test split 10% of all traffic between two arms. The allocation within that 10% is unspecified. The authors also ran a 50% scaled comparison and a 5% reverse holdout."
   ab_duration: "One month"
   baseline: "The incumbent production retriever: same MBR backbone, same pairwise LTR objective, same data, but no bid features, no BAO or TAR, and ad embeddings pre-computed in daily full batches; it corresponds exactly to the + R_u & LTR configuration of Table 6"
   online_lifts:
@@ -144,7 +146,7 @@ deployment:
   inference_cost: "The 20% GFlops increase of the TAR module drives the throughput reduction; near-line updates stay below 1 MB per event, with events arriving at about 10^4 QPS"
   hardware: "NVIDIA H20 GPUs for training"
   notes:
-  - "The revenue gain is the joint effect of the three components; the bidding-aware channel consumes 10% of the retrieval candidate quota while contributing over half of the final impressions."
+  - "The two arms together used 10% of online traffic. Separately, the bid-aware channel used 10% of the candidate quota and supplied over half the final impressions. The 4.32% revenue lift covers the three changes tested together."
   - "Section 3.5 gives a P99.9 time of at most 0.5 ms for writing one updated ad embedding and its neighbors into the live index."
   fulltext_refs:
   - "Sec 4.3: month-long A/B on 10% of traffic, plus a 50% scaled comparison and a 5% reverse holdout"
@@ -153,5 +155,6 @@ deployment:
   - "Sec 4.3: 40 ms constraint, 500 QPS vs 600 QPS, 17% throughput reduction, 20% GFlops increase"
   - "Sec 3.5: bid events at about 10^4 QPS, updates of a 64-256 D embedding plus 32-128 D neighbor list below 1 MB, writes within 0.5 ms at P99.9"
   - "Sec 4.1: NVIDIA H20 GPUs, one epoch, about 1,500 GPU hours for MBR and 750 for EBR"
+  - "arXiv:2508.05206v2, pp. 6–7, Section 4.3. Main test 10% total, scaled comparison 50%, reverse holdout 5%, candidate quota 10%, platform revenue +4.32%."
   basis: full_text
-  checked_on: "2026-12-03"
+  checked_on: "2026-12-26"

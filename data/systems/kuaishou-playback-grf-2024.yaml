@@ -11,7 +11,10 @@ venue_year: 2024
 published_version_checked: false
 primary_source: https://doi.org/10.1145/3627673.3680076
 added_on: '2026-11-26'
-last_verified: '2026-11-26'
+last_verified: "2026-12-26"
+updates:
+- date: "2026-12-26"
+  note: "Compared the gate-only and full-system arms against the same playback control."
 system_type: recommendation
 evidence_level: production_described
 tldr: Kwai tests whether the upcoming video is likely to stutter. When the gate fires, the phone uses a ranker to choose a playable replacement from its personalized cache.
@@ -38,7 +41,7 @@ training:
 serving_infra: The client downloads model files from a CDN. It can rank videos already in its local cache during network loss until the cache runs out or connectivity returns.
 scale:
   - {metric: Local cache size, value: '24 videos per user on average'}
-results_reported: The full system improved overall watch time by 0.839% and watch time under poor network conditions by 44.45% against no GRF. Table 5 averages the last seven days of the production test. A separate gate-only arm kept cloud scores for cache ranking.
+results_reported: "In Table 5, gate-only and full GRF increased overall watch time by 0.551% and 0.839% respectively. Under poor network conditions, the increases were 31.57% and 44.45%. Both arms are compared with playback without GRF, averaging the last seven days of the experiment."
 caveats:
   - The poor-network result applies to the conditions defined in the paper. The overall result comes from a different aggregation in the same experiment.
   - Local replacements come from a personalized cache with cloud replenishment. Temporary offline operation is bounded by the cached items.
@@ -47,8 +50,8 @@ unknown_fields:
   - Exact calendar start and end dates within the reported months
 sources:
   - {title: Enhancing Playback Performance in Video Recommender Systems at CIKM, url: 'https://doi.org/10.1145/3627673.3680076', type: paper}
-  - {title: Playback GRF author full text, url: 'https://arxiv.org/pdf/2410.05863', type: paper}
-version_note: The CIKM proceedings list seven pages. Architecture and numbers were checked in the author full text.
+  - {title: Playback GRF author full text, url: "https://arxiv.org/pdf/2410.05863v1#page=6", type: paper}
+version_note: "Checked Table 2 and Table 5 in arXiv:2410.05863v1. The proceedings text remains unverified."
 code:
   status: none
   checked_on: '2026-11-26'
@@ -65,7 +68,7 @@ results_table:
 deployment:
   online_evidence: online_numbers
   scenario: Kwai production video feed with playback-aware local gating and ranking
-  ab_traffic: '10% of traffic per experiment arm'
+  ab_traffic: "Each of the three arms received 10% of traffic."
   ab_duration: 2023-08 to 2023-10. Results average the last seven days.
   baseline: Control without GRF. The gate-only arm used cloud scores to choose a cached replacement.
   online_lifts:
@@ -78,8 +81,10 @@ deployment:
   hardware: not_reported
   notes:
     - Table 2 gives component measurements. It does not report end-to-end response.
+    - "Both arms used the gate to decide when to replace a video. The gate-only arm used server scores to rank cached videos. Full GRF ranked them on the device. Table 5 reports overall watch-time gains of 0.551% and 0.839%, respectively, each relative to playback without GRF."
   fulltext_refs:
     - Sections 3.4–3.6 describe the cache and offline behavior. Table 2 reports inference times of 43 ms for the gate and 69.7 ms for the ranker.
     - Section 4.3 dates the production experiment from 2023-08 to 2023-10. Table 5 reports the results averaged over the final seven days.
+    - "arXiv:2410.05863v1, p. 6, Section 4.3 and Table 5, three arms each at 10%. Overall watch time +0.551% and +0.839%, poor-network watch time +31.57% and +44.45%."
   basis: full_text
-  checked_on: '2026-11-26'
+  checked_on: "2026-12-26"

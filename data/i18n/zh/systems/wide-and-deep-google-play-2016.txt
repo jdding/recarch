@@ -1,12 +1,12 @@
 surface|Google Play 的应用推荐
 era_reason|联合训练的 wide 线性模型和 deep 网络
-tldr|在 Google Play 上联合训练用于记忆的 wide 线性模型和用于泛化的 deep 网络；线上 A/B：应用获取 +3.9%，只用 deep 为 +2.9%。
+tldr|Google Play 用同一个 Wide 模型作对照。Wide & Deep 联合模型的应用获取率提升 3.9%，只用 Deep 提升 2.9%。
 summary|Wide & Deep，来自 DLRS 2016，联合训练一个基于交叉乘积特征的、用于记忆的 wide 线性模型，和一个基于 embedding 的、用于泛化的前馈网络，对 Google Play 商店中的应用排序。已产品化；在 TensorFlow 中开源。
 core_idea|基于交叉乘积特征的 wide 线性模型负责记忆，基于 embedding 的 deep 网络负责泛化。
 deployed_in|Google Play 的应用推荐，应用商店的主着陆页
 scale_short|超过十亿活跃用户，超过一百万个应用，峰值时每秒给超过一千万个应用打分
 key_result|在 Google Play 的 3 周 A/B 中，Wide 加 Deep 联合模型的线上应用获取比只用 wide 的对照 +3.9%
-results_reported|3 周 A/B 测试，每组 1% 的用户，在应用商店的主着陆页。表 1：Wide，对照，离线 AUC 0.726，线上获取增益 0%；Deep 0.722，+2.9%；Wide & Deep 0.728，+3.9%，相对对照在统计上显著。Wide & Deep 比只用 deep 多 +1%。论文指出离线 AUC 的增益很小，而线上影响更大。
+results_reported|Google Play 为期 3 周的实验中，每组占 1% 的用户。表 1 中 Wide、Deep、Wide & Deep 的离线 AUC 依次为 0.726、0.722、0.728。相对 Wide，Deep 和联合模型的线上应用获取率分别提升 2.9% 和 3.9%。论文明确说明联合模型相对 Wide 的差异具有统计显著性。
 serving_infra|模型服务器接收来自召回系统的应用候选以及用户特征，并执行一次前向计算。为了在 10 ms 量级内响应请求，打分被拆成更小的 batch，用多线程运行。峰值流量下服务器每秒给超过一千万个应用打分；在单线程中一个 batch 给所有候选打分需要 31 ms，多线程使客户端延迟降到 14 ms，含开销，见表 2。
 stages.0.model_family|Wide & Deep：wide 部分 = 带交叉乘积变换的线性模型，FTRL + L1；deep 部分 = 拼接到约 1200 维的 embedding，3 层 ReLU，logistic 输出，AdaGrad；联合训练，不是集成
 stages.0.details|候选来自单独的应用召回系统，它把一百万以上的应用缩小成一个短列表；排序器给每个候选打分并按分数排序。
@@ -37,12 +37,15 @@ unknown_fields.1|确切的特征列表
 unknown_fields.2|服务所用的硬件
 code.repos.0.note|论文称实现已在 TensorFlow 中开源；现在是 tensorflow_estimator 中的 DNNLinearCombinedClassifier，仓库已于 2024-01 归档。只有模型代码，没有 Google Play 的流水线。
 deployment.scenario|Google Play 的应用推荐，主着陆页
-deployment.ab_traffic|每组 1% 的用户
+deployment.ab_traffic|Wide、Deep 与 Wide & Deep 三组各分配 1% 的用户。
 deployment.ab_duration|3 周
-deployment.baseline|只用 wide 的对照
-deployment.serving_latency|多线程下客户端为 14 ms，而单线程在一个 batch 中给所有候选打分为 31 ms
+deployment.baseline|原有 Wide 逻辑回归模型使用人工交叉特征。联合模型使用相同的特征集合。
+deployment.serving_latency|表 2 的客户端延迟包含服务开销。单线程每批 200 个候选耗时 31 ms，双线程每批 100 个耗时 17 ms，四线程每批 50 个耗时 14 ms。
 deployment.serving_qps|峰值时每秒给超过一千万个应用打分
 deployment.online_lifts.0.metric|应用获取，Wide & Deep
 deployment.online_lifts.1.metric|应用获取，只用 deep
 results_table.online.0.method|Wide 加 Deep 联合模型
 results_table.offline.0.method|Wide 加 Deep 联合模型
+version_note|已按 arXiv:1606.07792v1 核对表 1 和表 2，尚未核对论文集全文。
+deployment.notes.0|表 1 的共同对照是 Wide。Deep 的相对增幅为 2.9%，Wide & Deep 为 3.9%。两个相对增幅相差 1 个百分点，论文未给出各组的绝对获取率。
+updates.0.note|明确两组增幅共用 Wide 对照，补充各档延迟对应的批大小和线程数。

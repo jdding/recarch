@@ -9,12 +9,15 @@ first_public: "2025-11"
 venue: "KDD 2026"
 venue_year: 2026
 published_version_checked: false
+version_note: "Checked Tables 4 and 5 in arXiv:2511.10138v3. The proceedings text remains unverified."
 primary_source: "https://doi.org/10.1145/3770855.3818425"
 added_on: "2026-10-29"
-last_verified: "2026-11-26"
+last_verified: "2026-12-26"
 updates:
 - date: "2026-11-26"
   note: Disclosed the disagreement between Table 4 and the prose about the v0.4 GMV result.
+- date: "2026-12-26"
+  note: "Clarified the control for each launch and the ad-age breakdown in the first test."
 system_type: ads
 evidence_level: production_described
 tldr: "One generative model replaces Weixin Channels ads' retrieval, pre-rank and rank cascade, using multi-level semantic IDs; five online launches each lifted GMV, with +2.11% for v0.1."
@@ -48,8 +51,7 @@ training:
     calendar day for validation.
 serving_infra: null
 scale: []
-results_reported: 'Five sequential online A/B launches against the mature cascade, GMV (primary KPI) lifts: v0.1 HSD+NTP+DPO +2.11%;
-  v0.2 +HEPO w/o ARR +0.70%; v0.3 +MTP+Thinking +0.63%; v0.4 +PTD +0.71% in Table 4 (+0.58% in the accompanying prose); v0.5 +HEPO w/ ARR +0.58%, as incremental changes; the abstract only says significant GMV and CTCVR gains. Table 5 gives stratified GMV/CTR/CVR/CTCVR by user group and new vs non-new ads.'
+results_reported: "Table 4 reports a 2.11% GMV lift for v0.1 against the production cascade. Versions v0.2, v0.3, v0.4 and v0.5 improved GMV by 0.70%, 0.63%, 0.71% and 0.58% against their respective predecessors. For v0.4 the text gives 0.58% while Table 4 gives 0.71%. Table 5 breaks down the first launch by user activity and ad age."
 caveats:
 - Table 4 has additional columns (GMV-Normal, Costs); the mapping of numbers to columns was read from extracted text and should be confirmed
   in the PDF before quoting beyond GMV.
@@ -65,14 +67,14 @@ sources:
   url: https://doi.org/10.1145/3770855.3818425
   type: paper
 - title: GPR, arXiv 2511.10138
-  url: https://arxiv.org/abs/2511.10138
+  url: "https://arxiv.org/pdf/2511.10138v3#page=9"
   type: paper
 needs_fulltext: false
 fulltext:
-  pdf_url: https://arxiv.org/pdf/2511.10138
+  pdf_url: "https://arxiv.org/pdf/2511.10138v3"
   sections_read: Abstract, intro, input schema/tokenization, HHD architecture summary, Table 2 (architecture study), Table 3 (training
     and alignment), Tables 4-5 (online A/B) text
-  verified_on: '2026-10-30'
+  verified_on: "2026-12-26"
 code:
   status: none
   checked_on: '2026-10-30'
@@ -116,7 +118,7 @@ deployment:
   scenario: Tencent Weixin Channels advertising system
   ab_traffic: not_reported
   ab_duration: not_reported
-  baseline: Mature cascade
+  baseline: "The first launch compared GPR with the production cascade. Each later launch compared with the preceding version."
   online_lifts:
   - metric: GMV, first launch v0.1
     value: +2.11%
@@ -127,5 +129,8 @@ deployment:
   hardware: not_reported
   notes:
   - Table 4 reports +0.70%, +0.63%, +0.71% and +0.58% GMV for successive later launches. The prose gives +0.58% for v0.4 (PTD).
+  - "In Table 5, v0.1 increased GMV by 2.97% for ads up to 3 days old and by 1.65% for older ads, against the production cascade. The overall increase was 2.11%. These are subgroups of the same launch."
+  fulltext_refs:
+  - "arXiv:2511.10138v3, p. 9, Tables 4–5. v0.1 GMV +2.11%, ad age up to 3 days +2.97%, above 3 days +1.65%. Later changes compare with the previous release."
   basis: full_text
-  checked_on: "2026-11-26"
+  checked_on: "2026-12-26"

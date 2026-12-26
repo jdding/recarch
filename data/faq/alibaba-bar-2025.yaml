@@ -2,9 +2,16 @@
 id: alibaba-bar-2025
 reviewed: true
 generated_by: templates and editorial questions over card fields
-content_hash: a0e79b789fa2ec34
+content_hash: a12de7f904b9c48c
 drop: []
 items:
+- key: experiment_scope
+  q_en: Do the traffic share and the retrieval quota in BAR measure the same thing?
+  q_zh: BAR 的实验流量和召回配额分别怎么算？
+  a_en: The two arms together used 10% of online traffic. Separately, the bid-aware channel used 10% of the candidate quota and supplied over half the final impressions. The 4.32% revenue lift covers the three changes tested together.
+  a_zh: 主实验两组合计占线上流量的 10%。另一个 10% 指出价感知通道占召回候选的配额，该通道贡献了超过一半的最终曝光。平台收入提升 4.32% 是三个组件共同上线的结果。
+  fields:
+  - deployment.notes.0
 - key: evidence
   q_en: How do BAR's retrieval throughput and index-write latency compare?
   a_en: Under a 40 ms request budget, BAR sustained 500 QPS and the incumbent sustained 600 QPS. The authors do not give the instance count or measured request latency. The P99.9 time of at most 0.5 ms covers writing one updated ad embedding and its neighbors into the index.
@@ -38,9 +45,9 @@ items:
   - core_idea
 - key: online
   q_en: What live evidence, control, duration and traffic split are reported for BAR?
-  a_en: 'Online numbers. Control: The incumbent production retriever: same MBR backbone, same pairwise LTR objective, same data, but no bid features, no BAO or TAR, and ad embeddings pre-computed in daily full batches; it corresponds exactly to the + R_u & LTR configuration of Table 6. Duration: One month. Traffic: 10% of online traffic randomly partitioned into two groups; corroborated over the same month by a 50% scaled comparison and a 5% reverse holdout.'
+  a_en: 'Online numbers. Control: The incumbent production retriever: same MBR backbone, same pairwise LTR objective, same data, but no bid features, no BAO or TAR, and ad embeddings pre-computed in daily full batches; it corresponds exactly to the + R_u & LTR configuration of Table 6. Duration: One month. Traffic: The main A/B test split 10% of all traffic between two arms. The allocation within that 10% is unspecified. The authors also ran a 50% scaled comparison and a 5% reverse holdout.'
   q_zh: BAR 有哪些线上证据？对照、时长和分流如何？
-  a_zh: 有线上数据。对照：现役生产检索器：同样 MBR 骨干、同样 pairwise LTR 目标、同样数据，但无出价特征、无 BAO 与 TAR，向量按每日全量批预计算；对应表 6 的 + R_u & LTR 配置。实验时长：一个月。分流：10% 线上流量随机分成两组；同周期以 50% 放量对比与 5% 反向留出实验相互印证。
+  a_zh: 有线上数据。对照：现役生产检索器：同样 MBR 骨干、同样 pairwise LTR 目标、同样数据，但无出价特征、无 BAO 与 TAR，向量按每日全量批预计算；对应表 6 的 + R_u & LTR 配置。实验时长：一个月。分流：主实验从全部流量中抽取 10% 随机分成两组，未给出组间比例。另有 50% 流量的扩大实验和 5% 流量的反向留出实验。
   fields:
   - deployment.online_evidence
   - deployment.baseline

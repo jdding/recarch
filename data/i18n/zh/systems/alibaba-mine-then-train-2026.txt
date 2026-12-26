@@ -1,6 +1,6 @@
 surface|喂给淘宝展示广告 CTR 预测模型的物品多模态表征
 era_reason|核心是给基于 ID 的 CTR 排序模型供给特征的 CLIP 系多模态编码器微调；没有生成式或 LLM 组件唱主角。
-tldr|从 CTR 点击中挖掘多模态可解释三元组并微调 SCL 编码器服务淘宝展示广告；长期 A/B 给出 CTR +1.5%、RPM +0.5%。
+tldr|Mine-Then-Train 从淘宝广告点击日志中挖掘三元组，微调多模态编码器。长期线上实验中，CTR 提升 1.5%，RPM 提升 0.5%。
 summary|Mine-Then-Train 是淘天集团提出的面向淘宝展示广告 CTR 预测的原生多模态表征学习方法。论文先证明在已上线的 SCL 编码器之上做端到端多模态训练并不可行：所有 E2EM 变体的 GAUC 都出现退化，原因是原始 CTR 点击混杂多模态与非多模态因素，监督信号含糊。该方法改为训练一个从物品原图与标题打分点击相关性的标注模型，挖掘出 3000 万条多模态可解释三元组，再用 triplet margin loss 微调 SCL 编码器；2026 年初起在淘宝展示广告的长期 A/B 测试带来 CTR +1.5%、RPM +0.5%。
 core_idea|先从 CTR 数据挖掘多模态可解释点击三元组，再用它们微调多模态编码器，让表征对齐点击偏好。
 deployed_in|淘宝展示广告 CTR 预测
@@ -32,9 +32,9 @@ scale.3.value|3000 万条高质量三元组
 scale.4.metric|E2EM 训练成本 batch 32 序列长度 50
 scale.4.value|峰值显存 3.37 GB，target 侧升至 5.71 GB，target 与序列双侧升至 84.56 GB；平均步时 1.02 s 升至 1.94 s 与 7.32 s
 results_table.online.0.setting|淘宝展示广告长期 A/B 测试，2026 年初接入
-results_table.online.0.versus|同一 A/B 测试的对照组
+results_table.online.0.versus|未披露配置的线上对照组
 results_table.online.1.setting|淘宝展示广告长期 A/B 测试，2026 年初接入
-results_table.online.1.versus|同一 A/B 测试的对照组
+results_table.online.1.versus|未披露配置的线上对照组
 results_table.offline.0.setting|淘宝展示广告一个月 CTR 数据集
 results_table.offline.0.versus|含 SCL 表征的基线
 results_table.offline.1.setting|淘宝展示广告一个月 CTR 数据集
@@ -60,7 +60,7 @@ version_note|结果核自 arXiv 2608.24091 v2。已核对会议条目，尚未�
 code.note|截至核对日未找到官方或第三方实现；论文未提及代码发布。
 deployment.scenario|淘宝展示广告 CTR 预测模型中的物品多模态表征；编码器经 Mine-Then-Train 微调并于 2026 年初接入，用长期 A/B 测试评估
 deployment.notes.0|论文说明只优化多模态编码器、其余模块不动，线上沿用 SCL 编码器部署链路。
-deployment.notes.1|线上章节未给出长期 A/B 的流量占比、分桶数或持续时长。
+deployment.notes.1|一个月指离线 CTR 数据的采集跨度。表 6 中，NMRL 相对含 SCL 的基线，GAUC 提升 0.22%，AUC 提升 0.11%。第 6.3 节评估上线后的多模态表示 NMR，未披露实验时长、分流或对照配置。
 deployment.notes.2|表 5 的训练成本数字属于 E2EM 诊断即被否决的方案，不是 Mine-Then-Train 自己的训练成本。
 deployment.notes.3|§6.3 报告淘宝展示广告实验 CTR 提升 1.5%、RPM 提升 0.5%，未披露对照配置、分流和具体时长。表 5 衡量 E2EM 的训练成本，表 6 是 SCL 的离线比较，两者都无法说明上线模型的服务成本。
-updates.0.note|区分未披露的线上对照与离线比较。
+updates.0.note|区分编码器离线比较与多模态表示的线上实验。

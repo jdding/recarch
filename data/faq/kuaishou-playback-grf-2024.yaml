@@ -2,9 +2,16 @@
 id: kuaishou-playback-grf-2024
 reviewed: true
 generated_by: templates and editorial questions over card fields
-content_hash: 24fb471d107086eb
+content_hash: d58f47ebd38f20d8
 drop: []
 items:
+- key: experiment_scope
+  q_en: What did the on-device ranker change in the GRF test?
+  q_zh: GRF 仅门控组和完整组怎样选择替换视频？
+  a_en: Both arms used the gate to decide when to replace a video. The gate-only arm used server scores to rank cached videos. Full GRF ranked them on the device. Table 5 reports overall watch-time gains of 0.551% and 0.839%, respectively, each relative to playback without GRF.
+  a_zh: 两组都用门控判断是否换片。仅门控组按服务端分数选择缓存视频，完整组在手机上重新排序。表 5 中两组相对无 GRF 对照的总体观看时长分别提升 0.551% 和 0.839%。
+  fields:
+  - deployment.notes.1
 - key: evidence
   q_en: Which users saw the large watch-time gain from GRF?
   a_en: Watch time rose +44.45% in the poor-network slice defined in the paper. Across the overall experiment, watch time rose +0.839%. Both comparisons use the control without GRF.
@@ -38,16 +45,16 @@ items:
   - core_idea
 - key: results
   q_en: What results does Kwai Playback GRF report?
-  a_en: The full system improved overall watch time by 0.839% and watch time under poor network conditions by 44.45% against no GRF. Table 5 averages the last seven days of the production test. A separate gate-only arm kept cloud scores for cache ranking.
+  a_en: In Table 5, gate-only and full GRF increased overall watch time by 0.551% and 0.839% respectively. Under poor network conditions, the increases were 31.57% and 44.45%. Both arms are compared with playback without GRF, averaging the last seven days of the experiment.
   q_zh: Kwai Playback GRF 报告了哪些结果？
-  a_zh: 完整系统对比无 GRF，整体观看时长提升 0.839%，弱网条件下观看时长提升 44.45%。表 5 统计生产实验最后七天的均值。另有只加门控、用云侧分数排缓存的试验组。
+  a_zh: 表 5 取实验最后七天的均值。相对未启用 GRF 的对照组，仅门控和完整 GRF 的总体观看时长分别提升 0.551% 和 0.839%，弱网观看时长分别提升 31.57% 和 44.45%。
   fields:
   - results_reported
 - key: online
   q_en: What live evidence, control, duration and traffic split are reported for Kwai Playback GRF?
-  a_en: 'Online numbers. Control: Control without GRF. The gate-only arm used cloud scores to choose a cached replacement. Duration: 2023-08 to 2023-10. Results average the last seven days. Traffic: 10% of traffic per experiment arm.'
+  a_en: 'Online numbers. Control: Control without GRF. The gate-only arm used cloud scores to choose a cached replacement. Duration: 2023-08 to 2023-10. Results average the last seven days. Traffic: Each of the three arms received 10% of traffic.'
   q_zh: Kwai Playback GRF 有哪些线上证据？对照、时长和分流如何？
-  a_zh: 有线上数据。对照：无 GRF 的对照组。仅加门控组用云侧分数给缓存候选排序。实验时长：2023-08 至 2023-10，报告最后七天的均值。分流：每个试验组覆盖 10% 流量。
+  a_zh: 有线上数据。对照：无 GRF 的对照组。仅加门控组用云侧分数给缓存候选排序。实验时长：2023-08 至 2023-10，报告最后七天的均值。分流：无 GRF、仅门控、完整 GRF 三组各占 10% 流量。
   fields:
   - deployment.online_evidence
   - deployment.baseline

@@ -2,9 +2,16 @@
 id: bytedance-hap-2026
 reviewed: true
 generated_by: templates and editorial questions over card fields
-content_hash: 91d3eb79e6e5754d
+content_hash: 50d68ebfdadb4349
 drop: []
 items:
+- key: experiment_scope
+  q_en: Why does HAP report different CTR gains?
+  q_zh: HAP 为什么有两个 CTR 增幅？
+  a_en: Section 4.6 reports a 3.0% CTR increase in the production A/B test. In the routing ablation in Table 5, HAP gained 3.22% and the unified large model gained 0.55%. All three figures use the prior production model as the reference.
+  a_zh: 第 4.6 节的主实验报告 CTR 提升 3.0%。表 5 单独检验候选路由，HAP 提升 3.22%，统一大模型提升 0.55%。三项增幅都以此前的线上模型为对照。
+  fields:
+  - deployment.notes.2
 - key: review_protocol
   q_en: What does HAP's candidate-routing share measure?
   q_zh: HAP 的候选路由比例指什么？

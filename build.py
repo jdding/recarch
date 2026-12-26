@@ -1289,7 +1289,8 @@ def card_page(c):
     root = "../../"; cd = c["code"]
     unk = f'<span class="unk">{E(T("card.unk"))}</span>'
     ps = next(x for x in c["sources"] if x["url"] == c["primary_source"])
-    paper_btn = f'<a class="btn" href="{E(ps["url"])}" rel="noopener nofollow" target="_blank">{E(T("card.paper") if ps["type"] == "paper" else T("card.primary"))}' + (f' <small>{E(c["venue"])}</small>' if c.get("venue") else "") + '</a>'
+    paper_label = "arXiv" if ps["url"].startswith("https://arxiv.org/") and c.get("venue") else c.get("venue")
+    paper_btn = f'<a class="btn" href="{E(ps["url"])}" rel="noopener nofollow" target="_blank">{E(T("card.paper") if ps["type"] == "paper" else T("card.primary"))}' + (f' <small>{E(paper_label)}</small>' if paper_label else "") + '</a>'
     off = [r for r in cd["repos"] if r["official"]]
     if off: code_btn = f'<a class="btn btn-code" href="{E(off[0]["url"])}" rel="noopener nofollow" target="_blank">{E(T("card.code"))} <small>{E(T("card.official"))}</small></a>'
     elif cd["repos"]: code_btn = f'<a class="btn btn-alt" href="{E(cd["repos"][0]["url"])}" rel="noopener nofollow" target="_blank">{E(T("card.code"))} <small>{E(T("card.unofficial"))}</small></a>'

@@ -68,7 +68,7 @@ New required fields (all validated by `build.py`):
 | `venue` | string or null | Formal venue of the published version, e.g. `KDD 2018`; null when preprint/blog only |
 | `venue_year` | int or null | Year of that venue; null iff `venue` is null |
 | `published_version_checked` | bool or null | true = card numbers checked against the published full text; false = published version exists but was not readable (card based on arXiv); null iff `venue` is null |
-| `primary_source` | URL | Must equal one `sources[].url`: the venue/DOI link when a published version exists, otherwise the latest arXiv version or the blog/repo |
+| `primary_source` | URL | Must equal one `sources[].url`: prefer the publication link. If it does not resolve, link the checked author manuscript, cite the venue record separately and explain the discrepancy in `version_note`. For other systems link the current preprint, blog or repository |
 | `era` | `classic` / `deep` / `generative` | Dominant modelling paradigm, see below |
 | `tldr` | string | One plain-English sentence (<= 200 chars) shown at the top of the card page and on home cards. Must restate only facts already in `summary` / `results_reported`; no new claims |
 | `era_reason` | string | One line justifying `era` |

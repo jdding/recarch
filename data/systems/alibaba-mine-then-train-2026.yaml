@@ -14,10 +14,10 @@ added_on: "2026-11-03"
 last_verified: "2026-12-26"
 updates:
 - date: "2026-12-26"
-  note: "Separated the unnamed control from offline comparisons."
+  note: "Distinguished the offline encoder comparison from the online test of its representations."
 system_type: ads
 evidence_level: production_described
-tldr: "Mines multimodally interpretable triplets from CTR clicks and fine-tunes the SCL encoder for Taobao display advertising; long-term A/B gives CTR +1.5% and RPM +0.5%."
+tldr: "Mine-Then-Train fine-tunes a multimodal encoder on triplets mined from Taobao ad clicks. In a long-running online test, CTR rose 1.5% and RPM rose 0.5%."
 summary: "Mine-Then-Train is Taobao & Tmall Group's method for learning native multimodal representations for CTR prediction in Taobao display advertising. The paper first shows that end-to-end multimodal training on top of the production SCL encoder fails: every E2EM variant degrades GAUC because raw CTR clicks mix multimodal and non-multimodal factors, giving ambiguous supervision. Instead, the method trains an annotation model that scores click relevance from raw item images and titles, mines 30 million multimodally interpretable triplets, and fine-tunes the SCL encoder with a triplet margin loss; a long-term A/B test in Taobao display advertising starting early 2026 delivered CTR +1.5% and RPM +0.5%."
 paradigms:
 - attention-ctr
@@ -75,7 +75,7 @@ sources:
   url: https://doi.org/10.1145/3799682.3840096
   type: paper
 - title: "Native Multimodal Representation Learning for Click-Through Rate Prediction in E-Commerce Scenarios, arXiv 2608.24091"
-  url: https://arxiv.org/abs/2608.24091
+  url: "https://arxiv.org/pdf/2608.24091v2#page=7"
   type: paper
 - title: "CIKM 2026 program, session 2A Industrial Recommender Systems II, Applied Research"
   url: https://cikm2026.diag.uniroma1.it/program
@@ -83,10 +83,10 @@ sources:
 version_note: "Results checked against arXiv 2608.24091 v2. The proceedings entry matches the paper. The publisher’s full text remains unverified."
 needs_fulltext: false
 fulltext:
-  pdf_url: https://arxiv.org/pdf/2608.24091
+  pdf_url: "https://arxiv.org/pdf/2608.24091v2"
   local_pdf: "full text read from arXiv HTML v2, file not redistributed"
   sections_read: "Abstract, Sec 1 introduction, Sec 2 preliminaries, Sec 3 E2EM experiments with Figure 2 and Tables 1-2, Sec 4 failure analysis with Tables 3-5, Sec 5 Mine-Then-Train method with Figures 5-6, Sec 6 experiments with Table 6 and Sec 6.3 online A/B, Sec 7 related work, Sec 8 conclusion, GenAI usage disclosure"
-  verified_on: "2026-11-03"
+  verified_on: "2026-12-26"
   published_pdf: "ACM published version not opened; Crossref record for the DOI checked with matching title and pages 8704-8711"
 code:
   status: none
@@ -100,15 +100,15 @@ key_result: "Long-term A/B in Taobao display advertising: CTR +1.5%, RPM +0.5%"
 results_table:
   online:
   - setting: "Taobao display advertising, long-term A/B test, integrated early 2026"
-    method: NMRL
+    method: "NMR"
     metric: CTR
     result: "+1.5%"
-    versus: "Control arm of the same A/B test"
+    versus: "Unnamed production control"
   - setting: "Taobao display advertising, long-term A/B test, integrated early 2026"
-    method: NMRL
+    method: "NMR"
     metric: RPM
     result: "+0.5%"
-    versus: "Control arm of the same A/B test"
+    versus: "Unnamed production control"
   offline:
   - setting: "One-month Taobao display advertising CTR dataset"
     method: "Add Annotation Score"
@@ -158,7 +158,7 @@ deployment:
   hardware: not_reported
   notes:
   - "The paper states only the multimodal encoder is optimized, so the SCL encoder's deployment pipeline is reused unchanged."
-  - "The online section gives no traffic share, bucket count or duration for the long-term A/B test."
+  - "The month covers the offline CTR dataset. In Table 6, NMRL improved GAUC by 0.22% and AUC by 0.11% over a baseline that included SCL. Section 6.3 reports an online test of the resulting representations, NMR, without giving the duration, split or control configuration."
   - "Table 5 training-cost figures belong to the E2EM diagnosis, the rejected alternative, not to Mine-Then-Train's own training."
   - "Section 6.3 reports CTR up 1.5% and RPM up 0.5% in the Taobao display ads test. It gives no control configuration, split or exact duration. Table 5 measures E2EM training and Table 6 compares SCL offline. Neither establishes the deployed model’s serving cost."
   fulltext_refs:
@@ -167,5 +167,6 @@ deployment:
   - "Sec 4.3 Table 5: E2EM peak GPU memory 3.37 to 84.56 GB and step time 1.02 to 7.32 s at batch 32, sequence length 50"
   - "Sec 1: SCL representations brought a percentage-level GAUC improvement, and a 0.1% GAUC lift is recognized as a convincing result at this scale"
   - "§6.3 CTR 1.5% RPM 0.5%, Tables 5 and 6 are separate experiments."
+  - "arXiv:2608.24091v2, p. 7, Sections 6.1–6.3, Table 6. Offline GAUC +0.22%, AUC +0.11%. The online paragraph calls the representation NMR."
   basis: full_text
   checked_on: "2026-12-26"

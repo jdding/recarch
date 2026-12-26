@@ -2,9 +2,16 @@
 id: alibaba-mine-then-train-2026
 reviewed: true
 generated_by: templates and editorial questions over card fields
-content_hash: e5b4fc581c0ae763
+content_hash: dc884516e10b6263
 drop: []
 items:
+- key: experiment_scope
+  q_en: Does the month of data in Mine-Then-Train specify the A/B duration?
+  q_zh: Mine-Then-Train 提到的一个月是线上实验时长吗？
+  a_en: The month covers the offline CTR dataset. In Table 6, NMRL improved GAUC by 0.22% and AUC by 0.11% over a baseline that included SCL. Section 6.3 reports an online test of the resulting representations, NMR, without giving the duration, split or control configuration.
+  a_zh: 一个月指离线 CTR 数据的采集跨度。表 6 中，NMRL 相对含 SCL 的基线，GAUC 提升 0.22%，AUC 提升 0.11%。第 6.3 节评估上线后的多模态表示 NMR，未披露实验时长、分流或对照配置。
+  fields:
+  - deployment.notes.1
 - key: measurement
   q_en: What does Mine-Then-Train disclose about control and cost?
   a_en: Section 6.3 reports CTR up 1.5% and RPM up 0.5% in the Taobao display ads test. It gives no control configuration, split or exact duration. Table 5 measures E2EM training and Table 6 compares SCL offline. Neither establishes the deployed model’s serving cost.
@@ -14,9 +21,9 @@ items:
   - deployment.notes.3
 - key: what
   q_en: What is Mine-Then-Train, in one sentence?
-  a_en: Mines multimodally interpretable triplets from CTR clicks and fine-tunes the SCL encoder for Taobao display advertising; long-term A/B gives CTR +1.5% and RPM +0.5%.
+  a_en: Mine-Then-Train fine-tunes a multimodal encoder on triplets mined from Taobao ad clicks. In a long-running online test, CTR rose 1.5% and RPM rose 0.5%.
   q_zh: 如何用一句话介绍 Mine-Then-Train？
-  a_zh: 从 CTR 点击中挖掘多模态可解释三元组并微调 SCL 编码器服务淘宝展示广告；长期 A/B 给出 CTR +1.5%、RPM +0.5%。
+  a_zh: Mine-Then-Train 从淘宝广告点击日志中挖掘三元组，微调多模态编码器。长期线上实验中，CTR 提升 1.5%，RPM 提升 0.5%。
   fields:
   - tldr
 - key: who

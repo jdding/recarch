@@ -93,3 +93,9 @@ events:
     note_zh: "新增 MT-STAR、CURE 和 RedMall。两个新专题对比工业预排序和生成式重排的做法。本轮重点复审 10 张系统卡，更新 74 张已有卡片的双语问答，说明线上对照、分流与测量范围。"
     topics: [pre-ranking, generative-reranking]
     cards: [meituan-mt-star-2026, sktelecom-cure-2026, xiaohongshu-redmall-2026]
+  - date: "2026-12-26"
+    title: "8 system cards and their FAQs updated"
+    title_zh: "更新 8 张系统卡及双语问答"
+    note: "8 new FAQs and 12 revised answers explain which baselines, traffic shares and latency measurements apply to each result. The cards link to the author manuscripts used for this review."
+    note_zh: "新增 8 组问答，修订 12 组回答，说明每项结果对应的对照、分流和延迟测量条件。卡片附本次复核所用的作者稿链接。"
+    cards: [bytedance-hap-2026, alibaba-mine-then-train-2026, alibaba-bar-2025, tencent-gpr-2025, kuaishou-playback-grf-2024, airbnb-maps-ranking-2024, dcn-google, wide-and-deep-google-play-2016]

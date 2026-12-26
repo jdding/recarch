@@ -313,8 +313,11 @@ def main():
         h = hashlib.sha256(json.dumps(hashed, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:16]
         same = old.get("content_hash") == h
         mode = "templates and editorial questions over card fields" if editorial else "templates over card fields"
+        # An edit reopens review, but a hidden question stays hidden while its key exists.
+        keys = {it["key"] for it in items}
+        hidden = [key for key in (old.get("drop") or []) if key in keys]
         docs[path] = {"id": ce["id"], "reviewed": same and old.get("reviewed") is True, "generated_by": mode,
-                      "content_hash": h, "drop": (old.get("drop") or []) if same else [], "items": items}
+                      "content_hash": h, "drop": hidden, "items": items}
         if experiment: docs[path]["profile"] = "experiment"
         all_items[ce["id"]] = (ce, cz, items)
     # eval set

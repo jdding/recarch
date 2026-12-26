@@ -48,7 +48,7 @@ unknown_fields.3|服务集群大小、硬件以及 QPS 对比使用的资源数
 code.note|2026-11-03 在 GitHub 与网页检索均未发现官方或第三方实现；论文未提及开源代码。
 version_note|2026-08-22的 arXiv v2 为 CIKM 接受稿，载有该论文的 DOI。2026-12-03依据这一版核对了数据集、消融实验和生产指标。出版社全文仍待核对。
 deployment.scenario|阿里展示广告平台的检索阶段，多通道检索中不带出价感知的主 ad value 通道被 BAR 取代，其余设置完全一致
-deployment.ab_traffic|10% 线上流量随机分成两组；同周期以 50% 放量对比与 5% 反向留出实验相互印证
+deployment.ab_traffic|主实验从全部流量中抽取 10% 随机分成两组，未给出组间比例。另有 50% 流量的扩大实验和 5% 流量的反向留出实验。
 deployment.ab_duration|一个月
 deployment.baseline|现役生产检索器：同样 MBR 骨干、同样 pairwise LTR 目标、同样数据，但无出价特征、无 BAO 与 TAR，向量按每日全量批预计算；对应表 6 的 + R_u & LTR 配置
 deployment.online_lifts.4.value|7.6% 至 14.2%，全检索渠道
@@ -58,6 +58,7 @@ deployment.serving_latency|线上检索测试采用 40 毫秒请求延迟预算�
 deployment.serving_qps|在相同的 40 毫秒预算下，BAR 达到 500 QPS，原生产基线达到 600 QPS，吞吐下降 17%。论文未说明测试使用的实例数。
 deployment.inference_cost|TAR 模块 20% 的 GFlops 增加是吞吐下降的原因；近线更新单事件小于 1 MB，事件到达约 10^4 QPS
 deployment.hardware|训练用 NVIDIA H20 GPU
-deployment.notes.0|收入提升为三个组件的联合效果；出价感知通道占检索候选配额的 10%，贡献最终曝光的一半以上。
+deployment.notes.0|主实验两组合计占线上流量的 10%。另一个 10% 指出价感知通道占召回候选的配额，该通道贡献了超过一半的最终曝光。平台收入提升 4.32% 是三个组件共同上线的结果。
 deployment.notes.1|第 3.5 节报告，向在线索引写入一个广告的新嵌入和邻居列表，P99.9 耗时不超过 0.5 毫秒。
 updates.0.note|更正 30 亿会话的训练与测试划分，并区分检索吞吐、请求延迟预算与索引写入耗时。
+updates.1.note|区分线上实验的总流量与出价感知召回通道的候选配额。

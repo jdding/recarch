@@ -11,7 +11,7 @@ venue_year: 2021
 published_version_checked: false
 primary_source: https://doi.org/10.1145/3442381.3450078
 added_on: '2026-10-29'
-last_verified: '2026-12-03'
+last_verified: "2026-12-26"
 system_type: recommendation
 evidence_level: production_described
 tldr: DCN-V2 learns feature crosses with a full weight matrix. In Table 6 its Criteo AUC of 0.8115 is the highest. Its low-rank variant DCN-Mix leads on MovieLens-1M with an AUC of 0.8964.
@@ -53,7 +53,7 @@ sources:
   url: https://doi.org/10.1145/3442381.3450078
   type: paper
 - title: 'DCN V2: Improved Deep & Cross Network and Practical Lessons for Web-scale Learning to Rank Systems, arXiv 2008.13535, Table 6 (p. 10) and Section 8 (p. 11)'
-  url: https://arxiv.org/abs/2008.13535
+  url: "https://arxiv.org/pdf/2008.13535v2#page=11"
   type: paper
 - title: Deep & Cross Network for Ad Click Predictions, AdKDD 2017
   url: https://doi.org/10.1145/3124749.3124754
@@ -63,9 +63,9 @@ sources:
   type: paper
 needs_fulltext: false
 fulltext:
-  pdf_url: https://arxiv.org/pdf/2008.13535v2
+  pdf_url: "https://arxiv.org/pdf/2008.13535v2"
   sections_read: 'Entire paper: abstract, intro, related work, Sec 3 (architecture, low-rank mixture, complexity), Sec 4 analysis, Sec 6 synthetic study per Tables 1-2, Sec 7 Criteo and MovieLens experiments (Tables 3-7, Figure 5-6), Sec 8 productionizing at Google per Table 8, conclusions, Table 9'
-  verified_on: '2026-12-03'
+  verified_on: "2026-12-26"
 code:
   status: official_partial
   checked_on: '2026-10-30'
@@ -92,7 +92,7 @@ results_table:
     method: DCN-V2
     metric: Online business metrics
     result: Significant gains, unnamed
-    versus: Production model
+    versus: "Online control configuration unspecified"
   offline:
   - setting: Offline on Google production logs, Sec 8
     method: DCN-V2
@@ -134,13 +134,15 @@ updates:
   note: Merged DCN and DCN V2 into one card presenting DCN V2.
 - date: '2026-12-03'
   note: Clarified the offline production result in Section 8 and identified the best variant for each benchmark in Table 6.
-version_note: This card presents DCN V2, the latest of 2 versions of one system. Earlier versions are kept only as sources and in the version list.
+- date: "2026-12-26"
+  note: "Distinguished the production log comparison from the matched-layer experiment."
+version_note: "The card covers DCN V2. The production comparison and Table 8 were checked in arXiv:2008.13535v2. The WWW proceedings text remains unverified."
 deployment:
   online_evidence: online_qualitative
   scenario: Web-scale learning-to-rank systems at Google, product not named
   ab_traffic: not_reported
   ab_duration: not_reported
-  baseline: Production model
+  baseline: "Section 8 compares offline AUCLoss with the production ReLU MLP. The online paragraph does not give a separate control configuration."
   online_lifts: not_reported
   training_compute: not_reported
   serving_latency: not_reported
@@ -149,8 +151,9 @@ deployment:
   hardware: not_reported
   notes:
   - Significant online business metric gains, unnamed.
-  - The 0.6% decrease in AUCLoss was measured offline on production logs against the production ReLU MLP.
+  - "Section 8 reports a 0.6% reduction in offline AUCLoss against the production ReLU MLP. Table 8 uses one ReLU layer as its reference. With two DCN V2 layers the reduction is 0.45%. The paper gives no numerical lift for online business metrics."
   fulltext_refs:
   - 'Section 8, production log comparison and online statement (p. 11): https://arxiv.org/pdf/2008.13535v2#page=11'
+  - "arXiv:2008.13535v2, p. 11, Section 8, production-log AUCLoss −0.6%. Table 8 uses one ReLU layer as reference, two DCN V2 layers −0.45%."
   basis: full_text
-  checked_on: '2026-12-03'
+  checked_on: "2026-12-26"
