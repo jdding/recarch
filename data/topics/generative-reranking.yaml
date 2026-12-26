@@ -46,3 +46,6 @@ differences:
       - kuaishou-nar4rec-2024
       - taobao-nextgen-2026
       - alibaba-degre-2026
+  - heading: How much traffic reached each reranker?
+    text: NAR4Rec received 20% of app traffic for 10 days. The rest stayed on Edge-rerank. Views rose 1.161% and complete views rose 2.45%. GloRank and GoalRank each received 7.8% for 14 days. The published Table 3 reports 0.095% more watch time and 0.462% more comments. Its five engagement metrics omit the active-device figure from the preprint and do not establish a retention effect.
+    cards: [kuaishou-nar4rec-2024, kuaishou-glorank-2026]

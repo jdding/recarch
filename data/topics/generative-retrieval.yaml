@@ -7,8 +7,8 @@ problem: Generating item IDs, intent codes or queries changes which parts of ret
 question: Where should generation enter the pipeline, and what does the online experiment hold fixed?
 decisions:
   - when: You want the smallest rollout risk.
-    then: Add a channel next to your existing retrieval, as GEAR, BARGE, URM and AIGQ do. An added channel is easier to roll back and to measure.
-    cards: [bytedance-gear-2026, tencent-tgr-2026, alibaba-urm-2025, taobao-aigq-2026]
+    then: Add a channel you can turn off independently. Give the control the same serving quota as URM, or give the strongest existing retriever the same extra candidate slots as PLUM. This separates better selection from a larger budget.
+    cards: [alibaba-urm-2025, youtube-plum-2025]
   - when: You want fewer stages and can put the whole result on one model.
     then: Replace the cascade, as GPR and OneSearch do. This removes stages but puts the whole result on one model.
     cards: [tencent-gpr-2025, kuaishou-onesearch-2025]
@@ -16,8 +16,8 @@ decisions:
     then: Use the existing retriever as the control and fix downstream ranking and fusion. DPGR tests intent-code generation followed by ANN queries under this design.
     cards: [meituan-dpgr-2026]
   - when: Your request budget cannot pay for generation on every request.
-    then: Move generation out of the request path. SnapLGR runs beam search as a daily offline batch, AIGQ serves nearline through a cached list and a daily index, URM runs asynchronously and S-GRec keeps the LLM offline.
-    cards: [snap-snaplgr-2026, taobao-aigq-2026, alibaba-urm-2025, tencent-sgrec-2026]
+    then: Decide what can run ahead of time. SnapLGR runs beam search daily. AIGQ caches query suggestions asynchronously and refreshes an index daily. S-GRec keeps the LLM judge offline and serves a small generator.
+    cards: [snap-snaplgr-2026, taobao-aigq-2026, tencent-sgrec-2026]
   - when: Your items collide in the semantic ID space.
     then: Plan the tokenizer work first. TIGER adds a fourth token to separate items that collide, QuaSID pushes colliding items apart and SnapLGR adds a co-engagement loss that raises codebook utilization and reduces collisions.
     cards: [tiger-google-2023, kuaishou-quasid-2026, snap-snaplgr-2026]
@@ -26,7 +26,7 @@ decisions:
     cards: [meituan-dpgr-2026, taobao-aigq-2026, netflix-genpage-2026]
 members:
   - id: tiger-google-2023
-    approach: Quantizes item content embeddings into semantic IDs with RQ-VAE, and a Transformer decodes the next item's ID.
+    approach: Quantizes item content with RQ-VAE and decodes the next item’s ID with a Transformer. TIGER reports public benchmark results only.
   - id: youtube-plum-2025
     approach: A language model generates video semantic IDs as an extra retrieval source. The live test gave the strongest existing source the same extra candidate quota in the control group.
   - id: snap-snaplgr-2026
@@ -34,19 +34,19 @@ members:
   - id: meituan-dpgr-2026
     approach: An HSTU model over content and POI actions generates intent codes, each driving a parallel ANN query. The A/B tests compare with the production two-tower retriever while keeping ranking and fusion fixed.
   - id: bytedance-gear-2026
-    approach: Runs as one extra retrieval channel. Decodes item token sequences by beam search, then a reranking head orders items that share a token sequence.
+    approach: Adds a retrieval channel to the production system and tests against the same system without it. Beam search decodes token sequences and a reranking head orders items that share a sequence.
   - id: kuaishou-quasid-2026
     approach: A tokenizer, not a generator. It pushes apart items whose semantic IDs collide, and the tokenizer serves retrieval and ranking.
   - id: amap-gwhere-2026
-    approach: A Qwen LLM generates the next POI's semantic IDs for the app homepage. Tested against the production cascade.
+    approach: Gwhere deploys the smaller 0.5B model to generate the next POI’s Semantic ID at the same homepage position as the production cascade.
   - id: taobao-aigq-2026
-    approach: No semantic IDs. An LLM writes query text for the search box, served nearline and through a daily index.
+    approach: Generates query suggestions for Taobao’s homepage search box. The reported GMV covers purchases attributed to this feature.
   - id: alibaba-urm-2025
-    approach: A Qwen-7B LLM reads user features and a text description of the goal, then generates a set of items. Served asynchronously.
+    approach: Encodes user features and a text objective in a single language model pass. Multiple query vectors score items for an extra ad retrieval channel.
   - id: netflix-genpage-2026
-    approach: A decoder-only Transformer builds the homepage one row or entity token at a time. In the live test it chose from the rows and entities supplied by the existing candidate generators.
+    approach: Builds a homepage from rows and entities supplied by existing retrievers. The 0.24% engagement lift over the production homepage came from the best of five variants.
   - id: onerec-kuaishou
-    approach: One generator over 3-level semantic IDs, post-trained with rewards from real user feedback.
+    approach: OneRec-V2 generates three-level semantic IDs and learns from user feedback. It reports 36 ms at beam width 512. The online control was OneRec-V1.
   - id: tencent-gpr-2025
     approach: One model replaces the retrieval, pre-rank and rank cascade for Weixin Channels ads, over multi-level semantic IDs.
   - id: tencent-sgrec-2026
@@ -54,7 +54,7 @@ members:
   - id: kuaishou-onesearch-2025
     approach: One encoder-decoder generates item semantic IDs for mall search, replacing the recall, pre-rank and rank cascade.
   - id: baidu-unique-2026
-    approach: One Transformer predicts a single-layer semantic code for retrieval and scores the retrieved items. In Mobile Baidu its codes supply about 22.5% of the candidate pool.
+    approach: One Transformer predicts a flat semantic code and scores retrieved items. UNIQUE supplied about 22.5% of Mobile Baidu candidates. The service runs on roughly 400 GPUs.
   - id: tencent-tgr-2026
     approach: The BARGE model generates semantic ID paths by beam search and uses them as an embedding query in a retrieval channel. The report also covers ranking and slate generation.
   - id: alibaba-forge-2025
@@ -73,10 +73,13 @@ differences:
   - heading: The tokenizer is the hard part
     text: Several cards spend most of their effort on semantic IDs themselves. TIGER adds a fourth token to separate items that collide. QuaSID pushes colliding items apart. GEAR uses a residual quantizer meant to avoid dead codes. SnapLGR adds a co-engagement loss that raises codebook utilization and reduces collisions. HiGR adds a prefix-level contrastive loss so that items sharing a prefix are close. UNIQUE moved to one flat codebook of 16,384 codes, from a 128 x 128 hierarchical layout.
     cards: [tiger-google-2023, kuaishou-quasid-2026, bytedance-gear-2026, snap-snaplgr-2026, tencent-higr-2025, baidu-unique-2026]
-  - heading: How serving is kept affordable
-    text: SnapLGR runs beam search in a daily offline batch. AIGQ uses a nearline cache and a daily index. URM runs asynchronously, while S-GRec serves a smaller generator. DPGR runs the ANN queries in parallel. Table 5 reports peak-hour retrieval P99 at 15.5 ms with one intent and 33.1 ms with three, on the same hardware. The paper gives no numeric end-to-end latency. OneRec reports 36 ms online with beam size 512. Gwhere reports about 30 ms P99 on 2 GPUs in a load test, against about 20 ms for the cascade. UNIQUE runs on about 400 GPUs.
-    cards: [snap-snaplgr-2026, taobao-aigq-2026, alibaba-urm-2025, tencent-sgrec-2026, meituan-dpgr-2026, onerec-kuaishou, amap-gwhere-2026, baidu-unique-2026]
-  - heading: What the online numbers can and cannot tell you
-    text: Every lift is against the company's own baseline, and the baselines differ. OneRec-V2 is measured against OneRec-V1, not against the old multi-stage stack. GEAR is measured against the production system without its channel. TIGER has no online result. Do not rank these systems by their percentages. Read the baseline and the traffic share on each card.
-    cards: [onerec-kuaishou, bytedance-gear-2026, tiger-google-2023]
+  - heading: Which part of serving was timed?
+    text: URM reports 45 QPS and 51 ms P99 on a single node with H20 hardware. Gwhere’s pre-launch load test at 50 QPS on two H20 GPUs measured about 30 ms P99 for the 0.5B model and 20 ms for the cascade. DPGR measured retrieval at peak load on the same hardware for both variants. Parallel ANN queries took P99 from 15.5 ms for one intent to 33.1 ms for three. None of these figures gives the full page latency.
+    cards: [alibaba-urm-2025, amap-gwhere-2026, meituan-dpgr-2026]
+  - heading: What if both arms get the same quota?
+    text: PLUM gave its control, LEM+, the same extra candidate quota. URM’s preprint reported a 3.01% ad revenue gain. The published experiment changed the window and control. It covered 5% of traffic over 7 days, with users bucketed by ID hash. Adding URM at equal serving quota raised ad revenue 3.13%. The 2.23% figure in Table 7 measures growth in long-tail impressions. It gives no share of the total.
+    cards: [youtube-plum-2025, alibaba-urm-2025]
+  - heading: When the control changes
+    text: GPR’s published v1 raised GMV 2.11% over the cascade. Each test covered 20% of traffic for at least 14 days. Later versions faced their immediate predecessor, so the lifts cannot be added. For v4, Table 4 gives 0.71% and the prose gives 0.58%. Early HiGR preprints report 2% of traffic. The proceedings specify 5% and report 1.22% more average watch time over the incumbent multi-stage system. The roughly 60% reduction in GPU demand came from a separate comparison with OneRec at equal throughput, with HiGR P99 below 50 ms.
+    cards: [tencent-gpr-2025, tencent-higr-2025]
 scope: Covers papers, technical reports and official engineering write-ups from 2023 through November 2026 on generative retrieval, semantic-ID decoding and slate generation.

@@ -44,6 +44,9 @@ differences:
   - heading: How to measure the extra value of local candidates
     text: Use the cloud pool and local reranker as the control. Measure how many additional items were available at decision time, retain valid display and scoring fields, then compare quality at equal candidate budgets. Measure index freshness, tail latency, storage and energy on devices that will serve the feature.
     cards: [alibaba-edgerec-2020, kuaishou-on-device-video-2022, kuaishou-playback-grf-2024]
+  - heading: When does a cached replacement help?
+    text: Kuaishou compared mobile reranking with the cloud order alone for one week. Effective views rose 1.277% in Table 6. Kwai Playback assigned 10% of traffic to each of three arms. Against no GRF, the full system raised watch time 0.839% overall and 44.45% under poor network conditions. Table 5 averages the final seven days. Both tests used videos already available on the device, so neither measures the value of retrieving extra candidates.
+    cards: [kuaishou-on-device-video-2022, kuaishou-playback-grf-2024]
 readings:
   - title: Device-cloud Collaborative Recommendation via Meta Controller
     url: https://arxiv.org/html/2207.03066

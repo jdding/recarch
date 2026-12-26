@@ -42,6 +42,9 @@ differences:
   - heading: What production A/B validates
     text: Online results measure the selected model change in its production setting. RecHarness tested one sequence-encoder edit in short-video ads for 7 days on 10% of production traffic. Advertiser Value rose 2.084%, with a reported confidence interval from +1.74% to +2.44%. Revenue rose 0.534%, with an interval of +0.34% to +0.73%. Exposure rose 0.559%, with an interval of +0.44% to +0.68%. The paper gives neither the confidence level nor the split between arms. RecHarness evaluates the trial-allocation policy in its separate offline experiments.
     cards: [youtube-self-evolving-recsys-2026, kuaishou-recharness-2026, tencent-nova-2026, google-recevolve-2026, kuaishou-agentx]
+  - heading: How to measure the research process separately
+    text: YouTube’s Gated Path launch improved a YouTube-wide metric by 0.06% and a surface-specific metric by 0.14%. These populations overlap. RecEvolve’s Table 2 compares the selected two-tower model with production retrieval. User satisfaction rose 3.77% and unique content rose 7.44%. To measure research productivity, compare how often competing workflows find a model that passes the same launch criteria under the same training budget.
+    cards: [youtube-self-evolving-recsys-2026, google-recevolve-2026]
 readings:
   - title: 'Try Before You Evolve: Ranking-Scored Trials for Recursive Self-Improvement of Recommender Systems'
     url: https://arxiv.org/html/2610.39352v1

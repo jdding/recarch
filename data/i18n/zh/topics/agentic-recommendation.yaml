@@ -35,8 +35,11 @@ differences:
     text: RecBot 和 Spotify 响应用户请求。Meta 在线给信息流打分时使用画像。EvoRec 在近线规划，线上链路读取预先生成的候选。
     cards: [alibaba-recbot-2025, spotify-conversational-agent-2026, kuaishou-evorec-2026, meta-shape-your-feed-2026]
   - heading: 线上对照改变了哪部分体验
-    text: RecBot 在三个月的首页 A/B 中比较自然语言指令体验和原有的选项式负反馈。Spotify DJ 的两周 A/B 比较新版会话体验和只支持调整当前会话的旧版，跨多市场、多设备触达约 1500 万名用户。两篇论文均未披露各组流量占比或分流单元。两项实验衡量的是完整的产品体验。Meta 同时测量反馈入口与下游信息流，EvoRec 新增候选通路并沿用下游排序。
-    cards: [alibaba-recbot-2025, spotify-conversational-agent-2026, kuaishou-evorec-2026, meta-shape-your-feed-2026]
+    text: RecBot 把自然语言入口和推荐工具一起上线，与原有的选项式负反馈比较。出版版表 4 显示，三个月内负反馈频次下降 0.71%，GMV 提升 1.40%。Spotify DJ 在原本只能调整当前会话的基础上，加入多轮会话和信息问答。两周内收听量增加约 14%，约 1500 万人是整个实验触达的用户数。两篇论文均未披露各组流量占比和分流单元。
+    cards: [alibaba-recbot-2025, spotify-conversational-agent-2026]
+  - heading: 怎样单独衡量一次工具调用的价值
+    text: RecBot 和 Spotify 的实验衡量了整套体验。要单独检验过滤工具，可以固定交互入口和候选池，只改变过滤步骤。Meta 分别观察反馈入口和下游信息流的表现。EvoRec 新增候选通路时保留了原有的下游排序。
+    cards: [alibaba-recbot-2025, spotify-conversational-agent-2026, meta-shape-your-feed-2026, kuaishou-evorec-2026]
 readings:
   - InteRecAgent 把对话规划器接到独立的查询、召回和排序工具。
   - TAIRA 研究如何用学到的规划模式协调推荐子任务。

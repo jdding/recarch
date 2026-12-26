@@ -35,8 +35,11 @@ differences:
     text: RecBot and Spotify act when a user makes a request. Meta applies the profile when scoring the live feed. EvoRec plans nearline and passes precomputed candidates to the existing online stack.
     cards: [alibaba-recbot-2025, spotify-conversational-agent-2026, kuaishou-evorec-2026, meta-shape-your-feed-2026]
   - heading: What the online comparison changes
-    text: RecBot's three-month homepage A/B compares the natural-language command experience with the existing option-based negative feedback. Spotify DJ's two-week A/B compares the new conversation experience with the version limited to session refinement. The reported reach of about 15 million users spans several markets and device types. Both papers leave per-arm traffic shares and assignment units undisclosed. The two tests measure complete product experiences. Meta measures the feedback entry point together with the downstream feed, while EvoRec adds one candidate source and keeps the downstream rankers.
-    cards: [alibaba-recbot-2025, spotify-conversational-agent-2026, kuaishou-evorec-2026, meta-shape-your-feed-2026]
+    text: RecBot tested language commands and the recommendation tools together against the existing feedback menu. Over three months, negative feedback frequency fell 0.71% and GMV rose 1.40% in the published paper’s Table 4. Spotify DJ compared multi-turn sessions and information requests with a version limited to refining the current session. Listening rose about 14% over two weeks. The roughly 15 million users were the total reach of the test. Neither paper reports the split or unit of assignment.
+    cards: [alibaba-recbot-2025, spotify-conversational-agent-2026]
+  - heading: How to isolate a tool’s contribution
+    text: RecBot and Spotify changed the user experience as a whole. To test a filter on its own, keep the interface and candidate pool fixed and vary only the filter. Meta tracks feedback entry and downstream feed outcomes separately. EvoRec holds downstream ranking fixed when adding a candidate source.
+    cards: [alibaba-recbot-2025, spotify-conversational-agent-2026, meta-shape-your-feed-2026, kuaishou-evorec-2026]
 readings:
   - title: 'Recommender AI Agent: Integrating Large Language Models for Interactive Recommendations'
     url: https://doi.org/10.1145/3731446

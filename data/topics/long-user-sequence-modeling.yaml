@@ -34,7 +34,7 @@ members:
   - id: bytedance-longer-2025
     approach: The ranker reads up to 10,000 behaviors. It merges tokens and caches the user sequence's attention keys and values for reuse across candidates.
   - id: pinterest-pinfm-2025
-    approach: Pretrained on sequences of up to 16,000 actions, then coupled into existing rankers. It reads the sequence once and reuses it across candidates.
+    approach: Caps histories at 16,000 actions and splits them into shorter segments for training. At ranking time, DCAT processes the history once and reuses it across candidates.
   - id: bytedance-sequenceo1-2026
     approach: Compresses up to 100K events into a fixed-size sketch that can be cached, and reads the most recent 10K events directly.
   - id: meta-llatte-2026
@@ -65,4 +65,7 @@ differences:
   - heading: What the online numbers can and cannot tell you
     text: Every lift in the table is against that company's own baseline. The TransAct V2 control is the production TransAct with real-time sequences, so its gain is versus an earlier sequence model, not versus no sequence. The SequenceO1 baseline is already a 10K ranker with TWIN V2. Do not rank these systems by their percentages. Compare the baseline, the traffic share and the serving numbers on each card instead.
     cards: [pinterest-transact, bytedance-sequenceo1-2026]
+  - heading: Why Fresh Saves moved in opposite directions
+    text: Pinterest tested PinFM against each surface’s own ranker, both of which already used sequence Transformers. In Table 7, Fresh Saves rose 5.70% on Home Feed with cold-start handling and fell 0.82% on Related Items without it. Both the surface and the treatment changed. To isolate cold-start handling, compare the variants within the offline Home Feed study in Table 2.
+    cards: [pinterest-pinfm-2025]
 scope: Covers industrial papers and engineering reports from 2020 through November 2026 on serving long user behavior sequences inside ranking latency budgets.

@@ -37,7 +37,7 @@ members:
   - id: youtube-sidec-2026
     approach: Dual-purpose RQ-VAE Semantic IDs that compress dense content embeddings 50-100x and reconstruct them on the fly via a lightweight decoder during ranking.
   - id: kuaishou-quasid-2026
-    approach: Residual quantization with collision-qualified repulsion, using 4 layers of 1024 codes online and 3 layers of 256 offline, serving both retrieval and ranking.
+    approach: Repels items that collide. QuaSID uses four levels with 1024 entries each in industrial experiments and three with 256 each on public datasets.
   - id: kuaishou-onemall-2026
     approach: Hybrid 3-level ResKmeansFSQ combines two Res-Kmeans layers with a 16-bit FSQ layer of 4096 codes. The tokenizer ablation reports code conflict falling from 36% to 11%.
   - id: taobao-cq-sid-2026
@@ -49,7 +49,7 @@ members:
   - id: baidu-unique-2026
     approach: Moves from a 128 x 128 hierarchy to one flat single-layer EMA-VQ codebook of 16,384 codes with usage-scaled balanced assignment to counter head-code overuse.
   - id: tencent-tlow-2026
-    approach: Maps multimodal embeddings through a normalizing flow into a standard normal latent space for independent tokenization into 16 parallel codebooks of size 256.
+    approach: Maps embeddings through a normalizing flow into 16 parallel codebooks of size 256. The 10.32% UCTR gain covers the single-domain retrieval channel. The 1.94% CTR gain covers new pictures sitewide.
   - id: alibaba-hisac-2026
     approach: Quantizes frozen CLIP and Q-Former multimodal item embeddings with 2-level 512-entry RQ-VAE SIDs to compress user histories of up to 10,000 interactions into interest agents.
   - id: snap-snaplgr-2026
@@ -68,6 +68,9 @@ differences:
     text: FLUID replaces candidate item IDs in livestream ranking with 4-level LUCID codes. Cold-start room views and quality watch duration rose in its online test. SiDec uses RQ-VAE codebooks to compress dense content embeddings 50–100× and reconstruct them inside YouTube ranking. HiSAC uses 2-level SIDs to compress histories of up to 10,000 interactions. In NEZHA, valid item IDs occupy about 0.1% of the code space. On production data, verification raised the share of valid drafted candidates from 43% to over 93%.
     cards: [bytedance-fluid-2026, youtube-sidec-2026, alibaba-hisac-2026, alibaba-nezha-2025]
   - heading: Codebook metrics, replay and live experiments
-    text: OneMall Table 5 reports code conflict in a tokenizer ablation. Table 2 compares retrieval with SASRec and TIGER using the same inputs in logged-traffic replay. Table 3 reports GMV changes for the complete system in business A/B tests and leaves the online control unspecified. In UNIQUE, 22.5% is the share of retrieval candidates it supplied in the experiment. The one-week A/B compares with the preceding Mobile Baidu retrieval pipeline, with traffic allocation undisclosed. FORGE tests a tuned SID recipe against a base recipe, while SiDec evaluates its decoder against baselines that already use SID embeddings.
-    cards: [kuaishou-onemall-2026, baidu-unique-2026, alibaba-forge-2025, youtube-sidec-2026]
+    text: OneMall’s tokenizer ablation in Table 5 reduces code conflicts from 36% to 11%. Table 2 replays logged inputs against SASRec and TIGER. Table 3 tests the complete system online and leaves the control unspecified. GMV rose 14.71% on product cards, 10.33% on short videos and 4.90% on live streams. These tests cannot isolate the contribution of fewer collisions. UNIQUE’s 22.5% is a candidate share. Its week-long test used the previous Mobile Baidu retrieval pipeline as control, with traffic allocation undisclosed.
+    cards: [kuaishou-onemall-2026, baidu-unique-2026]
+  - heading: Did the baseline already use semantic IDs?
+    text: MMQ received a random 10% of users and raised ad revenue 0.90% over an Item ID system. FORGE compared tuned and base SID recipes. QuaSID replaced a production tokenizer for about 5% of traffic over five days. Completed orders rose 6.42% in cold-start retrieval for videos with fewer than 100 views in their first 48 hours. The 2.38% gain is ranking GMV-S2. SiDec added a decoder to a ranker that already used SID embeddings. Satisfied engagement rose 0.80% on the watchpage and 0.09% sitewide for the same change.
+    cards: [alibaba-mmq-2025, kuaishou-quasid-2026, youtube-sidec-2026, alibaba-forge-2025]
 scope: Covers papers and technical reports from 2023 through November 2026 on item tokenization into Semantic IDs, codebook health, collision handling and downstream reuse.

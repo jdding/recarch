@@ -42,6 +42,9 @@ differences:
   - heading: 哪部分经过了生产 A/B
     text: 线上结果衡量入选模型改动在生产场景中的表现。RecHarness 在短视频广告排序上测试了一项序列编码器改动，历时 7 天，覆盖 10% 生产流量。广告主价值提升 2.084%，置信区间为 +1.74% 至 +2.44%。收入提升 0.534%，区间为 +0.34% 至 +0.73%。曝光提升 0.559%，区间为 +0.44% 至 +0.68%。论文未披露置信水平和组间分流比例。试验分配策略另在离线实验中评估。
     cards: [youtube-self-evolving-recsys-2026, kuaishou-recharness-2026, tencent-nova-2026, google-recevolve-2026, kuaishou-agentx]
+  - heading: 怎样单独评估研发流程
+    text: YouTube 上线 Gated Path 后，全站指标提升 0.06%，特定页面指标提升 0.14%。两者覆盖的人群有重叠，不能相加。RecEvolve 表 2 对比入选的双塔模型与现网召回器，用户满意度提升 3.77%，不同内容的数量增加 7.44%。要衡量研发效率，可以固定训练预算和上线标准，再比较各套流程选出合格模型的成功率。
+    cards: [youtube-self-evolving-recsys-2026, google-recevolve-2026]
 readings:
   - Huang 等用短训后的排序表现筛选代码改动，实验对齐的是完整重训次数。
   - Gan 等围绕机制假设组织试验，让结果决定下一轮要验证什么。

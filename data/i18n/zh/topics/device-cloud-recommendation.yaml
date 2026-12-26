@@ -44,6 +44,9 @@ differences:
   - heading: 怎样测端侧补召的增量
     text: 以云候选加端重排为对照。先看云候选外有多少物品在决策时确实可得，再检查资格和打分字段。对齐候选预算后测质量，并在目标设备测索引新鲜度、尾延迟、存储和能耗。
     cards: [alibaba-edgerec-2020, kuaishou-on-device-video-2022, kuaishou-playback-grf-2024]
+  - heading: 缓存替换的收益集中在哪里
+    text: 快手短视频用一周时间比较端侧重排与直接沿用云端顺序，表 6 的有效播放量提升 1.277%。Kwai Playback 的三个实验组各占 10% 流量。与关闭 GRF 相比，完整方案使整体观看时长提升 0.839%，弱网下提升 44.45%。表 5 取最后七天的平均值。两项实验都从端上已有的视频中选择，无法据此估计端侧新增召回的收益。
+    cards: [kuaishou-on-device-video-2022, kuaishou-playback-grf-2024]
 readings:
   - 在请求预算下选择沿用列表、端侧重排或云侧刷新。论文用公开数据和支付宝日志比较调度策略。
   - 华为与高校团队建模混排列表中各来源的行为。实验包含华为 Celia Suggestions 日志和单独的推理耗时对比。

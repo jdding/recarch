@@ -46,3 +46,6 @@ differences:
       - kuaishou-nar4rec-2024
       - taobao-nextgen-2026
       - alibaba-degre-2026
+  - heading: 各组实际分到多少流量
+    text: NAR4Rec 在 10 天内接收了全站 20% 的流量，其余流量沿用 Edge-rerank。播放量提升 1.161%，完整播放量提升 2.45%。GloRank 与 GoalRank 在 14 天内各占 7.8% 的流量。出版版表 3 报告观看时长提升 0.095%，评论增加 0.462%。表中五项互动指标未包含预印本提到的活跃设备数，也无法据此判断留存变化。
+    cards: [kuaishou-nar4rec-2024, kuaishou-glorank-2026]

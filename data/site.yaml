@@ -105,3 +105,9 @@ events:
     note: "33 new FAQs and 48 revised answers point to the relevant pages. The published URM test reports a 3.13% rise in ad revenue at the same serving quota. LinkedIn Semantic Search used a 50/50 split, and GPR tested each version for at least 14 days."
     note_zh: "新增 33 组问答，修订 48 组回答，标出原文页码。URM 出版版报告在相同服务配额下广告收入增加 3.13%。LinkedIn 语义搜索按会员 50/50 分组，GPR 每版至少测试 14 天。"
     cards: [alibaba-urm-2025, linkedin-semantic-search-2026, tencent-gpr-2025, amap-intsr-2025, bytedance-lemur-2025]
+  - date: "2026-12-26"
+    title: "All 8 topics updated after checking 26 published papers"
+    title_zh: "对照 26 篇正式论文，更新全部 8 个专题"
+    note: "Early HiGR preprints reported 2% of live traffic. The published paper specifies 5% and compares GPU use separately against OneRec. PinFM increased Fresh Saves on Home Feed and reduced them on Related Items. Both the surface and the cold-start treatment differed, so the tests cannot isolate the effect of cold-start handling."
+    note_zh: "HiGR 早期预印本写的是 2% 流量，正式论文写明线上实验覆盖 5%。GPU 用量则单独与 OneRec 比较。接入 PinFM 后，首页的新内容收藏量上升，相关内容页下降。两次实验的页面和冷启动方案都不同，无法单独判断冷启动处理的作用。"
+    topics: [generative-retrieval, generative-reranking, semantic-id-tokenization, long-user-sequence-modeling, pre-ranking, device-cloud-recommendation, recommendation-rsi, agentic-recommendation]

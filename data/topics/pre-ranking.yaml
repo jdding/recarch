@@ -30,17 +30,17 @@ members:
     approach: Filter superseded stories and items whose relevance has faded before ranking.
 differences:
   - heading: Where the additional signal comes from
-    text: Explore learns which candidates the second stage would keep. HIT learns user and ad interactions that independent towers struggle to capture. In the Tencent test both arms used the same downstream modules, so the comparison with MVKE isolates the upstream change more closely.
+    text: Explore learns which candidates the next ranker would keep. HIT learns user–ad interactions during training. In the five-day test against MVKE, both arms used identical downstream modules. The abstract and Table 4 agree on GMV up 1.66% and ROI up 1.55%. A sentence in the results section assigns 1.55% to GMV. The labeled columns resolve the discrepancy.
     cards:
       - instagram-explore-2023
       - tencent-hit-2025
   - heading: What the latency comparison actually measures
-    text: Toutiao reports similar live latency to its previous pre-ranker. The 203 ms and 225 ms figures compare HAP with a unified large model in a separate experiment. HIT reports a throughput requirement for its benchmark. Neither comparison supplies a common request budget.
+    text: The HAP preprint describes live latency as similar to the prior pre-ranker. Its separate comparison measures 203 ms for HAP and 225 ms for a unified large model. The proceedings text remains unverified. For HIT, 35,000 QPS is the service threshold used in Figure 6 to benchmark model response time and success rate. Live A/B throughput is undisclosed.
     cards:
       - bytedance-hap-2026
       - tencent-hit-2025
   - heading: Which decision the experiment can explain
-    text: HAP allocates work within a request. Discover switches off both freshness filters together in the holdback. Its engagement change measures the pair, so attributing all of it to either filter would overstate the evidence.
+    text: HAP allocates compute within a request. Discover tested two freshness filters together by disabling both for the control group over two months. With both enabled, positive feed engagement rose 0.26% with a 95% confidence interval of ±0.18%. The paper breaks down CPU and TPU time savings by filter, but the experiment cannot assign the engagement gain to either filter alone.
     cards:
       - bytedance-hap-2026
       - google-discover-sdf-2026

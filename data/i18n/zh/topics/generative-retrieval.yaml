@@ -7,8 +7,8 @@ problem: 生成物品 ID、意图码或查询，会改变哪些环节需要索�
 question: 生成该接在哪一环，线上实验又固定了什么？
 decisions:
 - when: 你想把上线风险降到最低。
-  then: 在现有召回旁边新增一路通道，GEAR、BARGE、URM 和 AIGQ 都是这样做的。新增通道更容易回滚和衡量。
-  cards: [bytedance-gear-2026, tencent-tgr-2026, alibaba-urm-2025, taobao-aigq-2026]
+  then: 新增一路可以单独关闭的召回。像 URM 那样固定两组的服务配额，或像 PLUM 那样给对照组最强的召回器补上同样多的候选名额，才能区分选得更准和候选更多的影响。
+  cards: [alibaba-urm-2025, youtube-plum-2025]
 - when: 你想减少阶段，并且能把全部结果压在一个模型上。
   then: 取代级联，GPR 和 OneSearch 就是这样做的。这样去掉了阶段，但把全部结果压在一个模型上。
   cards: [tencent-gpr-2025, kuaishou-onesearch-2025]
@@ -16,8 +16,8 @@ decisions:
   then: 以现网召回器为对照，固定下游排序和融合。DPGR 用这个设计验证先生成意图码、再做 ANN 检索的收益。
   cards: [meituan-dpgr-2026]
 - when: 你的请求预算负担不起每次请求都做生成。
-  then: 把生成移出请求路径。SnapLGR 每天离线批量做 beam search，AIGQ 通过缓存列表和每日索引做近线服务，URM 异步运行，S-GRec 让 LLM 留在离线。
-  cards: [snap-snaplgr-2026, taobao-aigq-2026, alibaba-urm-2025, tencent-sgrec-2026]
+  then: 先区分哪些计算可以提前完成。SnapLGR 每天离线做束搜索。AIGQ 异步生成并缓存查询建议，每天更新索引。S-GRec 只在线下用大模型做评判，线上仍运行小型生成器。
+  cards: [snap-snaplgr-2026, taobao-aigq-2026, tencent-sgrec-2026]
 - when: 你的 item 在 Semantic ID 空间里发生冲突。
   then: 先规划 tokenizer 的工作。TIGER 加上第四个 token 来区分冲突的 item，QuaSID 把冲突的 item 推开，SnapLGR 加入共同互动损失，提高码本利用率并减少冲突。
   cards: [tiger-google-2023, kuaishou-quasid-2026, snap-snaplgr-2026]
@@ -26,7 +26,7 @@ decisions:
   cards: [meituan-dpgr-2026, taobao-aigq-2026, netflix-genpage-2026]
 members:
 - id: tiger-google-2023
-  approach: 用 RQ-VAE 把 item 的内容 embedding 量化为 Semantic ID，由 Transformer 解码下一个 item 的 ID。
+  approach: 用 RQ-VAE 将物品内容量化为 Semantic ID，再用 Transformer 解码下一个物品的 ID。TIGER 只报告公开数据集上的结果。
 - id: youtube-plum-2025
   approach: 语言模型生成视频的 Semantic ID，作为一路新增召回。线上实验给对照组现有最强的召回通路增加了同样的候选配额。
 - id: snap-snaplgr-2026
@@ -34,19 +34,19 @@ members:
 - id: meituan-dpgr-2026
   approach: HSTU 根据内容和 POI 行为生成意图码，每个码发起一次并行 ANN 查询。A/B 对比生产双塔召回，固定下游排序和融合。
 - id: bytedance-gear-2026
-  approach: 作为额外的一路召回通道运行。用 beam search 解码 item 的 token 序列，再由重排头给共享同一 token 序列的 item 排序。
+  approach: 在现网新增一路召回，以未接入这一路的原系统为对照。先用束搜索解码，再用重排头区分共享同一编码的物品。
 - id: kuaishou-quasid-2026
   approach: 是 tokenizer，不是生成器。它把 Semantic ID 发生冲突的 item 推开，这个 tokenizer 同时服务召回和排序。
 - id: amap-gwhere-2026
-  approach: 由 Qwen LLM 为应用首页生成下一个 POI 的 Semantic ID。与线上级联做过对比测试。
+  approach: 高德上线的是 0.5B 模型。它为首页生成下一个地点的 Semantic ID，与原有级联使用相同的展示位置和请求上下文。
 - id: taobao-aigq-2026
-  approach: 没有 Semantic ID。由 LLM 为搜索框写出 query 文本，通过近线和每日索引提供服务。
+  approach: 为淘宝首页搜索框生成建议查询词。实验报告的 GMV 只统计归因到这项功能的成交额。
 - id: alibaba-urm-2025
-  approach: Qwen-7B LLM 读取用户特征和对目标的文字描述，然后生成一组 item。异步提供服务。
+  approach: 将用户特征和文字描述的召回目标一并输入语言模型，一次前向计算得到多个查询向量，用来给广告候选打分，补充现有召回。
 - id: netflix-genpage-2026
-  approach: 仅含解码器的 Transformer 逐个生成行或实体的 token，构建整个首页。线上实验的候选行和实体仍由原有召回系统提供。
+  approach: 沿用现有召回提供的行和实体候选，逐步生成首页。与原有首页相比，五个变体中表现最好的一个让核心互动指标提升了 0.24%。
 - id: onerec-kuaishou
-  approach: 一个生成器作用在 3 级 Semantic ID 上，用来自真实用户反馈的奖励做后训练。
+  approach: OneRec-V2 生成三层 Semantic ID，利用真实用户反馈做后训练。束宽为 512 时线上延迟为 36 ms。线上实验以 OneRec-V1 为对照。
 - id: tencent-gpr-2025
   approach: 一个模型在多级 Semantic ID 上取代微信视频号广告的召回、预排序和排序级联。
 - id: tencent-sgrec-2026
@@ -54,7 +54,7 @@ members:
 - id: kuaishou-onesearch-2025
   approach: 一个 encoder-decoder 为商城搜索生成 item 的 Semantic ID，取代召回、预排序和排序的级联。
 - id: baidu-unique-2026
-  approach: 一个 Transformer 为召回预测单层的 Semantic 编码，并给召回的 item 打分。在手机百度中，它的编码提供约 22.5% 的候选池。
+  approach: 用同一个 Transformer 预测单层语义编码并为召回物品打分。UNIQUE 提供了手机百度约 22.5% 的召回候选，服务使用约 400 块 GPU。
 - id: tencent-tgr-2026
   approach: BARGE 模型用 beam search 生成 Semantic ID 路径，并把它们作为 embedding query 用在一路召回通道中。报告还涵盖排序和 slate 生成。
 - id: alibaba-forge-2025
@@ -70,8 +70,10 @@ differences:
   text: DPGR 连续做了三轮实验，每轮 7 天，在 15% 随机流量分桶中进行。三轮均以生产判别式双塔召回为对照，固定下游排序和融合。桶内组间比例未报告。GPR 和 OneSearch 取代整个级联。Gwhere 和 OneRec 使用单阶段系统，HiGR 将展示列表生成器与多阶段系统比较。GEAR、BARGE、URM、AIGQ 和 SnapLGR 新增一路召回。
 - heading: tokenizer 是难点
   text: 有几张卡片把大部分精力花在 Semantic ID 本身。TIGER 加上第四个 token 来区分冲突的 item。QuaSID 把冲突的 item 推开。GEAR 使用旨在避免死码的残差量化器。SnapLGR 加入共同互动损失，提高码本利用率并减少冲突。HiGR 加入前缀级对比损失，让共享前缀的物品彼此接近。UNIQUE 从 128 x 128 的分层结构，改成了 16,384 个编码的单层扁平码本。
-- heading: 如何让服务成本可承受
-  text: SnapLGR 每天离线批量做 beam search。AIGQ 使用近线缓存和每日索引。URM 异步运行，S-GRec 在线上用小型生成器。DPGR 并行发出 ANN 查询。表 5 在同一硬件的高峰期测得单意图召回 P99 为 15.5 ms，三意图为 33.1 ms。论文未给出端到端延迟数值。OneRec 报告束宽为 512 时线上延迟为 36 ms。Gwhere 在压测中报告 2 块 GPU 上 P99 约 30 ms，而级联约 20 ms。UNIQUE 运行在约 400 块 GPU 上。
-- heading: 线上数字能说明什么，不能说明什么
-  text: 每个提升都是相对公司自己的基线，而且基线各不相同。OneRec-V2 是相对 OneRec-V1 衡量的，不是相对旧的多阶段栈。GEAR 是相对没有它那一路通道的线上系统衡量的。TIGER 没有线上结果。不要按百分比给这些系统排名。请在每张卡片上看基线和流量占比。
+- heading: 延迟测到了哪一步
+  text: URM 在配备 H20 的单节点上测得 45 QPS，P99 为 51 ms。Gwhere 上线前在两块 H20 上以 50 QPS 压测，0.5B 模型与级联的 P99 分别约为 30 ms 和 20 ms。DPGR 在同一硬件的高峰期测量召回耗时，三意图并行发起 ANN 查询，P99 从单意图的 15.5 ms 升至 33.1 ms。这些数字都无法直接换算成整页延迟。
+- heading: 两组配额相同时，新增通路带来多少收益
+  text: PLUM 把同等增量的候选名额给了对照组 LEM+。URM 预印本报告广告收入提升 3.01%。出版版更换了实验窗口和对照条件，按用户 ID 哈希分桶，整个实验覆盖 5% 的流量，持续 7 天。两组服务配额相同，新增 URM 后广告收入提升 3.13%。表 7 的 2.23% 衡量长尾广告曝光量的增幅，不能读作曝光占比。
+- heading: 同一系统为什么会有不同的对照
+  text: GPR 出版版的首版 v1 比原有级联提高了 2.11% 的 GMV。每轮覆盖 20% 流量，持续至少 14 天。后续版本各自对比前一版，增幅不能相加。v4 的增幅在表 4 中为 0.71%，正文写作 0.58%。HiGR 早期预印本写的是 2% 流量，正式论文写明覆盖 5%。与现网多阶段系统相比，平均观看时长提升 1.22%。GPU 需求减少约 60% 来自另一次与 OneRec 同吞吐的比较，此时 HiGR 的 P99 低于 50 ms。
 scope: 资料覆盖 2023 年至 2026 年 11 月的论文、技术报告与官方工程文章，关注生成式召回、Semantic ID 解码与整页或列表生成。
