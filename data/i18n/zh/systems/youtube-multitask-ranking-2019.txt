@@ -1,0 +1,37 @@
+surface|YouTube 接下来观看的视频排序
+era_reason|各任务通过独立门控组合神经网络专家进行排序。
+tldr|YouTube 让观看时长和满意度任务共用一组专家，各自学习如何组合专家输出。
+summary|排序器给多路候选逐个打分。各任务用独立门控组合共享专家的输出，再由各自的塔预测目标。训练时另用浅层塔拟合位置偏差，服务时将位置特征设为缺失。
+stages.0.model_family|多门控混合专家
+stages.0.details|不同目标各自学习专家权重。训练时浅层塔将偏差项加到主塔输出的 logit 上。
+features_signals.0|观看历史、候选视频、设备和日志中的展示位置
+training.mode|按时间顺序训练，持续接收新的曝光数据
+training.objectives.0|从隐式反馈和评分学习参与度与满意度
+serving_infra|模型在 TPU 上训练，使用 TFX Servo 提供预测。表 1 用乘法次数衡量计算量。
+scale.0.metric|单次请求的候选量
+scale.0.value|多路召回合计数百条
+results_reported|表 1 以执行 370 万次乘法的 Shared-Bottom 为参照。在 610 万次乘法下，Shared-Bottom 的参与度和满意度分别提升 0.10% 和 1.89%，同预算的 8 专家 MMoE 分别提升 0.45% 和 3.07%。参与度衡量观看时长，满意度来自问卷评分。
+caveats.0|两组 610 万次乘法的实验共用参照行。表内提升不能直接当成两者之间的增量。表 2 另测位置偏差。
+caveats.1|论文报告了线上测试，未说明分流、时长及后续推广范围。
+unknown_fields.0|各组流量、实验时长、服务延迟和吞吐量
+version_note|RecSys 2019 第 43 至 51 页。第 5.1 和 5.2 节给出实验设置和表 1，第 5.3 节另测位置偏差。
+core_idea|让各排序目标分别决定如何组合共享专家。
+deployed_in|YouTube 接下来观看的线上 A/B 实验
+scale_short|每次请求数百条候选
+key_result|与表中参照行相比，8 专家模型的参与度提升 0.45%，满意度提升 3.07%。
+results_table.note|表 1。两行均使用 610 万次乘法，依次列出参与度和满意度。
+results_table.online.0.setting|接下来观看 A/B
+results_table.online.0.method|Shared-Bottom，610 万次
+results_table.online.0.metric|参与度、满意度
+results_table.online.0.versus|Shared-Bottom，370 万次乘法
+results_table.online.1.setting|接下来观看 A/B
+results_table.online.1.method|MMoE，8 专家，610 万次
+results_table.online.1.metric|参与度、满意度
+results_table.online.1.versus|Shared-Bottom，370 万次乘法
+deployment.scenario|YouTube 接下来观看排序 A/B
+deployment.baseline|表 1 参照行，370 万次乘法的 Shared-Bottom
+deployment.online_lifts.0.metric|8 专家 MMoE 参与度
+deployment.online_lifts.1.metric|8 专家 MMoE 满意度
+deployment.inference_cost|8 专家排序器需 610 万次乘法，仅用于估计计算量
+deployment.hardware|训练使用 TPU
+deployment.notes.0|乘法次数无法直接换算成服务延迟。

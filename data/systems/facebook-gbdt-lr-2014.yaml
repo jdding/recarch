@@ -1,0 +1,97 @@
+id: facebook-gbdt-lr-2014
+name: Facebook Ads GBDT + LR
+company: Facebook / Meta
+year: 2014
+era: classic
+first_public: 2014-08
+venue: ADKDD 2014 workshop
+venue_year: 2014
+published_version_checked: true
+primary_source: https://doi.org/10.1145/2648584.2648589
+added_on: '2026-12-27'
+last_verified: '2026-12-27'
+updates: []
+system_type: ads
+evidence_level: research_only
+paradigms:
+- gbdt
+- online-training
+- learning-to-rank
+id_tokenization:
+  approach: null
+  details: null
+sources:
+- title: Practical Lessons from Predicting Clicks on Ads at Facebook
+  url: https://doi.org/10.1145/2648584.2648589
+  type: paper
+- title: Practical Lessons from Predicting Clicks on Ads at Facebook · full text
+  url: https://quinonero.net/Publications/predicting-clicks-facebook.pdf
+  type: paper
+code:
+  status: none
+  checked_on: '2026-12-27'
+  repos: []
+deployment:
+  online_evidence: no_online_claim
+  ab_traffic: not_reported
+  ab_duration: not_reported
+  baseline: not_reported
+  online_lifts: not_reported
+  training_compute: not_reported
+  serving_latency: not_reported
+  serving_qps: not_reported
+  inference_cost: not_reported
+  hardware: not_reported
+  fulltext_refs:
+  - §2, §3.1 Table 1, §4 Figure 4
+  basis: full_text
+  checked_on: '2026-12-27'
+  scenario: Facebook ads, offline simulation of streaming training
+  notes:
+  - An online update describes how the model learns. Section 2 uses stored data throughout.
+surface: Facebook ad click prediction
+era_reason: The trees supply categorical features to a sparse linear classifier.
+tldr: A boosted tree ensemble learns feature interactions. Logistic regression uses the leaf reached in each tree to predict clicks.
+summary: Each impression activates one leaf per tree. A sparse logistic model updates its weights from a stream of labeled impressions while the trees can refresh less often. A joiner
+  waits for late clicks before assigning negative labels.
+stages:
+- stage: rank
+  model_family: Boosted trees and logistic regression
+  details: Encode a leaf from each tree as a categorical input to the click model.
+- stage: other
+  model_family: Streaming label join
+  details: A longer window captures more delayed clicks but yields less timely training data.
+features_signals:
+- Historical interaction counts and impression context
+training:
+  mode: Periodic tree fitting and online linear updates
+  objectives:
+  - Predict click probability using log loss
+serving_infra: Section 4 describes the join between impressions and clicks that feeds the trainer.
+scale:
+- metric: Evaluation data
+  value: One week of ad logs from Q4 2013
+results_reported: Section 2 simulates a stream from a week of stored logs. Table 1 sets normalized entropy for trees alone to 100%. Logistic regression alone scores 99.43% and the hybrid
+  96.58%. Lower is better.
+caveats:
+- The experiment measures prediction error in replay. It establishes no live CTR or revenue lift.
+unknown_fields:
+- Live control, traffic allocation and serving latency
+version_note: The ADKDD workshop paper reports offline experiments in Section 2 and Table 1. Figure 4 describes the online learning pipeline.
+core_idea: Let the trees learn feature combinations and the linear model adapt to fresh labels.
+deployed_in: Facebook ad logs and streaming training design
+scale_short: One week of logged impressions
+key_result: Offline normalized entropy reached 96.58% of the tree baseline.
+results_table:
+  note: Table 1. Lower is better.
+  offline:
+  - setting: Log replay
+    method: GBDT + LR
+    metric: Relative normalized entropy
+    result: 96.58%
+    versus: Trees alone = 100%
+  - setting: Log replay
+    method: LR
+    metric: Relative normalized entropy
+    result: 99.43%
+    versus: Trees alone = 100%

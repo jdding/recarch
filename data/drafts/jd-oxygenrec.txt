@@ -6,8 +6,8 @@ core_idea|在自蒸馏中将未来反馈用作训练期的额外信息。
 deployed_in|京东首页、频道与结算链路推荐
 scale_short|按场景分桶，比例未披露
 key_result|首页楼层 GMV 提升 21.21%，加购浮层的表现不同。
-results_reported|§6, 表 6。OxygenREC V2 的对照为各个入口当时使用的线上模型。按场景分桶，比例未披露。首页楼层 UCTCVR +3.62%、首页楼层 GMV +21.21%、加购浮层 GMV -2.34%。
-version_note|初代已满一年，SIGIR 论文共五页，整条谱系的准入资格待确认。
+results_reported|第 6.3 节表 6。V2 在六个场景分别对照当时的现网模型。首页楼层 UCTCVR 提升 3.62%，GMV 提升 21.21%。加购浮层 GMV 变化为 -2.34%，p = 0.23。场景 6 的 GMV 提升 4.25%，p = 0.048。V2 未披露分流比例。
+version_note|系统于 2025 年 12 月首次公开。SIGIR 2026 第 5087 至 5091 页介绍初代，下表仅使用 2026 年 7 月的 V2 预印本。
 serving_infra|生成模型服务多个入口，各入口的现网对照不同，线上无需独立奖励模型。
 stages.0.model_family|行为条件训练
 stages.0.details|行为指令把生成引向指定动作，自蒸馏将未来交互用作训练期的额外信息。
@@ -17,25 +17,29 @@ features_signals.0|行为日志、指令与物品序列
 training.mode|行为条件预训练和熵感知自蒸馏
 scale.0.metric|线上评估
 scale.0.value|按场景分桶，比例未披露
-results_table.note|线上对照见 §6, 表 6。
-results_table.online.0.setting|京东首页、频道与结算链路推荐
-results_table.online.0.metric|首页楼层 UCTCVR
+results_table.note|V2 第 6.3 节表 6，每行对照该入口当时使用的模型。
+results_table.online.0.setting|首页楼层
+results_table.online.0.metric|UCTCVR
 results_table.online.0.versus|各个入口当时使用的线上模型
-results_table.online.1.setting|京东首页、频道与结算链路推荐
-results_table.online.1.metric|首页楼层 GMV
+results_table.online.1.setting|首页楼层
+results_table.online.1.metric|GMV
 results_table.online.1.versus|各个入口当时使用的线上模型
-results_table.online.2.setting|京东首页、频道与结算链路推荐
-results_table.online.2.metric|加购浮层 GMV
+results_table.online.2.setting|加购浮层
+results_table.online.2.metric|GMV
 results_table.online.2.versus|各个入口当时使用的线上模型
-caveats.0|加购浮层的 GMV 变化未标显著性，首页结果不能外推到结算链路。
+caveats.0|加购浮层 GMV 变化的 p 值为 0.23，未达到显著性。场景 6 单独评估了后训练改动。
 unknown_fields.0|每次生产请求的成本
-versions.0.note|按指令生成推荐。
+versions.0.note|SIGIR 2026 第 3.3 节表 3。初代对照和实验各用 10% 流量，对照为各场景未引入 OxygenREC 的最优现网策略。该分流仅适用于初代。
 versions.1.note|训练时把奖励信号学进生成模型。
 code.note|所引资料未找到线上系统的实现代码。
 deployment.scenario|京东首页、频道与结算链路推荐
 deployment.ab_traffic|按场景分桶，比例未披露
 deployment.baseline|各个入口当时使用的线上模型
-deployment.notes.0|加购浮层的 GMV 变化未标显著性，首页结果不能外推到结算链路。
+deployment.notes.0|加购浮层 GMV 变化的 p 值为 0.23，未达到显著性。场景 6 单独评估了后训练改动。
 deployment.online_lifts.0.metric|首页楼层 UCTCVR
 deployment.online_lifts.1.metric|首页楼层 GMV
 deployment.online_lifts.2.metric|加购浮层 GMV
+deployment.online_lifts.3.metric|场景 6 GMV
+results_table.online.3.metric|GMV
+results_table.online.3.versus|各个入口当时使用的线上模型
+results_table.online.3.setting|场景 6

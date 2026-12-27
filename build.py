@@ -860,18 +860,40 @@ def _wrap(t, n):
     if cur.strip(): lines.append(cur.rstrip())
     return lines or [""]
 
+# Public lookup pages used for individually verified counts. The build stays offline.
+CITATION_LINKS = {
+    "Crossref": ("doi:", "https://api.crossref.org/works/"),
+    "alphaXiv": ("arxiv:", "https://www.alphaxiv.org/abs/"),
+}
+
 def load_citations(cards):
     p = os.path.join(ROOT, "data", "citations.json")
     if not os.path.exists(p): return {}
     d = json.load(open(p)); ids = {c["id"] for c in cards}
     for k, v in d.items():
         if k not in ids: sys.exit(f"citations.json: unknown card {k}")
-        if not (isinstance(v.get("count"), int) and v["count"] >= 0 and v.get("source") in ("Semantic Scholar", "OpenAlex") and v.get("source_url", "").startswith("https://") and valid_date(v.get("fetched_on", ""))):
+        if not (isinstance(v.get("count"), int) and v["count"] >= 0 and v.get("source") in ("Semantic Scholar", "OpenAlex", *CITATION_LINKS) and v.get("source_url", "").startswith("https://") and valid_date(v.get("fetched_on", ""))):
             sys.exit(f"citations.json: bad entry for {k}: {v}")
         pp = v.get("papers")   # uniform: one row per version for merged cards, one row for every other card; count is their sum
         if not (isinstance(pp, list) and pp and all(isinstance(x, dict) and isinstance(x.get("count"), int) and x["count"] >= 0 and str(x.get("name", "")).strip() for x in pp)): sys.exit(f"citations.json: {k} needs a papers list with name and count per row")
         if sum(x["count"] for x in pp) != v["count"]: sys.exit(f"citations.json: {k} count {v['count']} is not the sum of its papers {[x['count'] for x in pp]}")
         cv = next((c for c in cards if c["id"] == k), None)
+        if v["source"] in CITATION_LINKS:
+            tag, base = CITATION_LINKS[v["source"]]
+            ids_used = v.get("ids", [])
+            sources = {src["url"].lower() for src in cv["sources"]}
+            arxiv_ids = {m.group(1) for url in sources if (m := re.search(r"arxiv[.]org/(?:abs|pdf|html)/(\d{4}[.]\d{4,5})", url))}
+            if len(ids_used) != len(pp) or len(set(ids_used)) != len(pp) or len(pp) != len(cv.get("versions") or [cv]):
+                sys.exit(f"citations.json: {k} needs a distinct paper for every version")
+            for row, pid in zip(pp, ids_used):
+                ref = pid.removeprefix(tag)
+                if (not pid.startswith(tag) or row.get("ids") != [pid] or row.get("source") != v["source"]
+                        or row.get("source_url") != base + ref or not row.get("matched_title")
+                        or not (ref in arxiv_ids if tag == "arxiv:" else "https://doi.org/" + ref in sources)):
+                    sys.exit(f"citations.json: {k} inconsistent citation identifier {pid}")
+            main = next((x for x in pp if x["name"] == cv.get("version", cv["name"])), {})
+            if any(main.get(field) != v.get(field) for field in ("source_url", "matched_title", "matched_year")):
+                sys.exit(f"citations.json: {k} incorrect displayed version")
         if cv and cv.get("versions") and [x["name"] for x in pp] != [x["name"] for x in cv["versions"]] and sorted(x["name"] for x in pp) != sorted(x["name"] for x in cv["versions"]): sys.exit(f"citations.json: {k} papers must have one row per version")
     return d
 
@@ -1005,7 +1027,11 @@ def cite_html(i):
 def vcount(i, name):
     """Small per-version citation breakdown for the version list on merged cards. Empty when there is no count."""
     v = CITES.get(i); row = next((x for x in (v or {}).get("papers", []) if x["name"] == name), None) if v and len(v.get("papers", [])) > 1 else None
-    return f' <span class="cite-note">{E(T("card.citations", n=format(row["count"], ",")))}</span>' if row else ""
+    if not row: return ""
+    label = E(T("card.citations", n=format(row["count"], ",")))
+    if row.get("source_url", "").startswith("https://"):
+        return f' <a class="cite-note" href="{E(row["source_url"])}" rel="noopener nofollow" target="_blank">{label}</a>'
+    return f' <span class="cite-note">{label}</span>'
 
 def sep(): return ", " if LANG == "en" else "\u3001"
 def sp(): return " " if LANG == "en" else ""

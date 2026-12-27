@@ -1,0 +1,31 @@
+surface|YouTube 首页和浏览页个性化推荐
+era_reason|系统统计会话内的共看次数，再沿视频图扩展候选。
+tldr|YouTube 从用户看过、喜欢或收藏的视频出发，沿共看关系寻找同一会话中经常一起观看的视频。
+summary|系统按视频热度校正共看次数，从用户近期互动过的视频出发沿有向图扩展。排序兼顾质量、个人相关性和多样性。系统保留每个候选的来源视频，用来向用户解释推荐原因。
+stages.0.model_family|共看图
+stages.0.details|按阈值保留关联最强的出边，限制扩展跳数。
+stages.1.model_family|质量与相关性打分
+stages.1.details|结合视频质量和个人偏好打分，再减少来自相同种子或频道的重复内容。
+features_signals.0|会话共看、观看、点赞与收藏
+training.mode|每天分多批计算
+training.objectives.0|根据共看次数估计关联强度，通常按 24 小时统计
+serving_infra|MapReduce 预先生成列表，线上从只读 Bigtable 取回结果。网络传输占请求耗时的大头。
+scale.0.metric|行为日志
+scale.0.value|数百万用户、数百亿条事件
+results_reported|2010 年论文第 4 节和图 2 比较了 21 天的浏览页数据。推荐页平均点击率为播放量最高页的 207%。首页另有一项统计，默认位于顶部的推荐模块贡献了约 60% 的首页视频点击。
+caveats.0|论文另述 A/B 测试流程，浏览页对比未说明随机分流。首页点击占比受展示位置影响。
+unknown_fields.0|随机实验增量、流量比例和请求绝对时延
+version_note|RecSys 2010 第 293 至 296 页。第 2 节介绍生成与服务，第 4 节报告页面比较。
+core_idea|根据共看关系预先生成推荐，并保留每条推荐的触发视频。
+deployed_in|2010 年的 YouTube 首页和浏览页
+scale_short|数百万用户
+key_result|浏览页点击率为播放量最高页的 207%。
+results_table.note|图 2 给出相对基准的点击率，首页统计另用一个分母。
+results_table.online.0.setting|浏览页，连续 21 天
+results_table.online.0.method|共看推荐
+results_table.online.0.metric|平均点击率比值
+results_table.online.0.versus|播放量最高页
+deployment.scenario|YouTube 浏览页和首页
+deployment.baseline|播放量最高页，限浏览页比较
+deployment.online_lifts.0.metric|浏览页点击率占播放量最高页点击率的比例
+deployment.notes.0|21 天是页面对比的观察窗口。这组数据没有对应的 A/B 时长。

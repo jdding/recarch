@@ -1,0 +1,42 @@
+alt: Precompute recommendations from co-watched videos and retain the seed behind each suggestion.
+caption:
+  fig: Sections 2 and 4
+  work: The YouTube Video Recommendation System
+  url: https://doi.org/10.1145/1864708.1864770
+  note: The page can explain a suggestion by linking back to its seed.
+columns:
+- label: Inputs
+  boxes:
+  - id: b0
+    kind: input
+    text:
+    - Watch history
+    - Likes and saves
+- label: Retrieval
+  boxes:
+  - id: b1
+    kind: module
+    text:
+    - Co-watch graph
+    - Limited hops
+- label: Ranking
+  boxes:
+  - id: b2
+    kind: module
+    text:
+    - Quality and fit
+    - Diversify
+- label: Serving
+  boxes:
+  - id: b3
+    kind: output
+    text:
+    - Saved lists
+    - Bigtable
+edges:
+- - b0
+  - b1
+- - b1
+  - b2
+- - b2
+  - b3

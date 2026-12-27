@@ -1,0 +1,15 @@
+alt|根据共看关系预先生成推荐，并保留每条推荐的触发视频。
+caption.fig|第 2 和第 4 节
+caption.note|页面可以通过指向来源视频来解释推荐。
+columns.0.label|输入
+columns.0.boxes.0.text.0|观看历史
+columns.0.boxes.0.text.1|点赞与收藏
+columns.1.label|召回
+columns.1.boxes.0.text.0|共看图
+columns.1.boxes.0.text.1|有限跳扩展
+columns.2.label|排序
+columns.2.boxes.0.text.0|质量与相关性
+columns.2.boxes.0.text.1|控制重复
+columns.3.label|服务
+columns.3.boxes.0.text.0|预生成列表
+columns.3.boxes.0.text.1|Bigtable

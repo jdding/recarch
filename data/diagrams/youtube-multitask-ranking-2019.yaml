@@ -1,0 +1,42 @@
+alt: Give each ranking objective its own gate over a common set of experts.
+caption:
+  fig: Figures 2 and 3
+  work: 'Recommending What Video to Watch Next: A Multitask Ranking System'
+  url: https://doi.org/10.1145/3298689.3346997
+  note: At serving time the position feature is missing. The bias experiment has its own comparison.
+columns:
+- label: Candidates
+  boxes:
+  - id: b0
+    kind: input
+    text:
+    - Viewer history
+    - Video features
+- label: Shared layer
+  boxes:
+  - id: b1
+    kind: module
+    text:
+    - Expert pool
+    - Shared inputs
+- label: Tasks
+  boxes:
+  - id: b2
+    kind: module
+    text:
+    - Gates per task
+    - Separate towers
+- label: Ranking
+  boxes:
+  - id: b3
+    kind: output
+    text:
+    - Engagement
+    - Satisfaction
+edges:
+- - b0
+  - b1
+- - b1
+  - b2
+- - b2
+  - b3

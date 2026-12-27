@@ -1,0 +1,15 @@
+alt|用树学习特征组合，让线性模型跟进最新反馈。
+caption.fig|图 1 和图 4
+caption.note|从叶子到分类器的连线表示稀疏编码。
+columns.0.label|曝光
+columns.0.boxes.0.text.0|广告上下文
+columns.0.boxes.0.text.1|历史行为
+columns.1.label|树模型
+columns.1.boxes.0.text.0|梯度提升树
+columns.1.boxes.0.text.1|逐树取叶子
+columns.2.label|分类器
+columns.2.boxes.0.text.0|稀疏特征
+columns.2.boxes.0.text.1|在线逻辑回归
+columns.3.label|输出
+columns.3.boxes.0.text.0|点击概率
+columns.3.boxes.0.text.1|逐次曝光

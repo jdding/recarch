@@ -201,13 +201,18 @@ def main():
     out_path = _citations_path()
     old = json.load(open(out_path)) if os.path.exists(out_path) else {}
     res = dict(old); problems = []
-    qs = []
-    for f in glob.glob(os.path.join(ROOT, "data/systems/*.yaml")):
-        c = yaml.safe_load(open(f)); d, ar = ids_of(c); qs += ["DOI:" + x for x in d] + ["arXiv:" + x for x in ar]
-    s2_prefetch(qs); print(f"S2 batch: {sum(1 for v in S2CACHE.values() if v)} of {len(qs)} ids found", flush=True)
+    only = set(a.only.split(",")) if a.only else None
+    selected, qs = [], []
     for f in sorted(glob.glob(os.path.join(ROOT, "data/systems/*.yaml"))):
-        c = yaml.safe_load(open(f)); cid = c["id"]
-        if a.only and cid not in a.only.split(","): continue
+        c = yaml.safe_load(open(f))
+        if only is not None and c["id"] not in only: continue
+        selected.append(c)
+        if c["id"] in NO_PAPER: continue
+        d, ar = ids_of(c)
+        qs += ["DOI:" + x for x in d] + ["arXiv:" + x for x in ar]
+    s2_prefetch(qs); print(f"S2 batch: {sum(1 for v in S2CACHE.values() if v)} of {len(set(qs))} ids found", flush=True)
+    for c in selected:
+        cid = c["id"]
         if cid in NO_PAPER: res.pop(cid, None); print(f"{cid}: no count ({NO_PAPER[cid]})"); continue
         dois, arx = ids_of(c)
         if not dois and not arx: res.pop(cid, None); print(f"{cid}: no paper (blog/code only)"); continue

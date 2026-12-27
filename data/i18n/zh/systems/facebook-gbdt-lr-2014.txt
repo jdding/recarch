@@ -1,0 +1,31 @@
+surface|Facebook 广告点击率预测
+era_reason|树模型为稀疏线性分类器构造类别特征。
+tldr|提升树学习特征组合，逻辑回归根据每棵树命中的叶子预测广告点击。
+summary|一次曝光在每棵树上命中一个叶子。稀疏逻辑回归从带标签的曝光流持续更新权重，树可以低频重训。为减少迟到点击被误记为负例的情况，系统等到关联窗口结束再给未点击曝光标负。
+stages.0.model_family|提升树与逻辑回归
+stages.0.details|将每棵树命中的叶子编码为点击模型的类别输入。
+stages.1.model_family|流式标签关联
+stages.1.details|窗口越长，能等到的迟到点击越多，训练数据也越滞后。
+features_signals.0|历史交互计数与曝光上下文
+training.mode|定期训练树模型，在线更新线性模型
+training.objectives.0|以对数损失学习点击概率
+serving_infra|第 4 节介绍如何关联曝光和点击，为训练器提供样本。
+scale.0.metric|评估数据
+scale.0.value|2013 年第 4 季度一周的广告日志
+results_reported|第 2 节用一周存量日志模拟数据流。表 1 将单用树模型的归一化熵设为 100%，单用逻辑回归为 99.43%，两者结合为 96.58%。数值越低越好。
+caveats.0|实验评估日志回放中的预测误差，无法据此判断线上点击率或收入的提升。
+unknown_fields.0|线上对照、分流与服务延迟
+version_note|ADKDD 工作坊论文第 2 节和表 1 报告离线实验，图 4 描述在线学习链路。
+core_idea|用树学习特征组合，让线性模型跟进最新反馈。
+deployed_in|Facebook 广告日志与流式训练方案
+scale_short|一周曝光日志
+key_result|离线归一化熵为纯树模型的 96.58%。
+results_table.note|表 1，越低越好。
+results_table.offline.0.setting|日志回放
+results_table.offline.0.metric|相对归一化熵
+results_table.offline.0.versus|仅用树模型 = 100%
+results_table.offline.1.setting|日志回放
+results_table.offline.1.metric|相对归一化熵
+results_table.offline.1.versus|仅用树模型 = 100%
+deployment.scenario|Facebook 广告，离线模拟流式训练
+deployment.notes.0|在线更新指模型的学习方式。第 2 节说明实验均使用已存储的数据。

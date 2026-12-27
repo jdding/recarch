@@ -155,6 +155,30 @@
    }
   ]
  },
+ "alibaba-edgerec-2020": {
+  "count": 119,
+  "source": "alphaXiv",
+  "source_url": "https://www.alphaxiv.org/abs/2005.08416",
+  "fetched_on": "2026-12-27",
+  "matched_title": "EdgeRec: Recommender System on Edge in Mobile Taobao",
+  "matched_year": 2020,
+  "ids": [
+   "arxiv:2005.08416"
+  ],
+  "papers": [
+   {
+    "name": "EdgeRec",
+    "count": 119,
+    "source": "alphaXiv",
+    "source_url": "https://www.alphaxiv.org/abs/2005.08416",
+    "matched_title": "EdgeRec: Recommender System on Edge in Mobile Taobao",
+    "matched_year": 2020,
+    "ids": [
+     "arxiv:2005.08416"
+    ]
+   }
+  ]
+ },
  "alibaba-eges-2018": {
   "count": 659,
   "source": "OpenAlex",
@@ -299,6 +323,54 @@
    }
   ]
  },
+ "alibaba-mdgr-2026": {
+  "count": 21,
+  "source": "alphaXiv",
+  "source_url": "https://www.alphaxiv.org/abs/2601.19501",
+  "fetched_on": "2026-12-27",
+  "matched_title": "Masked Diffusion Generative Recommendation",
+  "matched_year": 2026,
+  "ids": [
+   "arxiv:2601.19501"
+  ],
+  "papers": [
+   {
+    "name": "MDGR",
+    "count": 21,
+    "source": "alphaXiv",
+    "source_url": "https://www.alphaxiv.org/abs/2601.19501",
+    "matched_title": "Masked Diffusion Generative Recommendation",
+    "matched_year": 2026,
+    "ids": [
+     "arxiv:2601.19501"
+    ]
+   }
+  ]
+ },
+ "alibaba-mgoe-2025": {
+  "count": 5,
+  "source": "alphaXiv",
+  "source_url": "https://www.alphaxiv.org/abs/2506.10520",
+  "fetched_on": "2026-12-27",
+  "matched_title": "Macro Graph of Experts for Billion-Scale Multi-Task Recommendation",
+  "matched_year": 2025,
+  "ids": [
+   "arxiv:2506.10520"
+  ],
+  "papers": [
+   {
+    "name": "MGOE",
+    "count": 5,
+    "source": "alphaXiv",
+    "source_url": "https://www.alphaxiv.org/abs/2506.10520",
+    "matched_title": "Macro Graph of Experts for Billion-Scale Multi-Task Recommendation",
+    "matched_year": 2025,
+    "ids": [
+     "arxiv:2506.10520"
+    ]
+   }
+  ]
+ },
  "alibaba-mine-then-train-2026": {
   "count": 0,
   "source": "OpenAlex",
@@ -439,6 +511,54 @@
     "matched_year": 2026,
     "ids": [
      "arxiv:2611.40289"
+    ]
+   }
+  ]
+ },
+ "alibaba-recbot-2025": {
+  "count": 6,
+  "source": "alphaXiv",
+  "source_url": "https://www.alphaxiv.org/abs/2509.21317",
+  "fetched_on": "2026-12-27",
+  "matched_title": "Interactive Recommendation Agent with Active User Commands",
+  "matched_year": 2025,
+  "ids": [
+   "arxiv:2509.21317"
+  ],
+  "papers": [
+   {
+    "name": "RecBot",
+    "count": 6,
+    "source": "alphaXiv",
+    "source_url": "https://www.alphaxiv.org/abs/2509.21317",
+    "matched_title": "Interactive Recommendation Agent with Active User Commands",
+    "matched_year": 2025,
+    "ids": [
+     "arxiv:2509.21317"
+    ]
+   }
+  ]
+ },
+ "alibaba-resid-2026": {
+  "count": 1,
+  "source": "alphaXiv",
+  "source_url": "https://www.alphaxiv.org/abs/2611.16404",
+  "fetched_on": "2026-12-27",
+  "matched_title": "ReSID: Rethinking Long-Tail Retrieval in Generative Recommendation through Item Reachability",
+  "matched_year": 2026,
+  "ids": [
+   "arxiv:2611.16404"
+  ],
+  "papers": [
+   {
+    "name": "ReSID",
+    "count": 1,
+    "source": "alphaXiv",
+    "source_url": "https://www.alphaxiv.org/abs/2611.16404",
+    "matched_title": "ReSID: Rethinking Long-Tail Retrieval in Generative Recommendation through Item Reachability",
+    "matched_year": 2026,
+    "ids": [
+     "arxiv:2611.16404"
     ]
    }
   ]
@@ -707,6 +827,30 @@
    }
   ]
  },
+ "amazon-cosmo-2024": {
+  "count": 12,
+  "source": "Crossref",
+  "source_url": "https://api.crossref.org/works/10.1145/3626246.3653398",
+  "fetched_on": "2026-12-27",
+  "matched_title": "COSMO: A Large-Scale E-commerce Common Sense Knowledge Generation and Serving System at Amazon",
+  "matched_year": 2024,
+  "ids": [
+   "doi:10.1145/3626246.3653398"
+  ],
+  "papers": [
+   {
+    "name": "COSMO",
+    "count": 12,
+    "source": "Crossref",
+    "source_url": "https://api.crossref.org/works/10.1145/3626246.3653398",
+    "matched_title": "COSMO: A Large-Scale E-commerce Common Sense Knowledge Generation and Serving System at Amazon",
+    "matched_year": 2024,
+    "ids": [
+     "doi:10.1145/3626246.3653398"
+    ]
+   }
+  ]
+ },
  "amazon-item-to-item-2003": {
   "count": 1732,
   "source": "Semantic Scholar",
@@ -727,6 +871,30 @@
     "matched_year": 2003,
     "ids": [
      "doi:10.1109/mic.2003.1167344"
+    ]
+   }
+  ]
+ },
+ "amazon-p-companion-2020": {
+  "count": 69,
+  "source": "Crossref",
+  "source_url": "https://api.crossref.org/works/10.1145/3340531.3412732",
+  "fetched_on": "2026-12-27",
+  "matched_title": "P-Companion",
+  "matched_year": 2020,
+  "ids": [
+   "doi:10.1145/3340531.3412732"
+  ],
+  "papers": [
+   {
+    "name": "P-Companion",
+    "count": 69,
+    "source": "Crossref",
+    "source_url": "https://api.crossref.org/works/10.1145/3340531.3412732",
+    "matched_title": "P-Companion",
+    "matched_year": 2020,
+    "ids": [
+     "doi:10.1145/3340531.3412732"
     ]
    }
   ]
@@ -827,6 +995,30 @@
    }
   ]
  },
+ "bytedance-hap-2026": {
+  "count": 2,
+  "source": "alphaXiv",
+  "source_url": "https://www.alphaxiv.org/abs/2603.03770",
+  "fetched_on": "2026-12-27",
+  "matched_title": "Not All Candidates are Created Equal: A Heterogeneity-Aware Approach to Pre-ranking in Recommender Systems",
+  "matched_year": 2026,
+  "ids": [
+   "arxiv:2603.03770"
+  ],
+  "papers": [
+   {
+    "name": "HAP",
+    "count": 2,
+    "source": "alphaXiv",
+    "source_url": "https://www.alphaxiv.org/abs/2603.03770",
+    "matched_title": "Not All Candidates are Created Equal: A Heterogeneity-Aware Approach to Pre-ranking in Recommender Systems",
+    "matched_year": 2026,
+    "ids": [
+     "arxiv:2603.03770"
+    ]
+   }
+  ]
+ },
  "bytedance-hllm-2024": {
   "count": 139,
   "source": "Semantic Scholar",
@@ -847,6 +1039,30 @@
     "matched_year": 2024,
     "ids": [
      "arxiv:2409.12740"
+    ]
+   }
+  ]
+ },
+ "bytedance-lemur-2025": {
+  "count": 12,
+  "source": "alphaXiv",
+  "source_url": "https://www.alphaxiv.org/abs/2511.10962",
+  "fetched_on": "2026-12-27",
+  "matched_title": "LEMUR: Large scale End-to-end MUltimodal Recommendation",
+  "matched_year": 2025,
+  "ids": [
+   "arxiv:2511.10962"
+  ],
+  "papers": [
+   {
+    "name": "LEMUR",
+    "count": 12,
+    "source": "alphaXiv",
+    "source_url": "https://www.alphaxiv.org/abs/2511.10962",
+    "matched_title": "LEMUR: Large scale End-to-end MUltimodal Recommendation",
+    "matched_year": 2025,
+    "ids": [
+     "arxiv:2511.10962"
     ]
    }
   ]
@@ -991,6 +1207,42 @@
     "matched_year": 2025,
     "ids": [
      "doi:10.1145/3711896.3737259"
+    ]
+   }
+  ]
+ },
+ "bytedance-trinity": {
+  "count": 40,
+  "source": "alphaXiv",
+  "source_url": "https://www.alphaxiv.org/abs/2601.20199",
+  "fetched_on": "2026-12-27",
+  "matched_title": "MERGE: Next-Generation Item Indexing Paradigm for Large-Scale Streaming Recommendation",
+  "matched_year": 2026,
+  "ids": [
+   "arxiv:2402.02842",
+   "arxiv:2601.20199"
+  ],
+  "papers": [
+   {
+    "name": "Trinity",
+    "count": 33,
+    "source": "alphaXiv",
+    "source_url": "https://www.alphaxiv.org/abs/2402.02842",
+    "matched_title": "Trinity: Syncretizing Multi-/Long-tail/Long-term Interests All in One",
+    "matched_year": 2024,
+    "ids": [
+     "arxiv:2402.02842"
+    ]
+   },
+   {
+    "name": "MERGE",
+    "count": 7,
+    "source": "alphaXiv",
+    "source_url": "https://www.alphaxiv.org/abs/2601.20199",
+    "matched_title": "MERGE: Next-Generation Item Indexing Paradigm for Large-Scale Streaming Recommendation",
+    "matched_year": 2026,
+    "ids": [
+     "arxiv:2601.20199"
     ]
    }
   ]
@@ -1223,6 +1475,30 @@
    }
   ]
  },
+ "eleme-dte-2026": {
+  "count": 0,
+  "source": "Crossref",
+  "source_url": "https://api.crossref.org/works/10.1145/3799682.3840106",
+  "fetched_on": "2026-12-27",
+  "matched_title": "Decoupled Temporal Encoding for Generative Recommendation",
+  "matched_year": 2026,
+  "ids": [
+   "doi:10.1145/3799682.3840106"
+  ],
+  "papers": [
+   {
+    "name": "DTE",
+    "count": 0,
+    "source": "Crossref",
+    "source_url": "https://api.crossref.org/works/10.1145/3799682.3840106",
+    "matched_title": "Decoupled Temporal Encoding for Generative Recommendation",
+    "matched_year": 2026,
+    "ids": [
+     "doi:10.1145/3799682.3840106"
+    ]
+   }
+  ]
+ },
  "esmm-alibaba-2018": {
   "count": 588,
   "source": "Semantic Scholar",
@@ -1267,6 +1543,30 @@
     "matched_year": 2023,
     "ids": [
      "doi:10.1109/fmlds63805.2024.00055"
+    ]
+   }
+  ]
+ },
+ "facebook-gbdt-lr-2014": {
+  "count": 668,
+  "source": "Crossref",
+  "source_url": "https://api.crossref.org/works/10.1145/2648584.2648589",
+  "fetched_on": "2026-12-27",
+  "matched_title": "Practical Lessons from Predicting Clicks on Ads at Facebook",
+  "matched_year": 2014,
+  "ids": [
+   "doi:10.1145/2648584.2648589"
+  ],
+  "papers": [
+   {
+    "name": "Facebook Ads GBDT + LR",
+    "count": 668,
+    "source": "Crossref",
+    "source_url": "https://api.crossref.org/works/10.1145/2648584.2648589",
+    "matched_title": "Practical Lessons from Predicting Clicks on Ads at Facebook",
+    "matched_year": 2014,
+    "ids": [
+     "doi:10.1145/2648584.2648589"
     ]
    }
   ]
@@ -1343,6 +1643,30 @@
    }
   ]
  },
+ "google-discover-sdf-2026": {
+  "count": 0,
+  "source": "Crossref",
+  "source_url": "https://api.crossref.org/works/10.1145/3799682.3840082",
+  "fetched_on": "2026-12-27",
+  "matched_title": "Decomposing Staleness in Recommender Systems: A Dual-Filter Framework for Supersession and Decay",
+  "matched_year": 2026,
+  "ids": [
+   "doi:10.1145/3799682.3840082"
+  ],
+  "papers": [
+   {
+    "name": "SDF",
+    "count": 0,
+    "source": "Crossref",
+    "source_url": "https://api.crossref.org/works/10.1145/3799682.3840082",
+    "matched_title": "Decomposing Staleness in Recommender Systems: A Dual-Filter Framework for Supersession and Decay",
+    "matched_year": 2026,
+    "ids": [
+     "doi:10.1145/3799682.3840082"
+    ]
+   }
+  ]
+ },
  "google-ha-moe-2026": {
   "count": 0,
   "source": "OpenAlex",
@@ -1363,6 +1687,54 @@
     "matched_year": 2026,
     "ids": [
      "doi:10.1145/3773078.3831848"
+    ]
+   }
+  ]
+ },
+ "google-recevolve-2026": {
+  "count": 4,
+  "source": "alphaXiv",
+  "source_url": "https://www.alphaxiv.org/abs/2609.01622",
+  "fetched_on": "2026-12-27",
+  "matched_title": "RecEvolve: A Knowledge-Driven Autonomous Agent System for Recommender Systems",
+  "matched_year": 2026,
+  "ids": [
+   "arxiv:2609.01622"
+  ],
+  "papers": [
+   {
+    "name": "RecEvolve",
+    "count": 4,
+    "source": "alphaXiv",
+    "source_url": "https://www.alphaxiv.org/abs/2609.01622",
+    "matched_title": "RecEvolve: A Knowledge-Driven Autonomous Agent System for Recommender Systems",
+    "matched_year": 2026,
+    "ids": [
+     "arxiv:2609.01622"
+    ]
+   }
+  ]
+ },
+ "graphpro-2023": {
+  "count": 63,
+  "source": "alphaXiv",
+  "source_url": "https://www.alphaxiv.org/abs/2311.16716",
+  "fetched_on": "2026-12-27",
+  "matched_title": "GraphPro: Graph Pre-training and Prompt Learning for Recommendation",
+  "matched_year": 2023,
+  "ids": [
+   "arxiv:2311.16716"
+  ],
+  "papers": [
+   {
+    "name": "GraphPro",
+    "count": 63,
+    "source": "alphaXiv",
+    "source_url": "https://www.alphaxiv.org/abs/2311.16716",
+    "matched_title": "GraphPro: Graph Pre-training and Prompt Learning for Recommendation",
+    "matched_year": 2023,
+    "ids": [
+     "arxiv:2311.16716"
     ]
    }
   ]
@@ -1475,6 +1847,42 @@
    }
   ]
  },
+ "kuaishou-agentx": {
+  "count": 23,
+  "source": "alphaXiv",
+  "source_url": "https://www.alphaxiv.org/abs/2609.30001",
+  "fetched_on": "2026-12-27",
+  "matched_title": "Advancing Model Research in AgentX: Long-Horizon Autonomy for Industrial Recommender Systems",
+  "matched_year": 2026,
+  "ids": [
+   "arxiv:2606.26859",
+   "arxiv:2609.30001"
+  ],
+  "papers": [
+   {
+    "name": "AgentX",
+    "count": 17,
+    "source": "alphaXiv",
+    "source_url": "https://www.alphaxiv.org/abs/2606.26859",
+    "matched_title": "AgentX: Towards Agent-Driven Self-Iteration of Industrial Recommender Systems",
+    "matched_year": 2026,
+    "ids": [
+     "arxiv:2606.26859"
+    ]
+   },
+   {
+    "name": "AgentX-Model",
+    "count": 6,
+    "source": "alphaXiv",
+    "source_url": "https://www.alphaxiv.org/abs/2609.30001",
+    "matched_title": "Advancing Model Research in AgentX: Long-Horizon Autonomy for Industrial Recommender Systems",
+    "matched_year": 2026,
+    "ids": [
+     "arxiv:2609.30001"
+    ]
+   }
+  ]
+ },
  "kuaishou-bagel-2026": {
   "count": 0,
   "source": "OpenAlex",
@@ -1571,6 +1979,30 @@
    }
   ]
  },
+ "kuaishou-glorank-2026": {
+  "count": 0,
+  "source": "Crossref",
+  "source_url": "https://api.crossref.org/works/10.1145/3799682.3840950",
+  "fetched_on": "2026-12-27",
+  "matched_title": "GloRank: Generative Reranking for Deep Recommender Systems via Global Identifier Generation",
+  "matched_year": 2026,
+  "ids": [
+   "doi:10.1145/3799682.3840950"
+  ],
+  "papers": [
+   {
+    "name": "GloRank",
+    "count": 0,
+    "source": "Crossref",
+    "source_url": "https://api.crossref.org/works/10.1145/3799682.3840950",
+    "matched_title": "GloRank: Generative Reranking for Deep Recommender Systems via Global Identifier Generation",
+    "matched_year": 2026,
+    "ids": [
+     "doi:10.1145/3799682.3840950"
+    ]
+   }
+  ]
+ },
  "kuaishou-gr4ad-2026": {
   "count": 36,
   "source": "OpenAlex",
@@ -1607,6 +2039,30 @@
    }
   ]
  },
+ "kuaishou-guider-2026": {
+  "count": 0,
+  "source": "Crossref",
+  "source_url": "https://api.crossref.org/works/10.1145/3770855.3818428",
+  "fetched_on": "2026-12-27",
+  "matched_title": "GUIDER: Generative User Interest Discovery via Explicit Reasoning with Large Language Models",
+  "matched_year": 2026,
+  "ids": [
+   "doi:10.1145/3770855.3818428"
+  ],
+  "papers": [
+   {
+    "name": "GUIDER",
+    "count": 0,
+    "source": "Crossref",
+    "source_url": "https://api.crossref.org/works/10.1145/3770855.3818428",
+    "matched_title": "GUIDER: Generative User Interest Discovery via Explicit Reasoning with Large Language Models",
+    "matched_year": 2026,
+    "ids": [
+     "doi:10.1145/3770855.3818428"
+    ]
+   }
+  ]
+ },
  "kuaishou-kuaiformer-2024": {
   "count": 27,
   "source": "Semantic Scholar",
@@ -1627,6 +2083,78 @@
     "matched_year": 2024,
     "ids": [
      "arxiv:2411.10057"
+    ]
+   }
+  ]
+ },
+ "kuaishou-mars-2025": {
+  "count": 6,
+  "source": "alphaXiv",
+  "source_url": "https://www.alphaxiv.org/abs/2509.01184",
+  "fetched_on": "2026-12-27",
+  "matched_title": "MARS: Modality-Aligned Retrieval for Sequence Augmented CTR Prediction",
+  "matched_year": 2025,
+  "ids": [
+   "arxiv:2509.01184"
+  ],
+  "papers": [
+   {
+    "name": "Kuaishou MARS",
+    "count": 6,
+    "source": "alphaXiv",
+    "source_url": "https://www.alphaxiv.org/abs/2509.01184",
+    "matched_title": "MARS: Modality-Aligned Retrieval for Sequence Augmented CTR Prediction",
+    "matched_year": 2025,
+    "ids": [
+     "arxiv:2509.01184"
+    ]
+   }
+  ]
+ },
+ "kuaishou-nar4rec-2024": {
+  "count": 70,
+  "source": "alphaXiv",
+  "source_url": "https://www.alphaxiv.org/abs/2402.06871",
+  "fetched_on": "2026-12-27",
+  "matched_title": "Non-autoregressive Generative Models for Reranking Recommendation",
+  "matched_year": 2024,
+  "ids": [
+   "arxiv:2402.06871"
+  ],
+  "papers": [
+   {
+    "name": "NAR4Rec",
+    "count": 70,
+    "source": "alphaXiv",
+    "source_url": "https://www.alphaxiv.org/abs/2402.06871",
+    "matched_title": "Non-autoregressive Generative Models for Reranking Recommendation",
+    "matched_year": 2024,
+    "ids": [
+     "arxiv:2402.06871"
+    ]
+   }
+  ]
+ },
+ "kuaishou-on-device-video-2022": {
+  "count": 119,
+  "source": "alphaXiv",
+  "source_url": "https://www.alphaxiv.org/abs/2208.09577",
+  "fetched_on": "2026-12-27",
+  "matched_title": "Real-time Short Video Recommendation on Mobile Devices",
+  "matched_year": 2022,
+  "ids": [
+   "arxiv:2208.09577"
+  ],
+  "papers": [
+   {
+    "name": "Kuaishou On-device Short-video Reranking",
+    "count": 119,
+    "source": "alphaXiv",
+    "source_url": "https://www.alphaxiv.org/abs/2208.09577",
+    "matched_title": "Real-time Short Video Recommendation on Mobile Devices",
+    "matched_year": 2022,
+    "ids": [
+     "arxiv:2208.09577"
     ]
    }
   ]
@@ -1763,6 +2291,30 @@
    }
   ]
  },
+ "kuaishou-playback-grf-2024": {
+  "count": 2,
+  "source": "alphaXiv",
+  "source_url": "https://www.alphaxiv.org/abs/2410.05863",
+  "fetched_on": "2026-12-27",
+  "matched_title": "Enhancing Playback Performance in Video Recommender Systems with an  On-Device Gating and Ranking Framework",
+  "matched_year": 2024,
+  "ids": [
+   "arxiv:2410.05863"
+  ],
+  "papers": [
+   {
+    "name": "Kwai Playback GRF",
+    "count": 2,
+    "source": "alphaXiv",
+    "source_url": "https://www.alphaxiv.org/abs/2410.05863",
+    "matched_title": "Enhancing Playback Performance in Video Recommender Systems with an  On-Device Gating and Ranking Framework",
+    "matched_year": 2024,
+    "ids": [
+     "arxiv:2410.05863"
+    ]
+   }
+  ]
+ },
  "kuaishou-poem-2026": {
   "count": 0,
   "source": "OpenAlex",
@@ -1811,6 +2363,30 @@
    }
   ]
  },
+ "kuaishou-recharness-2026": {
+  "count": 6,
+  "source": "alphaXiv",
+  "source_url": "https://www.alphaxiv.org/abs/2607.29241",
+  "fetched_on": "2026-12-27",
+  "matched_title": "RecHarness: A Bandit-Routed Agentic Harness for Self-Evolving Recommender Systems",
+  "matched_year": 2026,
+  "ids": [
+   "arxiv:2607.29241"
+  ],
+  "papers": [
+   {
+    "name": "RecHarness",
+    "count": 6,
+    "source": "alphaXiv",
+    "source_url": "https://www.alphaxiv.org/abs/2607.29241",
+    "matched_title": "RecHarness: A Bandit-Routed Agentic Harness for Self-Evolving Recommender Systems",
+    "matched_year": 2026,
+    "ids": [
+     "arxiv:2607.29241"
+    ]
+   }
+  ]
+ },
  "kuaishou-rolegen-2026": {
   "count": 3,
   "source": "OpenAlex",
@@ -1831,6 +2407,30 @@
     "matched_year": 2026,
     "ids": [
      "arxiv:2602.13134"
+    ]
+   }
+  ]
+ },
+ "kuaishou-rqreg-2026": {
+  "count": 2,
+  "source": "alphaXiv",
+  "source_url": "https://www.alphaxiv.org/abs/2602.23012",
+  "fetched_on": "2026-12-27",
+  "matched_title": "RQ-Reg: A Residual-Quantization-Based Framework for Continuous Value Prediction in Recommender Systems",
+  "matched_year": 2026,
+  "ids": [
+   "arxiv:2602.23012"
+  ],
+  "papers": [
+   {
+    "name": "RQ-Reg",
+    "count": 2,
+    "source": "alphaXiv",
+    "source_url": "https://www.alphaxiv.org/abs/2602.23012",
+    "matched_title": "RQ-Reg: A Residual-Quantization-Based Framework for Continuous Value Prediction in Recommender Systems",
+    "matched_year": 2026,
+    "ids": [
+     "arxiv:2602.23012"
     ]
    }
   ]
@@ -1903,6 +2503,66 @@
     "matched_year": 2026,
     "ids": [
      "doi:10.1145/3799682.3840577"
+    ]
+   }
+  ]
+ },
+ "kuaishou-swim-2026": {
+  "count": 1,
+  "source": "alphaXiv",
+  "source_url": "https://www.alphaxiv.org/abs/2608.25104",
+  "fetched_on": "2026-12-27",
+  "matched_title": "SWIM: Step-Wise Integrated Measure for Session-supervised List Evaluation in Generative Re-ranking",
+  "matched_year": 2026,
+  "ids": [
+   "arxiv:2608.25104"
+  ],
+  "papers": [
+   {
+    "name": "SWIM",
+    "count": 1,
+    "source": "alphaXiv",
+    "source_url": "https://www.alphaxiv.org/abs/2608.25104",
+    "matched_title": "SWIM: Step-Wise Integrated Measure for Session-supervised List Evaluation in Generative Re-ranking",
+    "matched_year": 2026,
+    "ids": [
+     "arxiv:2608.25104"
+    ]
+   }
+  ]
+ },
+ "kuaishou-twin": {
+  "count": 372,
+  "source": "alphaXiv",
+  "source_url": "https://www.alphaxiv.org/abs/2407.16357",
+  "fetched_on": "2026-12-27",
+  "matched_title": "TWIN V2: Scaling Ultra-Long User Behavior Sequence Modeling for Enhanced CTR Prediction at Kuaishou",
+  "matched_year": 2024,
+  "ids": [
+   "arxiv:2302.02352",
+   "arxiv:2407.16357"
+  ],
+  "papers": [
+   {
+    "name": "TWIN",
+    "count": 235,
+    "source": "alphaXiv",
+    "source_url": "https://www.alphaxiv.org/abs/2302.02352",
+    "matched_title": "TWIN: TWo-stage Interest Network for Lifelong User Behavior Modeling in CTR Prediction at Kuaishou",
+    "matched_year": 2023,
+    "ids": [
+     "arxiv:2302.02352"
+    ]
+   },
+   {
+    "name": "TWIN V2",
+    "count": 137,
+    "source": "alphaXiv",
+    "source_url": "https://www.alphaxiv.org/abs/2407.16357",
+    "matched_title": "TWIN V2: Scaling Ultra-Long User Behavior Sequence Modeling for Enhanced CTR Prediction at Kuaishou",
+    "matched_year": 2024,
+    "ids": [
+     "arxiv:2407.16357"
     ]
    }
   ]
@@ -2198,6 +2858,54 @@
    }
   ]
  },
+ "meituan-sif-2026": {
+  "count": 2,
+  "source": "alphaXiv",
+  "source_url": "https://www.alphaxiv.org/abs/2604.15650",
+  "fetched_on": "2026-12-27",
+  "matched_title": "Sample Is Feature: Beyond Item-Level, Toward Sample-Level Tokens for Unified Large Recommender Models",
+  "matched_year": 2026,
+  "ids": [
+   "arxiv:2604.15650"
+  ],
+  "papers": [
+   {
+    "name": "SIF",
+    "count": 2,
+    "source": "alphaXiv",
+    "source_url": "https://www.alphaxiv.org/abs/2604.15650",
+    "matched_title": "Sample Is Feature: Beyond Item-Level, Toward Sample-Level Tokens for Unified Large Recommender Models",
+    "matched_year": 2026,
+    "ids": [
+     "arxiv:2604.15650"
+    ]
+   }
+  ]
+ },
+ "meituan-yolor-2025": {
+  "count": 5,
+  "source": "alphaXiv",
+  "source_url": "https://www.alphaxiv.org/abs/2508.14420",
+  "fetched_on": "2026-12-27",
+  "matched_title": "You Only Evaluate Once: A Tree-based Rerank Method at Meituan",
+  "matched_year": 2025,
+  "ids": [
+   "arxiv:2508.14420"
+  ],
+  "papers": [
+   {
+    "name": "YOLOR",
+    "count": 5,
+    "source": "alphaXiv",
+    "source_url": "https://www.alphaxiv.org/abs/2508.14420",
+    "matched_title": "You Only Evaluate Once: A Tree-based Rerank Method at Meituan",
+    "matched_year": 2025,
+    "ids": [
+     "arxiv:2508.14420"
+    ]
+   }
+  ]
+ },
  "meta-dv365-2025": {
   "count": 26,
   "source": "OpenAlex",
@@ -2218,6 +2926,30 @@
     "matched_year": 2025,
     "ids": [
      "doi:10.1145/3711896.3737209"
+    ]
+   }
+  ]
+ },
+ "meta-g2rec-2026": {
+  "count": 1,
+  "source": "alphaXiv",
+  "source_url": "https://www.alphaxiv.org/abs/2606.20554",
+  "fetched_on": "2026-12-27",
+  "matched_title": "Structuring and Tokenizing Distributed User Interest Context for Generative Recommendation",
+  "matched_year": 2026,
+  "ids": [
+   "arxiv:2606.20554"
+  ],
+  "papers": [
+   {
+    "name": "G2Rec",
+    "count": 1,
+    "source": "alphaXiv",
+    "source_url": "https://www.alphaxiv.org/abs/2606.20554",
+    "matched_title": "Structuring and Tokenizing Distributed User Interest Context for Generative Recommendation",
+    "matched_year": 2026,
+    "ids": [
+     "arxiv:2606.20554"
     ]
    }
   ]
@@ -2314,6 +3046,42 @@
     "matched_year": 2026,
     "ids": [
      "doi:10.1145/3773078.3831866"
+    ]
+   }
+  ]
+ },
+ "meta-rankgraph2-2026": {
+  "count": 2,
+  "source": "Crossref",
+  "source_url": "https://api.crossref.org/works/10.1145/3773078.3831843",
+  "fetched_on": "2026-12-27",
+  "matched_title": "RankGraph-2: Lifecycle Co-Design for Billion-Node Graph Learning in Recommendation",
+  "matched_year": 2026,
+  "ids": [
+   "doi:10.1145/3705328.3748118",
+   "doi:10.1145/3773078.3831843"
+  ],
+  "papers": [
+   {
+    "name": "RankGraph",
+    "count": 2,
+    "source": "Crossref",
+    "source_url": "https://api.crossref.org/works/10.1145/3705328.3748118",
+    "matched_title": "RankGraph: Unified Heterogeneous Graph Learning for Cross-Domain Recommendation",
+    "matched_year": 2025,
+    "ids": [
+     "doi:10.1145/3705328.3748118"
+    ]
+   },
+   {
+    "name": "RankGraph-2",
+    "count": 0,
+    "source": "Crossref",
+    "source_url": "https://api.crossref.org/works/10.1145/3773078.3831843",
+    "matched_title": "RankGraph-2: Lifecycle Co-Design for Billion-Node Graph Learning in Recommendation",
+    "matched_year": 2026,
+    "ids": [
+     "doi:10.1145/3773078.3831843"
     ]
    }
   ]
@@ -2630,6 +3398,30 @@
    }
   ]
  },
+ "pagellm-2025": {
+  "count": 4,
+  "source": "alphaXiv",
+  "source_url": "https://www.alphaxiv.org/abs/2506.09084",
+  "fetched_on": "2026-12-27",
+  "matched_title": "PageLLM: A Multi-Grained Reward Framework for Whole-Page Optimization with Large Language Models",
+  "matched_year": 2025,
+  "ids": [
+   "arxiv:2506.09084"
+  ],
+  "papers": [
+   {
+    "name": "PageLLM",
+    "count": 4,
+    "source": "alphaXiv",
+    "source_url": "https://www.alphaxiv.org/abs/2506.09084",
+    "matched_title": "PageLLM: A Multi-Grained Reward Framework for Whole-Page Optimization with Large Language Models",
+    "matched_year": 2025,
+    "ids": [
+     "arxiv:2506.09084"
+    ]
+   }
+  ]
+ },
  "pinnerformer-2022": {
   "count": 99,
   "source": "Semantic Scholar",
@@ -2746,6 +3538,42 @@
     "matched_year": 2025,
     "ids": [
      "doi:10.1145/3705328.3748050"
+    ]
+   }
+  ]
+ },
+ "pinterest-pinrec-2025": {
+  "count": 47,
+  "source": "alphaXiv",
+  "source_url": "https://www.alphaxiv.org/abs/2606.00422",
+  "fetched_on": "2026-12-27",
+  "matched_title": "UniPinRec: Unifying Generative Retrieval and Ranking at Pinterest Scale",
+  "matched_year": 2026,
+  "ids": [
+   "arxiv:2504.10507",
+   "arxiv:2606.00422"
+  ],
+  "papers": [
+   {
+    "name": "PinRec",
+    "count": 36,
+    "source": "alphaXiv",
+    "source_url": "https://www.alphaxiv.org/abs/2504.10507",
+    "matched_title": "PinRec: Unified Generative Retrieval for Pinterest Recommender Systems",
+    "matched_year": 2025,
+    "ids": [
+     "arxiv:2504.10507"
+    ]
+   },
+   {
+    "name": "UniPinRec",
+    "count": 11,
+    "source": "alphaXiv",
+    "source_url": "https://www.alphaxiv.org/abs/2606.00422",
+    "matched_title": "UniPinRec: Unifying Generative Retrieval and Ranking at Pinterest Scale",
+    "matched_year": 2026,
+    "ids": [
+     "arxiv:2606.00422"
     ]
    }
   ]
@@ -3005,6 +3833,54 @@
    }
   ]
  },
+ "spotify-conversational-agent-2026": {
+  "count": 1,
+  "source": "alphaXiv",
+  "source_url": "https://www.alphaxiv.org/abs/2609.30297",
+  "fetched_on": "2026-12-27",
+  "matched_title": "Bootstrapping Conversational Recommendation Agents At Spotify: Synthetic Data Generation and Self-Improvement Loops",
+  "matched_year": 2026,
+  "ids": [
+   "arxiv:2609.30297"
+  ],
+  "papers": [
+   {
+    "name": "Spotify Conversational Recommendation Agent",
+    "count": 1,
+    "source": "alphaXiv",
+    "source_url": "https://www.alphaxiv.org/abs/2609.30297",
+    "matched_title": "Bootstrapping Conversational Recommendation Agents At Spotify: Synthetic Data Generation and Self-Improvement Loops",
+    "matched_year": 2026,
+    "ids": [
+     "arxiv:2609.30297"
+    ]
+   }
+  ]
+ },
+ "spotify-glide-2026": {
+  "count": 1,
+  "source": "Crossref",
+  "source_url": "https://api.crossref.org/works/10.1145/3770855.3818419",
+  "fetched_on": "2026-12-27",
+  "matched_title": "From Habits to Discovery: Deploying LLMs for Personalized Generative Recommendations at Spotify",
+  "matched_year": 2026,
+  "ids": [
+   "doi:10.1145/3770855.3818419"
+  ],
+  "papers": [
+   {
+    "name": "GLIDE",
+    "count": 1,
+    "source": "Crossref",
+    "source_url": "https://api.crossref.org/works/10.1145/3770855.3818419",
+    "matched_title": "From Habits to Discovery: Deploying LLMs for Personalized Generative Recommendations at Spotify",
+    "matched_year": 2026,
+    "ids": [
+     "doi:10.1145/3770855.3818419"
+    ]
+   }
+  ]
+ },
  "spotify-joint-semantic-ids-2025": {
   "count": 42,
   "source": "Semantic Scholar",
@@ -3073,6 +3949,30 @@
     "matched_year": 2026,
     "ids": [
      "arxiv:2605.14434"
+    ]
+   }
+  ]
+ },
+ "taobao-gpl-2026": {
+  "count": 1,
+  "source": "alphaXiv",
+  "source_url": "https://www.alphaxiv.org/abs/2602.20995",
+  "fetched_on": "2026-12-27",
+  "matched_title": "Generative Pseudo-Labeling for Pre-Ranking with LLMs",
+  "matched_year": 2026,
+  "ids": [
+   "arxiv:2602.20995"
+  ],
+  "papers": [
+   {
+    "name": "GPL",
+    "count": 1,
+    "source": "alphaXiv",
+    "source_url": "https://www.alphaxiv.org/abs/2602.20995",
+    "matched_title": "Generative Pseudo-Labeling for Pre-Ranking with LLMs",
+    "matched_year": 2026,
+    "ids": [
+     "arxiv:2602.20995"
     ]
    }
   ]
@@ -3413,6 +4313,66 @@
    }
   ]
  },
+ "tencent-hit-2025": {
+  "count": 9,
+  "source": "alphaXiv",
+  "source_url": "https://www.alphaxiv.org/abs/2505.19849",
+  "fetched_on": "2026-12-27",
+  "matched_title": "HIT Model: A Hierarchical Interaction-Enhanced Two-Tower Model for Pre-Ranking Systems",
+  "matched_year": 2025,
+  "ids": [
+   "arxiv:2505.19849"
+  ],
+  "papers": [
+   {
+    "name": "HIT",
+    "count": 9,
+    "source": "alphaXiv",
+    "source_url": "https://www.alphaxiv.org/abs/2505.19849",
+    "matched_title": "HIT Model: A Hierarchical Interaction-Enhanced Two-Tower Model for Pre-Ranking Systems",
+    "matched_year": 2025,
+    "ids": [
+     "arxiv:2505.19849"
+    ]
+   }
+  ]
+ },
+ "tencent-iuro": {
+  "count": 12,
+  "source": "Crossref",
+  "source_url": "https://api.crossref.org/works/10.1145/3790098",
+  "fetched_on": "2026-12-27",
+  "matched_title": "Rethinking User Retention Modeling in Recommendation",
+  "matched_year": 2026,
+  "ids": [
+   "doi:10.1145/3604915.3608818",
+   "doi:10.1145/3790098"
+  ],
+  "papers": [
+   {
+    "name": "IURO",
+    "count": 11,
+    "source": "Crossref",
+    "source_url": "https://api.crossref.org/works/10.1145/3604915.3608818",
+    "matched_title": "Interpretable User Retention Modeling in Recommendation",
+    "matched_year": 2023,
+    "ids": [
+     "doi:10.1145/3604915.3608818"
+    ]
+   },
+   {
+    "name": "IURO+",
+    "count": 1,
+    "source": "Crossref",
+    "source_url": "https://api.crossref.org/works/10.1145/3790098",
+    "matched_title": "Rethinking User Retention Modeling in Recommendation",
+    "matched_year": 2026,
+    "ids": [
+     "doi:10.1145/3790098"
+    ]
+   }
+  ]
+ },
  "tencent-lfm4ads-2025": {
   "count": 0,
   "source": "OpenAlex",
@@ -3457,6 +4417,30 @@
     "matched_year": 2026,
     "ids": [
      "arxiv:2612.00834"
+    ]
+   }
+  ]
+ },
+ "tencent-nova-2026": {
+  "count": 9,
+  "source": "alphaXiv",
+  "source_url": "https://www.alphaxiv.org/abs/2606.27243",
+  "fetched_on": "2026-12-27",
+  "matched_title": "NOVA: A Verification-Aware Agent Harness for Architecture Evolution in Industrial Recommender Systems",
+  "matched_year": 2026,
+  "ids": [
+   "arxiv:2606.27243"
+  ],
+  "papers": [
+   {
+    "name": "NOVA",
+    "count": 9,
+    "source": "alphaXiv",
+    "source_url": "https://www.alphaxiv.org/abs/2606.27243",
+    "matched_title": "NOVA: A Verification-Aware Agent Harness for Architecture Evolution in Industrial Recommender Systems",
+    "matched_year": 2026,
+    "ids": [
+     "arxiv:2606.27243"
     ]
    }
   ]
@@ -3529,6 +4513,30 @@
     "matched_year": 2026,
     "ids": [
      "arxiv:2609.00986"
+    ]
+   }
+  ]
+ },
+ "tencent-tlow-2026": {
+  "count": 1,
+  "source": "alphaXiv",
+  "source_url": "https://www.alphaxiv.org/abs/2608.24176",
+  "fetched_on": "2026-12-27",
+  "matched_title": "Tlow: Flow-based Item Tokenizer for Recommendation",
+  "matched_year": 2026,
+  "ids": [
+   "arxiv:2608.24176"
+  ],
+  "papers": [
+   {
+    "name": "Tlow",
+    "count": 1,
+    "source": "alphaXiv",
+    "source_url": "https://www.alphaxiv.org/abs/2608.24176",
+    "matched_title": "Tlow: Flow-based Item Tokenizer for Recommendation",
+    "matched_year": 2026,
+    "ids": [
+     "arxiv:2608.24176"
     ]
    }
   ]
@@ -3725,6 +4733,42 @@
    }
   ]
  },
+ "xiaohongshu-notellm-2024": {
+  "count": 235,
+  "source": "alphaXiv",
+  "source_url": "https://www.alphaxiv.org/abs/2405.16789",
+  "fetched_on": "2026-12-27",
+  "matched_title": "NoteLLM-2: Multimodal Large Representation Models for Recommendation",
+  "matched_year": 2024,
+  "ids": [
+   "arxiv:2403.01744",
+   "arxiv:2405.16789"
+  ],
+  "papers": [
+   {
+    "name": "NoteLLM",
+    "count": 116,
+    "source": "alphaXiv",
+    "source_url": "https://www.alphaxiv.org/abs/2403.01744",
+    "matched_title": "NoteLLM: A Retrievable Large Language Model for Note Recommendation",
+    "matched_year": 2024,
+    "ids": [
+     "arxiv:2403.01744"
+    ]
+   },
+   {
+    "name": "NoteLLM-2",
+    "count": 119,
+    "source": "alphaXiv",
+    "source_url": "https://www.alphaxiv.org/abs/2405.16789",
+    "matched_title": "NoteLLM-2: Multimodal Large Representation Models for Recommendation",
+    "matched_year": 2024,
+    "ids": [
+     "arxiv:2405.16789"
+    ]
+   }
+  ]
+ },
  "yandex-argus-2025": {
   "count": 23,
   "source": "Semantic Scholar",
@@ -3797,6 +4841,30 @@
    }
   ]
  },
+ "youtube-multitask-ranking-2019": {
+  "count": 296,
+  "source": "Crossref",
+  "source_url": "https://api.crossref.org/works/10.1145/3298689.3346997",
+  "fetched_on": "2026-12-27",
+  "matched_title": "Recommending what video to watch next",
+  "matched_year": 2019,
+  "ids": [
+   "doi:10.1145/3298689.3346997"
+  ],
+  "papers": [
+   {
+    "name": "YouTube Multitask Ranking",
+    "count": 296,
+    "source": "Crossref",
+    "source_url": "https://api.crossref.org/works/10.1145/3298689.3346997",
+    "matched_title": "Recommending what video to watch next",
+    "matched_year": 2019,
+    "ids": [
+     "doi:10.1145/3298689.3346997"
+    ]
+   }
+  ]
+ },
  "youtube-ndr-two-tower-2019": {
   "count": 467,
   "source": "OpenAlex",
@@ -3845,6 +4913,30 @@
    }
   ]
  },
+ "youtube-recsys-2010": {
+  "count": 883,
+  "source": "Crossref",
+  "source_url": "https://api.crossref.org/works/10.1145/1864708.1864770",
+  "fetched_on": "2026-12-27",
+  "matched_title": "The YouTube video recommendation system",
+  "matched_year": 2010,
+  "ids": [
+   "doi:10.1145/1864708.1864770"
+  ],
+  "papers": [
+   {
+    "name": "YouTube Co-visitation",
+    "count": 883,
+    "source": "Crossref",
+    "source_url": "https://api.crossref.org/works/10.1145/1864708.1864770",
+    "matched_title": "The YouTube video recommendation system",
+    "matched_year": 2010,
+    "ids": [
+     "doi:10.1145/1864708.1864770"
+    ]
+   }
+  ]
+ },
  "youtube-reinforce-topk-2019": {
   "count": 586,
   "source": "Semantic Scholar",
@@ -3869,6 +4961,30 @@
    }
   ]
  },
+ "youtube-self-evolving-recsys-2026": {
+  "count": 38,
+  "source": "alphaXiv",
+  "source_url": "https://www.alphaxiv.org/abs/2602.10226",
+  "fetched_on": "2026-12-27",
+  "matched_title": "Self-Evolving Recommendation System: End-To-End Autonomous Model Optimization With LLM Agents",
+  "matched_year": 2026,
+  "ids": [
+   "arxiv:2602.10226"
+  ],
+  "papers": [
+   {
+    "name": "Self-Evolving Recommendation System",
+    "count": 38,
+    "source": "alphaXiv",
+    "source_url": "https://www.alphaxiv.org/abs/2602.10226",
+    "matched_title": "Self-Evolving Recommendation System: End-To-End Autonomous Model Optimization With LLM Agents",
+    "matched_year": 2026,
+    "ids": [
+     "arxiv:2602.10226"
+    ]
+   }
+  ]
+ },
  "youtube-semantic-ids-ranking-2023": {
   "count": 123,
   "source": "Semantic Scholar",
@@ -3889,6 +5005,30 @@
     "matched_year": 2023,
     "ids": [
      "doi:10.1145/3640457.3688190"
+    ]
+   }
+  ]
+ },
+ "youtube-sidec-2026": {
+  "count": 3,
+  "source": "alphaXiv",
+  "source_url": "https://www.alphaxiv.org/abs/2607.24865",
+  "fetched_on": "2026-12-27",
+  "matched_title": "Tokens are All You Need: Dual-purpose Semantic IDs for Achieving LLM-Level I/O Efficiency in recommendation systems",
+  "matched_year": 2026,
+  "ids": [
+   "arxiv:2607.24865"
+  ],
+  "papers": [
+   {
+    "name": "SiDec",
+    "count": 3,
+    "source": "alphaXiv",
+    "source_url": "https://www.alphaxiv.org/abs/2607.24865",
+    "matched_title": "Tokens are All You Need: Dual-purpose Semantic IDs for Achieving LLM-Level I/O Efficiency in recommendation systems",
+    "matched_year": 2026,
+    "ids": [
+     "arxiv:2607.24865"
     ]
    }
   ]

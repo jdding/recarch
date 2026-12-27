@@ -1,0 +1,15 @@
+alt|让各排序目标分别决定如何组合共享专家。
+caption.fig|图 2 和图 3
+caption.note|服务时将位置特征设为缺失，位置偏差实验有单独的对照。
+columns.0.label|候选
+columns.0.boxes.0.text.0|观看历史
+columns.0.boxes.0.text.1|视频特征
+columns.1.label|共享层
+columns.1.boxes.0.text.0|专家池
+columns.1.boxes.0.text.1|共享输入
+columns.2.label|任务层
+columns.2.boxes.0.text.0|分任务门控
+columns.2.boxes.0.text.1|独立预测塔
+columns.3.label|排序
+columns.3.boxes.0.text.0|参与度
+columns.3.boxes.0.text.1|满意度

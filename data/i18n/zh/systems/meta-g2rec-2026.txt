@@ -7,10 +7,10 @@ deployed_in|Meta 多个产品场景，具体场景未披露
 scale_short|多个场景开展短期和长期线上 A/B
 key_result|Meta 报告上线后多项互动指标提升 0.06% 至 0.19%
 results_reported|第 5.3 节描述了 G2Rec 在 Meta 多个产品场景的上线，包含 7 天短期和更长期的线上 A/B。原文报告会话内改善超过 0.03%，多项互动指标提升 0.06% 至 0.19%。举例包括总使用时长、点赞与分享，但原文未给出各指标、各实验或各场景对应的提升幅度，也未描述线上对照。
-version_note|RecSys 工业赛道官方程序确认收录。上线证据核对自作者全文，ACM 托管的正式全文待核。
-serving_infra|物品共交互图及兴趣 token 均离线计算。原文提到各产品场景有专门适配，未披露生产服务链路。
-stages.0.model_family|融合图兴趣分布的自回归序列推荐
-stages.0.details|在每个已交互物品的 token 后插入其兴趣分布，建模历史中的兴趣变化。
+version_note|RecSys 2026 工业赛道，第 1515 至 1524 页。架构与线上结果依据作者稿第 3、4 和 5.3 节，出版全文尚待核对。
+serving_infra|Meta 用分布式图引擎定期离线聚类共交互图，请求时无需运行聚类。原文未给出端到端服务延迟。
+stages.0.model_family|分布式图聚类
+stages.0.details|定期离线更新每个物品归属多个兴趣原型的权重。
 id_tokenization.approach|物品 ID 与连续兴趣 token 并用
 id_tokenization.details|兴趣 token 是该物品对应的多个兴趣原型嵌入的加权组合。
 features_signals.0|从用户交互中聚合的物品共交互关系
@@ -39,3 +39,6 @@ deployment.online_lifts.0.metric|多项互动指标提升范围
 deployment.online_lifts.0.value|+0.06% 至 +0.19%
 deployment.online_lifts.1.metric|原文报告的会话内改善
 deployment.online_lifts.1.value|超过 +0.03%
+deployment.notes.0|第 4 节说明聚类定期离线运行。第 5.4 节在 Amazon Beauty 上计时。第 5.3 节的线上结果没有把增幅逐一归到具体指标。
+stages.1.model_family|融合图兴趣分布的自回归序列推荐
+stages.1.details|在每个已交互物品的 token 后插入其兴趣分布，建模历史中的兴趣变化。

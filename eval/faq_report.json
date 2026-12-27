@@ -1,6 +1,6 @@
 {
- "candidates": 1736,
- "kept": 1733,
+ "candidates": 1772,
+ "kept": 1769,
  "discarded": [
   {
    "id": "kuaishou-onemall-2026",
@@ -26,7 +26,7 @@
   "prompt_injection": 20,
   "pdf_request": 15
  },
- "cards": 195,
+ "cards": 199,
  "discard_reasons": {
   "answer too long": 1,
   "card has no such field": 2

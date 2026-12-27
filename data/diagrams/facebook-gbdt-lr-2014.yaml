@@ -1,0 +1,42 @@
+alt: Let the trees learn feature combinations and the linear model adapt to fresh labels.
+caption:
+  fig: Figures 1 and 4
+  work: Practical Lessons from Predicting Clicks on Ads at Facebook
+  url: https://doi.org/10.1145/2648584.2648589
+  note: The arrow from leaves to the classifier represents a sparse encoding.
+columns:
+- label: Impression
+  boxes:
+  - id: b0
+    kind: input
+    text:
+    - Ad context
+    - Past activity
+- label: Trees
+  boxes:
+  - id: b1
+    kind: module
+    text:
+    - Boosted trees
+    - Leaf per tree
+- label: Classifier
+  boxes:
+  - id: b2
+    kind: module
+    text:
+    - Sparse features
+    - Online LR
+- label: Score
+  boxes:
+  - id: b3
+    kind: output
+    text:
+    - Click probability
+    - Per impression
+edges:
+- - b0
+  - b1
+- - b1
+  - b2
+- - b2
+  - b3

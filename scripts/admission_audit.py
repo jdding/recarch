@@ -12,14 +12,18 @@ MAIN = re.compile(r'^(KDD|RecSys 20\d\d$|RecSys 20\d\d \(?[^wl]|WWW|SIGIR|SIGMOD
 def months_since(fp):
     y, m = map(int, str(fp).split("-")[:2]); return (today.year - y) * 12 + (today.month - m)
 
+def long_venue(venue):
+    # A venue prefix alone cannot promote a short paper, including in a lineage.
+    return bool(MAIN.match(venue)) and not re.search(r"\b(short|workshop|demo|[1-5] pages)\b", venue, re.I)
+
 def audit(c):
     n = (cit.get(c["id"]) or {}).get("count")          # system-level total
     papers = (cit.get(c["id"]) or {}).get("papers") or []
     split = " + ".join(str(p["count"]) for p in papers) if len(papers) > 1 else None
     shown = f"{n}，各版本 {split}" if split else str(n)
     v = str(c.get("venue") or ""); ev = c.get("evidence_level"); code = (c.get("code") or {}).get("status")
-    has_main_venue = bool(MAIN.match(v)) or any(
-        MAIN.match(version.get("venue", "")) for version in c.get("versions") or []
+    has_main_venue = long_venue(v) or any(
+        long_venue(version.get("venue") or "") for version in c.get("versions") or []
     )
     st = {s.get("type") for s in c.get("sources", [])}
     blog = bool(st & {"engineering_blog", "documentation", "press"}) and "paper" not in st
@@ -42,8 +46,8 @@ def audit(c):
         elif (n or 0) >= 50: ex.append(f"仅 arXiv，被引 {shown} 达 50 以上，例外通过")
         else: soft.append(f"仅 arXiv 已 {m} 个月，被引 {shown}，无官方完整代码")
     if v and not has_main_venue:
-        if canon: ex.append(f"来源 {v.split(' (')[0]} 非主会场，被引 {shown}，豁免")
-        else: soft.append("来源非主会场：" + v.split(" (")[0] + (" 工作坊" if re.search("workshop|ORSUM|DLRS", v, re.I) else ""))
+        if canon: ex.append(f"来源 {v}，按被引 {shown} 豁免长文要求")
+        else: soft.append(f"未确认长文来源 {v}")
     status = "不达标" if fail else "边缘" if soft else "豁免通过" if ex else "达标"
     return dict(id=c["id"], status=status, total=n, per_version=[(p["name"], p["count"]) for p in papers] if len(papers) > 1 else None, fail=fail, soft=soft, ex=ex)
 

@@ -16,7 +16,8 @@ updates: []
 system_type: recommendation
 evidence_level: production_described
 tldr: OxygenREC V2 uses future actions to teach a generator which candidates to prefer during training.
-summary: A behavior instruction steers generation toward a target action. Self-distillation uses future interactions as privileged training information. The model serves several product surfaces with different incumbents. The serving path does not require a separate reward model.
+summary: A behavior instruction steers generation toward a target action. Self-distillation uses future interactions as privileged training information. The model serves several product
+  surfaces with different incumbents. The serving path does not require a separate reward model.
 paradigms:
 - generative-retrieval
 stages:
@@ -38,9 +39,10 @@ serving_infra: The model serves several product surfaces with different incumben
 scale:
 - metric: Online evaluation
   value: Bucketed by surface, shares undisclosed
-results_reported: '§6, Table 6 · OxygenREC V2 vs. The incumbent model on each respective surface. Bucketed by surface, shares undisclosed. Homepage floor UCTCVR +3.62%, Homepage floor GMV +21.21%, Cart overlay GMV -2.34%. '
+results_reported: Section 6.3, Table 6. V2 was tested against the incumbent on each of six surfaces. Homepage floor UCTCVR rose 3.62% and GMV rose 21.21%. Add-to-cart overlay GMV changed
+  by -2.34%, p = 0.23. Scenario 6 GMV rose 4.25%, p = 0.048. V2 traffic shares are undisclosed.
 caveats:
-- The cart overlay GMV change lacks a significance marker. The homepage effect should not be generalized to checkout.
+- The cart overlay GMV change was statistically inconclusive at p = 0.23. Scenario 6 tested the post-training change separately.
 unknown_fields:
 - Production cost per request
 sources:
@@ -50,10 +52,13 @@ sources:
 - title: 'OxygenREC: an instruction-following generative framework for E-commerce recommendation'
   url: https://doi.org/10.1145/3805712.3808404
   type: paper
-version_note: The first publication predates the current observation window. The SIGIR paper spans five pages. Eligibility for the combined lineage is unresolved.
+- title: OxygenREC · first public manuscript
+  url: https://arxiv.org/abs/2512.22386
+  type: paper
+version_note: The SIGIR 2026 proceedings cover the original system on pp. 5087–5091. The table below follows the July 2026 V2 preprint alone. The lineage starts in December 2025.
 fulltext:
   pdf_url: https://arxiv.org/pdf/2607.24255v1
-  sections_read: Architecture and serving, §6, Table 6
+  sections_read: §6.3, Table 6
   verified_on: '2026-12-27'
 code:
   status: none
@@ -65,23 +70,28 @@ deployed_in: JD.com homepage, channel and checkout recommendations
 scale_short: Bucketed by surface, shares undisclosed
 key_result: Homepage floor GMV rose 21.21%. The cart overlay had a different outcome.
 results_table:
-  note: Online comparison in §6, Table 6.
+  note: V2, §6.3, Table 6. Each row uses the incumbent on that surface.
   online:
-  - setting: JD.com homepage, channel and checkout recommendations
+  - setting: Homepage floor
     method: OxygenREC V2
-    metric: Homepage floor UCTCVR
+    metric: UCTCVR
     result: +3.62%
     versus: The incumbent model on each respective surface
-  - setting: JD.com homepage, channel and checkout recommendations
+  - setting: Homepage floor
     method: OxygenREC V2
-    metric: Homepage floor GMV
+    metric: GMV
     result: +21.21%
     versus: The incumbent model on each respective surface
-  - setting: JD.com homepage, channel and checkout recommendations
+  - setting: Add-to-cart overlay
     method: OxygenREC V2
-    metric: Cart overlay GMV
+    metric: GMV
     result: -2.34%
     versus: The incumbent model on each respective surface
+  - method: OxygenREC V2
+    metric: GMV
+    result: +4.25%
+    versus: The incumbent model on each respective surface
+    setting: Scenario 6
 deployment:
   online_evidence: online_numbers
   scenario: JD.com homepage, channel and checkout recommendations
@@ -95,15 +105,17 @@ deployment:
     value: +21.21%
   - metric: Cart overlay GMV
     value: -2.34%
+  - metric: Scenario 6 GMV
+    value: +4.25%
   training_compute: not_reported
   serving_latency: not_reported
   serving_qps: not_reported
   inference_cost: not_reported
   hardware: not_reported
   notes:
-  - The cart overlay GMV change lacks a significance marker. The homepage effect should not be generalized to checkout.
+  - The cart overlay GMV change was statistically inconclusive at p = 0.23. Scenario 6 tested the post-training change separately.
   fulltext_refs:
-  - §6, Table 6 Bucketed by surface, shares undisclosed
+  - V2 §6.3, Table 6. Original system split only in SIGIR 2026 §3.3, Table 3.
   basis: full_text
   checked_on: '2026-12-27'
 version: OxygenREC V2
@@ -112,7 +124,8 @@ versions:
   first_public: 2025-12
   source: https://doi.org/10.1145/3805712.3808404
   venue: SIGIR 2026 short paper
-  note: Instruction-conditioned recommendation.
+  note: SIGIR 2026, §3.3, Table 3. The original trial used 10% control and 10% treatment against the best production strategies without OxygenREC. The split applies only to the original
+    trial.
 - name: OxygenREC V2
   first_public: 2026-07
   source: https://arxiv.org/pdf/2607.24255v1

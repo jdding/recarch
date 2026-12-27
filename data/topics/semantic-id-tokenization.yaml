@@ -113,3 +113,6 @@ readings:
 - title: 'TokenMinds: pretrained user tokens and embeddings for user understanding in large recommender systems'
   url: https://arxiv.org/abs/2606.25147v1
   note: TokenMinds applies discrete codes to users. Compare what each code represents before transferring item-side collision metrics.
+- title: G2Rec · Structuring and Tokenizing Distributed User Interest Context for Generative Recommendation
+  url: https://arxiv.org/html/2606.20554v1#S3
+  note: The model keeps the item token and adds a continuous mixture of interests from the co-engagement graph. Code collisions matter when decoding item identities. Here the extra token represents overlapping interests.

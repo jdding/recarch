@@ -1,0 +1,92 @@
+id: youtube-recsys-2010
+name: YouTube Co-visitation
+company: Google / YouTube
+year: 2010
+era: classic
+first_public: 2010-09
+venue: RecSys 2010 (4 pages)
+venue_year: 2010
+published_version_checked: true
+primary_source: https://doi.org/10.1145/1864708.1864770
+added_on: '2026-12-27'
+last_verified: '2026-12-27'
+updates: []
+system_type: recommendation
+evidence_level: production_described
+paradigms:
+- item-cf
+id_tokenization:
+  approach: null
+  details: null
+sources:
+- title: The YouTube Video Recommendation System
+  url: https://doi.org/10.1145/1864708.1864770
+  type: paper
+- title: Google Research publication record
+  url: https://research.google/pubs/the-youtube-video-recommendation-system/
+  type: documentation
+code:
+  status: none
+  checked_on: '2026-12-27'
+  repos: []
+deployment:
+  online_evidence: online_numbers
+  ab_traffic: not_reported
+  ab_duration: not_reported
+  baseline: Most Viewed page for the browse comparison
+  online_lifts:
+  - metric: Browse CTR as a share of Most Viewed CTR
+    value: 207%
+  training_compute: not_reported
+  serving_latency: not_reported
+  serving_qps: not_reported
+  inference_cost: not_reported
+  hardware: not_reported
+  fulltext_refs:
+  - §2.4–2.6, §3, §4, Figure 2
+  basis: full_text
+  checked_on: '2026-12-27'
+  scenario: YouTube browse pages and homepage
+  notes:
+  - The 21 days cover a page comparison. The authors give no A/B duration for these figures.
+surface: YouTube personalized home and browse recommendations
+era_reason: Session counts and graph expansion generate candidates.
+tldr: YouTube starts from videos a viewer watched, liked or saved and follows links to videos often watched in the same session.
+summary: The system adjusts co-watch counts for popularity and expands from recent videos through a directed graph. Ranking balances quality, personal relevance and diversity. Keeping
+  the seed for each candidate lets the interface explain a recommendation.
+stages:
+- stage: retrieval
+  model_family: Co-visitation graph
+  details: Keep the strongest outgoing links above a threshold and expand a limited number of hops.
+- stage: rank
+  model_family: Quality and relevance scoring
+  details: Rank candidates using video quality and user-specific signals, then reduce redundancy across seeds and channels.
+features_signals:
+- Session co-views, watches, likes and favorites
+training:
+  mode: Batch computation several times per day
+  objectives:
+  - Estimate relatedness from co-views, usually counted over 24 hours
+serving_infra: MapReduce generates lists in advance. Read-only Bigtable servers return the results, with most of the request time spent on network transit.
+scale:
+- metric: Activity logs
+  value: Millions of users and tens of billions of events
+results_reported: In the 2010 paper, Section 4 and Figure 2 compare browse pages over 21 days. Average recommendation CTR was 207% of Most Viewed CTR. Separately, recommendations at
+  the top of the homepage accounted for about 60% of video clicks there.
+caveats:
+- The paper describes A/B testing separately. The browse-page comparison has no stated random assignment. Homepage click share depends on position.
+unknown_fields:
+- Randomized effect, traffic shares and absolute request latency
+version_note: RecSys 2010, pp. 293–296. Section 2 covers generation and serving. Section 4 reports page comparisons.
+core_idea: Precompute recommendations from co-watched videos and retain the seed behind each suggestion.
+deployed_in: YouTube homepage and browse pages in 2010
+scale_short: Millions of users
+key_result: Browse CTR was 207% of the Most Viewed baseline.
+results_table:
+  note: Figure 2 expresses CTR as a share of the baseline. The homepage uses a different denominator.
+  online:
+  - setting: Browse pages over 21 days
+    method: Co-visitation
+    metric: Average CTR ratio
+    result: 207%
+    versus: Most Viewed page

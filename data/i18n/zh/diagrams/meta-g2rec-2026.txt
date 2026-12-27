@@ -1,0 +1,15 @@
+alt|为用户历史中的每个物品附一个从离线共交互图中提取的兴趣 token。
+caption.fig|作者稿第 3 至 4 节
+caption.note|兴趣分布以连续向量表示，与物品 token 一同输入模型。
+columns.0.label|行为
+columns.0.boxes.0.text.0|共同交互
+columns.0.boxes.0.text.1|物品图
+columns.1.label|离线计算
+columns.1.boxes.0.text.0|软聚类
+columns.1.boxes.0.text.1|兴趣权重
+columns.2.label|历史序列
+columns.2.boxes.0.text.0|物品 token
+columns.2.boxes.0.text.1|兴趣 token
+columns.3.label|序列模型
+columns.3.boxes.0.text.0|下一物品
+columns.3.boxes.0.text.1|辅助兴趣目标

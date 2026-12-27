@@ -1,0 +1,42 @@
+alt: Add an offline graph-derived interest profile token after each item in the user's history.
+caption:
+  fig: Author manuscript, Sections 3–4
+  work: Structuring and Tokenizing Distributed User Interest Context for Generative Recommendation
+  url: https://doi.org/10.1145/3773078.3831928
+  note: The profile is continuous and accompanies the item token.
+columns:
+- label: Behavior
+  boxes:
+  - id: b0
+    kind: input
+    text:
+    - Co-engagement
+    - Item graph
+- label: Offline
+  boxes:
+  - id: b1
+    kind: module
+    text:
+    - Soft clustering
+    - Interest weights
+- label: History
+  boxes:
+  - id: b2
+    kind: module
+    text:
+    - Item tokens
+    - Profile tokens
+- label: Sequence model
+  boxes:
+  - id: b3
+    kind: output
+    text:
+    - Next item
+    - Interest target
+edges:
+- - b0
+  - b1
+- - b1
+  - b2
+- - b2
+  - b3

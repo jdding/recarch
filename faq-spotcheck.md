@@ -4,75 +4,75 @@
 请看三件事：答案是否忠实于卡片，读起来是否自然，有没有把未报告说成已报告。
 确认没问题后，把对应 data/faq/<id>.yaml 的 reviewed 改成 true，卡片页才会显示问答。
 
-## 1. bytedance-trinity / what
+## 1. ant-reland-2024 / what
 
-- 英文问：What is Trinity, in one sentence?
-- 英文答：MERGE adapts the clusters that Trinity uses to retrieve videos from a viewer’s long-term interests.
-- 中文问：如何用一句话介绍 Trinity？
-- 中文答：MERGE 随视频分布变化调整聚类，Trinity 再按用户的长期兴趣从各簇中召回视频。
+- 英文问：What is ReLand, in one sentence?
+- 英文答：ReLand asks an LLM to reason about a sample of users, then reuses the resulting explanations for similar requests.
+- 中文问：如何用一句话介绍 ReLand？
+- 中文答：ReLand 让语言模型为部分用户生成推荐理由，再将这些理由复用于相似请求。
 - 引用字段：tldr
 - 抽查结论：[ ] 通过  [ ] 有问题
 
-## 2. jd-gcrank-2026 / unknown
+## 2. meta-g2rec-2026 / inputs
 
-- 英文问：What does the source of GCRank not report?
-- 英文答：The source does not report: LLM serving hardware; knowledge base cache hit rate; model parameter count; user and request volume.
-- 中文问：GCRank 的原文有哪些没有报告？
-- 中文答：原文没有报告：大模型在线服务硬件；知识库缓存命中率；模型参数量；用户和请求量。
-- 引用字段：unknown_fields.0, unknown_fields.1, unknown_fields.2, unknown_fields.3
+- 英文问：What inputs does G2Rec use?
+- 英文答：IDs and tokenization: Continuous interest-profile tokens alongside item identity. Input signals: Item co-engagement aggregated from user interactions; Item embeddings and users' ordered interaction histories.
+- 中文问：G2Rec 用了哪些输入？
+- 中文答：ID 与 token 化：物品 ID 与连续兴趣 token 并用。 输入特征：从用户交互中聚合的物品共交互关系；物品嵌入和按时间排序的用户交互历史。
+- 引用字段：id_tokenization.approach, features_signals.0, features_signals.1
 - 抽查结论：[ ] 通过  [ ] 有问题
 
-## 3. meta-dv365-2025 / online
+## 3. alibaba-bar-2025 / caveats
 
-- 英文问：What live evidence, control, duration and traffic split are reported for DV365?
-- 英文答：Online numbers. Control: Each downstream model before adding DV365. Duration: not reported. Traffic: not reported.
-- 中文问：DV365 有哪些线上证据？对照、时长和分流如何？
-- 中文答：有线上数据。对照：各下游模型接入 DV365 前的配置。实验时长：未报告。分流：未报告。
-- 引用字段：deployment.online_evidence, deployment.baseline, deployment.ab_duration, deployment.ab_traffic
+- 英文问：What should I keep in mind when reading the results of BAR?
+- 英文答：The paper states the online revenue gain is the joint effect of the three components: a month-long per-component traffic split was not affordable in production, so the attribution of individual components rests on offline evidence and the responsiveness metrics. Recall is scored against the exposure of the incumbent system and PairAcc against the authors' own monotonicity prior; the paper notes the online results are what ultimately test them, and the perturbation magnitudes are not verified against logged bid-change distributions.
+- 中文问：读 BAR 的结果时要注意什么？
+- 中文答：论文说明线上收入提升是三个组件的联合效果：一个月内无法承受按组件拆分流量，组件归因依赖离线证据与响应性指标。 Recall 以现役系统的曝光为参照、PairAcc 以作者自己的单调性先验为参照；论文指出真正检验它们的是线上结果，且扰动幅度未对照日志中的出价变化分布核验。
+- 引用字段：caveats.0, caveats.1
 - 抽查结论：[ ] 通过  [ ] 有问题
 
-## 4. alibaba-edgerec-2020 / core
+## 4. pinnerformer-2022 / core
 
-- 英文问：What is the core idea of EdgeRec?
-- 英文答：Send candidate embeddings from the cloud and refresh their order locally as user behavior arrives.
-- 中文问：EdgeRec 的核心思路是什么？
-- 中文答：云端下发候选嵌入，手机在新行为发生时更新展示顺序。
+- 英文问：What is the core idea of PinnerFormer user representation?
+- 英文答：A causal transformer over recent actions produces a user embedding in daily batch.
+- 中文问：PinnerFormer user representation 的核心思路是什么？
+- 中文答：在近期行为上做因果 transformer，按天批量产出用户 embedding。
 - 引用字段：core_idea
 - 抽查结论：[ ] 通过  [ ] 有问题
 
-## 5. ple-tencent-2020 / what
+## 5. amazon-p-companion-2020 / what
 
-- 英文问：What is PLE, in one sentence?
-- 英文答：PLE separates task experts from shared experts at successive layers so that each video prediction task can select the information it uses.
-- 中文问：如何用一句话介绍 PLE？
-- 中文答：PLE 逐层分开任务专属专家与共享专家，让每个视频预测任务选择需要的信息。
+- 英文问：What is P-Companion, in one sentence?
+- 英文答：P-Companion predicts which kinds of products go together before finding a match within each kind.
+- 中文问：如何用一句话介绍 P-Companion？
+- 中文答：P-Companion 先预测哪些品类能满足同一购买需求，再到每个品类里找互补商品。
 - 引用字段：tldr
 - 抽查结论：[ ] 通过  [ ] 有问题
 
-## 6. alibaba-mine-then-train-2026 / unknown
+## 6. meituan-mt-star-2026 / scale
 
-- 英文问：What does the source of Mine-Then-Train not report?
-- 英文答：The source does not report: A/B traffic share, bucket count and test duration; Training compute, GPU counts and fine-tuning duration of the proposed method; Serving latency, QPS and hardware of the display advertising system; Absolute AUC and GAUC values of the NMRL experiments, reported only as relative lifts; Inference cost change of the updated encoder in production.
-- 中文问：Mine-Then-Train 的原文有哪些没有报告？
-- 中文答：原文没有报告：A/B 流量占比、分桶数与测试时长；所提方法的训练算力、GPU 数量与微调时长；展示广告系统的服务延迟、QPS 与硬件；NMRL 实验的绝对 AUC 与 GAUC，论文只给相对提升；更新后编码器在生产中的推理成本变化。
-- 引用字段：unknown_fields.0, unknown_fields.1, unknown_fields.2, unknown_fields.3, unknown_fields.4
+- 英文问：What scale does MT-STAR report?
+- 英文答：Online decoding: Beam width 100 in the hotel retrieval service. Inference benchmark: L40 at 60 QPS, SLM mean 19 ms and P90 33 ms.
+- 中文问：MT-STAR 报告了哪些规模信息？
+- 中文答：线上解码：酒店召回服务的束宽为 100。 推理测试：L40 在 60 QPS 下运行 SLM，平均 19 ms，P90 为 33 ms。
+- 引用字段：scale.0, scale.1
 - 抽查结论：[ ] 通过  [ ] 有问题
 
-## 7. taobao-ice-2026 / who
+## 7. alibaba-hisac-2026 / who
 
-- 英文问：Who developed ICE and for which task?
-- 英文答：Alibaba / Taobao · Taobao list reranking.
-- 中文问：ICE 由谁开发，用于什么场景？
-- 中文答：开发团队 · 阿里巴巴 / 淘宝。淘宝列表重排。
+- 英文问：Who developed HiSAC and for which task?
+- 英文答：Alibaba · Ranking-stage sequence modeling on Taobao homepage "Guess What You Like".
+- 中文问：HiSAC 由谁开发，用于什么场景？
+- 中文答：开发团队 · 阿里巴巴。淘宝首页「猜你喜欢」的排序阶段序列建模。
 - 引用字段：company, deployed_in
 - 抽查结论：[ ] 通过  [ ] 有问题
 
-## 8. tencent-lfm4ads-2025 / who
+## 8. bytedance-lemur-2025 / who
 
-- 英文问：Who developed LFM4Ads and for which task?
-- 英文答：Tencent · Tencent advertising platform, 10+ launches since Q4 2024 including Weixin Moments and Channels.
-- 中文问：LFM4Ads 由谁开发，用于什么场景？
-- 中文答：开发团队 · 腾讯。腾讯广告平台，2024 年第 4 季度以来上线 10+ 次，含朋友圈与视频号。
+- 英文问：Who developed LEMUR and for which task?
+- 英文答：ByteDance · Douyin Search video ranking, fully deployed.
+- 中文问：LEMUR 由谁开发，用于什么场景？
+- 中文答：开发团队 · 字节跳动。抖音搜索视频排序，已全量部署。
 - 引用字段：company, deployed_in
 - 抽查结论：[ ] 通过  [ ] 有问题
 
@@ -85,191 +85,191 @@
 - 引用字段：key_result
 - 抽查结论：[ ] 通过  [ ] 有问题
 
-## 10. huawei-ubr-2020 / core
+## 10. google-ads-ftrl-2013 / who
 
-- 英文问：What is the core idea of UBR?
-- 英文答：Turn the current ad request into a query over the user's own history.
-- 中文问：UBR 的核心思路是什么？
-- 中文答：把当前广告请求变成面向用户历史的检索查询。
+- 英文问：Who developed Google Ads CTR prediction and for which task?
+- 英文答：Google · Google sponsored search ad click prediction.
+- 中文问：Google Ads CTR prediction 由谁开发，用于什么场景？
+- 中文答：开发团队 · Google。Google 搜索广告点击预估。
+- 引用字段：company, deployed_in
+- 抽查结论：[ ] 通过  [ ] 有问题
+
+## 11. sim-alibaba-2020 / core
+
+- 英文问：What is the core idea of SIM?
+- 英文答：A General Search Unit retrieves relevant behaviors from the lifelong sequence, then an Exact Search Unit attends over them.
+- 中文问：SIM 的核心思路是什么？
+- 中文答：General Search Unit 从终身序列中检索相关行为，再由 Exact Search Unit 对它们做 attention。
 - 引用字段：core_idea
 - 抽查结论：[ ] 通过  [ ] 有问题
 
-## 11. kuaishou-quasid-2026 / training
+## 12. taobao-pailitao-mmsearch-2026 / inputs
 
-- 英文问：How is QuaSID trained?
-- 英文答：Training mode: Offline periodic training of the tokenizer, then application in retrieval and ranking. Objectives: Reconstruction and residual quantization; Hamming-guided margin repulsion; Dual-tower contrastive loss.
-- 中文问：QuaSID 是怎么训练的？
-- 中文答：训练方式：离线周期性训练分词器，再应用到召回和排序中。 训练目标：重建和残差量化；Hamming 引导的 margin 排斥；双塔对比损失。
+- 英文问：What inputs does PailitaoMMSearch 2.0 use?
+- 英文答：IDs and tokenization: Semantic ID. Input signals: Query image, instruction and product codes.
+- 中文问：PailitaoMMSearch 2.0 用了哪些输入？
+- 中文答：ID 与 token 化：Semantic ID。 输入特征：查询图片、文字指令与商品码。
+- 引用字段：id_tokenization.approach, features_signals.0
+- 抽查结论：[ ] 通过  [ ] 有问题
+
+## 13. youtube-recsys-2010 / what
+
+- 英文问：What is YouTube Co-visitation, in one sentence?
+- 英文答：YouTube starts from videos a viewer watched, liked or saved and follows links to videos often watched in the same session.
+- 中文问：如何用一句话介绍 YouTube Co-visitation？
+- 中文答：YouTube 从用户看过、喜欢或收藏的视频出发，沿共看关系寻找同一会话中经常一起观看的视频。
+- 引用字段：tldr
+- 抽查结论：[ ] 通过  [ ] 有问题
+
+## 14. tencent-higr-2025 / caveats
+
+- 英文问：What should I keep in mind when reading the results of HiGR?
+- 英文答：Earlier manuscripts reported 2% of traffic. The proceedings specify 5% of live traffic. The online comparison is against an incumbent multi-stage system that the paper does not describe, so the lift cannot be attributed to the slate decoder alone.
+- 中文问：读 HiGR 的结果时要注意什么？
+- 中文答：早期稿件写作 2% 流量。出版版明确给出 5% 线上流量。 线上对比的是论文没有描述的线上多阶段系统，所以提升不能只归因于 slate 解码器。
+- 引用字段：caveats.0, caveats.1
+- 抽查结论：[ ] 通过  [ ] 有问题
+
+## 15. tiktok-ttgl-2025 / what
+
+- 英文问：What is TTGL, in one sentence?
+- 英文答：TTGL exposes the same graph representations to several TikTok services while letting each service choose its own retrieval path.
+- 中文问：如何用一句话介绍 TTGL？
+- 中文答：TTGL 把图表示共享给多个 TikTok 业务，各业务分别选择适合的召回路径。
+- 引用字段：tldr
+- 抽查结论：[ ] 通过  [ ] 有问题
+
+## 16. doordash-homepage-2022 / training
+
+- 英文问：How is DoorDash homepage ranking trained?
+- 英文答：Training mode: Daily refresh of data driving UR and uncertainty. Objectives: Conversion probability.
+- 中文问：DoorDash homepage ranking 是怎么训练的？
+- 中文答：训练方式：每天刷新驱动 UR 和不确定性的数据。 训练目标：转化概率。
 - 引用字段：training.mode, training.objectives
 - 抽查结论：[ ] 通过  [ ] 有问题
 
-## 12. amap-intsr-2025 / unknown
+## 17. kuaishou-oneloc-2025 / online
 
-- 英文问：What does the source of IntSR not report?
-- 英文答：The source does not report: Traffic by arm and statistical uncertainty; Absolute online metric values; only relative lifts are reported; Production QPS; Training compute for the public-dataset experiments; Rollout dates for the deployed scenarios.
-- 中文问：IntSR 的原文有哪些没有报告？
-- 中文答：原文没有报告：各组流量及统计不确定性；线上指标的绝对值，只报告了相对提升；线上 QPS；公开数据集实验的训练算力；各场景的全量上线时间。
-- 引用字段：unknown_fields.0, unknown_fields.1, unknown_fields.2, unknown_fields.3, unknown_fields.4
-- 抽查结论：[ ] 通过  [ ] 有问题
-
-## 13. alibaba-urm-2025 / what
-
-- 英文问：What is URM, in one sentence?
-- 英文答：URM adds a text-conditioned retrieval channel to Alibaba ads. Revenue rose 3.13% at a fixed serving quota.
-- 中文问：如何用一句话介绍 URM？
-- 中文答：URM 为阿里广告增加一个按文本目标召回的通道。服务配额不变时，广告收入增加 3.13%。
-- 引用字段：tldr
-- 抽查结论：[ ] 通过  [ ] 有问题
-
-## 14. pinterest-itemsage-2022 / inputs
-
-- 英文问：What inputs does ItemSage use?
-- 英文答：Input signals: Product images, text, graph neighbors and shopping actions.
-- 中文问：ItemSage 用了哪些输入？
-- 中文答：输入特征：商品图像、文本、图邻居和购物行为。
-- 引用字段：features_signals.0
-- 抽查结论：[ ] 通过  [ ] 有问题
-
-## 15. onerec-kuaishou / online
-
-- 英文问：What live evidence, control, duration and traffic split are reported for OneRec?
-- 英文答：Online numbers. Control: OneRec-V1. Duration: One week. Traffic: 5% of traffic in the experimental arm. Control share undisclosed.
-- 中文问：OneRec 有哪些线上证据？对照、时长和分流如何？
-- 中文答：有线上数据。对照：OneRec-V1。实验时长：一周。分流：实验组占流量 5%，对照组份额未披露。
+- 英文问：What live evidence, control, duration and traffic split are reported for OneLoc?
+- 英文答：Online numbers. Control: The production-level multi-stage pipeline with multi-channel retrieval, coarse and fine ranking and link-specific refinements. Duration: One week. Traffic: 10% of traffic in the treatment group, control on the production pipeline.
+- 中文问：OneLoc 有哪些线上证据？对照、时长和分流如何？
+- 中文答：有线上数据。对照：生产级多阶段管线：多路召回、粗排精排和链路级重排。实验时长：一周。分流：实验组 10% 流量，对照组用生产管线。
 - 引用字段：deployment.online_evidence, deployment.baseline, deployment.ab_duration, deployment.ab_traffic
 - 抽查结论：[ ] 通过  [ ] 有问题
 
-## 16. kuaishou-poem-2026 / core
+## 18. taobao-pi2i-2026 / core
 
-- 英文问：What is the core idea of POEM?
-- 英文答：Read the relative preferences of the ranker as an extra sequence for retrieval.
-- 中文问：POEM 的核心思路是什么？
-- 中文答：把排序器的相对偏好转换成召回可读的额外序列。
+- 英文问：What is the core idea of PI2I?
+- 英文答：Keep the item index broad until user-specific evidence is available.
+- 中文问：PI2I 的核心思路是什么？
+- 中文答：等拿到个性化信号后再缩小相似物品候选池。
 - 引用字段：core_idea
 - 抽查结论：[ ] 通过  [ ] 有问题
 
-## 17. pinterest-transact / who
+## 19. kuaishou-twin / who
 
-- 英文问：Who developed TransAct and for which task?
-- 英文答：Pinterest · Pinterest Homefeed ranking, serving production traffic.
-- 中文问：TransAct 由谁开发，用于什么场景？
-- 中文答：开发团队 · Pinterest。Pinterest 首页信息流排序，服务生产流量。
+- 英文问：Who developed TWIN and for which task?
+- 英文答：Kuaishou · Kuaishou Featured-Video, Discovery and Slide tabs.
+- 中文问：TWIN 由谁开发，用于什么场景？
+- 中文答：开发团队 · 快手。快手精选、发现和滑动页。
 - 引用字段：company, deployed_in
 - 抽查结论：[ ] 通过  [ ] 有问题
 
-## 18. shopee-onerank-2026 / caveats
+## 20. kuaishou-onemall-2026 / training
 
-- 英文问：What should I keep in mind when reading the results of OneRank?
-- 英文答：The comparison changes the ranker within a multi-stage pipeline. The downstream fusion step remains in use.
-- 中文问：读 OneRank 的结果时要注意什么？
-- 中文答：实验升级多阶段链路中的排序器，线上继续使用下游融合步骤。
-- 引用字段：caveats.0
+- 英文问：How is OneMall trained?
+- 英文答：Training mode: Next-token-prediction pre-training followed by RL post-training, in streaming training aligned to the LLM pre-train and post-train recipe; the online ranking model serves as the reward model. Objectives: Autoregressive next-item Semantic ID generation as the main objective; Two-tower style in-batch contrastive task as the auxiliary objective, on the final Semantic ID state against the item embedding, reaching over 98% accuracy@1; DPO and GRPO policy optimization against the fused ranking reward, with loss weight NTP plus 0.5 times RL.
+- 中文问：OneMall 是怎么训练的？
+- 中文答：训练方式：先下一 token 预测预训练、再 RL 后训练，流式训练，整体对齐 LLM 预训练加后训练范式；线上排序模型充当奖励模型。 训练目标：自回归下一物品语义 ID 生成为主目标；双塔式批内对比任务作辅助目标，用最终语义 ID 状态对物品向量，accuracy@1 超 98%；以融合排序奖励为信号做 DPO 与 GRPO 策略优化，损失权重为 NTP 加 0.5 倍 RL。
+- 引用字段：training.mode, training.objectives
 - 抽查结论：[ ] 通过  [ ] 有问题
 
-## 19. youtube-dpp-2018 / what
+## 21. pinsage-2018 / what
 
-- 英文问：What is YouTube DPP, in one sentence?
-- 英文答：YouTube scores each next video by the value it adds to the slate given what the viewer will already see.
-- 中文问：如何用一句话介绍 YouTube DPP？
-- 中文答：YouTube 根据列表里已经选中的视频，判断下一个视频能给用户带来多少额外价值。
+- 英文问：What is PinSage graph convolutional network, in one sentence?
+- 英文答：Random-walk based graph convolutional network that builds pin embeddings from the pin-board graph plus visual and text features; A/B repin rate up 10-30%.
+- 中文问：PinSage graph convolutional network 一句话是什么？
+- 中文答：基于随机游走的图卷积网络，用 pin-board 图加视觉和文本特征构建 pin embedding；A/B 中 repin 率提升 10-30%。
 - 引用字段：tldr
 - 抽查结论：[ ] 通过  [ ] 有问题
 
-## 20. xiaohongshu-notellm-2024 / who
+## 22. kuaishou-nar4rec-2024 / who
 
-- 英文问：Who developed NoteLLM and for which task?
-- 英文答：Xiaohongshu · Xiaohongshu item-to-item note recommendation.
-- 中文问：NoteLLM 由谁开发，用于什么场景？
-- 中文答：开发团队 · 小红书。小红书相似笔记推荐。
+- 英文问：Who developed NAR4Rec and for which task?
+- 英文答：Kuaishou · Kuaishou short-video recommendation, fully deployed per the authors.
+- 中文问：NAR4Rec 由谁开发，用于什么场景？
+- 中文答：开发团队 · 快手。作者报告已在快手短视频推荐全量部署。
 - 引用字段：company, deployed_in
 - 抽查结论：[ ] 通过  [ ] 有问题
 
-## 21. kuaishou-mars-2025 / core
+## 23. amap-intsr-2025 / core
 
-- 英文问：What is the core idea of Kuaishou MARS?
-- 英文答：Align text and image signals so that viewers can be matched even when few interactions overlap.
-- 中文问：Kuaishou MARS 的核心思路是什么？
-- 中文答：先对齐图文信号，即使两人的交互重叠很少，也能找到兴趣相近的观众。
+- 英文问：What is the core idea of IntSR?
+- 英文答：One autoregressive model serves search and recommendation by conditioning on query placeholders, with temporal candidate alignment fixing the time-varying vocabulary.
+- 中文问：IntSR 的核心思路是什么？
+- 中文答：一个自回归模型靠查询占位符同时服务搜索与推荐，用时间对齐候选采样解决语料随时间变化的问题。
 - 引用字段：core_idea
 - 抽查结论：[ ] 通过  [ ] 有问题
 
-## 22. ant-reland-2024 / caveats
+## 24. xiaohongshu-notellm-2024 / caveats
 
-- 英文问：What should I keep in mind when reading the results of ReLand?
-- 英文答：These are aggregate results. Daily CVR changes varied in sign.
-- 中文问：读 ReLand 的结果时要注意什么？
-- 中文答：汇总结果覆盖整个实验期间，逐日 CVR 有涨有跌。
+- 英文问：What should I keep in mind when reading the results of NoteLLM?
+- 英文答：The click metric is a count in the first 1000 impressions. The study does not give an overall CTR lift or specify a full rollout.
+- 中文问：读 NoteLLM 的结果时要注意什么？
+- 中文答：点击指标统计前 1000 次曝光内的点击数。没有报告整体 CTR 增幅，也未披露全量上线范围。
 - 引用字段：caveats.0
 - 抽查结论：[ ] 通过  [ ] 有问题
 
-## 23. alibaba-muse-2025 / core
+## 25. meituan-mtgenrec-2025 / core
 
-- 英文问：What is the core idea of MUSE?
-- 英文答：Keep the GSU a plain cosine similarity over frozen multimodal embeddings and spend the complexity budget in the ESU on similarity histograms and semantic-aware fused attention
-- 中文问：MUSE 的核心思路是什么？
-- 中文答：GSU 保持为冻结多模态 embedding 上的朴素余弦相似度，把复杂度预算花在 ESU 的相似度直方图与语义感知融合注意力上
+- 英文问：What is the core idea of MTGenRec?
+- 英文答：Give generative recommenders a training system with dynamic hash embedding tables, deduplicated lookups and sequence balancing, so full-length sequences train at over 100 GPUs.
+- 中文问：MTGenRec 的核心思路是什么？
+- 中文答：为生成式推荐器配上带动态哈希嵌入表、去重查找和序列均衡的训练系统，让全长序列在 100 多张 GPU 上训练。
 - 引用字段：core_idea
 - 抽查结论：[ ] 通过  [ ] 有问题
 
-## 24. tiger-google-2023 / caveats
+## 26. meta-lattice-2025 / caveats
 
-- 英文问：What should I keep in mind when reading the results of TIGER?
-- 英文答：Not described as deployed in a Google product.
-- 中文问：读 TIGER 的结果时要注意什么？
-- 中文答：没有被描述为在 Google 产品中部署。
-- 引用字段：caveats.0
+- 英文问：What should I keep in mind when reading the results of Meta Lattice?
+- 英文答：The production measures cover the combined redesign. The paper leaves the mix of revenue-driving metrics unspecified. Ads quality is the paper's measure of user satisfaction. It reports the conversion gain as up to 6%.
+- 中文问：读 Meta Lattice 的结果时要注意什么？
+- 中文答：生产指标对应整套改造。论文未披露驱动收入的指标由哪些具体项组成。 论文用广告质量衡量用户满意度。转化改善为最高 6%。
+- 引用字段：caveats.0, caveats.1
 - 抽查结论：[ ] 通过  [ ] 有问题
 
-## 25. tencent-tlow-2026 / serving
+## 27. taobao-tsgr-2026 / serving
 
-- 英文问：What serving latency, QPS, cost or hardware does Tlow report?
-- 英文答：Serving latency: not reported. Serving QPS: not reported. Inference cost: not reported. Hardware: A single GPU for daily tokenization of new items.
-- 中文问：Tlow 报告了怎样的服务延迟、QPS、成本和硬件？
-- 中文答：服务延迟：未报告。 服务 QPS：未报告。 推理成本：未报告。 硬件：单张 GPU 用于每日新物品 tokenization。
+- 英文问：What serving latency, QPS, cost or hardware does TSGR report?
+- 英文答：Serving latency: The v2 report specifies a 65 ms latency budget. Serving QPS: not reported. Inference cost: not reported. Hardware: NVIDIA H20 for serving.
+- 中文问：TSGR 报告了怎样的服务延迟、QPS、成本和硬件？
+- 中文答：服务延迟：v2 报告给出的时延预算为 65 ms。 服务 QPS：未报告。 推理成本：未报告。 硬件：线上使用 NVIDIA H20。
 - 引用字段：deployment.serving_latency, deployment.serving_qps, deployment.inference_cost, deployment.hardware
 - 抽查结论：[ ] 通过  [ ] 有问题
 
-## 26. kuaishou-quasid-2026 / what
+## 28. taobao-pailitao-mmsearch-2026 / what
 
-- 英文问：What is QuaSID, in one sentence?
-- 英文答：Kuaishou’s QuaSID tokenizer raised ranking GMV-S2 by 2.38% in a five-day test. Retrieval orders rose 6.42% for videos with fewer than 100 views in their first 48 hours.
-- 中文问：如何用一句话介绍 QuaSID？
-- 中文答：快手电商做了五天 A/B 测试。使用 QuaSID 分词器后，排序 GMV-S2 提升 2.38%，发布后 48 小时内观看不足 100 次的视频在召回环节的成交订单增加 6.42%。
+- 英文问：What is PailitaoMMSearch 2.0, in one sentence?
+- 英文答：PailitaoMMSearch generates product codes directly from a photo and an instruction so a shopper can specify what should change or match.
+- 中文问：如何用一句话介绍 PailitaoMMSearch 2.0？
+- 中文答：拍立淘从图片和文字要求直接生成商品码，让用户说明想找相似款、修改部分属性还是搭配商品。
 - 引用字段：tldr
 - 抽查结论：[ ] 通过  [ ] 有问题
 
-## 27. linkedin-lignn-2024 / serving
+## 29. airbnb-maps-ranking-2024 / code
 
-- 英文问：What serving latency, QPS, cost or hardware does LiGNN report?
-- 英文答：Serving latency: not reported. Serving QPS: not reported. Inference cost: not reported. Hardware: Kubernetes with a CPU graph engine and GPU trainers; near-line inference on Apache Beam.
-- 中文问：LiGNN 报告了怎样的服务延迟、QPS、成本和硬件？
-- 中文答：服务延迟：未报告。 服务 QPS：未报告。 推理成本：未报告。 硬件：Kubernetes，带 CPU 图引擎和 GPU 训练器；近线推理在 Apache Beam 上。
+- 英文问：Is there code for Learning to Rank for Maps?
+- 英文答：Code status: No code found.
+- 中文问：Learning to Rank for Maps 有代码吗？
+- 中文答：代码状态：未发现公开代码。
+- 引用字段：code.status
+- 抽查结论：[ ] 通过  [ ] 有问题
+
+## 30. alibaba-sdm-2019 / serving
+
+- 英文问：What serving latency, QPS, cost or hardware does SDM report?
+- 英文答：Serving latency: About 15 ms to retrieve the top 300 items. Serving QPS: not reported. Inference cost: not reported. Hardware: not reported.
+- 中文问：SDM 报告了怎样的服务延迟、QPS、成本和硬件？
+- 中文答：服务延迟：召回前 300 个商品约需 15 ms。 服务 QPS：未报告。 推理成本：未报告。 硬件：未报告。
 - 引用字段：deployment.serving_latency, deployment.serving_qps, deployment.inference_cost, deployment.hardware
-- 抽查结论：[ ] 通过  [ ] 有问题
-
-## 28. youtube-ndr-two-tower-2019 / inputs
-
-- 英文问：What inputs does YouTube Neural Deep Retrieval use?
-- 英文答：Input signals: Query features, video features and engagement after a click.
-- 中文问：YouTube Neural Deep Retrieval 用了哪些输入？
-- 中文答：输入特征：查询特征、视频特征和点击后的参与度。
-- 引用字段：features_signals.0
-- 抽查结论：[ ] 通过  [ ] 有问题
-
-## 29. alibaba-recbot-2025 / core
-
-- 英文问：What is the core idea of RecBot?
-- 英文答：Turn user commands into typed preferences and execute an adaptive tool chain over feed candidates.
-- 中文问：RecBot 的核心思路是什么？
-- 中文答：把用户指令转成有类型的偏好，再对推荐流的候选执行适应当前需求的工具链。
-- 引用字段：core_idea
-- 抽查结论：[ ] 通过  [ ] 有问题
-
-## 30. bytedance-fluid-2026 / who
-
-- 英文问：Who built FLUID and where does it run?
-- 英文答：FLUID comes from ByteDance, 2026. Deployed in: ByteDance livestreaming ranking, over one billion combined users.
-- 中文问：FLUID 是谁做的，用在哪里？
-- 中文答：FLUID 来自 字节跳动，2026 年。上线位置：字节跳动直播排序，合计用户超过 10 亿。
-- 引用字段：company, year, deployed_in
 - 抽查结论：[ ] 通过  [ ] 有问题

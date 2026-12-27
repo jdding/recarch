@@ -119,9 +119,9 @@ events:
     cards: [alibaba-reusegr-2026, pinterest-weight-coding-2026, taobao-recgpt-2025, kuaishou-onesearch-2025, alibaba-omniprerank-2026]
     topics: [generative-retrieval, pre-ranking, generative-reranking, semantic-id-tokenization, long-user-sequence-modeling, recommendation-rsi, agentic-recommendation, device-cloud-recommendation]
   - date: "2026-12-28"
-    title: "51 new systems, NoteLLM returns and 8 topics updated"
-    title_zh: "新增 51 张系统卡，恢复 NoteLLM，更新 8 个专题"
-    note: "Which stages changed in the online test? Kwai kept ranking fixed when comparing OneRec decoders in Brazil. Pinterest added early scoring to PinRec and kept its final ranker. Kuaishou tested SWIM by changing only the list evaluator. NoteLLM returns with a multimodal study of related notes."
-    note_zh: "线上实验究竟改了哪一步？Kwai 巴西对比 OneRec 解码器时固定下游排序。Pinterest 在 PinRec 召回后加入预排，保留原有精排。快手测试 SWIM 时只替换列表评估器。NoteLLM 则带着图文相似笔记推荐的新实验回归。"
-    cards: [onerec-kuaishou, taobao-tsgr-2026, shopee-unirec-2026, pinterest-pinrec-2025, kuaishou-swim-2026, xiaohongshu-notellm-2024]
+    title: "12/28 release adds 55 systems, restores NoteLLM and updates 8 topics"
+    title_zh: "12 月 28 日新增 55 张系统卡，恢复 NoteLLM，更新 8 个专题"
+    note: "Which stages changed in the online test? Kwai kept ranking fixed when comparing OneRec decoders in Brazil. Pinterest added early scoring to PinRec and kept its final ranker. Kuaishou tested SWIM by changing only the list evaluator. YouTube’s watch-next study compares rankers at matched compute. NoteLLM returns with multimodal related notes."
+    note_zh: "线上实验究竟改了哪一步？Kwai 巴西对比 OneRec 解码器时固定下游排序。Pinterest 在 PinRec 召回后加入预排，保留原有精排。快手测试 SWIM 时只替换列表评估器。YouTube 对比了相同计算量下的多任务排序器。NoteLLM 带着图文相似笔记推荐的新实验回归。"
+    cards: [onerec-kuaishou, taobao-tsgr-2026, shopee-unirec-2026, pinterest-pinrec-2025, kuaishou-swim-2026, youtube-multitask-ranking-2019, xiaohongshu-notellm-2024]
     topics: [generative-retrieval, pre-ranking, generative-reranking, semantic-id-tokenization, long-user-sequence-modeling, recommendation-rsi, agentic-recommendation, device-cloud-recommendation]

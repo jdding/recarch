@@ -1,0 +1,99 @@
+id: youtube-multitask-ranking-2019
+name: YouTube Multitask Ranking
+company: Google / YouTube
+year: 2019
+era: deep
+first_public: 2019-09
+venue: RecSys 2019
+venue_year: 2019
+published_version_checked: true
+primary_source: https://doi.org/10.1145/3298689.3346997
+added_on: '2026-12-27'
+last_verified: '2026-12-27'
+updates: []
+system_type: recommendation
+evidence_level: production_described
+paradigms:
+- multi-task
+- learning-to-rank
+- online-training
+id_tokenization:
+  approach: null
+  details: null
+sources:
+- title: 'Recommending What Video to Watch Next: A Multitask Ranking System'
+  url: https://doi.org/10.1145/3298689.3346997
+  type: paper
+- title: Google Research publication record
+  url: https://research.google/pubs/recommending-what-video-to-watch-next-a-multitask-ranking-system/
+  type: documentation
+code:
+  status: none
+  checked_on: '2026-12-27'
+  repos: []
+deployment:
+  online_evidence: online_numbers
+  ab_traffic: not_reported
+  ab_duration: not_reported
+  baseline: Table 1 reference, Shared-Bottom at 3.7M multiplications
+  online_lifts:
+  - metric: 8-expert MMoE engagement
+    value: +0.45%
+  - metric: 8-expert MMoE satisfaction
+    value: +3.07%
+  training_compute: not_reported
+  serving_latency: not_reported
+  serving_qps: not_reported
+  inference_cost: 6.1M multiplications for the 8-expert ranker, a complexity proxy
+  hardware: TPUs for training
+  fulltext_refs:
+  - §5.1, §5.2 Table 1, §5.3 Table 2
+  basis: full_text
+  checked_on: '2026-12-27'
+  scenario: YouTube watch-next ranking A/B
+  notes:
+  - The multiplication count does not measure service latency.
+surface: Ranking what to watch next on YouTube
+era_reason: Task-specific gates mix neural experts for ranking.
+tldr: YouTube tests whether separate gates for watch time and satisfaction can share experts without forcing both tasks to use the same features.
+summary: The ranker scores candidates from several sources. Task gates mix shared experts and each tower predicts its own outcome. A separate shallow tower accounts for position bias
+  during training. Serving treats position as missing.
+stages:
+- stage: rank
+  model_family: Multi-gate mixture of experts
+  details: Gates choose different mixtures for different objectives. A shallow tower adds a bias term to the main logit in training.
+features_signals:
+- Viewing history, candidate videos, device and logged position
+training:
+  mode: Train in chronological order and continue on fresh impressions
+  objectives:
+  - Learn engagement and satisfaction from implicit feedback and ratings
+serving_infra: TPUs train the models. TFX Servo serves predictions. Table 1 measures complexity by multiplication count.
+scale:
+- metric: Candidates per request
+  value: A few hundred from several generators
+results_reported: Table 1 uses Shared-Bottom with 3.7M multiplications as the reference row. At 6.1M multiplications, Shared-Bottom reports +0.10% engagement and +1.89% satisfaction.
+  MMoE with 8 experts reports +0.45% and +3.07% at that same budget. Engagement tracks viewing time and satisfaction uses survey ratings.
+caveats:
+- The two 6.1M rows share a reference. Their reported changes cannot be read as a direct head-to-head lift. Table 2 tests position bias separately.
+- The paper reports live tests. Traffic shares, test length and subsequent rollout remain unspecified.
+unknown_fields:
+- Per-arm traffic, test duration, serving latency and throughput
+version_note: RecSys 2019, pp. 43–51. Sections 5.1 and 5.2 give the setup and Table 1. Section 5.3 covers the separate bias study.
+core_idea: Give each ranking objective its own gate over a common set of experts.
+deployed_in: YouTube watch-next A/B test
+scale_short: Hundreds of candidates per request
+key_result: The 8-expert model reported +0.45% engagement and +3.07% satisfaction against the reference row.
+results_table:
+  note: Table 1. Both rows use 6.1M multiplications. The metrics are engagement and satisfaction, in that order.
+  online:
+  - setting: Watch-next A/B
+    method: Shared-Bottom, 6.1M
+    metric: Engagement, satisfaction
+    result: +0.10%, +1.89%
+    versus: Shared-Bottom, 3.7M multiplications
+  - setting: Watch-next A/B
+    method: MMoE, 8 experts, 6.1M
+    metric: Engagement, satisfaction
+    result: +0.45%, +3.07%
+    versus: Shared-Bottom, 3.7M multiplications
