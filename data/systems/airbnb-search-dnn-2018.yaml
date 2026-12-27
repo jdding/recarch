@@ -11,11 +11,13 @@ venue_year: 2019
 published_version_checked: true
 primary_source: "https://doi.org/10.1145/3292500.3330658"
 added_on: "2026-10-30"
-last_verified: "2026-11-25"
+last_verified: '2026-12-27'
 version_note: "Checked the KDD 2019 proceedings. Figure 2 shows relative booking gains across rankers. Section 3.2 describes the separate multitask trial with neutral bookings."
 updates:
 - date: "2026-11-25"
   note: "Checked the KDD 2019 proceedings. Figure 2 shows relative booking gains across rankers. Section 3.2 describes the separate multitask trial with neutral bookings."
+- date: '2026-12-27'
+  note: Clarified the follow-up window for guest ratings in the diversity study.
 system_type: search
 evidence_level: production_described
 tldr: "How Airbnb search ranking moved from a GBDT to neural nets, ending at a 2-hidden-layer DNN after about 10x more training data, with offline NDCG and online booking gains."
@@ -41,10 +43,14 @@ scale:
 results_reported: Paper presents offline NDCG gains and online booking gains from the NN stages.
 caveats:
 - "Paper explicitly documents failed approaches: listing ID embeddings and multi-task learning with long views."
+- In the later diversity test, listing views rose 0.46% and saves rose 1.1%. Airbnb waited 90 days after the experiment ended to examine checkout ratings. The wait does not establish the A/B duration.
 unknown_fields: [candidate retrieval, latency, QPS]
 sources:
   - {title: "Applying Deep Learning to Airbnb Search, KDD 2019", url: "https://doi.org/10.1145/3292500.3330658", type: paper}
   - {title: "Applying Deep Learning To Airbnb Search, arXiv 1810.09591", url: "https://arxiv.org/abs/1810.09591", type: paper}
+  - title: Learning to rank diversely at airbnb
+    url: https://doi.org/10.1145/3583780.3614692
+    type: paper
 code:
   status: none
   checked_on: '2026-10-30'

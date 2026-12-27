@@ -27,6 +27,11 @@ decisions:
 - when: 查询经常重复，用户偏好却在变化。
   then: 缓存共享前缀，个性化生成后缀。将命中和未命中分开测试，同时核算刷新缓存的成本。
   cards: [alibaba-reusegr-2026]
+- when: 改召回的同时也改了预排。
+  then: 先核对送给下游的候选是否还相同。UniPinRec 改变了哪些 Pin 能留下，GUIDER 还会给其他来源的匹配视频提分。
+  cards:
+  - kuaishou-guider-2026
+  - pinterest-pinrec-2025
 members:
 - id: tiger-google-2023
   approach: 用 RQ-VAE 将物品内容量化为 Semantic ID，再用 Transformer 解码下一个物品的 ID。TIGER 只报告公开数据集上的结果。
@@ -59,11 +64,11 @@ members:
 - id: baidu-unique-2026
   approach: 用同一个 Transformer 预测单层语义编码并为召回物品打分。UNIQUE 提供了手机百度约 22.5% 的召回候选，服务使用约 400 块 GPU。
 - id: tencent-tgr-2026
-  approach: BARGE 模型用 beam search 生成 Semantic ID 路径，并把它们作为 embedding query 用在一路召回通道中。报告还涵盖排序和 slate 生成。
+  approach: BARGE 把生成的编码路径用作检索查询。单篇论文与 TGR 报告描述的是同组流量对照。
 - id: alibaba-forge-2025
   approach: 一个用多模态特征和共现特征构建 Semantic ID 的基准。它调优后的 SID 方案在淘宝猜你喜欢的 7 天 A/B 中优于基础方案。
 - id: pinterest-pinrec-2025
-  approach: 一个跨场景预训练、再按场景微调的生成式召回模型。每个生成的 embedding 做一次最近邻查询，结果条件化把召回预算按结果类型拆分。
+  approach: UniPinRec 扩大近邻召回，再用共享历史缓存给候选打分，后面仍保留 TransAct V2 排序。
 - id: tencent-higr-2025
   approach: 基于 3 级 Semantic ID 的层级 slate 解码器。粗粒度 planner 为每个 slate 位置写一个 embedding，共享的物品生成器解码每个物品的 ID，再用 ORPO 对齐结果。对比的是多阶段系统。
 - id: taobao-ts-gear-2026
@@ -84,6 +89,10 @@ members:
   approach: 拍立淘联合读取图片和买家指令，部分入口在展示时把生成列表与既有结果交错编排。
 - id: kuaishou-rolegen-2026
   approach: RoleGen 用每周推理得到的特征增强沉默买家的实时召回通道。
+- id: alibaba-mdgr-2026
+  approach: MDGR 先确定高置信度广告码位，再并行解码多个位置。阿里以线上 REG4Rec 为对照。
+- id: kuaishou-guider-2026
+  approach: GUIDER 先生成兴趣圈，由独立通路召回视频，并用同一组兴趣调整预排分数。
 differences:
 - heading: 模型写出的是什么
   text: 大多数系统写出 Semantic ID。DPGR 写出少量意图编码，再让 ANN 搜索为每个编码找到 item。AIGQ 写出 query 文本。URM 让 LLM 根据对目标的文字描述给出一组 item。GenPage 写出整个页面，每一行和每个实体各用一个 token。HiGR 写出整个 slate 的 Semantic ID，规划时每个 slate 位置一个 embedding。先检查这一点，因为它决定了除模型之外你还必须构建什么。
@@ -109,4 +118,12 @@ differences:
 - heading: 业务如何调节召回目标的配比
   text: CAR 给解码器传入目标动作。Multi-Decoder OneRec 共享编码器，为不同解码路径分配配额。巴西试验按设备分组并固定下游排序，OneRec 主卡中的代际比较来自另一场实验。
   cards: [tencent-car-2026, onerec-kuaishou]
+- heading: 排序器实际收到了什么？
+  text: MDGR 在广告召回中替换 REG4Rec。GUIDER 同时增加兴趣召回通路并调整预排，收益包含两处变化。UniPinRec 从更大的候选池里筛选，返回的名额不变。看板实验中，灵感页保存量提升 0.95%，全站提升 0.08%。
+  cards:
+  - alibaba-mdgr-2026
+  - kuaishou-guider-2026
+  - pinterest-pinrec-2025
 scope: 资料覆盖 2023 年至 2026 年 12 月的论文、技术报告与官方工程文章，关注生成式召回、Semantic ID 解码与整页或列表生成。
+readings:
+- TokenMinds 把 PLUM 从物品召回扩展到用户建模，分别评估离散用户词元、稠密向量以及两者联合使用。

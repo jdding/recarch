@@ -12,7 +12,9 @@ published_version_checked: null
 primary_source: https://arxiv.org/pdf/2610.36958v1
 added_on: '2026-12-27'
 last_verified: '2026-12-27'
-updates: []
+updates:
+- date: '2026-12-27'
+  note: Separated early inventory refresh from the multimodal search deployment.
 system_type: search
 evidence_level: production_described
 tldr: PailitaoMMSearch generates product codes directly from a photo and an instruction so a shopper can specify what should change or match.
@@ -42,6 +44,7 @@ scale:
 results_reported: '§7.6 · PailitaoMMSearch 2.0 vs. Incumbent multimodal search configuration. About 10% treatment traffic per test, about 14 days. Item page views +17.90%, Transactions +27.04%, GMV +8.94%. '
 caveats:
 - These numbers cover the multimodal search application. The authors report a subsequent full rollout in the corresponding scenarios.
+- The earlier Visual Search at Alibaba system processed inventory offline and refreshed the online catalog daily. Query-image matching ran at request time. The earlier refresh schedule does not establish the cadence of PailitaoMMSearch 2.0.
 unknown_fields:
 - Production cost per request
 sources:

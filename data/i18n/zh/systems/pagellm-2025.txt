@@ -1,0 +1,46 @@
+surface|电商搜索整页排序
+era_reason|PageLLM 同时学习用户偏好哪一整页，以及页内哪些位置互换会影响互动。
+tldr|PageLLM 同时学习用户偏好哪一整页，以及页内哪些位置互换会影响互动。
+stages.0.model_family|两种粒度的奖励
+stages.0.details|利用搜索反馈构造整页与商品位置的偏好对，分别训练两种奖励。
+stages.1.model_family|整页策略
+stages.1.details|训练时用合并后的奖励优化整页策略。线上缓存高频向量，在多张 GPU 上分担解码。
+summary|利用搜索反馈构造整页与商品位置的偏好对，分别训练两种奖励。训练时用合并后的奖励优化整页策略。线上缓存高频向量，在多张 GPU 上分担解码。
+features_signals.0|相关性、顺序、多样性与重复度
+training.mode|用两种奖励通过 PPO 优化整页策略
+serving_infra|训练时用合并后的奖励优化整页策略。线上缓存高频向量，在多张 GPU 上分担解码。
+scale.0.metric|线上评估
+scale.0.value|按用户 ID 随机分桶，50% 流量，超过 1000 万独立用户，正文写超过 1 周，表题写 1 周
+results_table.online.0.setting|电商搜索整页排序
+results_table.online.0.metric|GMV
+results_table.online.0.versus|原有排序链路
+deployment.online_lifts.0.metric|GMV
+results_table.online.1.setting|电商搜索整页排序
+results_table.online.1.metric|CTR
+results_table.online.1.versus|原有排序链路
+deployment.online_lifts.1.metric|CTR
+results_table.online.2.setting|电商搜索整页排序
+results_table.online.2.metric|平均购买次数
+results_table.online.2.versus|原有排序链路
+deployment.online_lifts.2.metric|平均购买次数
+results_table.online.3.setting|电商搜索整页排序
+results_table.online.3.metric|会话失败率
+results_table.online.3.versus|原有排序链路
+deployment.online_lifts.3.metric|会话失败率
+results_reported|第 5.3 节及表 1 比较 PageLLM 与原有排序链路。按用户 ID 随机分桶，50% 流量，超过 1000 万独立用户，正文写超过 1 周，表题写 1 周。GMV +0.44%、CTR +0.14%、平均购买次数 +1.01%、会话失败率 -0.08%。
+caveats.0|会话失败率的变化不显著。线上搜索引擎未具名，Amazon 品类只用于离线评估。
+unknown_fields.0|单次生产请求成本
+version_note|数字按作者稿 arXiv 2506.09084v2 核对。另附正式出版条目。
+code.note|所引资料未指明线上系统的公开实现。
+core_idea|页面偏好反映整页是否协调，商品换位能揭示相关结果放在哪里更合适。
+deployed_in|电商搜索整页排序
+scale_short|按用户 ID 随机分桶，50% 流量，超过 1000 万独立用户，正文写超过 1 周，表题写 1 周
+key_result|完整整页策略使 GMV 提升 0.44%。
+results_table.note|第 5.3 节及表 1
+deployment.scenario|电商搜索整页排序
+deployment.ab_traffic|按用户 ID 随机分桶，50% 流量，超过 1000 万独立用户
+deployment.ab_duration|正文写超过 1 周，表题写 1 周
+deployment.baseline|原有排序链路
+deployment.serving_latency|K = 10 时平均端到端延迟在 80 ms 以内
+deployment.hardware|多 GPU 分布式解码，型号未披露
+deployment.notes.0|会话失败率的变化不显著。线上搜索引擎未具名，Amazon 品类只用于离线评估。

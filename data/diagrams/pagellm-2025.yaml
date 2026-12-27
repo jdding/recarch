@@ -1,0 +1,51 @@
+alt: PageLLM learns which page works better and how item placement affects engagement.
+caption:
+  fig: Architecture overview
+  work: 'PageLLM: a multi-grained reward framework for whole-page optimization with large language models'
+  url: https://arxiv.org/abs/2506.09084v2
+  note: Page preferences capture coherence, while item swaps reveal where a relevant result should appear.
+columns:
+- label: Evidence
+  boxes:
+  - id: b0
+    kind: input
+    text:
+    - Search feedback
+    - Implicit preferences
+- label: Reward learning
+  boxes:
+  - id: b1
+    kind: module
+    text:
+    - Page reward
+    - Compare full pages
+  - id: aux
+    kind: module
+    text:
+    - Item reward
+    - Compare position swaps
+- label: Model
+  boxes:
+  - id: b2
+    kind: module
+    text:
+    - Optimize page policy
+    - PPO fine-tuning
+- label: Output
+  boxes:
+  - id: b3
+    kind: output
+    text:
+    - Ranked page
+    - Distributed decoding
+edges:
+- - b0
+  - b1
+- - b1
+  - b2
+- - b2
+  - b3
+- - b0
+  - aux
+- - aux
+  - b2

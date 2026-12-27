@@ -11,12 +11,14 @@ venue_year: 2026
 published_version_checked: true
 primary_source: "https://doi.org/10.1145/3774904.3792802"
 added_on: "2026-10-30"
-last_verified: "2026-12-26"
+last_verified: '2026-12-27'
 updates:
 - date: '2026-12-03'
   note: Added the equal-quota live comparison for long-form videos and Shorts from Table 3.
 - date: '2026-12-26'
   note: Checked the published results and linked the FAQ to p. 8098.
+- date: '2026-12-27'
+  note: Distinguished the TokenMinds user representation experiments from item retrieval.
 system_type: recommendation
 evidence_level: production_described
 tldr: "PLUM raised panel CTR by 0.76% on long-form videos and 4.96% on Shorts in YouTube’s live test. The control gave the strongest existing retrieval model the same extra candidate quota."
@@ -48,6 +50,7 @@ scale:
 results_reported: 'In the live experiment in Table 3, PLUM added candidates to the pool. The control (LEM+) gave the same additional quota to the best existing retrieval model. Relative changes for long-form videos / Shorts were +0.07% / +0.28% in engaged users, +0.76% / +4.96% in panel CTR, +0.80% / +0.39% in views and +0.06% / +0.39% in satisfaction.'
 caveats:
 - Table 2 compares recommendations from each model separately. Its CTR ratios of 1.42× for long-form videos and 1.33× for Shorts use LEM as the denominator. Table 3 measures the change across the candidate pool against LEM+.
+- TokenMinds extends the PLUM framework from item retrieval to user modeling. It produces both discrete user tokens and dense user embeddings. Its long-form and short-form video tests cannot be used to estimate the lift of the PLUM item retriever.
 unknown_fields:
 - Live experiment traffic allocation and duration
 - latency
@@ -57,6 +60,9 @@ sources:
   type: paper
 - title: PLUM, arXiv v1, Section 3.1.2 and Table 3
   url: https://arxiv.org/abs/2510.07784
+  type: paper
+- title: 'TokenMinds: pretrained user tokens and embeddings for user understanding in large recommender systems'
+  url: https://arxiv.org/abs/2606.25147v1
   type: paper
 needs_fulltext: false
 fulltext:

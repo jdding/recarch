@@ -1,0 +1,101 @@
+id: meituan-yolor-2025
+name: YOLOR
+company: Meituan
+surface: Meituan Shichiguan food delivery reranking
+year: 2025
+era: deep
+era_reason: YOLOR scores permutations in a single evaluation stage by reusing context shared across lists.
+first_public: 2025-08
+venue: CIKM 2025
+venue_year: 2025
+published_version_checked: false
+primary_source: https://doi.org/10.1145/3746252.3761539
+added_on: '2026-12-27'
+last_verified: '2026-12-27'
+updates: []
+system_type: recommendation
+evidence_level: production_described
+tldr: YOLOR scores permutations in a single evaluation stage by reusing context shared across lists.
+summary: A tree groups neighboring items and combines local context at several scales. The evaluator reuses matching subtrees across permutations and selects the highest scoring list.
+paradigms:
+- learning-to-rank
+stages:
+- stage: other
+  model_family: Tree context
+  details: A tree groups neighboring items and combines local context at several scales.
+- stage: re-rank
+  model_family: Context cache
+  details: The evaluator reuses matching subtrees across permutations and selects the highest scoring list.
+id_tokenization:
+  approach: null
+  details: null
+features_signals:
+- Candidate permutations and neighboring items
+training:
+  mode: Train a list evaluator with multi-scale context
+  objectives: []
+serving_infra: The evaluator reuses matching subtrees across permutations and selects the highest scoring list.
+scale:
+- metric: Online evaluation
+  value: 30% YOLOR, 70% PIER, 3 weeks, March–April 2025
+results_reported: Table 7 compares YOLOR with PIER. 30% YOLOR, 70% PIER, 3 weeks, March–April 2025. CTR +5.13%, GMV +7.64%.
+caveats:
+- The timing benchmark used an A100, batches of 1024 and 100 runs. The A/B reports no increase in time but gives no production latency percentile.
+unknown_fields:
+- Production cost per request
+sources:
+- title: 'You only evaluate once: a tree-based rerank method at meituan'
+  url: https://doi.org/10.1145/3746252.3761539
+  type: paper
+- title: Author manuscript · arXiv 2508.14420v1
+  url: https://arxiv.org/abs/2508.14420v1
+  type: paper
+version_note: Figures follow the author manuscript (arXiv 2508.14420v1). The publication is linked separately.
+fulltext:
+  pdf_url: https://arxiv.org/pdf/2508.14420v1
+  sections_read: Architecture and serving, Table 7
+  verified_on: '2026-12-27'
+code:
+  status: none
+  checked_on: '2026-12-27'
+  repos: []
+  note: The cited material does not identify a public implementation of the production system.
+core_idea: A cheap first pass can discard the best list. Cache parts of the exact computation instead.
+deployed_in: Meituan Shichiguan food delivery reranking
+scale_short: 30% YOLOR, 70% PIER, 3 weeks, March–April 2025
+key_result: GMV rose 7.64% against PIER.
+results_table:
+  note: Table 7
+  online:
+  - setting: Meituan Shichiguan food delivery reranking
+    method: YOLOR
+    metric: CTR
+    result: +5.13%
+    versus: PIER
+  - setting: Meituan Shichiguan food delivery reranking
+    method: YOLOR
+    metric: GMV
+    result: +7.64%
+    versus: PIER
+deployment:
+  online_evidence: online_numbers
+  scenario: Meituan Shichiguan food delivery reranking
+  ab_traffic: 30% YOLOR, 70% PIER
+  ab_duration: 3 weeks, March–April 2025
+  baseline: PIER
+  online_lifts:
+  - metric: CTR
+    value: +5.13%
+  - metric: GMV
+    value: +7.64%
+  training_compute: not_reported
+  serving_latency: No increase reported. Absolute time undisclosed.
+  serving_qps: not_reported
+  inference_cost: not_reported
+  hardware: not_reported
+  notes:
+  - The timing benchmark used an A100, batches of 1024 and 100 runs. The A/B reports no increase in time but gives no production latency percentile.
+  fulltext_refs:
+  - Table 7 · 30% YOLOR, 70% PIER, 3 weeks, March–April 2025 · No increase reported. Absolute time undisclosed.
+  basis: full_text
+  checked_on: '2026-12-27'

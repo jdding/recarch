@@ -1,0 +1,17 @@
+columns.0.label|新增视频
+columns.0.boxes.0.text.0|视频流
+columns.1.label|索引与历史
+columns.1.boxes.0.text.0|合并细簇
+columns.2.label|兴趣直方图
+columns.2.boxes.0.text.0|按簇统计观看历史
+columns.3.label|输出
+columns.3.boxes.0.text.0|召回视频
+alt|MERGE 随视频分布变化调整聚类，Trinity 再按用户的长期兴趣从各簇中召回视频。
+caption.fig|架构概览
+caption.note|保持召回策略不变，视频库更新时调整视频的分组方式。
+columns.0.boxes.0.text.1|持续更新的视频向量
+columns.1.boxes.0.text.1|根据簇容量调整
+columns.2.boxes.0.text.1|选择兴趣簇
+columns.3.boxes.0.text.1|通路内重排
+columns.1.boxes.1.text.0|观看历史
+columns.1.boxes.1.text.1|长期行为序列

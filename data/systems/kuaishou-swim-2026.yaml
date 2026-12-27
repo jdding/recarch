@@ -1,0 +1,105 @@
+id: kuaishou-swim-2026
+name: SWIM
+company: Kuaishou
+surface: Kuaishou main feed list evaluation
+year: 2026
+era: deep
+era_reason: SWIM values each position by the probability that a viewer reaches it and the reward they expect there.
+first_public: 2026-08
+venue: CIKM 2026
+venue_year: 2026
+published_version_checked: false
+primary_source: https://doi.org/10.1145/3799682.3840732
+added_on: '2026-12-27'
+last_verified: '2026-12-27'
+updates: []
+system_type: recommendation
+evidence_level: production_described
+tldr: SWIM values each position by the probability that a viewer reaches it and the reward they expect there.
+summary: A causal Transformer predicts continuation probabilities and rewards given the preceding videos. With retrieval, ranking and generation fixed, SWIM replaces CAVE to choose among about 70 lists built from 60 candidates.
+paradigms:
+- sequential-transformer
+- learning-to-rank
+stages:
+- stage: other
+  model_family: Session prefix
+  details: A causal Transformer predicts continuation probabilities and rewards given the preceding videos.
+- stage: re-rank
+  model_family: List evaluation
+  details: With retrieval, ranking and generation fixed, SWIM replaces CAVE to choose among about 70 lists built from 60 candidates.
+id_tokenization:
+  approach: null
+  details: null
+features_signals:
+- Viewed prefixes, continuation and engagement
+training:
+  mode: Learn reach and conditional rewards from session trajectories
+  objectives: []
+serving_infra: With retrieval, ranking and generation fixed, SWIM replaces CAVE to choose among about 70 lists built from 60 candidates.
+scale:
+- metric: Online evaluation
+  value: 5% of traffic, arm split unspecified, 7 days
+results_reported: §6.7, Table 5 compares SWIM with CAVE. 5% of traffic, arm split unspecified, 7 days. App stay time +0.351%, LT7 retention +0.048%.
+caveats:
+- The reported confidence intervals are [0.27%, 0.42%] for stay time and [0.01%, 0.09%] for LT7. The generator was unchanged.
+unknown_fields:
+- Production cost per request
+sources:
+- title: 'SWIM: step-wise integrated measure for session-supervised list evaluation in generative Re-ranking'
+  url: https://doi.org/10.1145/3799682.3840732
+  type: paper
+- title: Author manuscript · arXiv 2608.25104v1
+  url: https://arxiv.org/abs/2608.25104v1
+  type: paper
+version_note: Figures follow the author manuscript (arXiv 2608.25104v1). The publication is linked separately.
+fulltext:
+  pdf_url: https://arxiv.org/pdf/2608.25104v1
+  sections_read: Architecture and serving, §6.7, Table 5
+  verified_on: '2026-12-27'
+code:
+  status: official_partial
+  checked_on: '2026-12-27'
+  repos:
+  - url: https://github.com/yuanhao53/SWIM
+    owner: yuanhao53
+    official: true
+    note: Research code linked in the paper. Production serving coverage is unverified.
+core_idea: A useful video near the bottom contributes little if the viewer has already left.
+deployed_in: Kuaishou main feed list evaluation
+scale_short: 5% of traffic, arm split unspecified, 7 days
+key_result: App stay time rose 0.351% after changing the evaluator.
+results_table:
+  note: §6.7, Table 5
+  online:
+  - setting: Kuaishou main feed list evaluation
+    method: SWIM
+    metric: App stay time
+    result: +0.351%
+    versus: CAVE
+  - setting: Kuaishou main feed list evaluation
+    method: SWIM
+    metric: LT7 retention
+    result: +0.048%
+    versus: CAVE
+deployment:
+  online_evidence: online_numbers
+  scenario: Kuaishou main feed list evaluation
+  ab_traffic: 5% of traffic, arm split unspecified
+  ab_duration: 7 days
+  baseline: CAVE
+  online_lifts:
+  - metric: App stay time
+    value: +0.351%
+  - metric: LT7 retention
+    value: +0.048%
+  training_compute: not_reported
+  serving_latency: not_reported
+  serving_qps: not_reported
+  inference_cost: not_reported
+  hardware: not_reported
+  notes:
+  - The reported confidence intervals are [0.27%, 0.42%] for stay time and [0.01%, 0.09%] for LT7. The generator was unchanged.
+  fulltext_refs:
+  - §6.7, Table 5 · 5% of traffic, arm split unspecified, 7 days
+  basis: full_text
+  checked_on: '2026-12-27'

@@ -1,0 +1,118 @@
+id: graphpro-2023
+name: GraphPro
+company: Undisclosed content platform
+surface: Content recommendation in a production CTR model
+year: 2023
+era: deep
+era_reason: GraphPro refreshes the item representations used by a production CTR model as new interactions arrive.
+first_public: 2023-11
+venue: WWW 2024
+venue_year: 2024
+published_version_checked: false
+primary_source: https://doi.org/10.1145/3589334.3645546
+added_on: '2026-12-27'
+last_verified: '2026-12-27'
+updates: []
+system_type: recommendation
+evidence_level: production_described
+tldr: GraphPro refreshes the item representations used by a production CTR model as new interactions arrive.
+summary: Unsupervised Deep Graph Infomax provides the initial user embeddings. Historical interactions supply prompt edges. A single graph layer updates item representations for the production CTR model every 10 minutes.
+paradigms:
+- graph-neural-network
+stages:
+- stage: other
+  model_family: Graph pretraining
+  details: Unsupervised Deep Graph Infomax provides the initial user embeddings. Historical interactions supply prompt edges.
+- stage: rank
+  model_family: Incremental refresh
+  details: A single graph layer updates item representations for the production CTR model every 10 minutes.
+id_tokenization:
+  approach: null
+  details: null
+features_signals:
+- User embeddings and item-to-user interactions
+training:
+  mode: Pretrain user embeddings and fine-tune on dynamic interaction graphs
+  objectives: []
+serving_infra: A single graph layer updates item representations for the production CTR model every 10 minutes.
+scale:
+- metric: Online evaluation
+  value: About 2 million users per arm, 5 days
+results_reported: §4.5, Table 3 compares GraphPro with Incumbent CTR model. About 2 million users per arm, 5 days. CTR +1.53%, Highly personalized content CTR +3.45%, Average click count +1.71%, Average video click count +3.28%. CTR moved from 10.61% to 10.78%.
+caveats:
+- The deployment section leaves the platform anonymous. The 10-minute interval measures update frequency. The rounded CTR values alone cannot reproduce the reported relative lift exactly.
+unknown_fields:
+- Production cost per request
+sources:
+- title: 'GraphPro: graph pre-training and prompt learning for recommendation'
+  url: https://doi.org/10.1145/3589334.3645546
+  type: paper
+- title: Author manuscript · arXiv 2311.16716v5
+  url: https://arxiv.org/abs/2311.16716v5
+  type: paper
+version_note: Figures follow the author manuscript (arXiv 2311.16716v5). The publication is linked separately.
+fulltext:
+  pdf_url: https://arxiv.org/pdf/2311.16716v5
+  sections_read: Architecture and serving, §4.5, Table 3
+  verified_on: '2026-12-27'
+code:
+  status: official_partial
+  checked_on: '2026-12-27'
+  repos:
+  - url: https://github.com/HKUDS/GraphPro
+    owner: HKUDS
+    official: true
+    note: Research code linked in the paper. Production serving coverage is unverified.
+core_idea: Reuse user representations across updates and put recent interactions into the graph as edges.
+deployed_in: Content recommendation in a production CTR model
+scale_short: About 2 million users per arm, 5 days
+key_result: CTR moved from 10.61% to 10.78%. The reported relative lift was 1.53%.
+results_table:
+  note: §4.5, Table 3
+  online:
+  - setting: Content recommendation in a production CTR model
+    method: GraphPro
+    metric: CTR
+    result: +1.53%
+    versus: Incumbent CTR model
+  - setting: Content recommendation in a production CTR model
+    method: GraphPro
+    metric: Highly personalized content CTR
+    result: +3.45%
+    versus: Incumbent CTR model
+  - setting: Content recommendation in a production CTR model
+    method: GraphPro
+    metric: Average click count
+    result: +1.71%
+    versus: Incumbent CTR model
+  - setting: Content recommendation in a production CTR model
+    method: GraphPro
+    metric: Average video click count
+    result: +3.28%
+    versus: Incumbent CTR model
+deployment:
+  online_evidence: online_numbers
+  scenario: Content recommendation in a production CTR model
+  ab_traffic: About 2 million users per arm
+  ab_duration: 5 days
+  baseline: Incumbent CTR model
+  online_lifts:
+  - metric: CTR
+    value: +1.53%
+  - metric: Highly personalized content CTR
+    value: +3.45%
+  - metric: Average click count
+    value: +1.71%
+  - metric: Average video click count
+    value: +3.28%
+  training_compute: not_reported
+  serving_latency: not_reported
+  serving_qps: not_reported
+  inference_cost: not_reported
+  hardware: not_reported
+  notes:
+  - The deployment section leaves the platform anonymous. The 10-minute interval measures update frequency. The rounded CTR values alone cannot reproduce the reported relative lift exactly.
+  fulltext_refs:
+  - §4.5, Table 3 · About 2 million users per arm, 5 days
+  basis: full_text
+  checked_on: '2026-12-27'

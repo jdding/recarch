@@ -1,0 +1,15 @@
+columns.0.label|生成器
+columns.0.boxes.0.text.0|候选列表
+columns.1.label|会话前缀
+columns.1.boxes.0.text.0|预测继续观看概率
+columns.2.label|列表评估
+columns.2.boxes.0.text.0|按到达概率加权
+columns.3.label|输出
+columns.3.boxes.0.text.0|选中列表
+alt|SWIM 先估计观众能否滑到某个位置，再用这个概率给该位置的预期收益加权。
+caption.fig|架构概览
+caption.note|即使后面的视频很有吸引力，用户提前离开也看不到它。
+columns.0.boxes.0.text.1|60 个视频候选
+columns.1.boxes.0.text.1|因果 Transformer
+columns.2.boxes.0.text.1|按位置到达概率加权
+columns.3.boxes.0.text.1|从约 70 个列表中选一列

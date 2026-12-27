@@ -1,0 +1,17 @@
+columns.0.label|监督信号
+columns.0.boxes.0.text.0|搜索反馈
+columns.1.label|奖励学习
+columns.1.boxes.0.text.0|整页奖励
+columns.2.label|模型
+columns.2.boxes.0.text.0|优化整页策略
+columns.3.label|输出
+columns.3.boxes.0.text.0|有序结果页
+alt|PageLLM 同时学习用户偏好哪一整页，以及页内哪些位置互换会影响互动。
+caption.fig|架构概览
+caption.note|页面偏好反映整页是否协调，商品换位能揭示相关结果放在哪里更合适。
+columns.0.boxes.0.text.1|隐式偏好
+columns.1.boxes.0.text.1|比较完整页面
+columns.2.boxes.0.text.1|用 PPO 微调
+columns.3.boxes.0.text.1|多 GPU 解码
+columns.1.boxes.1.text.0|单品奖励
+columns.1.boxes.1.text.1|比较商品位置变换

@@ -1,0 +1,17 @@
+columns.0.label|笔记内容
+columns.0.boxes.0.text.0|图片与文字
+columns.1.label|两种备选方案
+columns.1.boxes.0.text.0|提示分隔
+columns.2.label|相关笔记
+columns.2.boxes.0.text.0|匹配笔记向量
+columns.3.label|输出
+columns.3.boxes.0.text.0|相似笔记
+alt|NoteLLM-2 增强图片在笔记表示中的作用，用图文向量召回相关笔记。
+caption.fig|架构概览
+caption.note|如果文字主导了笔记向量，检索器可能会漏掉图片相似的笔记。
+columns.0.boxes.0.text.1|图文笔记对
+columns.1.boxes.0.text.1|平衡图文信息
+columns.2.boxes.0.text.1|笔记到笔记的检索
+columns.3.boxes.0.text.1|相似内容
+columns.1.boxes.1.text.0|后期融合
+columns.1.boxes.1.text.1|向最终表示加入图像特征

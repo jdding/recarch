@@ -2,9 +2,16 @@
 id: taobao-pailitao-mmsearch-2026
 reviewed: true
 generated_by: templates and editorial questions over card fields
-content_hash: f32e426cf78ce9be
+content_hash: 8d76988591baeb2b
 drop: []
 items:
+- key: related_evidence
+  q_en: How was the earlier visual search inventory refreshed?
+  q_zh: 早期拍立淘怎样更新可检索的商品库？
+  a_en: The earlier Visual Search at Alibaba system processed inventory offline and refreshed the online catalog daily. Query-image matching ran at request time. The earlier refresh schedule does not establish the cadence of PailitaoMMSearch 2.0.
+  a_zh: 早期《Visual Search at Alibaba》系统离线处理商品库，每天更新线上库存，用户上传图片后在线匹配。这一更新频率不能直接沿用到拍立淘 2.0。
+  fields:
+  - caveats.1
 - a_en: The model learns product knowledge and several relationships between queries and items. A reasoning budget controls how much computation precedes decoding. The generator returns a product list. Surfaces with a mature cascade interleave its output with existing results at presentation time.
   a_zh: 模型学习商品知识和多种查询与商品关系，通过推理预算控制解码前的计算量。生成器直接返回商品列表，已有成熟级联的入口在展示时将新旧结果交错编排。
   fields:
@@ -53,11 +60,12 @@ items:
   - deployment.ab_traffic
 - key: caveats
   q_en: What should I keep in mind when reading the results of PailitaoMMSearch 2.0?
-  a_en: These numbers cover the multimodal search application. The authors report a subsequent full rollout in the corresponding scenarios.
+  a_en: These numbers cover the multimodal search application. The authors report a subsequent full rollout in the corresponding scenarios. The earlier Visual Search at Alibaba system processed inventory offline and refreshed the online catalog daily. Query-image matching ran at request time. The earlier refresh schedule does not establish the cadence of PailitaoMMSearch 2.0.
   q_zh: 读 PailitaoMMSearch 2.0 的结果时要注意什么？
-  a_zh: 这些数字对应多模态搜索应用，作者报告随后已在相关场景全量上线。
+  a_zh: 这些数字对应多模态搜索应用，作者报告随后已在相关场景全量上线。 早期《Visual Search at Alibaba》系统离线处理商品库，每天更新线上库存，用户上传图片后在线匹配。这一更新频率不能直接沿用到拍立淘 2.0。
   fields:
   - caveats.0
+  - caveats.1
 - key: training
   q_en: How is PailitaoMMSearch 2.0 trained?
   a_en: 'Training mode: Continual pretraining, mixed-budget supervision and intent-balanced reinforcement learning.'

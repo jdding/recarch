@@ -1,0 +1,39 @@
+surface|快手视频推荐的兴趣发现
+era_reason|GUIDER 先推测用户可能探索的兴趣圈，再由召回和预排选择具体视频。
+tldr|GUIDER 先推测用户可能探索的兴趣圈，再由召回和预排选择具体视频。
+stages.0.model_family|兴趣规划
+stages.0.details|语言模型每天为每名用户预测 50 至 60 个兴趣圈，专用召回通路据此匹配视频。
+stages.1.model_family|分数调整
+stages.1.details|预排在整个候选池里为命中这些兴趣圈的视频加分。
+summary|语言模型每天为每名用户预测 50 至 60 个兴趣圈，专用召回通路据此匹配视频。预排在整个候选池里为命中这些兴趣圈的视频加分。
+features_signals.0|观看历史与预定义的兴趣圈集合
+training.mode|领域预训练、利用后续行为引导推理，再按词元调整策略优化
+serving_infra|预排在整个候选池里为命中这些兴趣圈的视频加分。
+scale.0.metric|线上评估
+scale.0.value|每天观看新视频的活跃用户，比例未披露，5 天
+results_table.online.0.setting|快手视频推荐的兴趣发现
+results_table.online.0.metric|应用平均使用时长
+results_table.online.0.versus|未具名的对照方案
+deployment.online_lifts.0.metric|应用平均使用时长
+results_table.online.1.setting|快手视频推荐的兴趣发现
+results_table.online.1.metric|圈外有效兴趣数
+results_table.online.1.versus|未具名的对照方案
+deployment.online_lifts.1.metric|圈外有效兴趣数
+results_table.online.2.setting|快手视频推荐的兴趣发现
+results_table.online.2.metric|人均准确长期兴趣数
+results_table.online.2.versus|未具名的对照方案
+deployment.online_lifts.2.metric|人均准确长期兴趣数
+results_reported|图 5 及第 8254 页线上实验记录了 GUIDER 的线上结果，对照未具名。每天观看新视频的活跃用户，比例未披露，5 天。应用平均使用时长 +0.109%、圈外有效兴趣数 +0.892%、人均准确长期兴趣数 +0.122%。
+caveats.0|召回和预排同步调整，实验无法分离两处的贡献，也无法推断低频用户能获得相同收益。
+unknown_fields.0|单次生产请求成本
+version_note|已核对 KDD 2026 出版全文。
+code.note|所引资料未指明线上系统的公开实现。
+core_idea|预测兴趣圈就能同时指导两个阶段，无需预先指定某一条视频。
+deployed_in|快手视频推荐的兴趣发现
+scale_short|每天观看新视频的活跃用户，比例未披露，5 天
+key_result|在入选的活跃人群中，应用平均使用时长提升 0.109%。
+results_table.note|图 5 及第 8254 页线上实验
+deployment.scenario|快手视频推荐的兴趣发现
+deployment.ab_traffic|每天观看新视频的活跃用户，比例未披露
+deployment.ab_duration|5 天
+deployment.notes.0|召回和预排同步调整，实验无法分离两处的贡献，也无法推断低频用户能获得相同收益。

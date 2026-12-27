@@ -2,9 +2,16 @@
 id: related-pins-pinterest-2017
 reviewed: true
 generated_by: templates and editorial questions over card fields
-content_hash: 81db4c33a34dc73b
+content_hash: 0ad0cee07844bf62
 drop: []
 items:
+- key: related_evidence
+  q_en: What did downstream rewards change in Related Pins?
+  q_zh: 下游奖励怎样改变 Related Pins 的排序？
+  a_en: A later Pinterest experiment added downstream reward heads to the Related Pins ranker. Its control predicted immediate engagement alone. Table 4 calls the +0.15% metric successful sessions, while the text calls it session frequency. Search and notifications have separate tests.
+  a_zh: Pinterest 后续在 Related Pins 排序器上增加下游奖励预测头，对照只预测即时互动。表 4 将 +0.15% 标为成功会话，正文称之为会话频率。搜索与通知各有独立实验。
+  fields:
+  - caveats.4
 - key: measurement
   q_en: What did Pinterest’s first learned ranker improve on?
   a_en: In §5 the existing pipeline used candidate generation and Memboost. Adding a learned ranker increased the propensity to save and click by over 30%. Figure 7 separately tracks the share of impressions in the local language, from 9% to 54%.

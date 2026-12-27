@@ -1,0 +1,38 @@
+surface|快手短视频点击率预测与行为序列增强
+era_reason|快手 MARS 从兴趣相近的高活跃用户中检索行为，补充低活跃用户的短历史，再预测点击率。
+tldr|快手 MARS 从兴趣相近的高活跃用户中检索行为，补充低活跃用户的短历史，再预测点击率。
+stages.0.model_family|多模态近邻
+stages.0.details|后台任务对齐图文特征，按分钟级更新用户向量，供近邻检索使用。
+stages.1.model_family|历史增强
+stages.1.details|线上通过近邻检索找到相似的活跃用户，筛选对方的行为序列，补充目标用户的历史，用于点击率预测。
+summary|后台任务对齐图文特征，按分钟级更新用户向量，供近邻检索使用。线上通过近邻检索找到相似的活跃用户，筛选对方的行为序列，补充目标用户的历史，用于点击率预测。
+features_signals.0|文本、图片与交互序列
+training.mode|用 Stein 核对齐模态，再利用增强历史训练点击率模型
+serving_infra|线上通过近邻检索找到相似的活跃用户，筛选对方的行为序列，补充目标用户的历史，用于点击率预测。
+scale.0.metric|线上评估
+scale.0.value|2 周
+results_table.online.0.setting|快手短视频点击率预测与行为序列增强
+results_table.online.0.metric|全体用户人均使用时长
+results_table.online.0.versus|未具名的线上对照
+deployment.online_lifts.0.metric|全体用户人均使用时长
+results_table.online.1.setting|快手短视频点击率预测与行为序列增强
+results_table.online.1.metric|低活跃用户人均使用时长
+results_table.online.1.versus|未具名的线上对照
+deployment.online_lifts.1.metric|低活跃用户人均使用时长
+results_table.online.2.setting|快手短视频点击率预测与行为序列增强
+results_table.online.2.metric|全体用户精选页观看时长
+results_table.online.2.versus|未具名的线上对照
+deployment.online_lifts.2.metric|全体用户精选页观看时长
+results_reported|表 VIII 至 X 记录了 MARS 的线上结果，对照未具名。2 周。全体用户人均使用时长 +0.049%、低活跃用户人均使用时长 +0.728%、全体用户精选页观看时长 +0.099%。
+caveats.0|表 IX 只统计低活跃人群。表 X 中冷启动和长尾曝光的区间均跨过零。此版本未附正文所指的实验协议附录。
+unknown_fields.0|单次生产请求成本
+version_note|数字按作者稿 arXiv 2509.01184v2 核对。另附正式出版条目。
+code.note|所引资料未指明线上系统的公开实现。
+core_idea|先对齐图文信号，即使两人的交互重叠很少，也能找到兴趣相近的观众。
+deployed_in|快手短视频点击率预测与行为序列增强
+scale_short|2 周
+key_result|全体用户人均使用时长提升 0.049%，低活跃人群提升 0.728%。
+results_table.note|表 VIII 至 X
+deployment.scenario|快手短视频点击率预测与行为序列增强
+deployment.ab_duration|2 周
+deployment.notes.0|表 IX 只统计低活跃人群。表 X 中冷启动和长尾曝光的区间均跨过零。此版本未附正文所指的实验协议附录。

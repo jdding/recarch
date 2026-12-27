@@ -1,0 +1,116 @@
+id: alibaba-mdgr-2026
+name: MDGR
+company: Alibaba
+surface: Alibaba e-commerce ad retrieval
+year: 2026
+era: generative
+era_reason: MDGR generates ad identifiers by filling masked positions in a confidence-dependent order.
+first_public: 2026-01
+venue: RecSys 2026
+venue_year: 2026
+published_version_checked: true
+primary_source: https://doi.org/10.1145/3773078.3831862
+added_on: '2026-12-27'
+last_verified: '2026-12-27'
+updates: []
+system_type: ads
+evidence_level: production_described
+tldr: MDGR generates ad identifiers by filling masked positions in a confidence-dependent order.
+summary: Parallel codebooks represent each ad with several tokens. The model learns to recover masked tokens from the ones it sees. Warm-up steps fix confident positions before the decoder expands multiple positions together to retrieve ads.
+paradigms:
+- generative-retrieval
+- semantic-id
+stages:
+- stage: other
+  model_family: Parallel codebooks
+  details: Parallel codebooks represent each ad with several tokens. The model learns to recover masked tokens from the ones it sees.
+- stage: retrieval
+  model_family: Masked diffusion
+  details: Warm-up steps fix confident positions before the decoder expands multiple positions together to retrieve ads.
+id_tokenization:
+  approach: Parallel semantic codes
+  details: null
+features_signals:
+- User interactions and content embeddings
+training:
+  mode: Adapt masks across samples and diffusion steps
+  objectives: []
+serving_infra: Warm-up steps fix confident positions before the decoder expands multiple positions together to retrieve ads.
+scale:
+- metric: Online evaluation
+  value: 20% of users randomly sampled per arm, 2026-01-05 to 2026-01-12
+results_reported: Table 4 compares MDGR with REG4Rec. 20% of users randomly sampled per arm, 2026-01-05 to 2026-01-12. Ad revenue +1.20%, CTR +2.36%, GMV +3.69%, CVR +1.03%.
+caveats:
+- The authors report a two-sided test with p < 0.05 for all four lifts. The decoding throughput comparison comes from a separate benchmark.
+unknown_fields:
+- Production cost per request
+sources:
+- title: 'MDGR: masked diffusion generative recommendation'
+  url: https://doi.org/10.1145/3773078.3831862
+  type: paper
+- title: Masked Diffusion Generative Recommendation · first public manuscript
+  url: https://arxiv.org/abs/2601.19501
+  type: paper
+version_note: Checked against the RecSys 2026 publication.
+fulltext:
+  pdf_url: https://dl.acm.org/doi/pdf/10.1145/3773078.3831862
+  sections_read: Architecture and serving, Table 4
+  verified_on: '2026-12-27'
+code:
+  status: none
+  checked_on: '2026-12-27'
+  repos: []
+  note: The cited material does not identify a public implementation of the production system.
+core_idea: Decoding order can depend on the user even when every ad uses the same codebooks.
+deployed_in: Alibaba e-commerce ad retrieval
+scale_short: 20% of users randomly sampled per arm, 2026-01-05 to 2026-01-12
+key_result: Ad revenue rose 1.20% against production REG4Rec.
+results_table:
+  note: Table 4
+  online:
+  - setting: Alibaba e-commerce ad retrieval
+    method: MDGR
+    metric: Ad revenue
+    result: +1.20%
+    versus: REG4Rec
+  - setting: Alibaba e-commerce ad retrieval
+    method: MDGR
+    metric: CTR
+    result: +2.36%
+    versus: REG4Rec
+  - setting: Alibaba e-commerce ad retrieval
+    method: MDGR
+    metric: GMV
+    result: +3.69%
+    versus: REG4Rec
+  - setting: Alibaba e-commerce ad retrieval
+    method: MDGR
+    metric: CVR
+    result: +1.03%
+    versus: REG4Rec
+deployment:
+  online_evidence: online_numbers
+  scenario: Alibaba e-commerce ad retrieval
+  ab_traffic: 20% of users randomly sampled per arm
+  ab_duration: 2026-01-05 to 2026-01-12
+  baseline: REG4Rec
+  online_lifts:
+  - metric: Ad revenue
+    value: +1.20%
+  - metric: CTR
+    value: +2.36%
+  - metric: GMV
+    value: +3.69%
+  - metric: CVR
+    value: +1.03%
+  training_compute: Experimental training on 10 workers with one A100 each and 2 parameter servers. Production budget undisclosed.
+  serving_latency: not_reported
+  serving_qps: not_reported
+  inference_cost: not_reported
+  hardware: not_reported
+  notes:
+  - The authors report a two-sided test with p < 0.05 for all four lifts. The decoding throughput comparison comes from a separate benchmark.
+  fulltext_refs:
+  - Table 4 · 20% of users randomly sampled per arm, 2026-01-05 to 2026-01-12 · Experimental training on 10 workers with one A100 each and 2 parameter servers. Production budget undisclosed.
+  basis: full_text
+  checked_on: '2026-12-27'

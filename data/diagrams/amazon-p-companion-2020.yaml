@@ -1,0 +1,42 @@
+alt: P-Companion predicts which kinds of products go together before finding a match within each kind.
+caption:
+  fig: Architecture overview
+  work: 'P-companion: a principled framework for diversified complementary product recommendation'
+  url: https://doi.org/10.1145/3340531.3412732
+  note: A camera can call for a case and a lens. Ranking all co-purchases together can fill the list with cases alone.
+columns:
+- label: Product
+  boxes:
+  - id: b0
+    kind: input
+    text:
+    - Query product
+    - Item and its type
+- label: Type prediction
+  boxes:
+  - id: b1
+    kind: module
+    text:
+    - Predict related types
+    - Encoder and decoder
+- label: Type-specific matching
+  boxes:
+  - id: b2
+    kind: module
+    text:
+    - Match within type
+    - Learn a type projection
+- label: Output
+  boxes:
+  - id: b3
+    kind: output
+    text:
+    - Complementary set
+    - Batch generation
+edges:
+- - b0
+  - b1
+- - b1
+  - b2
+- - b2
+  - b3

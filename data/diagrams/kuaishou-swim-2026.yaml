@@ -1,0 +1,42 @@
+alt: SWIM values each position by the probability that a viewer reaches it and the reward they expect there.
+caption:
+  fig: Architecture overview
+  work: 'SWIM: step-wise integrated measure for session-supervised list evaluation in generative Re-ranking'
+  url: https://arxiv.org/abs/2608.25104v1
+  note: A useful video near the bottom contributes little if the viewer has already left.
+columns:
+- label: Generator
+  boxes:
+  - id: b0
+    kind: input
+    text:
+    - Proposed lists
+    - 60 video candidates
+- label: Session prefix
+  boxes:
+  - id: b1
+    kind: module
+    text:
+    - Predict continuation
+    - Causal Transformer
+- label: List evaluation
+  boxes:
+  - id: b2
+    kind: module
+    text:
+    - Weight by reach
+    - Weight position rewards
+- label: Output
+  boxes:
+  - id: b3
+    kind: output
+    text:
+    - Selected list
+    - One of about 70 lists
+edges:
+- - b0
+  - b1
+- - b1
+  - b2
+- - b2
+  - b3

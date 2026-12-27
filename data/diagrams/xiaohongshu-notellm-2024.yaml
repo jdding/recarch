@@ -1,0 +1,51 @@
+alt: NoteLLM-2 gives images a stronger role in the embeddings used to retrieve related notes.
+caption:
+  fig: Architecture overview
+  work: 'NoteLLM-2: multimodal large representation models for recommendation'
+  url: https://arxiv.org/abs/2405.16789v2
+  note: When text dominates an embedding, two visually related notes can look far apart to the retriever.
+columns:
+- label: Note content
+  boxes:
+  - id: b0
+    kind: input
+    text:
+    - Images and text
+    - Multimodal note pairs
+- label: Two alternatives
+  boxes:
+  - id: b1
+    kind: module
+    text:
+    - Separate prompts
+    - Balance text and images
+  - id: aux
+    kind: module
+    text:
+    - Late fusion
+    - Add visual features
+- label: Related notes
+  boxes:
+  - id: b2
+    kind: module
+    text:
+    - Match note vectors
+    - Item-to-item search
+- label: Output
+  boxes:
+  - id: b3
+    kind: output
+    text:
+    - Related notes
+    - Similar content
+edges:
+- - b0
+  - b1
+- - b1
+  - b2
+- - b2
+  - b3
+- - b0
+  - aux
+- - aux
+  - b2

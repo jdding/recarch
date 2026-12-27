@@ -1,28 +1,42 @@
-# Redrawn, simplified diagram. Source: Botta et al., "PinRec: Unified Generative Retrieval for Pinterest Recommender Systems" (KDD 2026), paper Fig. 2, Fig. 3 and Fig. 4.
-alt: "Left to right: user activity sequences from all surfaces plus request context enter a transformer pre-trained on all surfaces and fine-tuned per surface; outcome-conditioned autoregressive generation produces several embeddings that are merged; each embedding runs a nearest-neighbor query and the candidates go to the existing ranking and blending stages."
+alt: UniPinRec shares user history between retrieval and early ranking, then passes a trimmed list to the production ranker.
 caption:
-  fig: "Fig. 2 to Fig. 4"
-  work: "PinRec: Unified Generative Retrieval for Pinterest Recommender Systems, KDD 2026"
-  url: "https://arxiv.org/abs/2504.10507"
-  note: "Simplified; the Triton ensemble steps and the signal service are not drawn."
+  fig: Architecture overview
+  work: 'UniPinRec: unifying generative retrieval and ranking at pinterest scale'
+  url: https://arxiv.org/abs/2606.00422v1
+  note: L0 and L1 share the user-history KV cache. The online experiment retained the downstream ranker.
 columns:
-  - label: Inputs
-    boxes:
-      - {id: seq, kind: input, text: ["User activity sequence", "Pins and search queries across surfaces, plus request context"]}
-      - {id: out, kind: input, text: ["Outcomes and budgets", "save, click and other outcomes with retrieval budgets"]}
-  - label: Model
-    boxes:
-      - {id: tf, kind: module, text: ["Transformer decoder", "pre-trained on all surfaces, fine-tuned per surface"]}
-      - {id: gen, kind: module, text: ["Autoregressive generation", "outcome-conditioned embeddings, similar ones merged"]}
-  - label: Retrieval
-    boxes:
-      - {id: ann, kind: module, text: ["Nearest-neighbor search", "one Faiss query per embedding"]}
-  - label: Output
-    boxes:
-      - {id: cand, kind: output, text: ["Candidates", "passed to the existing ranking and blending stages"]}
+- label: Input
+  boxes:
+  - id: b0
+    kind: input
+    text:
+    - User history
+    - Pins, queries and boards
+- label: L0 retrieval
+  boxes:
+  - id: b1
+    kind: module
+    text:
+    - L0 overfetch via ANN
+    - Fetch extra candidates
+- label: L1 action scoring
+  boxes:
+  - id: b2
+    kind: module
+    text:
+    - L1 score with shared KV
+    - Return the top K
+- label: Output
+  boxes:
+  - id: b3
+    kind: output
+    text:
+    - TransAct V2
+    - Downstream ranker
 edges:
-  - [seq, tf]
-  - [tf, gen]
-  - [out, gen]
-  - [gen, ann]
-  - [ann, cand]
+- - b0
+  - b1
+- - b1
+  - b2
+- - b2
+  - b3

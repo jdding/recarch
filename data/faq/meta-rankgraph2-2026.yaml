@@ -2,9 +2,16 @@
 id: meta-rankgraph2-2026
 reviewed: true
 generated_by: templates and editorial questions over card fields
-content_hash: ab7b7dbcca96ae02
+content_hash: 8f58b6c30157fea1
 drop: []
 items:
+- key: related_evidence
+  q_en: Which results belong to RankGraph-2?
+  q_zh: 哪些实验结果属于 RankGraph-2？
+  a_en: RankGraph introduced cross-domain graph representations. The online results here come from RankGraph-2, which also changes graph construction, training and serving. The first paper provides the lineage only.
+  a_zh: 初代 RankGraph 学习跨域图表示。这里的线上数据取自另外改进了建图、训练与服务的 RankGraph-2，初代论文只用于说明技术沿革。
+  fields:
+  - caveats.5
 - key: published_evidence
   q_en: Which retrieval path produced the largest CVR lift?
   q_zh: 哪个召回路径的 CVR 增幅最大？

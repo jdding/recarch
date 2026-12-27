@@ -22,6 +22,11 @@ decisions:
   - when: 竞价前后都需要给相同广告特征打分。
     then: 检验过滤后能否复用中间状态。在相同负载下分别观察超时回退、尾延迟与机器需求。
     cards: [alibaba-omniprerank-2026]
+  - when: 预排要处理曝光日志里没有的商品。
+    then: 把离线补标签和线上改分区分开，分别统计准备用户兴趣的成本和请求延迟。
+    cards:
+    - taobao-gpl-2026
+    - kuaishou-guider-2026
 members:
   - id: instagram-explore-2023
     approach: 让双塔模型学习后级排序的选择，复用预计算的物品向量。
@@ -37,6 +42,12 @@ members:
     approach: TSGR 在解码时同步估值，受测搜索路径把短名单直接送精排。
   - id: shopee-unirec-2026
     approach: UniRec 合并候选生成与排序，保留资格与曝光约束。
+  - id: taobao-gpl-2026
+    approach: GPL 给未曝光商品补充离线标签，线上请求无需调用大模型。
+  - id: kuaishou-guider-2026
+    approach: GUIDER 让召回通路和预排共用每天预测的兴趣圈。
+  - id: pinterest-pinrec-2025
+    approach: UniPinRec 在既有精排之前为额外召回的近邻打分，与召回共享历史缓存。
 differences:
   - heading: 轻量模型从哪里获得额外信息
     text: Explore 学习后级排序会保留哪些候选，HIT 在训练时学习用户与广告之间的交互。HIT 与 MVKE 的五天实验固定了下游模块。摘要和表 4 一致，GMV 提升 1.66%，ROI 提升 1.55%。正文有一句将 1.55% 写成了 GMV 增幅，这里按表头区分两项指标。
@@ -59,3 +70,9 @@ differences:
   - heading: 环节变化后，哪些计算仍然保留
     text: OmniPreRank 为入围候选复用浅层状态。TSGR 跳过独立预排但保留精排，UniRec 同时接管两者。判断节省了多少时延之前，先核对短名单大小、下游调用次数与请求计时终点。
     cards: [taobao-tsgr-2026, shopee-unirec-2026, alibaba-omniprerank-2026]
+  - heading: 额外计算发生在哪里？
+    text: GPL 离线补标签，报告线上无新增延迟。GUIDER 每日预测兴趣，在线匹配与提分也随之改变。UniPinRec 在请求内复用历史计算，给更多候选打分，再交给 TransAct V2。
+    cards:
+    - taobao-gpl-2026
+    - kuaishou-guider-2026
+    - pinterest-pinrec-2025

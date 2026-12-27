@@ -38,3 +38,5 @@ deployment.baseline|多模态搜索原有配置
 deployment.notes.0|这些数字对应多模态搜索应用，作者报告随后已在相关场景全量上线。
 deployment.online_lifts.0.metric|商品详情页浏览量
 deployment.online_lifts.1.metric|成交笔数
+updates.0.note|分开说明早期商品库更新和多模态搜索的部署。
+caveats.1|早期《Visual Search at Alibaba》系统离线处理商品库，每天更新线上库存，用户上传图片后在线匹配。这一更新频率不能直接沿用到拍立淘 2.0。

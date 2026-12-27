@@ -1,0 +1,49 @@
+alt: IURO+ adds a retention score to the production ranker so it can favor content associated with a later visit.
+caption:
+  fig: Architecture overview
+  work: Rethinking user retention modeling in recommendation
+  url: https://doi.org/10.1145/3790098
+  note: A return visit is observed for a user. The training problem is how to assign that signal to individual impressions.
+columns:
+- label: Input
+  boxes:
+  - id: b0
+    kind: input
+    text:
+    - Clicks and views
+    - Later return visits
+- label: Ranking inputs
+  boxes:
+  - id: b1
+    kind: module
+    text:
+    - Retention score
+    - Per user and item
+  - id: aux
+    kind: input
+    text:
+    - Production score
+    - Existing ranker
+- label: Model
+  boxes:
+  - id: b2
+    kind: module
+    text:
+    - Combine both scores
+    - Rerank candidates
+- label: Output
+  boxes:
+  - id: b3
+    kind: output
+    text:
+    - Feed or red dot
+    - Separate entry points
+edges:
+- - b0
+  - b1
+- - b1
+  - b2
+- - b2
+  - b3
+- - aux
+  - b2

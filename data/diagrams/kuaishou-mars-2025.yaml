@@ -1,0 +1,49 @@
+alt: Kuaishou MARS retrieves behavior from similar, more active viewers to enrich a short user history before CTR prediction.
+caption:
+  fig: Architecture overview
+  work: 'MARS: modality-aligned retrieval for sequence augmented CTR prediction'
+  url: https://arxiv.org/abs/2509.01184v2
+  note: Align text and image signals so that viewers can be matched even when few interactions overlap.
+columns:
+- label: Input
+  boxes:
+  - id: b0
+    kind: input
+    text:
+    - Text and images
+    - Interaction logs
+- label: Offline
+  boxes:
+  - id: b1
+    kind: module
+    text:
+    - Align user vectors
+    - Refresh the vector store
+- label: Behavior sequences
+  boxes:
+  - id: b2
+    kind: module
+    text:
+    - Select peer behaviors
+    - ANN search and filtering
+  - id: aux
+    kind: input
+    text:
+    - Own history
+    - Sparse interactions
+- label: Output
+  boxes:
+  - id: b3
+    kind: output
+    text:
+    - Predict clicks
+    - Use augmented history
+edges:
+- - b0
+  - b1
+- - b1
+  - b2
+- - b2
+  - b3
+- - aux
+  - b3

@@ -12,10 +12,12 @@ published_version_checked: true
 version_note: Checked the WWW 2017 Companion proceedings from page 583. Section 5 describes the first learned ranker and Figure 7 tracks local-language impressions.
 primary_source: "https://doi.org/10.1145/3041021.3054202"
 added_on: "2026-10-29"
-last_verified: "2026-12-26"
+last_verified: '2026-12-27'
 updates:
 - date: "2026-12-26"
   note: "Checked the proceedings, identified the original pipeline and separated the language trend."
+- date: '2026-12-27'
+  note: Separated the later Related Pins reward experiment from other surfaces.
 system_type: recommendation
 evidence_level: production_described
 tldr: "Pinterest added a learned ranker after candidate generation and Memboost. User propensity to save and click grew by over 30%."
@@ -85,6 +87,7 @@ caveats:
 - The paper describes the first few years after launch in 2013. It does not describe the current Pinterest stack.
 - The paper cites Pixie as 1+ billion items to 150+ million users (preprint at the time); the RecArch Pixie card uses the later 3+ billion
   and 200+ million figures.
+- A later Pinterest experiment added downstream reward heads to the Related Pins ranker. Its control predicted immediate engagement alone. Table 4 calls the +0.15% metric successful sessions, while the text calls it session frequency. Search and notifications have separate tests.
 unknown_fields:
 - GBDT hyperparameters and feature count in V4
 - Pin2Vec embedding dimension and N
@@ -99,6 +102,9 @@ sources:
   type: paper
 - title: 'Related Pins at Pinterest: The Evolution of a Real-World Recommender System, arXiv 1702.07969'
   url: https://arxiv.org/abs/1702.07969
+  type: paper
+- title: Long-term user engagement optimization through model-agnostic downstream rewards learning
+  url: https://doi.org/10.1145/3773078.3831912
   type: paper
 needs_fulltext: false
 fulltext:

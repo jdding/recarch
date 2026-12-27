@@ -1,0 +1,117 @@
+id: pagellm-2025
+name: PageLLM
+company: Undisclosed e-commerce platform
+surface: Whole-page ranking in e-commerce search
+year: 2025
+era: generative
+era_reason: PageLLM learns which page works better and how item placement affects engagement.
+first_public: 2025-06
+venue: CIKM 2026
+venue_year: 2026
+published_version_checked: false
+primary_source: https://doi.org/10.1145/3799682.3840685
+added_on: '2026-12-27'
+last_verified: '2026-12-27'
+updates: []
+system_type: search
+evidence_level: production_described
+tldr: PageLLM learns which page works better and how item placement affects engagement.
+summary: Search feedback supplies preferences over whole pages and item positions. Separate rewards measure both effects. The policy uses the combined reward in training. Online decoding runs across GPUs with frequent embeddings cached.
+paradigms:
+- llm-based
+- rl-alignment
+- learning-to-rank
+stages:
+- stage: other
+  model_family: Two reward models
+  details: Search feedback supplies preferences over whole pages and item positions. Separate rewards measure both effects.
+- stage: re-rank
+  model_family: Page policy
+  details: The policy uses the combined reward in training. Online decoding runs across GPUs with frequent embeddings cached.
+id_tokenization:
+  approach: null
+  details: null
+features_signals:
+- Relevance, order, diversity and repetition
+training:
+  mode: Optimize the page policy with PPO using both rewards
+  objectives: []
+serving_infra: The policy uses the combined reward in training. Online decoding runs across GPUs with frequent embeddings cached.
+scale:
+- metric: Online evaluation
+  value: 50% random assignment by user ID, over 10 million unique users, Over 1 week in the text, 1 week in the table caption
+results_reported: §5.3 and Table 1 compares PageLLM with Incumbent ranking pipeline. 50% random assignment by user ID, over 10 million unique users, Over 1 week in the text, 1 week in the table caption. GMV +0.44%, CTR +0.14%, Average purchases +1.01%, Session failure rate -0.08%.
+caveats:
+- The session failure change was not significant. The commercial search engine is unnamed. Amazon categories appear in offline evaluation only.
+unknown_fields:
+- Production cost per request
+sources:
+- title: 'PageLLM: a multi-grained reward framework for whole-page optimization with large language models'
+  url: https://doi.org/10.1145/3799682.3840685
+  type: paper
+- title: Author manuscript · arXiv 2506.09084v2
+  url: https://arxiv.org/abs/2506.09084v2
+  type: paper
+version_note: Figures follow the author manuscript (arXiv 2506.09084v2). The publication is linked separately.
+fulltext:
+  pdf_url: https://arxiv.org/pdf/2506.09084v2
+  sections_read: Architecture and serving, §5.3 and Table 1
+  verified_on: '2026-12-27'
+code:
+  status: none
+  checked_on: '2026-12-27'
+  repos: []
+  note: The cited material does not identify a public implementation of the production system.
+core_idea: Page preferences capture coherence, while item swaps reveal where a relevant result should appear.
+deployed_in: Whole-page ranking in e-commerce search
+scale_short: 50% random assignment by user ID, over 10 million unique users, Over 1 week in the text, 1 week in the table caption
+key_result: GMV rose 0.44% with the full page policy.
+results_table:
+  note: §5.3 and Table 1
+  online:
+  - setting: Whole-page ranking in e-commerce search
+    method: PageLLM
+    metric: GMV
+    result: +0.44%
+    versus: Incumbent ranking pipeline
+  - setting: Whole-page ranking in e-commerce search
+    method: PageLLM
+    metric: CTR
+    result: +0.14%
+    versus: Incumbent ranking pipeline
+  - setting: Whole-page ranking in e-commerce search
+    method: PageLLM
+    metric: Average purchases
+    result: +1.01%
+    versus: Incumbent ranking pipeline
+  - setting: Whole-page ranking in e-commerce search
+    method: PageLLM
+    metric: Session failure rate
+    result: -0.08%
+    versus: Incumbent ranking pipeline
+deployment:
+  online_evidence: online_numbers
+  scenario: Whole-page ranking in e-commerce search
+  ab_traffic: 50% random assignment by user ID, over 10 million unique users
+  ab_duration: Over 1 week in the text, 1 week in the table caption
+  baseline: Incumbent ranking pipeline
+  online_lifts:
+  - metric: GMV
+    value: +0.44%
+  - metric: CTR
+    value: +0.14%
+  - metric: Average purchases
+    value: +1.01%
+  - metric: Session failure rate
+    value: -0.08%
+  training_compute: not_reported
+  serving_latency: Mean end-to-end latency within 80 ms for K = 10
+  serving_qps: not_reported
+  inference_cost: not_reported
+  hardware: Distributed GPU decoding, device models unspecified
+  notes:
+  - The session failure change was not significant. The commercial search engine is unnamed. Amazon categories appear in offline evaluation only.
+  fulltext_refs:
+  - §5.3 and Table 1 · 50% random assignment by user ID, over 10 million unique users, Over 1 week in the text, 1 week in the table caption · Mean end-to-end latency within 80 ms for K = 10 · Distributed GPU decoding, device models unspecified
+  basis: full_text
+  checked_on: '2026-12-27'

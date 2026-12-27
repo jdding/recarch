@@ -2,21 +2,23 @@ id: meta-rankgraph2-2026
 name: "RankGraph-2"
 company: Meta
 surface: Retrieval sources (U2I2I and U2U2I) on two unnamed major content recommendation surfaces, 20+ retrieval launches
-year: 2026
+year: 2025
 era: deep
 era_reason: "Heterogeneous graph neural network embeddings with PPR pre-computed neighbors and a residual-quantization cluster index, trained with contrastive link prediction. It is a graph retrieval system and not semantic-ID or LLM-based generation."
-first_public: "2026-06"
+first_public: "2025-09"
 venue: "RecSys 2026"
 venue_year: 2026
 published_version_checked: true
 primary_source: "https://doi.org/10.1145/3773078.3831843"
 added_on: "2026-10-30"
-last_verified: "2026-12-26"
+last_verified: '2026-12-27'
 updates:
 - date: '2026-12-03'
   note: Completed both surfaces’ conversion results and identified the U2U2I serving baseline for the 83% cost reduction in Section 5.4.
 - date: '2026-12-26'
   note: Checked the published results and linked the FAQ to p. 1424.
+- date: '2026-12-27'
+  note: Linked the original cross-domain graph study and separated its scope from RankGraph-2.
 system_type: recommendation
 evidence_level: production_described
 tldr: "In a 14-day test, adding RankGraph-2 raised Surface 1 U2I2I CTR by 0.96% and CVR by 2.75%. In a separate U2U2I test, its learned index cut serving cost by 83% against online approximate KNN."
@@ -57,6 +59,7 @@ caveats:
 - 'The 83% cost reduction is stated without absolute machine counts, only that online KNN needs thousands of machines.'
 - 'Scope is similarity-based retrieval (U2U2I, U2I2I); the paper says direct user-to-item retrieval may be better served by ranking models with real-time features.'
 - 'The 3-hour refresh cycle may be insufficient for extremely time-sensitive scenarios.'
+- RankGraph introduced cross-domain graph representations. The online results here come from RankGraph-2, which also changes graph construction, training and serving. The first paper provides the lineage only.
 unknown_fields:
 - names of the two surfaces
 - absolute CTR and CVR values
@@ -68,6 +71,9 @@ sources:
   type: paper
 - title: RankGraph-2, arXiv v4, Section 5.4 and Table 8
   url: https://arxiv.org/abs/2606.18379
+  type: paper
+- title: 'RankGraph: unified heterogeneous graph learning for cross-domain recommendation'
+  url: https://doi.org/10.1145/3705328.3748118
   type: paper
 version_note: ACM p. 1424. Table 8 places the 2.75% CVR gain on Surface 1 with U2I2I. The comparison ran for 14 days across two surfaces.
 needs_fulltext: false
@@ -152,3 +158,15 @@ deployment:
   - 'Section 5.4, Table 8 for the additional retrieval source and the following paragraph for the U2U2I index comparison: https://arxiv.org/pdf/2606.18379v4#page=10'
   basis: full_text
   checked_on: '2026-12-26'
+version: RankGraph-2
+versions:
+- name: RankGraph
+  first_public: 2025-09
+  source: https://doi.org/10.1145/3705328.3748118
+  venue: RecSys 2025 short paper
+  note: Learn heterogeneous graph representations across domains.
+- name: RankGraph-2
+  first_public: 2026-06
+  source: https://doi.org/10.1145/3773078.3831843
+  venue: RecSys 2026
+  note: Coordinate graph construction, training and serving at scale.

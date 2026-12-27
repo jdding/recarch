@@ -1,0 +1,42 @@
+alt: YOLOR scores permutations in a single evaluation stage by reusing context shared across lists.
+caption:
+  fig: Architecture overview
+  work: 'You only evaluate once: a tree-based rerank method at meituan'
+  url: https://arxiv.org/abs/2508.14420v1
+  note: A cheap first pass can discard the best list. Cache parts of the exact computation instead.
+columns:
+- label: Candidate lists
+  boxes:
+  - id: b0
+    kind: input
+    text:
+    - Permutations
+    - Orderings of the same pool
+- label: Tree context
+  boxes:
+  - id: b1
+    kind: module
+    text:
+    - Group close positions
+    - Combine nearby items
+- label: Context cache
+  boxes:
+  - id: b2
+    kind: module
+    text:
+    - Reuse subtree context
+    - Score each arrangement
+- label: Output
+  boxes:
+  - id: b3
+    kind: output
+    text:
+    - Best list
+    - Send to the feed
+edges:
+- - b0
+  - b1
+- - b1
+  - b2
+- - b2
+  - b3

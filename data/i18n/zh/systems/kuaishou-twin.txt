@@ -1,0 +1,52 @@
+versions.0.note|让行为初筛与目标注意力使用一致的相关性。
+versions.1.note|增加覆盖全生命周期的行为聚类分支。
+surface|快手精选、发现和滑动页
+era_reason|TWIN V2 在离线阶段聚合整个生命周期的行为，请求到来时再为当前候选挑选相关行为簇。
+tldr|TWIN V2 在离线阶段聚合整个生命周期的行为，请求到来时再为当前候选挑选相关行为簇。
+stages.0.model_family|层次聚类
+stages.0.details|离线任务对用户整个生命周期里相似的视频做层次聚类，并限制每簇大小。
+stages.1.model_family|簇级注意力
+stages.1.details|请求到来后，粗筛模块按与目标视频的相关性给簇打分，精筛模块聚合前 100 个簇，用于点击率预测。
+summary|离线任务对用户整个生命周期里相似的视频做层次聚类，并限制每簇大小。请求到来后，粗筛模块按与目标视频的相关性给簇打分，精筛模块聚合前 100 个簇，用于点击率预测。
+features_signals.0|全生命周期观看历史、簇大小和目标视频
+training.mode|按簇调整相关性权重，训练目标注意力
+serving_infra|请求到来后，粗筛模块按与目标视频的相关性给簇打分，精筛模块聚合前 100 个簇，用于点击率预测。
+scale.0.metric|线上评估
+scale.0.value|快手精选、发现和滑动页
+results_table.online.0.setting|快手精选、发现和滑动页
+results_table.online.0.metric|精选观看时长
+results_table.online.0.versus|TWIN
+deployment.online_lifts.0.metric|精选观看时长
+results_table.online.1.setting|快手精选、发现和滑动页
+results_table.online.1.metric|发现观看时长
+results_table.online.1.versus|TWIN
+deployment.online_lifts.1.metric|发现观看时长
+results_table.online.2.setting|快手精选、发现和滑动页
+results_table.online.2.metric|滑动页观看时长
+results_table.online.2.versus|TWIN
+deployment.online_lifts.2.metric|滑动页观看时长
+results_table.online.3.setting|快手精选、发现和滑动页
+results_table.online.3.metric|精选多样性
+results_table.online.3.versus|TWIN
+deployment.online_lifts.3.metric|精选多样性
+results_table.online.4.setting|快手精选、发现和滑动页
+results_table.online.4.metric|发现多样性
+results_table.online.4.versus|TWIN
+deployment.online_lifts.4.metric|发现多样性
+results_table.online.5.setting|快手精选、发现和滑动页
+results_table.online.5.metric|滑动页多样性
+results_table.online.5.versus|TWIN
+deployment.online_lifts.5.metric|滑动页多样性
+results_reported|图 3 与第 4.4 节表 5 比较 TWIN V2 与 TWIN。快手精选、发现和滑动页。精选观看时长 +0.672%、发现观看时长 +0.800%、滑动页观看时长 +0.728%、精选多样性 +0.262%、发现多样性 +0.740%、滑动页多样性 +0.005%。
+caveats.0|上线后 TWIN 继续处理最近几个月的历史，和 TWIN V2 并行工作。三个入口分别计量，上线覆盖人数无法推算实验分流。
+unknown_fields.0|单次生产请求成本
+version_note|数字按作者稿 arXiv 2407.16357v2 核对。另附正式出版条目。
+code.note|所引资料未指明线上系统的公开实现。
+core_idea|先把相近行为聚在一起，让线上注意力层能看到早期兴趣，又能限制每次要读的历史长度。
+deployed_in|快手精选、发现和滑动页
+scale_short|快手精选、发现和滑动页
+key_result|发现页观看时长提升 0.800%，滑动页提升 0.728%。
+results_table.note|图 3 与第 4.4 节表 5
+deployment.scenario|快手精选、发现和滑动页
+deployment.baseline|TWIN
+deployment.notes.0|上线后 TWIN 继续处理最近几个月的历史，和 TWIN V2 并行工作。三个入口分别计量，上线覆盖人数无法推算实验分流。

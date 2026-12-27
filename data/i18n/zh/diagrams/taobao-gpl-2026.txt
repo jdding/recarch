@@ -1,0 +1,17 @@
+columns.0.label|训练样本
+columns.0.boxes.0.text.0|未曝光商品
+columns.1.label|训练信号
+columns.1.boxes.0.text.0|生成伪标签
+columns.2.label|模型
+columns.2.boxes.0.text.0|合并两类监督训练
+columns.3.label|输出
+columns.3.boxes.0.text.0|预排模型
+alt|GPL 离线生成兴趣描述，让预排模型也能从没有曝光过的候选中学习。
+caption.fig|架构概览
+caption.note|未曝光商品没有点击标签。先判断它与用户兴趣的匹配程度，再决定怎样用于训练。
+columns.0.boxes.0.text.1|缺少点击反馈
+columns.1.boxes.0.text.1|离线匹配兴趣锚点
+columns.2.boxes.0.text.1|学习候选打分
+columns.3.boxes.0.text.1|线上无需调用大模型
+columns.1.boxes.1.text.0|真实反馈
+columns.1.boxes.1.text.1|来自已曝光商品

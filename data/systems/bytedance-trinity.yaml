@@ -1,0 +1,126 @@
+id: bytedance-trinity
+name: Trinity
+company: ByteDance
+surface: ByteDance video retrieval through Trinity
+year: 2024
+era: deep
+era_reason: MERGE adapts the clusters that Trinity uses to retrieve videos from a viewer’s long-term interests.
+first_public: 2024-02
+venue: CIKM 2026
+venue_year: 2026
+published_version_checked: false
+primary_source: https://doi.org/10.1145/3799682.3840083
+added_on: '2026-12-27'
+last_verified: '2026-12-27'
+updates: []
+system_type: recommendation
+evidence_level: production_described
+tldr: MERGE adapts the clusters that Trinity uses to retrieve videos from a viewer’s long-term interests.
+summary: MERGE forms fine clusters as videos arrive, monitors occupancy and merges similar clusters into coarser groups. Trinity counts historical views by cluster, selects clusters and reranks their videos before pre-ranking.
+paradigms:
+- embedding-based-retrieval
+stages:
+- stage: other
+  model_family: Streaming index
+  details: MERGE forms fine clusters as videos arrive, monitors occupancy and merges similar clusters into coarser groups.
+- stage: retrieval
+  model_family: Interest histogram
+  details: Trinity counts historical views by cluster, selects clusters and reranks their videos before pre-ranking.
+id_tokenization:
+  approach: Two-level item clusters for lookup
+  details: null
+features_signals:
+- Video embeddings and long-term viewing histories
+training:
+  mode: Update the index from streaming embeddings and cluster occupancy
+  objectives: []
+serving_infra: Trinity counts historical views by cluster, selects clusters and reranks their videos before pre-ranking.
+scale:
+- metric: Online evaluation
+  value: Millions of users, split undisclosed, 1 week
+results_reported: Tables 1 and 2 compares MERGE with Trinity with VQ. Millions of users, split undisclosed, 1 week. Overall watch time +0.1006%, Retrieval path stay time +9.84%, Path pass-through rate +45.04%.
+caveats:
+- Table 1 covers overall engagement. Table 2 measures the Trinity path alone. The earlier Trinity paper names Douyin, while the MERGE experiment does not identify a specific app.
+unknown_fields:
+- Production cost per request
+sources:
+- title: 'MERGE: next-generation item indexing paradigm for large-scale streaming recommendation'
+  url: https://doi.org/10.1145/3799682.3840083
+  type: paper
+- title: Author manuscript · arXiv 2601.20199v1
+  url: https://arxiv.org/abs/2601.20199v1
+  type: paper
+- title: 'Trinity: syncretizing multi-/long-tail/long-term interests all in one'
+  url: https://doi.org/10.1145/3637528.3671651
+  type: paper
+- title: Trinity · author manuscript
+  url: https://arxiv.org/abs/2402.02842
+  type: paper
+version_note: Figures follow the author manuscript (arXiv 2601.20199v1). The publication is linked separately.
+fulltext:
+  pdf_url: https://arxiv.org/pdf/2601.20199v1
+  sections_read: Architecture and serving, Tables 1 and 2
+  verified_on: '2026-12-27'
+code:
+  status: none
+  checked_on: '2026-12-27'
+  repos: []
+  note: The cited material does not identify a public implementation of the production system.
+core_idea: Keep the retrieval policy fixed and change how videos are grouped as the catalog turns over.
+deployed_in: ByteDance video retrieval through Trinity
+scale_short: Millions of users, split undisclosed, 1 week
+key_result: Overall watch time rose 0.1006% when MERGE replaced VQ.
+results_table:
+  note: Tables 1 and 2
+  online:
+  - setting: ByteDance video retrieval through Trinity
+    method: MERGE
+    metric: Overall watch time
+    result: +0.1006%
+    versus: Trinity with VQ
+  - setting: ByteDance video retrieval through Trinity
+    method: MERGE
+    metric: Retrieval path stay time
+    result: +9.84%
+    versus: Trinity with VQ
+  - setting: ByteDance video retrieval through Trinity
+    method: MERGE
+    metric: Path pass-through rate
+    result: +45.04%
+    versus: Trinity with VQ
+deployment:
+  online_evidence: online_numbers
+  scenario: ByteDance video retrieval through Trinity
+  ab_traffic: Millions of users, split undisclosed
+  ab_duration: 1 week
+  baseline: Trinity with VQ
+  online_lifts:
+  - metric: Overall watch time
+    value: +0.1006%
+  - metric: Retrieval path stay time
+    value: +9.84%
+  - metric: Path pass-through rate
+    value: +45.04%
+  training_compute: not_reported
+  serving_latency: not_reported
+  serving_qps: not_reported
+  inference_cost: not_reported
+  hardware: not_reported
+  notes:
+  - Table 1 covers overall engagement. Table 2 measures the Trinity path alone. The earlier Trinity paper names Douyin, while the MERGE experiment does not identify a specific app.
+  fulltext_refs:
+  - Tables 1 and 2 · Millions of users, split undisclosed, 1 week
+  basis: full_text
+  checked_on: '2026-12-27'
+version: MERGE
+versions:
+- name: Trinity
+  first_public: 2024-02
+  source: https://doi.org/10.1145/3637528.3671651
+  venue: KDD 2024
+  note: Cluster histograms capture several long-term interests.
+- name: MERGE
+  first_public: 2026-01
+  source: https://doi.org/10.1145/3799682.3840083
+  venue: CIKM 2026
+  note: Replace the VQ index with adaptive clustering.

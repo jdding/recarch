@@ -1,0 +1,51 @@
+alt: GUIDER predicts the topics a viewer might explore and lets retrieval and pre-ranking find the videos.
+caption:
+  fig: Architecture overview
+  work: 'GUIDER: generative user interest discovery via explicit reasoning with large language models'
+  url: https://doi.org/10.1145/3770855.3818428
+  note: A named interest can guide two stages without tying the plan to a particular video.
+columns:
+- label: Input
+  boxes:
+  - id: b0
+    kind: input
+    text:
+    - Viewing history
+    - Past viewing events
+- label: Interest planning
+  boxes:
+  - id: b1
+    kind: module
+    text:
+    - Plan interests
+    - 50–60 circles per day
+- label: Two uses
+  boxes:
+  - id: b2
+    kind: module
+    text:
+    - Retrieve videos
+    - Dedicated channel
+  - id: aux
+    kind: module
+    text:
+    - Boost scores
+    - Match across sources
+- label: Output
+  boxes:
+  - id: b3
+    kind: output
+    text:
+    - Video candidates
+    - Send to ranking
+edges:
+- - b0
+  - b1
+- - b1
+  - b2
+- - b2
+  - b3
+- - b1
+  - aux
+- - aux
+  - b3

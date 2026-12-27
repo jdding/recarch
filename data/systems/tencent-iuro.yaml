@@ -1,0 +1,145 @@
+id: tencent-iuro
+name: IURO
+company: Tencent
+surface: WeChat Top Stories main page and red-dot recommendation
+year: 2023
+era: deep
+era_reason: IURO+ adds a retention score to the production ranker so it can favor content associated with a later visit.
+first_public: 2023-09
+venue: ACM TOIS 2026
+venue_year: 2026
+published_version_checked: true
+primary_source: https://doi.org/10.1145/3790098
+added_on: '2026-12-27'
+last_verified: '2026-12-27'
+updates: []
+system_type: recommendation
+evidence_level: production_described
+tldr: IURO+ adds a retention score to the production ranker so it can favor content associated with a later visit.
+summary: IURO+ extracts supervision from a heterogeneous graph and jointly models clicks and impressions through contrastive multi-instance learning. The scorer combines a retention score with production scores to reorder the main page or select one item for the red dot.
+paradigms:
+- multi-task
+- learning-to-rank
+stages:
+- stage: other
+  model_family: Retention supervision
+  details: IURO+ extracts supervision from a heterogeneous graph and jointly models clicks and impressions through contrastive multi-instance learning.
+- stage: re-rank
+  model_family: User–item scoring
+  details: The scorer combines a retention score with production scores to reorder the main page or select one item for the red dot.
+id_tokenization:
+  approach: null
+  details: null
+features_signals:
+- Impressions, clicks and return visits
+training:
+  mode: Learn individual retention contributions from bags of impressions and clicks
+  objectives: []
+serving_infra: The scorer combines a retention score with production scores to reorder the main page or select one item for the red dot.
+scale:
+- metric: Online evaluation
+  value: Over 7 million users across the tests, split undisclosed, 20 days
+results_reported: §8, Tables 5 and 8 compares IURO+ with Production model without the retention scorer. Over 7 million users across the tests, split undisclosed, 20 days. Main page NDR +0.781%, Main page NTDR +0.674%, Main page NSDR +0.625%, Red dot NDR +0.657%, Red dot NTDR +0.627%, Red dot NSDR +0.316%.
+caveats:
+- Each surface has its own comparison against production. Table 5 also lists earlier IURO results. The percentages are relative changes in retention.
+unknown_fields:
+- Production cost per request
+sources:
+- title: Rethinking user retention modeling in recommendation
+  url: https://doi.org/10.1145/3790098
+  type: paper
+- title: Interpretable user retention modeling in recommendation
+  url: https://doi.org/10.1145/3604915.3608818
+  type: paper
+version_note: Checked against the ACM TOIS 2026 publication.
+fulltext:
+  pdf_url: https://dl.acm.org/doi/pdf/10.1145/3790098
+  sections_read: Architecture and serving, §8, Tables 5 and 8
+  verified_on: '2026-12-27'
+code:
+  status: official_partial
+  checked_on: '2026-12-27'
+  repos:
+  - url: https://github.com/dinry/IURO
+    owner: dinry
+    official: true
+    note: Author code for the initial IURO study only.
+core_idea: A return visit is observed for a user. The training problem is how to assign that signal to individual impressions.
+deployed_in: WeChat Top Stories main page and red-dot recommendation
+scale_short: Over 7 million users across the tests, split undisclosed, 20 days
+key_result: Next-day retention rose 0.781% on the main page and 0.657% for the red dot.
+results_table:
+  note: §8, Tables 5 and 8
+  online:
+  - setting: WeChat Top Stories main page and red-dot recommendation
+    method: IURO+
+    metric: Main page NDR
+    result: +0.781%
+    versus: Production model without the retention scorer
+  - setting: WeChat Top Stories main page and red-dot recommendation
+    method: IURO+
+    metric: Main page NTDR
+    result: +0.674%
+    versus: Production model without the retention scorer
+  - setting: WeChat Top Stories main page and red-dot recommendation
+    method: IURO+
+    metric: Main page NSDR
+    result: +0.625%
+    versus: Production model without the retention scorer
+  - setting: WeChat Top Stories main page and red-dot recommendation
+    method: IURO+
+    metric: Red dot NDR
+    result: +0.657%
+    versus: Production model without the retention scorer
+  - setting: WeChat Top Stories main page and red-dot recommendation
+    method: IURO+
+    metric: Red dot NTDR
+    result: +0.627%
+    versus: Production model without the retention scorer
+  - setting: WeChat Top Stories main page and red-dot recommendation
+    method: IURO+
+    metric: Red dot NSDR
+    result: +0.316%
+    versus: Production model without the retention scorer
+deployment:
+  online_evidence: online_numbers
+  scenario: WeChat Top Stories main page and red-dot recommendation
+  ab_traffic: Over 7 million users across the tests, split undisclosed
+  ab_duration: 20 days
+  baseline: Production model without the retention scorer
+  online_lifts:
+  - metric: Main page NDR
+    value: +0.781%
+  - metric: Main page NTDR
+    value: +0.674%
+  - metric: Main page NSDR
+    value: +0.625%
+  - metric: Red dot NDR
+    value: +0.657%
+  - metric: Red dot NTDR
+    value: +0.627%
+  - metric: Red dot NSDR
+    value: +0.316%
+  training_compute: not_reported
+  serving_latency: not_reported
+  serving_qps: not_reported
+  inference_cost: not_reported
+  hardware: not_reported
+  notes:
+  - Each surface has its own comparison against production. Table 5 also lists earlier IURO results. The percentages are relative changes in retention.
+  fulltext_refs:
+  - §8, Tables 5 and 8 · Over 7 million users across the tests, split undisclosed, 20 days
+  basis: full_text
+  checked_on: '2026-12-27'
+version: IURO+
+versions:
+- name: IURO
+  first_public: 2023-09
+  source: https://doi.org/10.1145/3604915.3608818
+  venue: RecSys 2023
+  note: Estimate item-level contributions to retention.
+- name: IURO+
+  first_public: 2026-03
+  source: https://doi.org/10.1145/3790098
+  venue: ACM TOIS 2026
+  note: Refine retention supervision and evaluate both entry points.

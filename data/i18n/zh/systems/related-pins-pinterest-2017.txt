@@ -46,3 +46,5 @@ deployment.online_lifts.0.metric|首个学习式排序器带来的保存和点�
 deployment.notes.0|第 5 节的原流程采用候选生成和 Memboost。加入学习式排序器后，保存和点击倾向提升超过 30%。图 7 单独追踪本地语言曝光占比，从 9% 升至 54%。
 updates.0.note|核对出版全文，补全原有流程的对照，区分本地语言曝光趋势。
 version_note|已核对 WWW 2017 Companion 论文集第 583 页起的原文。第 5 节说明首个学习式排序器，图 7 追踪本地语言曝光占比。
+updates.1.note|补充分入口的长期奖励实验，单列 Related Pins 的指标口径。
+caveats.4|Pinterest 后续在 Related Pins 排序器上增加下游奖励预测头，对照只预测即时互动。表 4 将 +0.15% 标为成功会话，正文称之为会话频率。搜索与通知各有独立实验。

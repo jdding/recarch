@@ -12,7 +12,9 @@ published_version_checked: true
 primary_source: https://doi.org/10.1145/3219819.3219826
 added_on: '2026-12-27'
 last_verified: '2026-12-27'
-updates: []
+updates:
+- date: '2026-12-27'
+  note: Documented the shared Item-CF control in the JTM follow-up.
 system_type: ads
 evidence_level: production_described
 tldr: TDM makes a deep matching model practical for large catalogs by searching a hierarchy of items from broad interests to individual ads.
@@ -41,6 +43,7 @@ scale:
 results_reported: Table 5 · TDM vs. The strongest existing retrieval channel, with other modules fixed. 5% of traffic per bucket. CTR +2.1%, RPM +6.4%. About 6 ms per TDM recommendation on average.
 caveats:
 - The trial substituted one channel in a multi-source system. Timing covers the deployed TDM model.
+- In the JTM study, each comparison bucket received 2% of traffic. Table 2 reports CTR gains of 5.4% for TDM and 11.3% for JTM when each replaced Item-CF within the same pipeline. These gains share a control and do not measure JTM against TDM.
 unknown_fields:
 - Production cost per request
 sources:
@@ -49,6 +52,9 @@ sources:
   type: paper
 - title: Author manuscript · arXiv 1801.02294
   url: https://arxiv.org/pdf/1801.02294
+  type: paper
+- title: Joint optimization of tree-based index and deep model for recommender systems
+  url: https://proceedings.neurips.cc/paper_files/paper/2019/file/1c6a0198177bfcc9bd93f6aab94aad3c-Paper.pdf
   type: paper
 version_note: Checked against the KDD 2018 publication.
 fulltext:

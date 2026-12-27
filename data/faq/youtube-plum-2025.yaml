@@ -2,9 +2,16 @@
 id: youtube-plum-2025
 reviewed: true
 generated_by: templates and editorial questions over card fields
-content_hash: 698aa71913891fe0
+content_hash: 79efb9d28fb8fdaa
 drop: []
 items:
+- key: related_evidence
+  q_en: How does TokenMinds build on PLUM?
+  q_zh: TokenMinds 怎样沿用 PLUM？
+  a_en: TokenMinds extends the PLUM framework from item retrieval to user modeling. It produces both discrete user tokens and dense user embeddings. Its long-form and short-form video tests cannot be used to estimate the lift of the PLUM item retriever.
+  a_zh: TokenMinds 把 PLUM 从物品召回扩展到用户建模，同时输出离散用户词元和稠密用户向量。它在长视频与短视频 上的实验不能用来估计 PLUM 物品召回的收益。
+  fields:
+  - caveats.1
 - key: published_evidence
   q_en: How did the test control for retrieval quota?
   q_zh: 实验如何控制召回配额？
@@ -53,11 +60,12 @@ items:
   - deployment.ab_traffic
 - key: caveats
   q_en: What should I keep in mind when reading the results of PLUM?
-  a_en: Table 2 compares recommendations from each model separately. Its CTR ratios of 1.42× for long-form videos and 1.33× for Shorts use LEM as the denominator. Table 3 measures the change across the candidate pool against LEM+.
+  a_en: Table 2 compares recommendations from each model separately. Its CTR ratios of 1.42× for long-form videos and 1.33× for Shorts use LEM as the denominator. Table 3 measures the change across the candidate pool against LEM+. TokenMinds extends the PLUM framework from item retrieval to user modeling. It produces both discrete user tokens and dense user embeddings. Its long-form and short-form video tests cannot be used to estimate the lift of the PLUM item retriever.
   q_zh: 读 PLUM 的结果时要注意什么？
-  a_zh: 表 2 比较两个模型各自召回的视频，长视频和 Shorts 的 CTR 分别为 LEM 的 1.42 倍和 1.33 倍。表 3 以 LEM+ 为对照，衡量加入候选后的整体变化。
+  a_zh: 表 2 比较两个模型各自召回的视频，长视频和 Shorts 的 CTR 分别为 LEM 的 1.42 倍和 1.33 倍。表 3 以 LEM+ 为对照，衡量加入候选后的整体变化。 TokenMinds 把 PLUM 从物品召回扩展到用户建模，同时输出离散用户词元和稠密用户向量。它在长视频与短视频 上的实验不能用来估计 PLUM 物品召回的收益。
   fields:
   - caveats.0
+  - caveats.1
 - key: unknown
   q_en: What does the source of PLUM not report?
   a_en: 'The source does not report: Live experiment traffic allocation and duration; latency.'

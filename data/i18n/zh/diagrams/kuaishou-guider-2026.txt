@@ -1,0 +1,17 @@
+columns.0.label|输入
+columns.0.boxes.0.text.0|观看历史
+columns.1.label|兴趣规划
+columns.1.boxes.0.text.0|预测兴趣圈
+columns.2.label|兴趣的两种用法
+columns.2.boxes.0.text.0|召回视频
+columns.3.label|输出
+columns.3.boxes.0.text.0|视频候选
+alt|GUIDER 先推测用户可能探索的兴趣圈，再由召回和预排选择具体视频。
+caption.fig|架构概览
+caption.note|预测兴趣圈就能同时指导两个阶段，无需预先指定某一条视频。
+columns.0.boxes.0.text.1|过往观看行为
+columns.1.boxes.0.text.1|每天 50 至 60 个兴趣圈
+columns.2.boxes.0.text.1|专用召回通路
+columns.3.boxes.0.text.1|交给排序
+columns.2.boxes.1.text.0|调整预排分数
+columns.2.boxes.1.text.1|整池匹配兴趣圈

@@ -1,0 +1,42 @@
+alt: MDGR generates ad identifiers by filling masked positions in a confidence-dependent order.
+caption:
+  fig: Architecture overview
+  work: 'MDGR: masked diffusion generative recommendation'
+  url: https://doi.org/10.1145/3773078.3831862
+  note: Decoding order can depend on the user even when every ad uses the same codebooks.
+columns:
+- label: Input
+  boxes:
+  - id: b0
+    kind: input
+    text:
+    - User history
+    - Prior ad interactions
+- label: Parallel codebooks
+  boxes:
+  - id: b1
+    kind: module
+    text:
+    - Fill confident tokens
+    - Warm-up decoding
+- label: Masked diffusion
+  boxes:
+  - id: b2
+    kind: module
+    text:
+    - Decode in parallel
+    - Complete the code
+- label: Output
+  boxes:
+  - id: b3
+    kind: output
+    text:
+    - Candidate ads
+    - Look up ad IDs
+edges:
+- - b0
+  - b1
+- - b1
+  - b2
+- - b2
+  - b3

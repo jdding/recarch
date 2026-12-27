@@ -20,6 +20,11 @@ decisions:
     then: 比较时固定两组的多样性系数和硬约束，再判断生成器本身的影响。
     cards:
       - taobao-nextgen-2026
+  - when: 已经有了列表生成器。
+    then: 固定列表生成器，只替换评估器。可以预测浏览深度，也可以结合已看视频估计到达每个位置的概率。
+    cards:
+    - taobao-ice-2026
+    - kuaishou-swim-2026
 members:
   - id: kuaishou-nar4rec-2024
     approach: 并行为各位置打分，再评估完整视频列表。
@@ -33,6 +38,12 @@ members:
     approach: 选出目标用户状态，再通过引导式扩散对候选视频整体排列。
   - id: taobao-ice-2026
     approach: ICE 固定列表生成器，替换评估器。它先估计浏览深度，再判断哪些位置有机会得到点击。
+  - id: meituan-yolor-2025
+    approach: YOLOR 作为显式评估排列的对照，缓存多个列表共用的局部上下文。
+  - id: kuaishou-swim-2026
+    approach: SWIM 先估计用户能否看到每个位置，再据此给收益加权。
+  - id: pagellm-2025
+    approach: PageLLM 结合整页偏好和页内商品换位的影响，训练搜索页面生成策略。
 differences:
   - heading: 怎样避免生成候选集之外的物品
     text: NextGen 每一步直接选候选。GloRank 生成 Semantic ID，用每次请求构建的前缀树剪掉非法前缀。前缀树限制搜索范围，论文没有给出端到端延迟。
@@ -59,3 +70,9 @@ differences:
   - heading: 候选列表本身变了吗
     text: DeGRe 改变了线上模型选取列表的过程。淘宝测试 ICE 时固定生成器，点击量提升 0.70%。要拆分生成与评估的贡献，可以先重评同一批列表，再固定评估器更换生成器。
     cards: [taobao-ice-2026, alibaba-degre-2026]
+  - heading: 实验改动覆盖了多大范围？
+    text: SWIM 只替换 CAVE，从 60 个视频生成的约 70 个列表中选一个。YOLOR 对照 PIER 改变排列评估方式。PageLLM 用整页策略替换原排序链路，80 ms 以内是列表长度为 10 时的平均端到端延迟。
+    cards:
+    - kuaishou-swim-2026
+    - meituan-yolor-2025
+    - pagellm-2025

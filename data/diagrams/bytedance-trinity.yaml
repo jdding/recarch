@@ -1,0 +1,49 @@
+alt: MERGE adapts the clusters that Trinity uses to retrieve videos from a viewer’s long-term interests.
+caption:
+  fig: Architecture overview
+  work: 'MERGE: next-generation item indexing paradigm for large-scale streaming recommendation'
+  url: https://arxiv.org/abs/2601.20199v1
+  note: Keep the retrieval policy fixed and change how videos are grouped as the catalog turns over.
+columns:
+- label: New videos
+  boxes:
+  - id: b0
+    kind: input
+    text:
+    - Video stream
+    - Streaming embeddings
+- label: Index and history
+  boxes:
+  - id: b1
+    kind: module
+    text:
+    - Merge fine clusters
+    - Adapt to cluster size
+  - id: aux
+    kind: input
+    text:
+    - Viewing history
+    - Long-term behavior
+- label: Interest histogram
+  boxes:
+  - id: b2
+    kind: module
+    text:
+    - Count views by cluster
+    - Select interest clusters
+- label: Output
+  boxes:
+  - id: b3
+    kind: output
+    text:
+    - Retrieve videos
+    - Rerank within the path
+edges:
+- - b0
+  - b1
+- - b1
+  - b2
+- - b2
+  - b3
+- - aux
+  - b2

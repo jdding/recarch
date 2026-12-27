@@ -119,9 +119,9 @@ events:
     cards: [alibaba-reusegr-2026, pinterest-weight-coding-2026, taobao-recgpt-2025, kuaishou-onesearch-2025, alibaba-omniprerank-2026]
     topics: [generative-retrieval, pre-ranking, generative-reranking, semantic-id-tokenization, long-user-sequence-modeling, recommendation-rsi, agentic-recommendation, device-cloud-recommendation]
   - date: "2026-12-28"
-    title: "39 new systems, a new OneRec trial and 8 updated topics"
-    title_zh: "新增 39 张系统卡，补充 OneRec 巴西试验，更新 8 个专题"
-    note: "Which parts of a ranking pipeline can generation replace? TSGR sends candidates straight to final ranking. UniRec also takes over ranking but keeps eligibility rules. In Brazil, Kwai tested multiple OneRec decoders with downstream ranking fixed."
-    note_zh: "生成模型能接管推荐链路的哪些环节？淘宝 TSGR 把候选直接送入精排。Shopee UniRec 连排序也一并接管，保留商品资格规则。Kwai 巴西则固定下游排序，只在召回阶段测试 OneRec 的多个解码器。"
-    cards: [taobao-tsgr-2026, shopee-unirec-2026, onerec-kuaishou, kuaishou-rolegen-2026, taobao-pi2i-2026, meta-dv365-2025]
+    title: "51 new systems, NoteLLM returns and 8 topics updated"
+    title_zh: "新增 51 张系统卡，恢复 NoteLLM，更新 8 个专题"
+    note: "Which stages changed in the online test? Kwai kept ranking fixed when comparing OneRec decoders in Brazil. Pinterest added early scoring to PinRec and kept its final ranker. Kuaishou tested SWIM by changing only the list evaluator. NoteLLM returns with a multimodal study of related notes."
+    note_zh: "线上实验究竟改了哪一步？Kwai 巴西对比 OneRec 解码器时固定下游排序。Pinterest 在 PinRec 召回后加入预排，保留原有精排。快手测试 SWIM 时只替换列表评估器。NoteLLM 则带着图文相似笔记推荐的新实验回归。"
+    cards: [onerec-kuaishou, taobao-tsgr-2026, shopee-unirec-2026, pinterest-pinrec-2025, kuaishou-swim-2026, xiaohongshu-notellm-2024]
     topics: [generative-retrieval, pre-ranking, generative-reranking, semantic-id-tokenization, long-user-sequence-modeling, recommendation-rsi, agentic-recommendation, device-cloud-recommendation]

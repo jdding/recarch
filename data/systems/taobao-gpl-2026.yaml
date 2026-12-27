@@ -1,0 +1,108 @@
+id: taobao-gpl-2026
+name: GPL
+company: Alibaba / Taobao
+surface: Taobao homepage “Guess What You Like” pre-ranking
+year: 2026
+era: generative
+era_reason: GPL uses offline interest descriptions to teach the pre-ranker about candidates that never received an impression.
+first_public: 2026-02
+venue: CIKM 2026
+venue_year: 2026
+published_version_checked: false
+primary_source: https://doi.org/10.1145/3799682.3840123
+added_on: '2026-12-27'
+last_verified: '2026-12-27'
+updates: []
+system_type: recommendation
+evidence_level: production_described
+tldr: GPL uses offline interest descriptions to teach the pre-ranker about candidates that never received an impression.
+summary: An LLM generates user interests offline. Matching them to unseen candidates in a frozen embedding space yields pseudo-labels. The pre-ranker learns from both pseudo-labels and exposed items with observed feedback. Serving uses the trained pre-ranker.
+paradigms:
+- llm-based
+stages:
+- stage: other
+  model_family: Interest anchors
+  details: An LLM generates user interests offline. Matching them to unseen candidates in a frozen embedding space yields pseudo-labels.
+- stage: pre-rank
+  model_family: Joint supervision
+  details: The pre-ranker learns from both pseudo-labels and exposed items with observed feedback. Serving uses the trained pre-ranker.
+id_tokenization:
+  approach: null
+  details: null
+features_signals:
+- User interests, candidate content and exposure feedback
+training:
+  mode: Cache per-user anchors and combine pseudo-labels with observed interactions
+  objectives: []
+serving_infra: The pre-ranker learns from both pseudo-labels and exposed items with observed feedback. Serving uses the trained pre-ranker.
+scale:
+- metric: Online evaluation
+  value: 2 weeks
+results_reported: Table 4 reports the online comparison for GPL. The control is unnamed. 2 weeks. CTR +3.07%, CTCVR +2.51%, Dwell time +2.16%.
+caveats:
+- The online comparison does not identify the control model or traffic split. The latency claim excludes the offline generation of interest anchors.
+unknown_fields:
+- Production cost per request
+sources:
+- title: Generative pseudo-labeling for pre-ranking with large language models
+  url: https://doi.org/10.1145/3799682.3840123
+  type: paper
+- title: Author manuscript · arXiv 2602.20995v2
+  url: https://arxiv.org/abs/2602.20995v2
+  type: paper
+version_note: Figures follow the author manuscript (arXiv 2602.20995v2). The publication is linked separately.
+fulltext:
+  pdf_url: https://arxiv.org/pdf/2602.20995v2
+  sections_read: Architecture and serving, Table 4
+  verified_on: '2026-12-27'
+code:
+  status: none
+  checked_on: '2026-12-27'
+  repos: []
+  note: The cited material does not identify a public implementation of the production system.
+core_idea: An unshown product has no click label. Compare it with the user’s interests before deciding how to use it in training.
+deployed_in: Taobao homepage “Guess What You Like” pre-ranking
+scale_short: 2 weeks
+key_result: CTR rose 3.07% and CTCVR rose 2.51%.
+results_table:
+  note: Table 4
+  online:
+  - setting: Taobao homepage “Guess What You Like” pre-ranking
+    method: GPL
+    metric: CTR
+    result: +3.07%
+    versus: Unspecified online control
+  - setting: Taobao homepage “Guess What You Like” pre-ranking
+    method: GPL
+    metric: CTCVR
+    result: +2.51%
+    versus: Unspecified online control
+  - setting: Taobao homepage “Guess What You Like” pre-ranking
+    method: GPL
+    metric: Dwell time
+    result: +2.16%
+    versus: Unspecified online control
+deployment:
+  online_evidence: online_numbers
+  scenario: Taobao homepage “Guess What You Like” pre-ranking
+  ab_traffic: not_reported
+  ab_duration: 2 weeks
+  baseline: not_reported
+  online_lifts:
+  - metric: CTR
+    value: +3.07%
+  - metric: CTCVR
+    value: +2.51%
+  - metric: Dwell time
+    value: +2.16%
+  training_compute: not_reported
+  serving_latency: Authors report no additional online latency. Absolute value undisclosed.
+  serving_qps: not_reported
+  inference_cost: not_reported
+  hardware: not_reported
+  notes:
+  - The online comparison does not identify the control model or traffic split. The latency claim excludes the offline generation of interest anchors.
+  fulltext_refs:
+  - Table 4 · 2 weeks · Authors report no additional online latency. Absolute value undisclosed.
+  basis: full_text
+  checked_on: '2026-12-27'

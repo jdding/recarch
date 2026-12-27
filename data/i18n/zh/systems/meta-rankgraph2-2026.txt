@@ -60,3 +60,7 @@ deployment.online_lifts.3.metric|U2U2I 转化率，场景 1 / 场景 2
 updates.0.note|补齐两个场景的转化率，并根据第 5.4 节明确 U2U2I 服务成本降低 83% 的对照系统。
 deployment.notes.0|图的重建约需 1 小时，周期为 3 小时，embedding 在互动发生约 2 小时后刷新。
 updates.1.note|按出版版复核实验结果，问答标出论文集第 1424 页。
+updates.2.note|补入初代跨域图研究，区分它与 RankGraph-2 的实验范围。
+caveats.5|初代 RankGraph 学习跨域图表示。这里的线上数据取自另外改进了建图、训练与服务的 RankGraph-2，初代论文只用于说明技术沿革。
+versions.0.note|跨域学习异构图表示。
+versions.1.note|协同优化大规模建图、训练和线上服务。

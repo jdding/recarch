@@ -30,3 +30,5 @@ deployment.ab_traffic|每桶 5% 流量
 deployment.baseline|其余模块固定时原有最强召回通道
 deployment.serving_latency|TDM 每次推荐平均约 6 ms。
 deployment.notes.0|实验只替换多路召回中的一路，耗时对应部署的 TDM 模型。
+updates.0.note|补充 JTM 后续研究中共同的 Item-CF 对照。
+caveats.1|JTM 研究的每个对照桶占 2% 流量。表 2 中，TDM 和 JTM 在同一链路各自替换 Item-CF，CTR 分别提升 5.4% 和 11.3%。两者共用对照，不能直接读作 JTM 相对 TDM 的增幅。

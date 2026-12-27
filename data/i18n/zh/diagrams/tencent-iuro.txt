@@ -1,0 +1,17 @@
+columns.0.label|输入
+columns.0.boxes.0.text.0|点击与曝光
+columns.1.label|排序输入
+columns.1.boxes.0.text.0|留存分
+columns.2.label|模型
+columns.2.boxes.0.text.0|合并两路分数
+columns.3.label|输出
+columns.3.boxes.0.text.0|主页或红点
+alt|IURO+ 把用户与内容的留存分加入线上排序，优先展示与后续回访相关的内容。
+caption.fig|架构概览
+caption.note|回访只能在用户层面观测到。训练要解决的是怎样把这一信号分配给用户看过的每条内容。
+columns.0.boxes.0.text.1|后续回访
+columns.1.boxes.0.text.1|用户与内容的匹配
+columns.2.boxes.0.text.1|重排候选
+columns.3.boxes.0.text.1|两个独立入口
+columns.1.boxes.1.text.0|生产模型得分
+columns.1.boxes.1.text.1|原有排序器

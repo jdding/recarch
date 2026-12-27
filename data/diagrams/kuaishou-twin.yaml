@@ -1,0 +1,49 @@
+alt: TWIN V2 clusters lifetime behavior offline and retrieves relevant clusters for each candidate at request time.
+caption:
+  fig: Architecture overview
+  work: 'TWIN V2: scaling ultra-long user behavior sequence modeling for enhanced CTR prediction at kuaishou'
+  url: https://arxiv.org/abs/2407.16357v2
+  note: Clustering preserves access to old interests while limiting how much history the online attention layer must read.
+columns:
+- label: Input
+  boxes:
+  - id: b0
+    kind: input
+    text:
+    - Lifetime history
+    - One viewer’s videos
+- label: Offline
+  boxes:
+  - id: b1
+    kind: module
+    text:
+    - Cluster offline
+    - Limit cluster sizes
+- label: Online ranking
+  boxes:
+  - id: b2
+    kind: module
+    text:
+    - TWIN V2
+    - Top 100 clusters
+  - id: aux
+    kind: input
+    text:
+    - TWIN
+    - Recent months
+- label: Output
+  boxes:
+  - id: b3
+    kind: output
+    text:
+    - CTR prediction
+    - Alongside recent history
+edges:
+- - b0
+  - b1
+- - b1
+  - b2
+- - b2
+  - b3
+- - aux
+  - b3

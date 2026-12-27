@@ -2,9 +2,16 @@
 id: tencent-tgr-2026
 reviewed: true
 generated_by: templates and editorial questions over card fields
-content_hash: 51ff72b320355edb
+content_hash: 04ddf667836caac3
 drop: []
 items:
+- key: related_evidence
+  q_en: Does BARGE provide another independent online result?
+  q_zh: BARGE 单篇论文还提供了另一组独立的线上结果吗？
+  a_en: The BARGE paper and the TGR report describe matching results for 6% of live traffic against the incumbent multi-stage system. CTR rose 0.60%, unique clickers 1.34% and total reading time 1.70%. Count this comparison once.
+  a_zh: BARGE 论文和 TGR 报告中，6% 线上流量与原多阶段系统比较的结果一致。CTR 提升 0.60%，点击用户数提升 1.34%，总阅读时长提升 1.70%。这组对照只计一次。
+  fields:
+  - caveats.5
 - key: scope_check
   q_en: Which traffic figures apply to BARGE and HiGR?
   q_zh: BARGE 和 HiGR 的流量数字分别对应哪次实验？

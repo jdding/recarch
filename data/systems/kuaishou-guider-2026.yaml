@@ -1,0 +1,106 @@
+id: kuaishou-guider-2026
+name: GUIDER
+company: Kuaishou
+surface: Kuaishou interest discovery for video recommendation
+year: 2026
+era: generative
+era_reason: GUIDER predicts the topics a viewer might explore and lets retrieval and pre-ranking find the videos.
+first_public: 2026-08
+venue: KDD 2026
+venue_year: 2026
+published_version_checked: true
+primary_source: https://doi.org/10.1145/3770855.3818428
+added_on: '2026-12-27'
+last_verified: '2026-12-27'
+updates: []
+system_type: recommendation
+evidence_level: production_described
+tldr: GUIDER predicts the topics a viewer might explore and lets retrieval and pre-ranking find the videos.
+summary: A language model predicts 50–60 interest circles per user each day. A dedicated retrieval channel matches videos to them. The pre-ranker boosts videos in the predicted circles across the candidate pool.
+paradigms:
+- llm-based
+- generative-retrieval
+stages:
+- stage: retrieval
+  model_family: Interest planning
+  details: A language model predicts 50–60 interest circles per user each day. A dedicated retrieval channel matches videos to them.
+- stage: pre-rank
+  model_family: Score adjustment
+  details: The pre-ranker boosts videos in the predicted circles across the candidate pool.
+id_tokenization:
+  approach: null
+  details: null
+features_signals:
+- Viewing histories and a fixed set of interest circles
+training:
+  mode: Domain pretraining, hindsight-guided reasoning and token-adaptive policy optimization
+  objectives: []
+serving_infra: The pre-ranker boosts videos in the predicted circles across the candidate pool.
+scale:
+- metric: Online evaluation
+  value: Active users who watched new videos daily, share undisclosed, 5 days
+results_reported: Figure 5 and Online A/B Testing, p. 8254 reports the online comparison for GUIDER. The control is unnamed. Active users who watched new videos daily, share undisclosed, 5 days. Mean app duration +0.109%, Effective interests outside the usual set +0.892%, Accurate long-term interests per user +0.122%.
+caveats:
+- Retrieval and pre-ranking changed together. The test does not isolate either effect or establish the same gain for infrequent viewers.
+unknown_fields:
+- Production cost per request
+sources:
+- title: 'GUIDER: generative user interest discovery via explicit reasoning with large language models'
+  url: https://doi.org/10.1145/3770855.3818428
+  type: paper
+version_note: Checked against the KDD 2026 publication.
+fulltext:
+  pdf_url: https://dl.acm.org/doi/pdf/10.1145/3770855.3818428
+  sections_read: Architecture and serving, Figure 5 and Online A/B Testing, p. 8254
+  verified_on: '2026-12-27'
+code:
+  status: none
+  checked_on: '2026-12-27'
+  repos: []
+  note: The cited material does not identify a public implementation of the production system.
+core_idea: A named interest can guide two stages without tying the plan to a particular video.
+deployed_in: Kuaishou interest discovery for video recommendation
+scale_short: Active users who watched new videos daily, share undisclosed, 5 days
+key_result: Mean app duration rose 0.109% in the selected active cohort.
+results_table:
+  note: Figure 5 and Online A/B Testing, p. 8254
+  online:
+  - setting: Kuaishou interest discovery for video recommendation
+    method: GUIDER
+    metric: Mean app duration
+    result: +0.109%
+    versus: Unspecified baseline
+  - setting: Kuaishou interest discovery for video recommendation
+    method: GUIDER
+    metric: Effective interests outside the usual set
+    result: +0.892%
+    versus: Unspecified baseline
+  - setting: Kuaishou interest discovery for video recommendation
+    method: GUIDER
+    metric: Accurate long-term interests per user
+    result: +0.122%
+    versus: Unspecified baseline
+deployment:
+  online_evidence: online_numbers
+  scenario: Kuaishou interest discovery for video recommendation
+  ab_traffic: Active users who watched new videos daily, share undisclosed
+  ab_duration: 5 days
+  baseline: not_reported
+  online_lifts:
+  - metric: Mean app duration
+    value: +0.109%
+  - metric: Effective interests outside the usual set
+    value: +0.892%
+  - metric: Accurate long-term interests per user
+    value: +0.122%
+  training_compute: not_reported
+  serving_latency: not_reported
+  serving_qps: not_reported
+  inference_cost: not_reported
+  hardware: not_reported
+  notes:
+  - Retrieval and pre-ranking changed together. The test does not isolate either effect or establish the same gain for infrequent viewers.
+  fulltext_refs:
+  - Figure 5 and Online A/B Testing, p. 8254 · Active users who watched new videos daily, share undisclosed, 5 days
+  basis: full_text
+  checked_on: '2026-12-27'

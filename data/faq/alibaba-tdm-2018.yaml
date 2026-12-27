@@ -2,9 +2,16 @@
 id: alibaba-tdm-2018
 reviewed: true
 generated_by: templates and editorial questions over card fields
-content_hash: 42bf63ab821625bb
+content_hash: d3952d3c17ab32de
 drop: []
 items:
+- key: related_evidence
+  q_en: How was JTM compared with TDM?
+  q_zh: JTM 和 TDM 的线上对照怎么读？
+  a_en: In the JTM study, each comparison bucket received 2% of traffic. Table 2 reports CTR gains of 5.4% for TDM and 11.3% for JTM when each replaced Item-CF within the same pipeline. These gains share a control and do not measure JTM against TDM.
+  a_zh: JTM 研究的每个对照桶占 2% 流量。表 2 中，TDM 和 JTM 在同一链路各自替换 Item-CF，CTR 分别提升 5.4% 和 11.3%。两者共用对照，不能直接读作 JTM 相对 TDM 的增幅。
+  fields:
+  - caveats.1
 - a_en: The model learns to score an internal node from the user history. Positive leaves supply training targets along their ancestor paths. At each level only the best branches expand. Leaf candidates merge with the outputs of the other production channels.
   a_zh: 模型根据用户历史给内部节点打分，正样本叶子沿祖先路径提供监督信号。每层只展开得分靠前的分支，叶子候选再和其他生产通道合流。
   fields:
@@ -53,11 +60,12 @@ items:
   - deployment.ab_traffic
 - key: caveats
   q_en: What should I keep in mind when reading the results of TDM?
-  a_en: The trial substituted one channel in a multi-source system. Timing covers the deployed TDM model.
+  a_en: The trial substituted one channel in a multi-source system. Timing covers the deployed TDM model. In the JTM study, each comparison bucket received 2% of traffic. Table 2 reports CTR gains of 5.4% for TDM and 11.3% for JTM when each replaced Item-CF within the same pipeline. These gains share a control and do not measure JTM against TDM.
   q_zh: 读 TDM 的结果时要注意什么？
-  a_zh: 实验只替换多路召回中的一路，耗时对应部署的 TDM 模型。
+  a_zh: 实验只替换多路召回中的一路，耗时对应部署的 TDM 模型。 JTM 研究的每个对照桶占 2% 流量。表 2 中，TDM 和 JTM 在同一链路各自替换 Item-CF，CTR 分别提升 5.4% 和 11.3%。两者共用对照，不能直接读作 JTM 相对 TDM 的增幅。
   fields:
   - caveats.0
+  - caveats.1
 - key: training
   q_en: How is TDM trained?
   a_en: 'Training mode: Level-wise discrimination with sampled negative nodes.'

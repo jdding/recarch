@@ -1,0 +1,49 @@
+alt: GPL uses offline interest descriptions to teach the pre-ranker about candidates that never received an impression.
+caption:
+  fig: Architecture overview
+  work: Generative pseudo-labeling for pre-ranking with large language models
+  url: https://arxiv.org/abs/2602.20995v2
+  note: An unshown product has no click label. Compare it with the user’s interests before deciding how to use it in training.
+columns:
+- label: Training pool
+  boxes:
+  - id: b0
+    kind: input
+    text:
+    - Unshown items
+    - Lack click feedback
+- label: Training signals
+  boxes:
+  - id: b1
+    kind: module
+    text:
+    - Pseudo-labels
+    - Match offline anchors
+  - id: aux
+    kind: input
+    text:
+    - Real feedback
+    - Exposed products
+- label: Model
+  boxes:
+  - id: b2
+    kind: module
+    text:
+    - Train with both labels
+    - Learn to score candidates
+- label: Output
+  boxes:
+  - id: b3
+    kind: output
+    text:
+    - Pre-ranker
+    - No live LLM call
+edges:
+- - b0
+  - b1
+- - b1
+  - b2
+- - b2
+  - b3
+- - aux
+  - b2

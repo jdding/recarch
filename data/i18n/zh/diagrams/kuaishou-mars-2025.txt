@@ -1,0 +1,17 @@
+columns.0.label|输入
+columns.0.boxes.0.text.0|图文信息
+columns.1.label|离线
+columns.1.boxes.0.text.0|对齐用户表示
+columns.2.label|行为序列
+columns.2.boxes.0.text.0|筛选近邻行为
+columns.3.label|输出
+columns.3.boxes.0.text.0|预测点击率
+alt|快手 MARS 从兴趣相近的高活跃用户中检索行为，补充低活跃用户的短历史，再预测点击率。
+caption.fig|架构概览
+caption.note|先对齐图文信号，即使两人的交互重叠很少，也能找到兴趣相近的观众。
+columns.0.boxes.0.text.1|交互记录
+columns.1.boxes.0.text.1|刷新向量库
+columns.2.boxes.0.text.1|近邻检索与筛选
+columns.3.boxes.0.text.1|利用增强历史
+columns.2.boxes.1.text.0|本人历史
+columns.2.boxes.1.text.1|少量本人交互

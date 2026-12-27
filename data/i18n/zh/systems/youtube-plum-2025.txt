@@ -44,3 +44,5 @@ deployment.notes.0|作者分别给出长视频和 Shorts 的线上结果，未�
 updates.0.note|据表 3 补入长视频和 Shorts 在同等新增候选名额下的线上对照结果。
 version_note|ACM 论文集第 8098 页。生产环境中表现最好的召回模型获得与 PLUM 相同的额外配额。对比该 LEM+ 基线，长视频和 Shorts 面板 CTR 分别增加 0.76% 和 4.96%。
 updates.1.note|按出版版复核实验结果，问答标出论文集第 8098 页。
+updates.2.note|区分 TokenMinds 用户表示实验与物品召回。
+caveats.1|TokenMinds 把 PLUM 从物品召回扩展到用户建模，同时输出离散用户词元和稠密用户向量。它在长视频与短视频 上的实验不能用来估计 PLUM 物品召回的收益。

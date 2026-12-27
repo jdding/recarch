@@ -2318,30 +2318,6 @@
    }
   ]
  },
- "meta-rankgraph2-2026": {
-  "count": 2,
-  "source": "Semantic Scholar",
-  "source_url": "https://www.semanticscholar.org/paper/7c4eb49b6a5261c593c85b03be68b93d31a197a6",
-  "fetched_on": "2026-11-02",
-  "matched_title": "RankGraph-2: Lifecycle Co-Design for Billion-Node Graph Learning in Recommendation",
-  "matched_year": 2026,
-  "ids": [
-   "doi:10.1145/3773078.3831843"
-  ],
-  "papers": [
-   {
-    "name": "RankGraph-2",
-    "count": 2,
-    "source": "Semantic Scholar",
-    "source_url": "https://www.semanticscholar.org/paper/7c4eb49b6a5261c593c85b03be68b93d31a197a6",
-    "matched_title": "RankGraph-2: Lifecycle Co-Design for Billion-Node Graph Learning in Recommendation",
-    "matched_year": 2026,
-    "ids": [
-     "doi:10.1145/3773078.3831843"
-    ]
-   }
-  ]
- },
  "meta-shape-your-feed-2026": {
   "count": 1,
   "source": "Semantic Scholar",
@@ -2770,30 +2746,6 @@
     "matched_year": 2025,
     "ids": [
      "doi:10.1145/3705328.3748050"
-    ]
-   }
-  ]
- },
- "pinterest-pinrec-2025": {
-  "count": 20,
-  "source": "Semantic Scholar",
-  "source_url": "https://www.semanticscholar.org/paper/70577bfe325ff4f42a2c50e0bb03e44228eba2af",
-  "fetched_on": "2026-11-02",
-  "matched_title": "PinRec: Unified Generative Retrieval Model for Pinterest Recommender Systems",
-  "matched_year": 2025,
-  "ids": [
-   "doi:10.1145/3770855.3818462"
-  ],
-  "papers": [
-   {
-    "name": "PinRec",
-    "count": 20,
-    "source": "Semantic Scholar",
-    "source_url": "https://www.semanticscholar.org/paper/70577bfe325ff4f42a2c50e0bb03e44228eba2af",
-    "matched_title": "PinRec: Unified Generative Retrieval Model for Pinterest Recommender Systems",
-    "matched_year": 2025,
-    "ids": [
-     "doi:10.1145/3770855.3818462"
     ]
    }
   ]
@@ -3769,30 +3721,6 @@
     "matched_year": 2026,
     "ids": [
      "doi:10.1145/3799682.3841007"
-    ]
-   }
-  ]
- },
- "xiaohongshu-notellm-2024": {
-  "count": 96,
-  "source": "Semantic Scholar",
-  "source_url": "https://www.semanticscholar.org/paper/009f64d890d8402cae8739b63bc0c3d06d62ed06",
-  "fetched_on": "2026-11-02",
-  "matched_title": "NoteLLM: A Retrievable Large Language Model for Note Recommendation",
-  "matched_year": 2024,
-  "ids": [
-   "doi:10.1145/3589335.3648314"
-  ],
-  "papers": [
-   {
-    "name": "NoteLLM",
-    "count": 96,
-    "source": "Semantic Scholar",
-    "source_url": "https://www.semanticscholar.org/paper/009f64d890d8402cae8739b63bc0c3d06d62ed06",
-    "matched_title": "NoteLLM: A Retrievable Large Language Model for Note Recommendation",
-    "matched_year": 2024,
-    "ids": [
-     "doi:10.1145/3589335.3648314"
     ]
    }
   ]

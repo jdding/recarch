@@ -1,110 +1,125 @@
 id: xiaohongshu-notellm-2024
-name: "NoteLLM"
+name: NoteLLM
 company: Xiaohongshu
-surface: Item-to-item note recommendation
+surface: Xiaohongshu item-to-item note recommendation
 year: 2024
 era: generative
-era_reason: "LLM compresses notes into embeddings; LLM-based but borderline, since the LLM is used for embeddings"
-first_public: "2024-03"
-venue: "WWW 2024 (Companion)"
-venue_year: 2024
+era_reason: NoteLLM-2 gives images a stronger role in the embeddings used to retrieve related notes.
+first_public: 2024-03
+venue: KDD 2025
+venue_year: 2025
 published_version_checked: false
-primary_source: "https://doi.org/10.1145/3589335.3648314"
-added_on: "2026-10-29"
-last_verified: "2026-10-30"
+primary_source: https://doi.org/10.1145/3690624.3709440
+added_on: '2026-10-29'
+last_verified: '2026-12-27'
+updates:
+- date: '2026-12-27'
+  note: Restored the card with the KDD 2025 multimodal study and its traffic-controlled experiment.
 system_type: recommendation
-evidence_level: research_only
-tldr: "Fine-tunes a 7B LLM to embed notes for item-to-item recommendation while generating hashtags; week-long online test: click-through rate +16.20%."
-summary: 'WWW ''24 Companion paper: fine-tunes a 7B LLM based on LLaMA 2 to embed notes for item-to-item recommendation by compressing a note
-  into a special token using Generative-Contrastive Learning on co-occurrence-mined related pairs while jointly generating hashtags and categories through Collaborative SFT. Evaluated offline and in a week-long online I2I experiment on Xiaohongshu.'
+evidence_level: production_described
+tldr: NoteLLM-2 gives images a stronger role in the embeddings used to retrieve related notes.
+summary: The authors compare separating the two modalities in the prompt with fusing visual features into the final representation. The item-to-item retriever uses multimodal note embeddings. Both online arms use the same underlying language model.
 paradigms:
 - llm-based
 - embedding-based-retrieval
 stages:
+- stage: other
+  model_family: Visual representation
+  details: The authors compare separating the two modalities in the prompt with fusing visual features into the final representation.
 - stage: retrieval
-  model_family: 'NoteLLM: LLaMA-2 7B with a unified Note Compression Prompt; compression-token embedding for I2I retrieval, trained
-    with in-batch-negative contrastive loss plus hashtag/category generation (CSFT)'
-  details: 'Related pairs come from co-occurrence scores of note pairs in user behavior (top co-occurring notes per note). Table 2 (Recall@100
-    / @1k / @10k / @100k / avg): SentenceBERT online baseline (110M) 70.72 / 87.88 / 96.29 / 99.62 / 88.63; NoteLLM 84.02 / 95.23 /
-    99.23 / 99.96 / 94.66; PromptEOL+CSE 83.28 / 95.26 / 99.20 / 99.96 / 94.43; RepLLaMA 83.63 / 95.10 / 99.27 / 99.94 / 94.49 (7B models).'
+  model_family: Related notes
+  details: The item-to-item retriever uses multimodal note embeddings. Both online arms use the same underlying language model.
 id_tokenization:
   approach: null
   details: null
 features_signals:
-- Note text, hashtags, categories, co-occurrence
+- Note images, text and co-occurrence pairs
 training:
-  mode: Offline fine-tuning of LLaMA-2 7B
-  objectives:
-  - Generative-Contrastive Learning for note embeddings (in-batch negatives)
-  - Collaborative SFT for hashtag / category generation
-  notes: Distributed Data Parallel on 8 x 80GB A100 GPUs, per-GPU batch size 8 (paper footnote). Low-exposure vs high-exposure note
-    analysis in Table 3.
-serving_infra: null
-scale: []
-results_reported: 'Week-long online I2I experiment vs the previous SentenceBERT-based method: click-through rate +16.20%, comments +1.10%,
-  average weekly publishers (WAP) +0.41%, and comments on new notes +3.58%. Offline: avg recall 94.66 vs 88.63 for the online SentenceBERT
-  baseline.'
+  mode: Train multimodal representations on note pairs with contrastive learning
+  objectives: []
+serving_infra: The item-to-item retriever uses multimodal note embeddings. Both online arms use the same underlying language model.
+scale:
+- metric: Online evaluation
+  value: 10% of total traffic for the test, split undisclosed, 1 week
+results_reported: Online experiments, manuscript p. 9 compares NoteLLM-2 with NoteLLM training with the same LLM. 10% of total traffic for the test, split undisclosed, 1 week. Clicks in the first 1000 impressions +6.35%, Interactions in the first 24 hours +8.08%.
 caveats:
-- Online experiment is described as week-long, with traffic share not stated in the sections read.
-- Serving cost of a 7B embedding model versus the 110M SentenceBERT baseline is not quantified in the sections read.
-- Research paper by Xiaohongshu with university coauthors; production adoption beyond the experiment is not stated.
+- The click metric is a count in the first 1000 impressions. The study does not give an overall CTR lift or specify a full rollout.
 unknown_fields:
-- online serving latency / cost
-- A/B traffic share
-- index / ANN infrastructure details
+- Production cost per request
 sources:
-- title: "NoteLLM: A Retrievable Large Language Model for Note Recommendation, WWW 2024, Companion"
+- title: 'NoteLLM-2: multimodal large representation models for recommendation'
+  url: https://doi.org/10.1145/3690624.3709440
+  type: paper
+- title: Author manuscript · arXiv 2405.16789v2
+  url: https://arxiv.org/abs/2405.16789v2
+  type: paper
+- title: 'NoteLLM: A Retrievable Large Language Model for Note Recommendation'
   url: https://doi.org/10.1145/3589335.3648314
   type: paper
-- title: NoteLLM, arXiv 2403.01744
+- title: NoteLLM · author manuscript
   url: https://arxiv.org/abs/2403.01744
   type: paper
-needs_fulltext: false
+version_note: Figures follow the author manuscript (arXiv 2405.16789v2). The publication is linked separately.
 fulltext:
-  pdf_url: https://arxiv.org/pdf/2403.01744
-  sections_read: Intro, related work, method summary, Tables 2-3, Sec 5.8 online experiments, training-setup footnote
-  verified_on: '2026-10-30'
+  pdf_url: https://arxiv.org/pdf/2405.16789v2
+  sections_read: Architecture and serving, Online experiments, manuscript p. 9
+  verified_on: '2026-12-27'
 code:
   status: official_full
-  checked_on: '2026-10-30'
+  checked_on: '2026-12-27'
   repos:
   - url: https://github.com/Applied-Machine-Learning-Lab/NoteLLM
-    owner: Applied Machine Learning Lab (academic lab of a paper co-author, Xiangyu Zhao)
+    owner: Applied-Machine-Learning-Lab
     official: true
-    note: Source code for NoteLLM and NoteLLM-2; released by the authors' academic lab, not the Xiaohongshu
-      org.
-core_idea: Fine-tune a 7B LLM to compress a note into one special token, using contrastive learning on co-occurrence pairs.
+    note: Author implementation covering NoteLLM and NoteLLM-2.
+core_idea: When text dominates an embedding, two visually related notes can look far apart to the retriever.
 deployed_in: Xiaohongshu item-to-item note recommendation
-scale_short: 7B parameter LLM
-key_result: Click-through rate +16.20% in a week-long online I2I experiment against the SentenceBERT-based method
+scale_short: 10% of total traffic for the test, split undisclosed, 1 week
+key_result: Notes received 8.08% more interactions in the first 24 hours.
 results_table:
+  note: Online experiments, manuscript p. 9
   online:
-  - setting: Week-long online I2I experiment
-    method: NoteLLM
-    metric: Click-through rate
-    result: +16.20%
-    versus: SentenceBERT-based method
-  - setting: Week-long online I2I experiment
-    method: NoteLLM
-    metric: Comments
-    result: +1.10%
-    versus: SentenceBERT-based method
-  - setting: Week-long online I2I experiment
-    method: NoteLLM
-    metric: Average weekly publishers
-    result: +0.41%
-    versus: SentenceBERT-based method
-  - setting: Week-long online I2I experiment
-    method: NoteLLM
-    metric: Comments on new notes
-    result: +3.58%
-    versus: SentenceBERT-based method
-  offline:
-  - setting: Offline evaluation
-    method: NoteLLM
-    metric: Average recall
-    result: '94.66'
-    versus: Online SentenceBERT baseline 88.63
-status: retired
-status_date: "2026-10-30"
-status_reason: "Retired under the admission standard: a research paper whose week-long online test states no traffic share and no production adoption beyond the experiment, so evidence stays research_only, and citations are below the 500 exemption."
+  - setting: Xiaohongshu item-to-item note recommendation
+    method: NoteLLM-2
+    metric: Clicks in the first 1000 impressions
+    result: +6.35%
+    versus: NoteLLM training with the same LLM
+  - setting: Xiaohongshu item-to-item note recommendation
+    method: NoteLLM-2
+    metric: Interactions in the first 24 hours
+    result: +8.08%
+    versus: NoteLLM training with the same LLM
+deployment:
+  online_evidence: online_numbers
+  scenario: Xiaohongshu item-to-item note recommendation
+  ab_traffic: 10% of total traffic for the test, split undisclosed
+  ab_duration: 1 week
+  baseline: NoteLLM training with the same LLM
+  online_lifts:
+  - metric: Clicks in the first 1000 impressions
+    value: +6.35%
+  - metric: Interactions in the first 24 hours
+    value: +8.08%
+  training_compute: not_reported
+  serving_latency: not_reported
+  serving_qps: not_reported
+  inference_cost: not_reported
+  hardware: not_reported
+  notes:
+  - The click metric is a count in the first 1000 impressions. The study does not give an overall CTR lift or specify a full rollout.
+  fulltext_refs:
+  - Online experiments, manuscript p. 9 · 10% of total traffic for the test, split undisclosed, 1 week
+  basis: full_text
+  checked_on: '2026-12-27'
+version: NoteLLM-2
+versions:
+- name: NoteLLM
+  first_public: 2024-03
+  source: https://doi.org/10.1145/3589335.3648314
+  venue: WWW 2024 Companion
+  note: Learn a note embedding with a language model.
+- name: NoteLLM-2
+  first_public: 2024-05
+  source: https://doi.org/10.1145/3690624.3709440
+  venue: KDD 2025
+  note: Add images and compare against the initial training recipe.

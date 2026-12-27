@@ -27,6 +27,11 @@ decisions:
   - when: Queries repeat but user preferences change.
     then: Cache shared prefixes and personalize the suffix. Test hits and misses separately, including the cost of refreshing the cache.
     cards: [alibaba-reusegr-2026]
+  - when: A proposed retriever also changes screening.
+    then: Check whether the same candidates would have reached the next ranker. UniPinRec changes which Pins survive. GUIDER also boosts matching videos in other candidate sources.
+    cards:
+    - kuaishou-guider-2026
+    - pinterest-pinrec-2025
 members:
   - id: tiger-google-2023
     approach: Quantizes item content with RQ-VAE and decodes the next item’s ID with a Transformer. TIGER reports public benchmark results only.
@@ -59,11 +64,11 @@ members:
   - id: baidu-unique-2026
     approach: One Transformer predicts a flat semantic code and scores retrieved items. UNIQUE supplied about 22.5% of Mobile Baidu candidates. The service runs on roughly 400 GPUs.
   - id: tencent-tgr-2026
-    approach: The BARGE model generates semantic ID paths by beam search and uses them as an embedding query in a retrieval channel. The report also covers ranking and slate generation.
+    approach: BARGE uses generated code paths as retrieval queries. Its standalone paper and the TGR report describe the same traffic comparison.
   - id: alibaba-forge-2025
     approach: A benchmark for building semantic IDs from multimodal and co-occurrence features. Its tuned SID recipe beat the base recipe in a 7-day A/B on Taobao Guess You Like.
   - id: pinterest-pinrec-2025
-    approach: One generative retriever pre-trained across surfaces and fine-tuned per surface. Each generated embedding runs a nearest-neighbor query, and outcome conditioning splits the retrieval budget.
+    approach: UniPinRec retrieves extra Pins and scores them with a shared history cache. The downstream TransAct V2 ranker stays in place.
   - id: tencent-higr-2025
     approach: A hierarchical slate decoder over 3-level semantic IDs. A coarse planner writes one embedding per slate position, a shared item generator decodes each item's IDs, and ORPO aligns the result. Tested against a multi-stage system.
   - id: taobao-ts-gear-2026
@@ -84,6 +89,10 @@ members:
     approach: PailitaoMMSearch combines the image and the shopper’s instruction. Some surfaces interleave its list with existing results.
   - id: kuaishou-rolegen-2026
     approach: RoleGen uses weekly reasoning to enrich the real-time retrieval channel for dormant shoppers.
+  - id: alibaba-mdgr-2026
+    approach: MDGR fills confident ad-code positions first, then decodes several positions in parallel. Alibaba tested it against production REG4Rec.
+  - id: kuaishou-guider-2026
+    approach: GUIDER writes interest circles for a separate video retriever. The same interests also affect pre-ranking.
 differences:
   - heading: What the model writes
     text: Most systems write semantic IDs. DPGR writes a few intent codes and lets ANN search find the items for each code. AIGQ writes query text. URM asks an LLM for a set of items from a text description of the goal. GenPage writes a whole page, with one token for each row and each entity. HiGR writes a whole slate of semantic IDs, planned with one embedding per slate position. Check this first, because it decides what you must build besides the model.
@@ -115,4 +124,14 @@ differences:
   - heading: How can a product change the mix of retrieval goals?
     text: CAR supplies a target action to the decoder. Multi-Decoder OneRec shares an encoder and assigns quotas to separate routes. Its Brazil test kept the later rankers fixed and split by device. The main OneRec card compares two model generations in a different test.
     cards: [tencent-car-2026, onerec-kuaishou]
+  - heading: What reached the downstream ranker?
+    text: MDGR replaces REG4Rec in ad retrieval. GUIDER opens an interest channel and changes pre-ranking, so the measured gain covers both. UniPinRec returns the usual number of candidates after scoring a larger pool. In its board test, saves rose 0.95% on that surface and 0.08% site-wide.
+    cards:
+    - alibaba-mdgr-2026
+    - kuaishou-guider-2026
+    - pinterest-pinrec-2025
 scope: Covers papers, technical reports and official engineering write-ups from 2023 through December 2026 on generative retrieval, semantic-ID decoding and slate generation.
+readings:
+- title: 'TokenMinds: pretrained user tokens and embeddings for user understanding in large recommender systems'
+  url: https://arxiv.org/abs/2606.25147v1
+  note: TokenMinds extends PLUM from item retrieval to user representations. Its experiments distinguish user tokens, dense vectors and their combined use.

@@ -1,0 +1,17 @@
+columns.0.label|输入
+columns.0.boxes.0.text.0|全生命周期历史
+columns.1.label|离线
+columns.1.boxes.0.text.0|离线聚类
+columns.2.label|在线排序
+columns.2.boxes.0.text.0|TWIN V2
+columns.3.label|输出
+columns.3.boxes.0.text.0|点击率预测
+alt|TWIN V2 在离线阶段聚合整个生命周期的行为，请求到来时再为当前候选挑选相关行为簇。
+caption.fig|架构概览
+caption.note|先把相近行为聚在一起，让线上注意力层能看到早期兴趣，又能限制每次要读的历史长度。
+columns.0.boxes.0.text.1|同一用户的视频历史
+columns.1.boxes.0.text.1|限制每簇大小
+columns.2.boxes.0.text.1|聚合前 100 个簇
+columns.3.boxes.0.text.1|结合近期历史
+columns.2.boxes.1.text.0|TWIN
+columns.2.boxes.1.text.1|单独处理近期历史

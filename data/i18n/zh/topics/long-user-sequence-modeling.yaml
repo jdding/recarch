@@ -24,6 +24,11 @@ decisions:
 - when: 你有能力重写排序模型。
   then: HSTU 把召回和排序都视为对用户行为的序列预测，并替换了排序模型自身的特征交互层。
   cards: [hstu-meta-2024]
+- when: 不同用户拥有的历史长度相差很大。
+  then: 分开评估历史压缩与历史补充。用原模型测试长期分支的增量，同时列出稀疏人群与全体结果。
+  cards:
+  - kuaishou-twin
+  - kuaishou-mars-2025
 members:
 - id: pinterest-transact
   approach: 在首页排序器内按候选挖掘实时与终身序列。
@@ -59,6 +64,12 @@ members:
   approach: TransX 缓存近线历史表示，打分时通过交叉注意力读取。
 - id: kuaishou-glass-2026
   approach: GLASS 先用长期摘要生成首个语义词元，再按前缀搜索历史以生成后续词元。
+- id: kuaishou-twin
+  approach: TWIN V2 离线聚合全生命周期行为，线上对前 100 个簇做目标注意力计算，另保留近期历史分支。
+- id: bytedance-trinity
+  approach: Trinity 按视频簇统计观看历史，MERGE 调整簇随视频库变化的方式。
+- id: kuaishou-mars-2025
+  approach: 快手 MARS 处理相反的情形。目标用户历史很短时，从活跃近邻中检索相关行为片段。
 differences:
 - heading: 输入多少历史
   text: PinnerFormer 最多读取 256 个行为。TransAct V2 围绕每个候选在约 10,000 个终身行为中检索，给模型保留 192 个 token。SequenceO1 把 100K 个事件变成摘要，同时直接读取最近 10K 个事件。LinkedIn Feed SR 最多读取 1000 条曝光帖子及其行为，LONGER 最多读取 10,000 个行为，PinFM 最多读取 16,000 个。SIM 先检索相关行为，处理范围可达 54,000 个行为。各个上限对应不同的服务和建模设计。
@@ -78,4 +89,10 @@ differences:
 - heading: 何时才知道该读哪段历史
   text: DV365 在请求前生成通用摘要。TransX 可以缓存编码，但要等候选到达才能做交叉注意力。UBR 拿到当前广告后才能筛选行为。GLASS 还要等到生成前缀才能进一步缩小搜索范围。评估耗时时要从各自检索键可用的时点开始计量。
   cards: [huawei-ubr-2020, meta-dv365-2025, linkedin-transx-2026, kuaishou-glass-2026]
+- heading: 汇总的是谁的历史？
+  text: TWIN V2 压缩本人历史供排序使用。Trinity 按簇汇总本人历史用于召回，换成 MERGE 索引后整体观看时长提升 0.1006%，单路停留时长提升 9.84%。快手 MARS 借用近邻的历史，低活跃用户人均使用时长提升 0.728%，全体提升 0.049%。
+  cards:
+  - kuaishou-twin
+  - bytedance-trinity
+  - kuaishou-mars-2025
 scope: 资料覆盖 2020 年至 2026 年 11 月的工业界论文与工程报告，关注如何在排序延迟预算内利用超长用户行为序列。

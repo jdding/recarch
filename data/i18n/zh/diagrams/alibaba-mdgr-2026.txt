@@ -1,0 +1,15 @@
+columns.0.label|输入
+columns.0.boxes.0.text.0|用户历史
+columns.1.label|并行码本
+columns.1.boxes.0.text.0|填入高置信度词元
+columns.2.label|掩码扩散
+columns.2.boxes.0.text.0|并行解码剩余位置
+columns.3.label|输出
+columns.3.boxes.0.text.0|候选广告
+alt|MDGR 依据置信度决定先填广告编码的哪些位置，随后并行补齐其余位置。
+caption.fig|架构概览
+caption.note|广告共用一套码本，解码顺序仍可随用户变化。
+columns.0.boxes.0.text.1|历史广告交互
+columns.1.boxes.0.text.1|预热解码
+columns.2.boxes.0.text.1|补齐剩余码位
+columns.3.boxes.0.text.1|查询对应广告

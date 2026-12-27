@@ -1,0 +1,15 @@
+columns.0.label|候选列表
+columns.0.boxes.0.text.0|候选排列
+columns.1.label|树形上下文
+columns.1.boxes.0.text.0|按相邻位置分组
+columns.2.label|上下文缓存
+columns.2.boxes.0.text.0|复用子树上下文
+columns.3.label|输出
+columns.3.boxes.0.text.0|选出列表
+alt|YOLOR 复用不同排列共有的上下文，只用一轮评估就能比较候选列表。
+caption.fig|架构概览
+caption.note|粗筛可能提前丢掉最优排列。缓存精排中可以复用的局部计算，就能省掉这一步筛选。
+columns.0.boxes.0.text.1|同一候选池的不同排列
+columns.1.boxes.0.text.1|逐层聚合相邻商品
+columns.2.boxes.0.text.1|评估每种排列
+columns.3.boxes.0.text.1|交给信息流

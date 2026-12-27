@@ -22,6 +22,11 @@ decisions:
   - when: The same ad features are scored on both sides of bidding.
     then: Test whether cached intermediate states survive filtering. Measure timeout fallback, tail latency and machine demand at the same load.
     cards: [alibaba-omniprerank-2026]
+  - when: The pre-ranker sees products missing from the impression log.
+    then: Compare labeling those products offline with changing their online scores. Track the cost of preparing user interests separately from request latency.
+    cards:
+    - taobao-gpl-2026
+    - kuaishou-guider-2026
 members:
   - id: instagram-explore-2023
     approach: Distill the later ranker into a two-tower model that can reuse item embeddings.
@@ -37,6 +42,12 @@ members:
     approach: TSGR uses a value head while decoding. The evaluated search route passes its shortlist straight to the ranker.
   - id: shopee-unirec-2026
     approach: UniRec jointly replaces the candidate-generation and ranking path, keeping eligibility and exposure constraints.
+  - id: taobao-gpl-2026
+    approach: GPL supplies offline labels for unshown products and keeps the LLM off the request path.
+  - id: kuaishou-guider-2026
+    approach: GUIDER sends daily predicted interests to both a retrieval channel and the pre-ranker.
+  - id: pinterest-pinrec-2025
+    approach: UniPinRec scores extra nearest neighbors before the existing final ranker, sharing its history cache with retrieval.
 differences:
   - heading: Where the additional signal comes from
     text: Explore learns which candidates the next ranker would keep. HIT learns user–ad interactions during training. In the five-day test against MVKE, both arms used identical downstream modules. The abstract and Table 4 agree on GMV up 1.66% and ROI up 1.55%. A sentence in the results section assigns 1.55% to GMV. The labeled columns resolve the discrepancy.
@@ -59,3 +70,9 @@ differences:
   - heading: Which computation survives a stage change?
     text: OmniPreRank reuses shallow states for the surviving candidates. TSGR bypasses a separate pre-ranker but retains final ranking. UniRec replaces both. Compare shortlist size, downstream calls and the endpoint used to time the request before treating any of these changes as a latency saving.
     cards: [taobao-tsgr-2026, shopee-unirec-2026, alibaba-omniprerank-2026]
+  - heading: Where does the extra work run?
+    text: GPL prepares labels offline and reports no added request latency. GUIDER predicts interests daily but also changes live matching and scoring. UniPinRec scores more candidates during the request, reusing history computation before passing the shortlist to TransAct V2.
+    cards:
+    - taobao-gpl-2026
+    - kuaishou-guider-2026
+    - pinterest-pinrec-2025

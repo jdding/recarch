@@ -1,0 +1,109 @@
+id: kuaishou-mars-2025
+name: Kuaishou MARS
+company: Kuaishou
+surface: Kuaishou short-video CTR prediction with history augmentation
+year: 2025
+era: deep
+era_reason: Kuaishou MARS retrieves behavior from similar, more active viewers to enrich a short user history before CTR prediction.
+first_public: 2025-09
+venue: IEEE TKDE 2026
+venue_year: 2026
+published_version_checked: false
+primary_source: https://doi.org/10.1109/tkde.2026.3735698
+added_on: '2026-12-27'
+last_verified: '2026-12-27'
+updates: []
+system_type: recommendation
+evidence_level: production_described
+tldr: Kuaishou MARS retrieves behavior from similar, more active viewers to enrich a short user history before CTR prediction.
+summary: A background job aligns text and image features, refreshes user vectors at minute-level intervals and makes them available for neighbor search. An online nearest-neighbor query finds active peers. Their filtered behavior sequences augment the target user’s history for CTR prediction.
+paradigms:
+- embedding-based-retrieval
+- attention-ctr
+stages:
+- stage: retrieval
+  model_family: Multimodal neighbors
+  details: A background job aligns text and image features, refreshes user vectors at minute-level intervals and makes them available for neighbor search.
+- stage: rank
+  model_family: History augmentation
+  details: An online nearest-neighbor query finds active peers. Their filtered behavior sequences augment the target user’s history for CTR prediction.
+id_tokenization:
+  approach: null
+  details: null
+features_signals:
+- Text, images and interaction sequences
+training:
+  mode: Align modalities with a Stein kernel and train CTR prediction on augmented histories
+  objectives: []
+serving_infra: An online nearest-neighbor query finds active peers. Their filtered behavior sequences augment the target user’s history for CTR prediction.
+scale:
+- metric: Online evaluation
+  value: 2 weeks
+results_reported: Tables VIII–X reports the online comparison for MARS. The control is unnamed. 2 weeks. All users · app time per user +0.049%, Low activity · app time per user +0.728%, All users · Featured page watch time +0.099%.
+caveats:
+- Table IX covers low-activity users only. Intervals in Table X include zero for cold-start and long-tail exposure. The referenced protocol appendices are absent from this manuscript.
+unknown_fields:
+- Production cost per request
+sources:
+- title: 'MARS: modality-aligned retrieval for sequence augmented CTR prediction'
+  url: https://doi.org/10.1109/tkde.2026.3735698
+  type: paper
+- title: Author manuscript · arXiv 2509.01184v2
+  url: https://arxiv.org/abs/2509.01184v2
+  type: paper
+version_note: Figures follow the author manuscript (arXiv 2509.01184v2). The publication is linked separately.
+fulltext:
+  pdf_url: https://arxiv.org/pdf/2509.01184v2
+  sections_read: Architecture and serving, Tables VIII–X
+  verified_on: '2026-12-27'
+code:
+  status: none
+  checked_on: '2026-12-27'
+  repos: []
+  note: The cited material does not identify a public implementation of the production system.
+core_idea: Align text and image signals so that viewers can be matched even when few interactions overlap.
+deployed_in: Kuaishou short-video CTR prediction with history augmentation
+scale_short: 2 weeks
+key_result: App time per user rose 0.049% overall and 0.728% among low-activity users.
+results_table:
+  note: Tables VIII–X
+  online:
+  - setting: Kuaishou short-video CTR prediction with history augmentation
+    method: MARS
+    metric: All users · app time per user
+    result: +0.049%
+    versus: Unspecified online control
+  - setting: Kuaishou short-video CTR prediction with history augmentation
+    method: MARS
+    metric: Low activity · app time per user
+    result: +0.728%
+    versus: Unspecified online control
+  - setting: Kuaishou short-video CTR prediction with history augmentation
+    method: MARS
+    metric: All users · Featured page watch time
+    result: +0.099%
+    versus: Unspecified online control
+deployment:
+  online_evidence: online_numbers
+  scenario: Kuaishou short-video CTR prediction with history augmentation
+  ab_traffic: not_reported
+  ab_duration: 2 weeks
+  baseline: not_reported
+  online_lifts:
+  - metric: All users · app time per user
+    value: +0.049%
+  - metric: Low activity · app time per user
+    value: +0.728%
+  - metric: All users · Featured page watch time
+    value: +0.099%
+  training_compute: not_reported
+  serving_latency: not_reported
+  serving_qps: not_reported
+  inference_cost: not_reported
+  hardware: not_reported
+  notes:
+  - Table IX covers low-activity users only. Intervals in Table X include zero for cold-start and long-tail exposure. The referenced protocol appendices are absent from this manuscript.
+  fulltext_refs:
+  - Tables VIII–X · 2 weeks
+  basis: full_text
+  checked_on: '2026-12-27'

@@ -1,0 +1,98 @@
+id: amazon-p-companion-2020
+name: P-Companion
+company: Amazon
+surface: Amazon.com complementary product recommendations
+year: 2020
+era: deep
+era_reason: P-Companion predicts which kinds of products go together before finding a match within each kind.
+first_public: 2020-10
+venue: CIKM 2020
+venue_year: 2020
+published_version_checked: true
+primary_source: https://doi.org/10.1145/3340531.3412732
+added_on: '2026-12-27'
+last_verified: '2026-12-27'
+updates: []
+system_type: recommendation
+evidence_level: production_described
+tldr: P-Companion predicts which kinds of products go together before finding a match within each kind.
+summary: An encoder and decoder predict several complementary product types from the query product and its type. A learned projection maps the query into each target type’s space. The service precomputes recommendations in batches.
+paradigms:
+- embedding-based-retrieval
+stages:
+- stage: retrieval
+  model_family: Type prediction
+  details: An encoder and decoder predict several complementary product types from the query product and its type.
+- stage: retrieval
+  model_family: Type-specific matching
+  details: A learned projection maps the query into each target type’s space. The service precomputes recommendations in batches.
+id_tokenization:
+  approach: null
+  details: null
+features_signals:
+- Product type and filtered co-purchase pairs
+training:
+  mode: Learn type prediction and distance from distant supervision
+  objectives: []
+serving_infra: A learned projection maps the query into each target type’s space. The service precomputes recommendations in batches.
+scale:
+- metric: Online evaluation
+  value: Randomized by customer session, split undisclosed, 2 weeks
+results_reported: Online Platform Performance, p. 2523 compares P-Companion with Copurchase. Randomized by customer session, split undisclosed, 2 weeks. Product sales +0.23%, Profit gain +0.18%.
+caveats:
+- The authors report p < 0.05 for both outcomes. Generating recommendations for hundreds of millions of products within 2 hours is a batch measurement.
+unknown_fields:
+- Production cost per request
+sources:
+- title: 'P-companion: a principled framework for diversified complementary product recommendation'
+  url: https://doi.org/10.1145/3340531.3412732
+  type: paper
+version_note: Checked against the CIKM 2020 publication.
+fulltext:
+  pdf_url: https://dl.acm.org/doi/pdf/10.1145/3340531.3412732
+  sections_read: Architecture and serving, Online Platform Performance, p. 2523
+  verified_on: '2026-12-27'
+code:
+  status: none
+  checked_on: '2026-12-27'
+  repos: []
+  note: The cited material does not identify a public implementation of the production system.
+core_idea: A camera can call for a case and a lens. Ranking all co-purchases together can fill the list with cases alone.
+deployed_in: Amazon.com complementary product recommendations
+scale_short: Randomized by customer session, split undisclosed, 2 weeks
+key_result: Product sales rose 0.23% against Copurchase.
+results_table:
+  note: Online Platform Performance, p. 2523
+  online:
+  - setting: Amazon.com complementary product recommendations
+    method: P-Companion
+    metric: Product sales
+    result: +0.23%
+    versus: Copurchase
+  - setting: Amazon.com complementary product recommendations
+    method: P-Companion
+    metric: Profit gain
+    result: +0.18%
+    versus: Copurchase
+deployment:
+  online_evidence: online_numbers
+  scenario: Amazon.com complementary product recommendations
+  ab_traffic: Randomized by customer session, split undisclosed
+  ab_duration: 2 weeks
+  baseline: Copurchase
+  online_lifts:
+  - metric: Product sales
+    value: +0.23%
+  - metric: Profit gain
+    value: +0.18%
+  training_compute: not_reported
+  serving_latency: not_reported
+  serving_qps: not_reported
+  inference_cost: not_reported
+  hardware: AWS EMR cluster for batch generation
+  notes:
+  - The authors report p < 0.05 for both outcomes. Generating recommendations for hundreds of millions of products within 2 hours is a batch measurement.
+  fulltext_refs:
+  - Online Platform Performance, p. 2523 · Randomized by customer session, split undisclosed, 2 weeks · AWS EMR cluster for batch generation
+  basis: full_text
+  checked_on: '2026-12-27'

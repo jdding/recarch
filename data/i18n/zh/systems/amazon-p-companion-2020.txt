@@ -1,0 +1,37 @@
+surface|Amazon.com 互补商品推荐
+era_reason|P-Companion 先预测哪些品类能满足同一购买需求，再到每个品类里找互补商品。
+tldr|P-Companion 先预测哪些品类能满足同一购买需求，再到每个品类里找互补商品。
+stages.0.model_family|品类预测
+stages.0.details|编码器和解码器根据当前商品及其品类，预测多个互补品类。
+stages.1.model_family|分品类匹配
+stages.1.details|将当前商品投影到各目标品类的向量空间做匹配。服务按批次预计算推荐结果。
+summary|编码器和解码器根据当前商品及其品类，预测多个互补品类。将当前商品投影到各目标品类的向量空间做匹配。服务按批次预计算推荐结果。
+features_signals.0|商品品类与筛选后的共购对
+training.mode|用远程监督学习品类预测与商品距离
+serving_infra|将当前商品投影到各目标品类的向量空间做匹配。服务按批次预计算推荐结果。
+scale.0.metric|线上评估
+scale.0.value|按客户会话随机分组，比例未披露，2 周
+results_table.online.0.setting|Amazon.com 互补商品推荐
+results_table.online.0.metric|商品销售
+results_table.online.0.versus|Copurchase
+deployment.online_lifts.0.metric|商品销售
+results_table.online.1.setting|Amazon.com 互补商品推荐
+results_table.online.1.metric|利润收益
+results_table.online.1.versus|Copurchase
+deployment.online_lifts.1.metric|利润收益
+results_reported|第 2523 页线上表现比较 P-Companion 与 Copurchase。按客户会话随机分组，比例未披露，2 周。商品销售 +0.23%、利润收益 +0.18%。
+caveats.0|两项结果均报告 p < 0.05。为数亿商品在 2 小时内生成推荐是批处理耗时，无法据此判断单次请求延迟。
+unknown_fields.0|单次生产请求成本
+version_note|已核对 CIKM 2020 出版全文。
+code.note|所引资料未指明线上系统的公开实现。
+core_idea|相机可能同时需要保护套和镜头。把共购商品放在一起排序，整列结果可能都是保护套。
+deployed_in|Amazon.com 互补商品推荐
+scale_short|按客户会话随机分组，比例未披露，2 周
+key_result|相对共购推荐，商品销售提升 0.23%。
+results_table.note|第 2523 页线上表现
+deployment.scenario|Amazon.com 互补商品推荐
+deployment.ab_traffic|按客户会话随机分组，比例未披露
+deployment.ab_duration|2 周
+deployment.baseline|Copurchase
+deployment.hardware|AWS EMR 集群批量生成
+deployment.notes.0|两项结果均报告 p < 0.05。为数亿商品在 2 小时内生成推荐是批处理耗时，无法据此判断单次请求延迟。

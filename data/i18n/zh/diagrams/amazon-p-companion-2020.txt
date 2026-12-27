@@ -1,0 +1,15 @@
+columns.0.label|商品
+columns.0.boxes.0.text.0|当前商品
+columns.1.label|品类预测
+columns.1.boxes.0.text.0|预测互补品类
+columns.2.label|分品类匹配
+columns.2.boxes.0.text.0|在品类内匹配
+columns.3.label|输出
+columns.3.boxes.0.text.0|互补商品集
+alt|P-Companion 先预测哪些品类能满足同一购买需求，再到每个品类里找互补商品。
+caption.fig|架构概览
+caption.note|相机可能同时需要保护套和镜头。把共购商品放在一起排序，整列结果可能都是保护套。
+columns.0.boxes.0.text.1|商品及其品类
+columns.1.boxes.0.text.1|编码器与解码器
+columns.2.boxes.0.text.1|学习分品类投影
+columns.3.boxes.0.text.1|批量生成

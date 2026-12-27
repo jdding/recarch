@@ -1,0 +1,148 @@
+id: kuaishou-twin
+name: TWIN
+company: Kuaishou
+surface: Kuaishou Featured-Video, Discovery and Slide tabs
+year: 2023
+era: deep
+era_reason: TWIN V2 clusters lifetime behavior offline and retrieves relevant clusters for each candidate at request time.
+first_public: 2023-02
+venue: CIKM 2024
+venue_year: 2024
+published_version_checked: false
+primary_source: https://doi.org/10.1145/3627673.3680030
+added_on: '2026-12-27'
+last_verified: '2026-12-27'
+updates: []
+system_type: recommendation
+evidence_level: production_described
+tldr: TWIN V2 clusters lifetime behavior offline and retrieves relevant clusters for each candidate at request time.
+summary: An offline job groups similar videos in a viewer’s lifetime history and limits the size of each cluster. At request time the general search unit scores clusters against the target. The exact unit aggregates the top 100 clusters for CTR prediction.
+paradigms:
+- attention-ctr
+- sequential-transformer
+stages:
+- stage: other
+  model_family: Hierarchical clustering
+  details: An offline job groups similar videos in a viewer’s lifetime history and limits the size of each cluster.
+- stage: rank
+  model_family: Cluster attention
+  details: At request time the general search unit scores clusters against the target. The exact unit aggregates the top 100 clusters for CTR prediction.
+id_tokenization:
+  approach: null
+  details: null
+features_signals:
+- Lifetime viewing history, cluster sizes and target video
+training:
+  mode: Learn target attention with cluster-aware relevance weights
+  objectives: []
+serving_infra: At request time the general search unit scores clusters against the target. The exact unit aggregates the top 100 clusters for CTR prediction.
+scale:
+- metric: Online evaluation
+  value: Kuaishou Featured-Video, Discovery and Slide tabs
+results_reported: Figure 3 and §4.4, Table 5 compares TWIN V2 with TWIN. Kuaishou Featured-Video, Discovery and Slide tabs. Featured watch time +0.672%, Discovery watch time +0.800%, Slide watch time +0.728%, Featured diversity +0.262%, Discovery diversity +0.740%, Slide diversity +0.005%.
+caveats:
+- TWIN still handles recent months alongside TWIN V2. The three tabs have separate metrics. The population served after rollout does not give the A/B allocation.
+unknown_fields:
+- Production cost per request
+sources:
+- title: 'TWIN V2: scaling ultra-long user behavior sequence modeling for enhanced CTR prediction at kuaishou'
+  url: https://doi.org/10.1145/3627673.3680030
+  type: paper
+- title: Author manuscript · arXiv 2407.16357v2
+  url: https://arxiv.org/abs/2407.16357v2
+  type: paper
+- title: 'TWIN: TWo-stage interest network for lifelong user behavior modeling in CTR prediction at kuaishou'
+  url: https://doi.org/10.1145/3580305.3599922
+  type: paper
+- title: TWIN · author manuscript
+  url: https://arxiv.org/abs/2302.02352v2
+  type: paper
+version_note: Figures follow the author manuscript (arXiv 2407.16357v2). The publication is linked separately.
+fulltext:
+  pdf_url: https://arxiv.org/pdf/2407.16357v2
+  sections_read: Architecture and serving, Figure 3 and §4.4, Table 5
+  verified_on: '2026-12-27'
+code:
+  status: none
+  checked_on: '2026-12-27'
+  repos: []
+  note: The cited material does not identify a public implementation of the production system.
+core_idea: Clustering preserves access to old interests while limiting how much history the online attention layer must read.
+deployed_in: Kuaishou Featured-Video, Discovery and Slide tabs
+scale_short: Kuaishou Featured-Video, Discovery and Slide tabs
+key_result: Watch time rose 0.800% on Discovery and 0.728% on Slide.
+results_table:
+  note: Figure 3 and §4.4, Table 5
+  online:
+  - setting: Kuaishou Featured-Video, Discovery and Slide tabs
+    method: TWIN V2
+    metric: Featured watch time
+    result: +0.672%
+    versus: TWIN
+  - setting: Kuaishou Featured-Video, Discovery and Slide tabs
+    method: TWIN V2
+    metric: Discovery watch time
+    result: +0.800%
+    versus: TWIN
+  - setting: Kuaishou Featured-Video, Discovery and Slide tabs
+    method: TWIN V2
+    metric: Slide watch time
+    result: +0.728%
+    versus: TWIN
+  - setting: Kuaishou Featured-Video, Discovery and Slide tabs
+    method: TWIN V2
+    metric: Featured diversity
+    result: +0.262%
+    versus: TWIN
+  - setting: Kuaishou Featured-Video, Discovery and Slide tabs
+    method: TWIN V2
+    metric: Discovery diversity
+    result: +0.740%
+    versus: TWIN
+  - setting: Kuaishou Featured-Video, Discovery and Slide tabs
+    method: TWIN V2
+    metric: Slide diversity
+    result: +0.005%
+    versus: TWIN
+deployment:
+  online_evidence: online_numbers
+  scenario: Kuaishou Featured-Video, Discovery and Slide tabs
+  ab_traffic: not_reported
+  ab_duration: not_reported
+  baseline: TWIN
+  online_lifts:
+  - metric: Featured watch time
+    value: +0.672%
+  - metric: Discovery watch time
+    value: +0.800%
+  - metric: Slide watch time
+    value: +0.728%
+  - metric: Featured diversity
+    value: +0.262%
+  - metric: Discovery diversity
+    value: +0.740%
+  - metric: Slide diversity
+    value: +0.005%
+  training_compute: not_reported
+  serving_latency: not_reported
+  serving_qps: not_reported
+  inference_cost: not_reported
+  hardware: not_reported
+  notes:
+  - TWIN still handles recent months alongside TWIN V2. The three tabs have separate metrics. The population served after rollout does not give the A/B allocation.
+  fulltext_refs:
+  - Figure 3 and §4.4, Table 5 · Kuaishou Featured-Video, Discovery and Slide tabs
+  basis: full_text
+  checked_on: '2026-12-27'
+version: TWIN V2
+versions:
+- name: TWIN
+  first_public: 2023-02
+  source: https://doi.org/10.1145/3580305.3599922
+  venue: KDD 2023
+  note: Align the initial behavior search with target attention.
+- name: TWIN V2
+  first_public: 2024-07
+  source: https://doi.org/10.1145/3627673.3680030
+  venue: CIKM 2024
+  note: Add a clustered lifetime-history branch.

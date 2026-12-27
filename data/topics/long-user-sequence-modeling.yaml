@@ -24,6 +24,11 @@ decisions:
   - when: You can afford to rewrite the ranker.
     then: HSTU treats retrieval and ranking as sequence prediction over the user's actions and replaces the feature interaction layers of the ranker itself.
     cards: [hstu-meta-2024]
+  - when: The available amount of history varies widely across viewers.
+    then: Separate compression from augmentation. Test the long-history branch against the original model and report sparse-user results alongside the aggregate.
+    cards:
+    - kuaishou-twin
+    - kuaishou-mars-2025
 members:
   - id: pinterest-transact
     approach: Mines real-time and lifelong sequences per candidate inside the Homefeed ranker.
@@ -59,6 +64,12 @@ members:
     approach: TransX caches near-line history representations and uses cross-attention when scoring current candidates.
   - id: kuaishou-glass-2026
     approach: GLASS summarizes long history for the initial semantic token, then searches by the prefix for subsequent tokens.
+  - id: kuaishou-twin
+    approach: TWIN V2 groups lifetime behavior offline. Target attention reads the top 100 clusters alongside a separate recent-history branch.
+  - id: bytedance-trinity
+    approach: Trinity counts a viewer’s history by video cluster. MERGE changes how those clusters track the evolving catalog.
+  - id: kuaishou-mars-2025
+    approach: Kuaishou MARS tackles the opposite limit. It retrieves relevant fragments from active viewers when the target history is short.
 differences:
   - heading: How much history goes in
     text: PinnerFormer reads up to 256 actions. TransAct V2 searches a lifelong sequence on the order of 10,000 actions around each candidate and passes 192 tokens to the model. SequenceO1 turns 100K events into a sketch while reading the latest 10K directly. LinkedIn Feed SR reads up to 1000 impressed posts with their actions, LONGER up to 10,000 behaviors and PinFM up to 16,000 actions. SIM searches first and reaches up to 54,000 behaviors. Each limit reflects a different serving and modeling design.
@@ -84,4 +95,10 @@ differences:
   - heading: When does the history query become available?
     text: DV365 builds a reusable summary before the request. TransX can cache the encoding but must wait for candidates to attend to it. UBR needs the current ad to select behaviors. GLASS can narrow the lookup further only after it emits a prefix. Measure the cost of each lookup at the point where its key becomes available.
     cards: [huawei-ubr-2020, meta-dv365-2025, linkedin-transx-2026, kuaishou-glass-2026]
+  - heading: Whose history is being summarized?
+    text: TWIN V2 compresses a viewer’s own history for ranking. Trinity summarizes that history by cluster for retrieval. Switching its index to MERGE lifted overall watch time by 0.1006%, while the path-level stay time rose 9.84%. Kuaishou MARS borrows neighbors’ histories. App time per user rose 0.728% for low-activity users and 0.049% overall.
+    cards:
+    - kuaishou-twin
+    - bytedance-trinity
+    - kuaishou-mars-2025
 scope: Covers industrial papers and engineering reports from 2020 through November 2026 on serving long user behavior sequences inside ranking latency budgets.

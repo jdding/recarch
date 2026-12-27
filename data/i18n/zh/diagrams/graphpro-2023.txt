@@ -1,0 +1,15 @@
+columns.0.label|输入
+columns.0.boxes.0.text.0|历史交互图
+columns.1.label|离线
+columns.1.boxes.0.text.0|预训练用户向量
+columns.2.label|模型
+columns.2.boxes.0.text.0|更新内容向量
+columns.3.label|输出
+columns.3.boxes.0.text.0|点击率模型
+alt|GraphPro 随交互变化更新内容向量，供线上点击率模型使用。
+caption.fig|架构概览
+caption.note|跨批次复用用户表示，把近期交互作为边加入图中。
+columns.0.boxes.0.text.1|用户与物品
+columns.1.boxes.0.text.1|无监督图表示学习
+columns.2.boxes.0.text.1|单层图网络
+columns.3.boxes.0.text.1|每 10 分钟更新向量

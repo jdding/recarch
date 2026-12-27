@@ -1,0 +1,42 @@
+alt: GraphPro refreshes the item representations used by a production CTR model as new interactions arrive.
+caption:
+  fig: Architecture overview
+  work: 'GraphPro: graph pre-training and prompt learning for recommendation'
+  url: https://arxiv.org/abs/2311.16716v5
+  note: Reuse user representations across updates and put recent interactions into the graph as edges.
+columns:
+- label: Input
+  boxes:
+  - id: b0
+    kind: input
+    text:
+    - Historical graph
+    - Users and items
+- label: Offline
+  boxes:
+  - id: b1
+    kind: module
+    text:
+    - Pretrain user vectors
+    - Deep Graph Infomax
+- label: Model
+  boxes:
+  - id: b2
+    kind: module
+    text:
+    - Refresh item vectors
+    - Single graph layer
+- label: Output
+  boxes:
+  - id: b3
+    kind: output
+    text:
+    - CTR model
+    - Refresh every 10 minutes
+edges:
+- - b0
+  - b1
+- - b1
+  - b2
+- - b2
+  - b3

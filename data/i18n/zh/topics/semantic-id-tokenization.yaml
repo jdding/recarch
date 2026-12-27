@@ -21,6 +21,11 @@ decisions:
 - when: 原始自回归生成在线上产出过多非法 Semantic ID。
   then: 在归咎生成器之前先加上快速合法性校验并体检分词器。NEZHA 把 SID 编成整数放进哈希集，把草稿合法率从 43% 提到 93% 以上；FORGE 和 MMQ 则在生成式训练前先跟踪码本利用率、熵与 Embedding HitRate。
   cards: [alibaba-nezha-2025, alibaba-forge-2025, alibaba-mmq-2025]
+- when: 同一个编码对应多个物品。
+  then: 先确认编码用来还原单件物品，还是选定兴趣簇后继续查找。编码冲突和簇容量需要分开测量。
+  cards:
+  - bytedance-trinity
+  - kuaishou-onemall-2026
 members:
 - id: tiger-google-2023
   approach: 用 RQ-VAE 将内容 embedding 量化为 3 层、每层 256 个码字的 Semantic ID，再加第四个 token 区分冲突物品。
@@ -66,6 +71,10 @@ members:
   approach: AsymRec 保留连续输入嵌入，对目标做量化，生产打分时再把码映射回向量空间。
 - id: kuaishou-glass-2026
   approach: GLASS 用首个码字搜索长行为历史，再生成其余码字。
+- id: alibaba-mdgr-2026
+  approach: MDGR 将并行码本和掩码训练结合，让解码器选择先确定哪些码位。
+- id: bytedance-trinity
+  approach: MERGE 为流式视频建立粗细两级簇，供 Trinity 检索。同簇可容纳多个物品。
 differences:
 - heading: 分层残差树、扁平码本还是并行码本
   text: 大多数线上分词器采用 3 层或 4 层残差层次结构，例如 TIGER、FORGE、HiGR、OneLoc、QuaSID、GEAR 和 SnapLGR，用更深的树换取更细的物品粒度。HiSAC 为了历史压缩保持精简的 2 层 512 项配置。UNIQUE 放弃早期的 128 x 128 分层结构，改用 16,384 编码的单层扁平码本以简化检索与打分。Tlow 则通过归一化流把嵌入标准化后切分为 16 个大小为 256 的独立码本，彻底去掉 token 间的串行依赖。
@@ -88,4 +97,11 @@ differences:
 - heading: 谁会读取第一个码字
   text: UniRec 先补商品属性再生成物品。GLASS 用已生成的前缀为后续词元筛选证据。AsymRec 回到连续空间做相似度打分。测试新码本时要固定下游读取方式，否则应把整条路径列为实验改动。
   cards: [shopee-unirec-2026, tencent-asymrec-2026, kuaishou-glass-2026]
+- heading: 编码指向物品还是簇？
+  text: MDGR 补全被遮住的码位来还原广告标识。Trinity 按簇取回多个视频再打分。多个视频进入合适的簇可以扩大召回范围，而物品解码器遇到同码时可能无法区分它们。
+  cards:
+  - alibaba-mdgr-2026
+  - bytedance-trinity
 scope: 资料覆盖 2023 年至 2026 年 11 月的论文与技术报告，关注物品 Semantic ID 分词、码本健康度、冲突处理与下游复用。
+readings:
+- TokenMinds 把离散编码用于用户。先看清编码对象，再判断物品侧的冲突指标能否沿用。
