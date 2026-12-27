@@ -101,11 +101,11 @@ Home filters show six paradigm *families* instead of the 17 raw tags; the raw ta
 
 ## Citations (`data/citations.json`)
 
-`{card_id: {count, source: "Semantic Scholar"|"OpenAlex"|"Crossref"|"alphaXiv", source_url, fetched_on, matched_title, matched_year, ids, papers, note?, ignored_other_papers?, shared_papers?}}`. No entry = no paper counted; the page shows nothing. `build.py` rejects unknown card ids or malformed entries.
+`{card_id: {count, source: "Semantic Scholar"|"OpenAlex", source_url, fetched_on, matched_title, matched_year, ids, papers, note?, note_zh?, ignored_other_papers?, shared_papers?}}`. No entry = no paper counted; the page shows nothing. `build.py` rejects unknown card ids or malformed entries.
 
 `count` is the total for the whole system and is what the card shows and what admission checks use. `papers` is required and uniform: `[{name, count, source, source_url, matched_title, matched_year, ids}]`. A card with `versions` has one row per version, named like the version, and `count` is the sum of those rows. Every other card has one row and `count` equals that row. A Semantic Scholar record is counted once per card, so two versions that resolve to the same record never double count; the version whose paper was already counted is listed in `shared_papers`. `source`, `source_url`, `matched_title` and `matched_year` at the top level describe the presented version. `build.py` fails when `count` is not the sum of `papers` or when a merged card lacks a row for one of its versions. On a merged card each version links to its count source. See `docs/admission.md` section 4.
 
-`scripts/citations.py` checks Semantic Scholar and OpenAlex. Individually checked Crossref and alphaXiv entries use one source across all versions, with one distinct DOI or arXiv ID per row. Crossref counts registered references to the publication DOI. An alphaXiv count must be visible on the page for the given arXiv ID. Omit the system total if any version lacks an explicit count.
+`scripts/citations.py` first checks Semantic Scholar and uses OpenAlex when no count is available. An explicit zero is a valid count. The two indexes are never added together for the same paper. When separate Semantic Scholar records cover the same publication and preprint, `note` and `note_zh` explain the sum and potential overlap. A failed lookup keeps the previous count and its date. Without a complete record, omit the new total.
 
 ## Diagrams (`data/diagrams/<id>.yaml`)
 

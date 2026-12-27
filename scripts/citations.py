@@ -105,18 +105,31 @@ def s2_title_search(title, year):
         if sim(p["title"], title) >= 0.92 and p.get("year") and abs(p["year"] - year) <= 1: return p
     return None
 
+# Verified publication / preprint pairs with changed titles. Other pairs
+# still require title similarity, and a shared S2 paperId always counts once.
+RENAMED_PAPERS = {
+    "10.1145/3799682.3840950": "2604.25291",  # GloRank
+    "10.1145/3770855.3818419": "2603.17540",  # Spotify GLIDE
+    "10.1145/3799682.3840123": "2602.20995",  # Taobao GPL
+}
+
 def paper_entry(recs, today):
     """recs: [(kind, v, S2 record)], first = the main record. Same work listed twice (venue + arXiv) is summed once per S2 paperId."""
     main = recs[0][2]; parts, ignored = [], []
     for k, v, r in recs:
         if r["paperId"] in {p[2]["paperId"] for p in parts}: continue
-        if sim(r["title"], main["title"]) < 0.9: ignored.append(f"{k}:{v} ({r['title'][:50]})"); continue
+        renamed = k == "arxiv" and recs[0][0] == "doi" and RENAMED_PAPERS.get(recs[0][1]) == v
+        if not renamed and sim(r["title"], main["title"]) < 0.9:
+            ignored.append(f"{k}:{v} ({r['title'][:50]})")
+            continue
         parts.append((k, v, r))
     e = {"count": sum(r["citationCount"] for _, _, r in parts), "source": "Semantic Scholar",
          "source_url": "https://www.semanticscholar.org/paper/" + main["paperId"], "fetched_on": today,
          "matched_title": main["title"], "matched_year": main.get("year"), "ids": [f"{k}:{v}" for k, v, _ in parts]}
     if len(parts) > 1:
-        e["note"] = "Semantic Scholar lists the venue and arXiv versions separately; counts are summed (" + " + ".join(f"{r['citationCount']} {k}:{v}" for k, v, r in parts) + "). Papers citing both are counted twice."
+        split = " + ".join(f"{r['citationCount']} {k}:{v}" for k, v, r in parts)
+        e["note"] = f"Semantic Scholar indexes the published paper and preprint separately ({split}). A paper citing both counts twice."
+        e["note_zh"] = f"Semantic Scholar 分开收录出版版与预印本，合计为 {split}。同时引用两版的论文会计两次。"
     if ignored: e["ignored_other_papers"] = ignored
     return e
 
@@ -190,7 +203,8 @@ def lookup_card(c, today):
          "matched_title": pres["matched_title"], "matched_year": pres.get("matched_year"),
          "ids": [i for r in rows for i in r["ids"]],
          "papers": [{k: r[k] for k in ("name", "count", "source", "source_url", "matched_title", "matched_year", "ids") if k in r} for r in rows]}
-    if len(rows) == 1 and rows[0].get("note"): e["note"] = rows[0]["note"]
+    if len(rows) == 1 and rows[0].get("note"):
+        e.update(note=rows[0]["note"], note_zh=rows[0]["note_zh"])
     if any(r.get("ignored_other_papers") for r in rows): e["ignored_other_papers"] = [x for r in rows for x in r.get("ignored_other_papers", [])]
     if missing: e["shared_papers"] = missing
     return e

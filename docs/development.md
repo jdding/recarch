@@ -53,7 +53,7 @@ cd dist && python3 -m http.server 8080
 - 同一论文在 Semantic Scholar 被拆成会议版和 arXiv 版时，两者计数相加，并在条目中注明。
 - 只有博客或代码、没有论文的卡片不显示引用数，页面上不会出现「0」。
 - 查询失败时保留上一次的值。使用 `--only` 时，批量查询也只包含所选卡的论文。
-- 缺值可人工核对公开记录。先核题名、标识和版本。各版都有对应作者稿且 alphaXiv 论文页明确给出被引数时，可采用该页数字。只有正式版、题名变更或谱系缺少完整预印本记录时，统一按 Crossref 正式 DOI 的 `is-referenced-by-count` 核对。两种来源覆盖不同，不跨库加总。只有明确返回的零值才能记零。未显示、无法匹配或缺一个版本时留空。
+- 核对 DOI、arXiv 标识、题名与作者。Semantic Scholar 能匹配时采用该库的数字，明确返回的零值有效。只有缺少匹配或数字时才查 OpenAlex，不跨库相加。两个库都缺记录时，已有值保留原查询日期，新卡留空。
 
 ### 2.7 架构图
 
@@ -147,9 +147,11 @@ for t in tests/*.test.js; do NODE_PATH=/tmp/jt/node_modules node "$t" || exit 1;
 
 199 张中，130 张核实了所展示版本的出版全文，30 张待核，39 张未另列出版版。准入检查 163 张直接达标、36 张依规则豁免。对照 8 个专题复核实验条件。每种语言公开 1,766 组问答，保留原有评测编号和 3 组隐藏设置。
 
-193 张有可追溯的被引记录。本轮补齐原有 48 张和转正 4 张。剩余 6 张依据工程资料或没有对应主论文，Netflix 的相关工作不计入系统被引。
+193 张有可追溯的被引记录，其中 131 张采用 Semantic Scholar，62 张采用 OpenAlex。本轮补齐原有 48 张和转正 4 张。剩余 6 张依据工程资料或没有对应主论文，Netflix 的相关工作不计入系统被引。
 
-12 月 27 日用 Semantic Scholar 和 OpenAlex 交叉核对最后 8 张。OneTrans 初代的会议版和预印本在 Semantic Scholar 指向同一条记录，只计一次。按初代、V2、GSR 的顺序，Semantic Scholar 为 125、3、0 次，合计 128 次。OpenAlex 为 113、6、0 次。站点沿用 Semantic Scholar 口径。ICEGR、EvoRec、MT-STAR、Shopify SID-LLM、CURE、淘宝 MARS 和 RedMall 在两库均明确返回 0 次。该值只表示查询日的索引记录。
+12 月 27 日用 Semantic Scholar 和 OpenAlex 交叉核对 8 张。OneTrans 初代的会议版和预印本在 Semantic Scholar 指向同一条记录，只计一次。按初代、V2、GSR 的顺序，Semantic Scholar 为 125、3、0 次，合计 128 次。OpenAlex 为 113、6、0 次。站点沿用 Semantic Scholar 口径。ICEGR、EvoRec、MT-STAR、Shopify SID-LLM、CURE、淘宝 MARS 和 RedMall 在两库均明确返回 0 次。该值只表示查询日的索引记录。
+
+另复核 44 张卡的 51 篇论文，全部采用 Semantic Scholar。87 个 DOI 和 arXiv 标识对应 54 条独立记录。GloRank、Spotify GLIDE 和淘宝 GPL 在出版时更改了题名，逐篇确认了两版的对应关系。两版被分开索引时，合计可能重复计算同时引用两版的文章。其余 48 篇各计一条。切换来源后，17 张数值上调、19 张下调、8 张不变，不能据此推断引用量的时间趋势。
 
 ### 12 月 27 日三批更新
 

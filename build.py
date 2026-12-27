@@ -860,10 +860,10 @@ def _wrap(t, n):
     if cur.strip(): lines.append(cur.rstrip())
     return lines or [""]
 
-# Public lookup pages used for individually verified counts. The build stays offline.
+# Keep citation counts traceable to a paper in one of the two public indexes.
 CITATION_LINKS = {
-    "Crossref": ("doi:", "https://api.crossref.org/works/"),
-    "alphaXiv": ("arxiv:", "https://www.alphaxiv.org/abs/"),
+    "Semantic Scholar": r"https://www\.semanticscholar\.org/paper/[0-9a-f]{40}",
+    "OpenAlex": r"https://openalex\.org/W[0-9]+",
 }
 
 def load_citations(cards):
@@ -872,28 +872,20 @@ def load_citations(cards):
     d = json.load(open(p)); ids = {c["id"] for c in cards}
     for k, v in d.items():
         if k not in ids: sys.exit(f"citations.json: unknown card {k}")
-        if not (isinstance(v.get("count"), int) and v["count"] >= 0 and v.get("source") in ("Semantic Scholar", "OpenAlex", *CITATION_LINKS) and v.get("source_url", "").startswith("https://") and valid_date(v.get("fetched_on", ""))):
+        if not (isinstance(v.get("count"), int) and v["count"] >= 0 and v.get("source") in CITATION_LINKS and v.get("source_url", "").startswith("https://") and valid_date(v.get("fetched_on", ""))):
             sys.exit(f"citations.json: bad entry for {k}: {v}")
         pp = v.get("papers")   # uniform: one row per version for merged cards, one row for every other card; count is their sum
         if not (isinstance(pp, list) and pp and all(isinstance(x, dict) and isinstance(x.get("count"), int) and x["count"] >= 0 and str(x.get("name", "")).strip() for x in pp)): sys.exit(f"citations.json: {k} needs a papers list with name and count per row")
         if sum(x["count"] for x in pp) != v["count"]: sys.exit(f"citations.json: {k} count {v['count']} is not the sum of its papers {[x['count'] for x in pp]}")
         cv = next((c for c in cards if c["id"] == k), None)
-        if v["source"] in CITATION_LINKS:
-            tag, base = CITATION_LINKS[v["source"]]
-            ids_used = v.get("ids", [])
-            sources = {src["url"].lower() for src in cv["sources"]}
-            arxiv_ids = {m.group(1) for url in sources if (m := re.search(r"arxiv[.]org/(?:abs|pdf|html)/(\d{4}[.]\d{4,5})", url))}
-            if len(ids_used) != len(pp) or len(set(ids_used)) != len(pp) or len(pp) != len(cv.get("versions") or [cv]):
-                sys.exit(f"citations.json: {k} needs a distinct paper for every version")
-            for row, pid in zip(pp, ids_used):
-                ref = pid.removeprefix(tag)
-                if (not pid.startswith(tag) or row.get("ids") != [pid] or row.get("source") != v["source"]
-                        or row.get("source_url") != base + ref or not row.get("matched_title")
-                        or not (ref in arxiv_ids if tag == "arxiv:" else "https://doi.org/" + ref in sources)):
-                    sys.exit(f"citations.json: {k} inconsistent citation identifier {pid}")
-            main = next((x for x in pp if x["name"] == cv.get("version", cv["name"])), {})
-            if any(main.get(field) != v.get(field) for field in ("source_url", "matched_title", "matched_year")):
-                sys.exit(f"citations.json: {k} incorrect displayed version")
+        if len(pp) != len(cv.get("versions") or [cv]) or len({row.get("source_url") for row in pp}) != len(pp):
+            sys.exit(f"citations.json: {k} needs one distinct paper per version")
+        for row in pp:
+            if row.get("source") not in CITATION_LINKS or not re.fullmatch(CITATION_LINKS[row["source"]], row.get("source_url", "")):
+                sys.exit(f"citations.json: {k} invalid paper source for {row['name']}")
+        main = next((row for row in pp if row["name"] == cv["version"]), {}) if cv.get("version") else pp[0]
+        if any(main.get(field) != v.get(field) for field in ("source", "source_url", "matched_title", "matched_year")):
+            sys.exit(f"citations.json: {k} incorrect displayed version")
         if cv and cv.get("versions") and [x["name"] for x in pp] != [x["name"] for x in cv["versions"]] and sorted(x["name"] for x in pp) != sorted(x["name"] for x in cv["versions"]): sys.exit(f"citations.json: {k} papers must have one row per version")
     return d
 
@@ -1019,7 +1011,9 @@ def deployment_cov(cards):
 def cite_html(i):
     v = CITES.get(i)
     if not v: return ""   # no paper or no lookup: show nothing, never 0
-    n = f'{v["count"]:,}'; note = f' <span class="cite-note">{E(v["note"])}</span>' if v.get("note") else ""
+    n = f'{v["count"]:,}'
+    detail = v.get("note_zh") if LANG == "zh" else None
+    note = f' <span class="cite-note">{E(detail or v["note"])}</span>' if v.get("note") else ""
     nv = len(v["papers"]) if len(v["papers"]) > 1 else 0
     tot = (" " if LANG == "en" else "") + T("cite.tot", nv=nv) if nv else ""
     return '<p class="cites">' + T("cite.line", n=n, tot=tot, url=E(v["source_url"]), source=E(v["source"]), date=v["fetched_on"], note=note) + '</p>'
