@@ -314,6 +314,11 @@ topic.swipe || Swipe sideways to see more. || 左右滑动查看更多。
 topic.tiles || Systems at a glance || 系统一览
 topic.read_card || Read the card || 阅读卡片
 topic.caveat_h || Read this first. || 先看这一点。
+topic.research || Related research || 相关研究 · 英文
+topic.study.semantic-id-tokenization || Why can a collision-free mapping still lose the target during decoding? || 编码没有冲突，为什么解码时仍会漏掉目标商品？
+topic.study.long-user-sequence-modeling || Can old interactions still bring a returning user’s next purchase into reach? || 用户长期离开后，如何判断旧行为还能否帮助召回？
+topic.study.generative-retrieval || How does GridBD-Rec arrange semantic codes in a grid for block generation? || GridBD-Rec 如何用网格组织语义编码并分块生成？
+topic.study.agentic-recommendation || How often does a useful skill appear alongside a conflicting one? || 检索到正确技能的同时，候选列表里还有多少互相冲突的技能？
 topic.related || Related topics || 相关专题
 topic.readings || Further reading || 延伸阅读
 topic.scope || Source coverage || 资料范围
