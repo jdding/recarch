@@ -571,6 +571,15 @@ def clip(text, n):
     return cut.rstrip(" ,;，；、") + "…"
 
 
+def research_analytics():
+    stream = os.environ.get("RECARCH_GA4_ID", "")
+    if not stream:
+        return ""
+    if not re.fullmatch(r"G-[A-Z0-9]+", stream):
+        raise ValueError("Invalid RECARCH_GA4_ID")
+    return f'<script defer src="https://jdding.github.io/assets/js/research-analytics.js" data-stream="{stream}"></script>'
+
+
 def page(title, desc, body, root, path, extra_head="", scripts="", noalt=False):
     canon = abs_url(LANG, path)
     alts = "" if noalt else "".join(f'<link rel="alternate" hreflang="{LANG_TAG[l]}" href="{E(abs_url(l, path))}">' for l in LANGS) + f'<link rel="alternate" hreflang="x-default" href="{E(abs_url(DEFAULT_LANG, path))}">'
@@ -594,7 +603,7 @@ def page(title, desc, body, root, path, extra_head="", scripts="", noalt=False):
 <main id="main">{body}</main>
 <footer class="site"><div class="wrap">{E(T('footer.text'))} <a href="{root}about/">{E(T('nav.method'))}</a> &middot; <a href="{root}changelog/">{E(T('nav.changelog'))}</a> &middot; <a href="{root}feed.xml">RSS</a> &middot; <a href="{root}ai/">{E(T('nav.ai'))}</a> &middot; {feedback_links()} &middot; <a href="https://jdding.github.io/">{E(T('nav.maintainer'))}</a></div></footer>
 <script>{LANG_SWITCH_JS}</script>
-{scripts}{ailayer.analytics_snippet()}</body></html>"""
+{scripts}{research_analytics()}{ailayer.analytics_snippet()}</body></html>"""
 
 def js_l10n():
     """Strings for the client scripts, injected as window.RECARCH_L10N. The scripts fall back to English when it is absent."""
@@ -1193,6 +1202,24 @@ def topic_facts(t, by_id):
 
 def year_span(f): return str(f["y0"]) if f["y0"] == f["y1"] else T("topic.span", a=f["y0"], b=f["y1"])
 
+# Further reading is separate from system evidence and deployment claims.
+RESEARCH_READING = {
+    "semantic-id-tokenization": "research/semantic-ids",
+    "long-user-sequence-modeling": "research/returning-users",
+    "generative-retrieval": "gridbd-rec",
+    "agentic-recommendation": "research/agent-skill-retrieval",
+}
+
+
+def research_reading(slug):
+    path = RESEARCH_READING.get(slug)
+    if not path:
+        return ""
+    label = T("topic.study." + slug)
+    return (f'<section class="blk" id="research"><h2>{E(T("topic.research"))}</h2>'
+            f'<a hreflang="en" href="https://jdding.github.io/{path}/">{E(label)} →</a></section>')
+
+
 def topic_page(t, by_id, topics=()):
     root = "../../"
     nr = f'<span class="unk">{E(T("nr"))}</span>'
@@ -1216,6 +1243,8 @@ def topic_page(t, by_id, topics=()):
     if t.get("scope"):
         jumps.append(("screening", "topic.scope"))
         scope = f'<section class="blk" id="screening"><h2>{E(T("topic.scope"))}</h2><p>{E(t["scope"])}</p></section>'
+    if t["slug"] in RESEARCH_READING:
+        jumps.append(("research", "topic.research"))
     jump = f'<nav class="jump" aria-label="{E(T("topic.jump"))}">' + "".join(f'<a href="#{a}">{E(T(k))}</a>' for a, k in jumps) + '</nav>'
     overview = f'<section class="blk" id="overview"><h2>{E(T("topic.overview"))}</h2>' + "".join(f'<p class="lead">{E(p_)}</p>' for p_ in t["framing"]) + '</section>'
     # decision guide
@@ -1265,7 +1294,7 @@ def topic_page(t, by_id, topics=()):
         rel += (f'<a class="rtile" href="{root}topics/{E(o["slug"])}/"><b>{E(o["title"])}</b><span>{E(o["problem"])}</span>'
                 + (f'<small>{E(T("topic.shared_one" if shared == 1 else "topic.shared_many", n=shared))}</small>' if shared else "") + '</a>')
     related = f'<section class="blk" id="related"><h2>{E(T("topic.related"))}</h2><div class="rtiles">{rel}</div></section>' if rel else ""
-    body = f'<div class="wrap"><article class="sys topicpage">{hero}{jump}{overview}{decide}{lineage}{systems}<section class="blk" id="table"><h2>{E(T("topic.compared"))}</h2>{table}</section>{differ}{cta}{readings}{scope}{related}</article></div>'
+    body = f'<div class="wrap"><article class="sys topicpage">{hero}{jump}{overview}{decide}{lineage}{systems}<section class="blk" id="table"><h2>{E(T("topic.compared"))}</h2>{table}</section>{differ}{cta}{readings}{scope}{research_reading(t["slug"])}{related}</article></div>'
     return page(T("topic.title", t=t["title"]), t["summary"], body, root, f'topics/{t["slug"]}/')
 
 def topics_index(topics, by_id):
@@ -1377,7 +1406,7 @@ def card_page(c):
     if digest_url:
         ld["citation"].append({
             "@type": "ScholarlyArticle",
-            "@id": f"https://jdding.github.io/publication/{c['research_digest']}",
+            "@id": f"{digest_url}#paper",
             "url": digest_url,
         })
     head = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>' + f'<link rel="alternate" type="text/markdown" href="{E(abs_url(LANG, "cards/" + c["id"] + ".md"))}">'

@@ -22,7 +22,8 @@ jobs:
       - name: Build site
         env:
           SITE_URL: https://jdding.github.io/recarch
-          # both stay empty (analytics off, placeholder MCP URL) until the owner sets these repository variables
+          RECARCH_GA4_ID: G-Z0P3522G21
+          # Optional Cloudflare beacon and MCP URL
           RECARCH_CF_BEACON_TOKEN: ${{ vars.RECARCH_CF_BEACON_TOKEN }}
           RECARCH_MCP_URL: ${{ vars.RECARCH_MCP_URL }}
         run: python3 build.py && touch dist/.nojekyll
