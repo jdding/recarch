@@ -6,6 +6,8 @@ RecArch 收录已在工业界上线的推荐、搜索与排序系统，每个系
 
 > RecArch is a bilingual, sourced map of production recommender, search and ranking architectures. Each system gets one structured card with its deployment scene, A/B setup, baseline, online gains, and training and serving cost, all taken from the full text of its sources. Chinese is the default; the English site lives at `/en/`.
 
+维护者 [Jiandong Ding · 丁建栋](https://jdding.github.io/) · [可靠推荐系统](https://jdding.github.io/research/adaptive-recommendation/) · [AI 搜索与智能体检索](https://jdding.github.io/research/auditable-retrieval/) · [开源示例](https://jdding.github.io/resources/)
+
 ## 每张卡片包含什么
 
 - **核心思路**：一句话 TL;DR 和简要说明，部分卡片附我们自己重绘的简化架构图。

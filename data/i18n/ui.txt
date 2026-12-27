@@ -327,10 +327,11 @@ fb.footer_label || Feedback || 反馈
 about.fb_h || Corrections and requests || 纠错与收录申请
 about.fb_p || Corrections and requests for new systems go through GitHub issues, each with a short bilingual template. {error}, or {request}. || 纠错和新系统的收录申请都通过 GitHub issue 提交，各有一份简短的中英双语模板。{error}，或{request}。
 about.rel_h || Maintainer and related research || 维护者与相关研究
-about.rel_p || RecArch is maintained by {author} as an industrial companion to two ongoing research lines and open-source diagnostic tools. || RecArch 由{author}维护，作为以下两条研究主线与开源诊断工具的工业架构对照。
-about.rel_l1 || Adaptive Recommendation under Change || 变化环境下的自适应推荐
-about.rel_l2 || Auditable AI Retrieval and Interfaces || 可审计的 AI 检索与接口
-about.rel_l3 || Open-source quickstarts: DeltaGate, SIDInspector, SIDScope, and FocalSwap || 开源工具快速上手：DeltaGate、SIDInspector、SIDScope 与 FocalSwap
+about.rel_p || {author} maintains RecArch. Explore his research and try the accompanying open-source examples. || RecArch 由{author}维护。以下链接介绍他的研究工作和开源工具。
+about.rel_l1 || Reliable Recommender Systems || 可靠推荐系统
+about.rel_l2 || AI Search and Agent Retrieval || AI 搜索与智能体检索
+about.rel_l3 || Open-source tools and quickstarts || 开源工具与快速上手指南
+card.digest || Read the paper digest on Jiandong Ding’s research site || 在丁建栋的研究主页阅读英文论文导读
 car.week_added || This week: {na} added || 本周新增 {na} 个
 car.week_updated || This week: {nu} updated || 本周更新 {nu} 个
 js.cmp_full || You can compare up to 3 systems. Remove one before adding another. || 最多同时对比 3 个系统。要添加新的，请先移除一个。

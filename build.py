@@ -87,6 +87,8 @@ def load_cards():
         n = os.path.basename(f)
         for k in REQ:
             if k not in c: errs.append(f"{n}: missing {k}")
+        if "research_digest" in c and not SLUG_RE.fullmatch(str(c["research_digest"])):
+            errs.append(f"{n}: expected a research digest slug")
         if c.get("id") != n[:-5]: errs.append(f"{n}: id must equal filename")
         if not SLUG_RE.fullmatch(str(c.get("id") or "")): errs.append(f"{n}: id must be lowercase words, digits and single hyphens")
         if c.get("evidence_level") not in EVID: errs.append(f"{n}: bad evidence_level")
@@ -1333,6 +1335,8 @@ def card_page(c):
         f'<h3>{E(T("det.features"))}</h3>{feats}<h3>{E(T("det.training"))}</h3>{trh}<h3>{E(T("det.serving"))}</h3>{serving}<h3>{E(T("det.idtok"))}</h3>{idh}</details>')
     lim_items = [E(x) for x in c["caveats"]] + ([E(c["version_note"])] if c.get("version_note") else []) + ([f'<span class="unk">{E(T("lim.unknown", fields=sep().join(c["unknown_fields"])))}</span>'] if c["unknown_fields"] else [])
     limits = f'<section class="blk" id="limitations"><h2>{E(T("sec.limits"))}</h2><div class="caveat"><ul class="clean">{"".join(f"<li>{x}</li>" for x in lim_items)}</ul></div></section>' if lim_items else ""
+    digest_url = f"https://jdding.github.io/{c['research_digest']}/" if c.get("research_digest") else None
+    digest_link = f'<p><a href="{E(digest_url)}">{E(T("card.digest"))} →</a></p>' if digest_url else ""
     earlier = {v_["source"]: v_["name"] for v_ in (c.get("versions") or []) if v_["name"] != c.get("version")}
     srcs = "<ul class='clean'>" + "".join(f'<li><a href="{E(s_["url"])}" rel="noopener nofollow" target="_blank">{E(s_["title"])}</a> <span class="tag stage">{E(T("srctype." + s_["type"]))}</span>' + (f' <span class="tag stage">{E(T("card.other_version", v=earlier[s_["url"]]))}</span>' if s_["url"] in earlier else "") + '</li>' for s_ in c["sources"]) + "</ul>"
     repos = "".join(f'<li><a href="{E(r["url"])}" rel="noopener nofollow" target="_blank">{E(r["url"][len("https://github.com/"):])}</a> <span class="tag stage">{E(T("card.official") if r["official"] else T("card.unofficial"))}</span><div class="stage-d">{E(r["owner"])}{". " if LANG == "en" else "\u3002"}{E(r["note"])}</div></li>' for r in cd["repos"])
@@ -1363,13 +1367,19 @@ def card_page(c):
 {deployment_html(c) if c.get("deployment") else ""}
 {details}
 {limits}
-<section class="blk" id="sources"><h2>{E(T('sec.sources'))}</h2>{srcs}{codeblk}</section>
+<section class="blk" id="sources"><h2>{E(T('sec.sources'))}</h2>{srcs}{digest_link}{codeblk}</section>
 {ailayer.faq_section(c["id"], LANG, E)}
 {hist}</div></article></div>"""
     title = T("card.title", name=c["name"], company=c["company"], year=c["year"])
     desc = clip(T("card.desc", name=c["name"], company=c["company"], summary=c["summary"].strip()), 158)
     ld = {"@context":"https://schema.org","@type":"TechArticle","headline":c["name"],"inLanguage":LANG_TAG[LANG],"about":c["surface"],"datePublished":c["added_on"],"dateModified":c["last_verified"],
           "citation":[s_["url"] for s_ in c["sources"]],"publisher":{"@type":"Organization","name":"RecArch"}}
+    if digest_url:
+        ld["citation"].append({
+            "@type": "ScholarlyArticle",
+            "@id": f"https://jdding.github.io/publication/{c['research_digest']}",
+            "url": digest_url,
+        })
     head = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>' + f'<link rel="alternate" type="text/markdown" href="{E(abs_url(LANG, "cards/" + c["id"] + ".md"))}">'
     return page(title, desc, body, root, f"systems/{c['id']}/", extra_head=head)
 
