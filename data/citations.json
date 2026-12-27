@@ -923,6 +923,30 @@
    }
   ]
  },
+ "baidu-icegr-2026": {
+  "count": 0,
+  "source": "Semantic Scholar",
+  "source_url": "https://www.semanticscholar.org/paper/65c4adf835148d8bf92f2544b915bc520f705d95",
+  "fetched_on": "2026-12-27",
+  "matched_title": "ICEGR: An Intent-Coherent End-to-End Generative Retrieval Framework for E-commerce Search",
+  "matched_year": 2026,
+  "ids": [
+   "arxiv:2608.29652"
+  ],
+  "papers": [
+   {
+    "name": "ICEGR",
+    "count": 0,
+    "source": "Semantic Scholar",
+    "source_url": "https://www.semanticscholar.org/paper/65c4adf835148d8bf92f2544b915bc520f705d95",
+    "matched_title": "ICEGR: An Intent-Coherent End-to-End Generative Retrieval Framework for E-commerce Search",
+    "matched_year": 2026,
+    "ids": [
+     "arxiv:2608.29652"
+    ]
+   }
+  ]
+ },
  "baidu-unique-2026": {
   "count": 0,
   "source": "Semantic Scholar",
@@ -1111,6 +1135,54 @@
     "matched_year": 2026,
     "ids": [
      "doi:10.1145/3770855.3818447"
+    ]
+   }
+  ]
+ },
+ "bytedance-onetrans": {
+  "count": 128,
+  "source": "Semantic Scholar",
+  "source_url": "https://www.semanticscholar.org/paper/8a0b004db386b213ad446100961de13ff31dcc8e",
+  "fetched_on": "2026-12-27",
+  "matched_title": "OneTrans-GSR: A Generative Slate Ranking Paradigm Unifying Reranking and Mix-Ranking with One Autoregressive Transformer",
+  "matched_year": 2026,
+  "ids": [
+   "doi:10.1145/3774904.3792838",
+   "arxiv:2609.28589",
+   "arxiv:2611.04720"
+  ],
+  "papers": [
+   {
+    "name": "OneTrans",
+    "count": 125,
+    "source": "Semantic Scholar",
+    "source_url": "https://www.semanticscholar.org/paper/cb97e4dc6d68285b02c656a9a9a305c21af282e6",
+    "matched_title": "OneTrans: Unified Feature Interaction and Sequence Modeling with One Transformer in Industrial Recommender",
+    "matched_year": 2025,
+    "ids": [
+     "doi:10.1145/3774904.3792838"
+    ]
+   },
+   {
+    "name": "OneTrans-V2",
+    "count": 3,
+    "source": "Semantic Scholar",
+    "source_url": "https://www.semanticscholar.org/paper/8d159f166f843897550d568224394a4de118a843",
+    "matched_title": "OneTrans-V2: Unifying Retrieval, Pre-rank, and Fine-rank with One Transformer in Industrial Recommender",
+    "matched_year": 2026,
+    "ids": [
+     "arxiv:2609.28589"
+    ]
+   },
+   {
+    "name": "OneTrans-GSR",
+    "count": 0,
+    "source": "Semantic Scholar",
+    "source_url": "https://www.semanticscholar.org/paper/8a0b004db386b213ad446100961de13ff31dcc8e",
+    "matched_title": "OneTrans-GSR: A Generative Slate Ranking Paradigm Unifying Reranking and Mix-Ranking with One Autoregressive Transformer",
+    "matched_year": 2026,
+    "ids": [
+     "arxiv:2611.04720"
     ]
    }
   ]
@@ -1951,6 +2023,30 @@
     "matched_year": 2025,
     "ids": [
      "doi:10.1145/3701551.3703555"
+    ]
+   }
+  ]
+ },
+ "kuaishou-evorec-2026": {
+  "count": 0,
+  "source": "Semantic Scholar",
+  "source_url": "https://www.semanticscholar.org/paper/0773a2e17b3739433f42c52488e641826179aeb8",
+  "fetched_on": "2026-12-27",
+  "matched_title": "EvoRec: A Unified Self-Evolving Agentic Recommender with Dynamic Reflection Trees",
+  "matched_year": 2026,
+  "ids": [
+   "arxiv:2611.01977"
+  ],
+  "papers": [
+   {
+    "name": "EvoRec",
+    "count": 0,
+    "source": "Semantic Scholar",
+    "source_url": "https://www.semanticscholar.org/paper/0773a2e17b3739433f42c52488e641826179aeb8",
+    "matched_title": "EvoRec: A Unified Self-Evolving Agentic Recommender with Dynamic Reflection Trees",
+    "matched_year": 2026,
+    "ids": [
+     "arxiv:2611.01977"
     ]
    }
   ]
@@ -2803,6 +2899,30 @@
     "matched_year": 2023,
     "ids": [
      "doi:10.1145/3539618.3591720"
+    ]
+   }
+  ]
+ },
+ "meituan-mt-star-2026": {
+  "count": 0,
+  "source": "Semantic Scholar",
+  "source_url": "https://www.semanticscholar.org/paper/d1e1b8d5c7ac1c6b4d568d1972f83cdaff194abf",
+  "fetched_on": "2026-12-27",
+  "matched_title": "MT-STAR: Spatio-Temporally Aware Generative Recommendation for Meituan's Local-Life Services",
+  "matched_year": 2026,
+  "ids": [
+   "arxiv:2611.36946"
+  ],
+  "papers": [
+   {
+    "name": "MT-STAR",
+    "count": 0,
+    "source": "Semantic Scholar",
+    "source_url": "https://www.semanticscholar.org/paper/d1e1b8d5c7ac1c6b4d568d1972f83cdaff194abf",
+    "matched_title": "MT-STAR: Spatio-Temporally Aware Generative Recommendation for Meituan's Local-Life Services",
+    "matched_year": 2026,
+    "ids": [
+     "arxiv:2611.36946"
     ]
    }
   ]
@@ -3785,6 +3905,30 @@
    }
   ]
  },
+ "shopify-sid-llm-2026": {
+  "count": 0,
+  "source": "Semantic Scholar",
+  "source_url": "https://www.semanticscholar.org/paper/bb8577705addb76a68113b3e7ac8812e34c51fe8",
+  "fetched_on": "2026-12-27",
+  "matched_title": "Generative Search and Recommendation at Shopify",
+  "matched_year": 2026,
+  "ids": [
+   "arxiv:2611.08804"
+  ],
+  "papers": [
+   {
+    "name": "SID-LLM",
+    "count": 0,
+    "source": "Semantic Scholar",
+    "source_url": "https://www.semanticscholar.org/paper/bb8577705addb76a68113b3e7ac8812e34c51fe8",
+    "matched_title": "Generative Search and Recommendation at Shopify",
+    "matched_year": 2026,
+    "ids": [
+     "arxiv:2611.08804"
+    ]
+   }
+  ]
+ },
  "sim-alibaba-2020": {
   "count": 510,
   "source": "Semantic Scholar",
@@ -3805,6 +3949,30 @@
     "matched_year": 2020,
     "ids": [
      "doi:10.1145/3340531.3412744"
+    ]
+   }
+  ]
+ },
+ "sktelecom-cure-2026": {
+  "count": 0,
+  "source": "Semantic Scholar",
+  "source_url": "https://www.semanticscholar.org/paper/5bfdfe16792351580614d96d79c0d965a694368b",
+  "fetched_on": "2026-12-27",
+  "matched_title": "CURE: Coupled User-Grouped Reinforcement Learning for Cross-Domain Recommendation with Non-Overlapping Users",
+  "matched_year": 2026,
+  "ids": [
+   "arxiv:2612.04785"
+  ],
+  "papers": [
+   {
+    "name": "CURE",
+    "count": 0,
+    "source": "Semantic Scholar",
+    "source_url": "https://www.semanticscholar.org/paper/5bfdfe16792351580614d96d79c0d965a694368b",
+    "matched_title": "CURE: Coupled User-Grouped Reinforcement Learning for Cross-Domain Recommendation with Non-Overlapping Users",
+    "matched_year": 2026,
+    "ids": [
+     "arxiv:2612.04785"
     ]
    }
   ]
@@ -3997,6 +4165,30 @@
     "matched_year": 2026,
     "ids": [
      "doi:10.1145/3799682.3840169"
+    ]
+   }
+  ]
+ },
+ "taobao-mars-2026": {
+  "count": 0,
+  "source": "Semantic Scholar",
+  "source_url": "https://www.semanticscholar.org/paper/7e2a99f5e863122ba17bf7d4a70e45722bc3b3da",
+  "fetched_on": "2026-12-27",
+  "matched_title": "MARS Technical Report",
+  "matched_year": 2026,
+  "ids": [
+   "arxiv:2611.24006"
+  ],
+  "papers": [
+   {
+    "name": "MARS",
+    "count": 0,
+    "source": "Semantic Scholar",
+    "source_url": "https://www.semanticscholar.org/paper/7e2a99f5e863122ba17bf7d4a70e45722bc3b3da",
+    "matched_title": "MARS Technical Report",
+    "matched_year": 2026,
+    "ids": [
+     "arxiv:2611.24006"
     ]
    }
   ]
@@ -4765,6 +4957,30 @@
     "matched_year": 2024,
     "ids": [
      "arxiv:2405.16789"
+    ]
+   }
+  ]
+ },
+ "xiaohongshu-redmall-2026": {
+  "count": 0,
+  "source": "Semantic Scholar",
+  "source_url": "https://www.semanticscholar.org/paper/c3bf7e3c9ab3646c403397b57429b5afca0792bb",
+  "fetched_on": "2026-12-27",
+  "matched_title": "RedMall: Generative Recommendation for Large-Scale E-commerce",
+  "matched_year": 2026,
+  "ids": [
+   "arxiv:2611.08519"
+  ],
+  "papers": [
+   {
+    "name": "RedMall",
+    "count": 0,
+    "source": "Semantic Scholar",
+    "source_url": "https://www.semanticscholar.org/paper/c3bf7e3c9ab3646c403397b57429b5afca0792bb",
+    "matched_title": "RedMall: Generative Recommendation for Large-Scale E-commerce",
+    "matched_year": 2026,
+    "ids": [
+     "arxiv:2611.08519"
     ]
    }
   ]

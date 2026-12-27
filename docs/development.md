@@ -141,13 +141,15 @@ for t in tests/*.test.js; do NODE_PATH=/tmp/jt/node_modules node "$t" || exit 1;
 
 两批和草稿复核结果一起发布，共新增 55 张，恢复 NoteLLM 1 张。第一批新增 39 张，UBR 的会议和期刊版、AliBoost 的两代分别并在同一系统内。OneRec 沿用 V2 作为主版本，另列巴西试验的固定排序条件和设备分组。RoleGen 的订单变化在摘要和表 4 不一致，主结果仅用日活买家和 CTCVR。
 
-第二批新增 10 张候选和 TWIN、IURO 两张合并卡。Trinity 与 MERGE 共用一张，NoteLLM 以 NoteLLM-2 恢复原网址。PinRec 展示 UniPinRec，RankGraph 补回初代。OxygenREC 按初代公开时间计算观察期，待长文或例外条件满足后再核。
+第二批新增 10 张候选和 TWIN、IURO 两张合并卡。Trinity 与 MERGE 共用一张，NoteLLM 以 NoteLLM-2 恢复原网址。PinRec 展示 UniPinRec，RankGraph 补回初代。OxygenREC 按 2025 年 12 月初代公开时间计算观察期。[SIGIR 版](https://doi.org/10.1145/3805712.3808404)共 5 页，[V2](https://arxiv.org/abs/2607.24255) 暂未核实长文或官方完整实现。12 月 27 日复查，Semantic Scholar [初代](https://www.semanticscholar.org/paper/e79c96f5df230c565569d45a3c45a44073556295) 21 次、[V2](https://www.semanticscholar.org/paper/3c0b0395d83e560d2d3aef94f7876571bff7a889) 1 次，OpenAlex [初代](https://openalex.org/W7167914185) 25 次、[V2](https://openalex.org/W7171503236) 1 次。两库各自合计均未达 50 次，保留双语草稿。
 
 草稿转入 4 张。Facebook 广告点击预测以日志回放为准，YouTube 早期共看推荐分开写页面对比和首页点击占比，两者按经典论文例外收录。YouTube 多任务排序列出表 1 的共同参照和等计算量对照。G2Rec 按第 4 节和第 5.3 节区分离线图聚类、线上 A/B 和未披露条件，Semantic ID 专题补充连续兴趣向量的边界。
 
 199 张中，130 张核实了所展示版本的出版全文，30 张待核，39 张未另列出版版。准入检查 163 张直接达标、36 张依规则豁免。对照 8 个专题复核实验条件。每种语言公开 1,766 组问答，保留原有评测编号和 3 组隐藏设置。
 
-185 张有可追溯被引记录，本轮补原有 40 张、转正 4 张。6 张依据工程资料或没有对应主论文。下一轮查 ICEGR、EvoRec、MT-STAR、Shopify SID-LLM、CURE、淘宝 MARS、RedMall 和 OneTrans。OneTrans 缺 GSR 一代的确数，暂不合算初代和 V2。
+193 张有可追溯的被引记录。本轮补齐原有 48 张和转正 4 张。剩余 6 张依据工程资料或没有对应主论文，Netflix 的相关工作不计入系统被引。
+
+12 月 27 日用 Semantic Scholar 和 OpenAlex 交叉核对最后 8 张。OneTrans 初代的会议版和预印本在 Semantic Scholar 指向同一条记录，只计一次。按初代、V2、GSR 的顺序，Semantic Scholar 为 125、3、0 次，合计 128 次。OpenAlex 为 113、6、0 次。站点沿用 Semantic Scholar 口径。ICEGR、EvoRec、MT-STAR、Shopify SID-LLM、CURE、淘宝 MARS 和 RedMall 在两库均明确返回 0 次。该值只表示查询日的索引记录。
 
 ### 12 月 27 日三批更新
 
