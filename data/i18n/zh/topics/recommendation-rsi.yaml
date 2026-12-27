@@ -21,6 +21,9 @@ decisions:
   - when: 多个改动都超过当前业务基线。
     then: 同时记录直接父版本和可比的历史最优版本。业务对照回答是否上线，谱系记录帮助判断下一步研究哪条分支。
     cards: [kuaishou-agentx]
+  - when: 优化器无需重训即可修改权重。
+    then: 用留出数据筛选修改方案，线上同时跟踪其他行为指标与其他通道的变化。
+    cards: [pinterest-weight-coding-2026]
 members:
   - id: youtube-self-evolving-recsys-2026
     approach: 离线筛选优化器、架构与奖励改动，对入选版本完整训练，再用延迟返回的线上指标验收。
@@ -32,6 +35,8 @@ members:
     approach: 提案、评审和编码 Agent 共用研发记录，选出双塔召回模型，对照现网做实验。
   - id: kuaishou-agentx
     approach: 在业务沙箱中为模型改动保留现网基线、直接父版本和已有证据。
+  - id: pinterest-weight-coding-2026
+    approach: 直接修改已有权重，用缓存数据评估每次尝试，再把选出的权重送到图片搜索线上测试。
 differences:
   - heading: 哪些历史结果决定下一个试验
     text: RecHarness 在线下比较试验分配策略，由多臂老虎机根据验证分数选择下一轮的改动方向。NOVA 把语义检查发现的错误转换为约束。AgentX 把模型谱系和评估记录放在一起。
@@ -45,6 +50,9 @@ differences:
   - heading: 怎样单独评估研发流程
     text: YouTube 上线 Gated Path 后，全站指标提升 0.06%，特定页面指标提升 0.14%。两者覆盖的人群有重叠，不能相加。RecEvolve 表 2 对比入选的双塔模型与现网召回器，用户满意度提升 3.77%，不同内容的数量增加 7.44%。要衡量研发效率，可以固定训练预算和上线标准，再比较各套流程选出合格模型的成功率。
     cards: [youtube-self-evolving-recsys-2026, google-recevolve-2026]
+  - heading: 被修改的通道挤占其他通道曝光时
+    text: Pinterest 统计归因到一路召回的人均收藏。A2 组人均收藏提升 10.7%，人均长点击却下降 24.9%，其他通道还损失了曝光。要判断全站净收益，需要另看全部通道合计的人均收藏。和 RecHarness 一样，这次线上实验评估的是入选模型，无法回答研发效率提高了多少。
+    cards: [pinterest-weight-coding-2026, kuaishou-recharness-2026]
 readings:
   - Huang 等用短训后的排序表现筛选代码改动，实验对齐的是完整重训次数。
   - Gan 等围绕机制假设组织试验，让结果决定下一轮要验证什么。

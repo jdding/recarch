@@ -11,7 +11,7 @@ venue_year: 2026
 published_version_checked: false
 primary_source: https://arxiv.org/abs/2603.03770
 added_on: "2026-11-25"
-last_verified: "2026-12-26"
+last_verified: '2026-12-27'
 updates:
 - date: "2026-11-26"
   note: Added the latency and training-compute comparison from the routing ablation alongside the main production A/B.
@@ -67,7 +67,7 @@ sources:
 - title: Toutiao Rec HAP project documentation
   url: https://github.com/Toutiao-Rec/HAP
   type: documentation
-version_note: "WWW 2026 lists HAP in its Industry track as ind0208. The DOI printed in the manuscript, 10.1145/3774904.3792825, did not resolve on 2026-12-26. Results come from arXiv:2603.03770v1. The proceedings text remains unverified."
+version_note: "WWW 2026 lists HAP in its Industry track as ind0208. The DOI printed in the manuscript, 10.1145/3774904.3792825, did not resolve on 2026-12-27. Figures come from arXiv:2603.03770v1."
 code:
   status: none
   checked_on: "2026-11-25"
@@ -100,6 +100,10 @@ results_table:
     metric: AUC
     result: "0.8023"
     versus: HCCP 0.7917
+fulltext:
+  pdf_url: https://arxiv.org/pdf/2603.03770v1
+  sections_read: Section 4.6 and Table 5. Top 550 candidates, 30% of the pool. Main CTR +3.0%, CPU usage −6%.
+  verified_on: '2026-12-27'
 deployment:
   online_evidence: online_numbers
   scenario: Toutiao feed pre-ranking, with about 30% of candidates routed to the expressive model
@@ -129,4 +133,4 @@ deployment:
   - Table 3 reports the offline AUC on ToutiaoRec.
   - "arXiv:2603.03770v1, p. 8, Section 4.6 and Table 5 footnote c. CTR +3.0% in the main test, +3.22% and +0.55% in the ablation."
   basis: full_text
-  checked_on: "2026-12-26"
+  checked_on: '2026-12-27'

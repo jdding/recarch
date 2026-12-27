@@ -49,6 +49,8 @@ members:
     approach: A decoder-only Transformer inside the Feed ranker reads up to 1000 impressed posts interleaved with the member's actions, 2000 tokens, and scores about 512 candidates in one pass that shares the history.
   - id: bytedance-mixformer-2026
     approach: UI-MixFormer splits the ranker into user and item computations. It runs user-side heads and sequence attention once per request and shares the result across candidates.
+  - id: alibaba-lazunirec-2026
+    approach: Reuse the keys and values of user history between retrieval and ranking, including across requests.
 differences:
   - heading: How much history goes in
     text: PinnerFormer reads up to 256 actions. TransAct V2 searches a lifelong sequence on the order of 10,000 actions around each candidate and passes 192 tokens to the model. SequenceO1 turns 100K events into a sketch while reading the latest 10K directly. LinkedIn Feed SR reads up to 1000 impressed posts with their actions, LONGER up to 10,000 behaviors and PinFM up to 16,000 actions. SIM searches first and reaches up to 54,000 behaviors. Each limit reflects a different serving and modeling design.
@@ -68,4 +70,7 @@ differences:
   - heading: Why Fresh Saves moved in opposite directions
     text: Pinterest tested PinFM against each surface’s own ranker, both of which already used sequence Transformers. In Table 7, Fresh Saves rose 5.70% on Home Feed with cold-start handling and fell 0.82% on Related Items without it. Both the surface and the treatment changed. To isolate cold-start handling, compare the variants within the offline Home Feed study in Table 2.
     cards: [pinterest-pinfm-2025]
+  - heading: Can another stage use the same history?
+    text: MixFormer shares history computation among candidates in a request. LazUnirec shares it between stages as well. Orders rose 5.75% without a trigger and 4.64% with one, but the test replaced MIMA retrieval and LazFormer ranking together. A cache-only comparison would need to keep both models fixed.
+    cards: [bytedance-mixformer-2026, alibaba-lazunirec-2026]
 scope: Covers industrial papers and engineering reports from 2020 through November 2026 on serving long user behavior sequences inside ranking latency budgets.

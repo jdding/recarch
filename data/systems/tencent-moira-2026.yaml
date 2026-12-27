@@ -1,0 +1,103 @@
+id: tencent-moira-2026
+name: Moira
+company: Tencent
+surface: Tencent PCAD ad ranking across media including News, Video and QQ
+year: 2026
+era: deep
+era_reason: Request value controls which ranking network runs.
+first_public: 2026-12
+venue: null
+venue_year: null
+published_version_checked: null
+primary_source: https://arxiv.org/html/2612.00834v1
+added_on: '2026-12-27'
+last_verified: '2026-12-27'
+updates: []
+system_type: ads
+evidence_level: production_described
+tldr: Moira reserves a larger ranker for high-value traffic. Overall GMV rose 1.96% while inference resources increased 11.7%.
+summary: The same ranking capacity is not equally useful for every request. Moira trains two sizes of MoMixer and routes traffic by value. Both versions encode the serving scenario so the model can adapt to very different media.
+paradigms:
+- multi-task
+- learning-to-rank
+stages:
+- stage: rank
+  model_family: Value-tiered MoMixer
+  details: Route high-value traffic to the full branch and the rest of the tiered traffic to the lite branch.
+id_tokenization:
+  approach: null
+  details: null
+features_signals:
+- Media scenario, ad context and estimated traffic value
+training:
+  mode: Joint branch training
+  objectives:
+  - Learn scenario-specific interactions with sparse token mixing.
+serving_infra: The full branch handles 20% of requests and the lite branch 80% in the routing study.
+scale:
+- metric: Ranking branches
+  value: 100M parameters for full and 35M for lite
+results_reported: Table IV reports GMV +2.64% on high-value traffic, +0.64% on low-value traffic and +1.96% overall including untiered contract ads. Table III reports inference resources +11.7% against the 6M baseline.
+caveats:
+- The overall figure includes guaranteed-delivery ads. A weighted average of the two routed groups cannot recover it.
+unknown_fields:
+- A/B traffic allocation, absolute QPS and latency
+sources:
+- title: Scenario- and Value-Aware Model Scaling for Ad Ranking on Heterogeneous Traffic
+  url: https://arxiv.org/html/2612.00834v1
+  type: paper
+version_note: The online results come from the author manuscript on arXiv. A separate proceedings edition is unconfirmed.
+fulltext:
+  pdf_url: https://arxiv.org/pdf/2612.00834v1
+  sections_read: Sections IV and V, Tables III and IV. 12 days, 20% full and 80% lite, 6M baseline. GMV +1.96%, resources +11.7%.
+  verified_on: '2026-12-27'
+code:
+  status: none
+  checked_on: '2026-12-27'
+  repos: []
+  note: No public implementation was verified for this paper.
+core_idea: Use the larger network where expected value justifies its extra inference cost.
+deployed_in: Tencent PCAD ad ranking across media including News, Video and QQ
+scale_short: 100M parameters for full and 35M for lite
+key_result: Overall GMV +1.96%, inference resources +11.7% versus the production baseline.
+results_table:
+  online:
+  - setting: PCAD, Table IV
+    method: Moira
+    metric: High-value GMV
+    result: +2.64%
+    versus: Production PNN and MLP with 6M parameters
+  - setting: PCAD, Table IV
+    method: Moira
+    metric: Low-value GMV
+    result: +0.64%
+    versus: Production PNN and MLP with 6M parameters
+  - setting: PCAD, Table IV
+    method: Moira
+    metric: Overall GMV
+    result: +1.96%
+    versus: Production PNN and MLP with 6M parameters
+deployment:
+  online_evidence: online_numbers
+  scenario: Tencent PCAD ad ranking across media including News, Video and QQ
+  ab_traffic: not_reported
+  ab_duration: 12 days
+  baseline: Production PNN and MLP with 6M parameters
+  online_lifts:
+  - metric: High-value GMV
+    value: +2.64%
+  - metric: Low-value GMV
+    value: +0.64%
+  - metric: Overall GMV
+    value: +1.96%
+  training_compute: not_reported
+  serving_latency: not_reported
+  serving_qps: not_reported
+  inference_cost: Combined inference resources +11.7% versus production
+  hardware: not_reported
+  notes:
+  - The 20% and 80% shares describe how Moira routes requests to the full and lite branches. They do not reveal how much traffic entered each arm of the 12-day A/B test.
+  fulltext_refs:
+  - Sections IV and V, Tables III and IV. 12 days, 20% full and 80% lite, 6M baseline. GMV +1.96%, resources +11.7%.
+  basis: full_text
+  checked_on: '2026-12-27'

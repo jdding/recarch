@@ -1,0 +1,130 @@
+id: pinterest-weight-coding-2026
+name: Weight Coding
+company: Pinterest
+surface: Pinterest Image Search, the main two-tower source
+year: 2026
+era: deep
+era_reason: The live retriever remains a two-tower network. An agent edits it offline.
+first_public: 2026-11
+venue: null
+venue_year: null
+published_version_checked: null
+primary_source: https://arxiv.org/html/2611.29613v1
+added_on: '2026-12-27'
+last_verified: '2026-12-27'
+updates: []
+system_type: search
+evidence_level: production_described
+tldr: An agent edits trained weights without changing serving. Arm A2 raised saves per user attributed to the edited source by 10.7% while long clicks fell 24.9%.
+summary: The agent chooses where to edit, tests a weight change on cached data and uses the measured result to plan the next edit. Different objectives produce different trade-offs. A save-oriented edit changes which Pins reach the shared ranker and how much exposure other retrievers receive.
+paradigms:
+- two-tower
+- embedding-based-retrieval
+- llm-based
+stages:
+- stage: other
+  model_family: LLM edit search
+  details: Compose edits, reuse cached activations and score each proposal with a forward pass.
+- stage: retrieval
+  model_family: Image search towers
+  details: Serve the edited weights in the original retrieval path before common ranking.
+id_tokenization:
+  approach: null
+  details: null
+features_signals:
+- Query and Pin representations
+- Saves, closeups and long clicks
+training:
+  mode: Forward evaluation of trained weights
+  objectives:
+  - Compare recall objectives and constrain regressions in other actions.
+serving_infra: The edit engine runs offline. Serving uses the existing graph.
+scale:
+- metric: Live retriever
+  value: 147M parameters in the two towers
+results_reported: Table 4 compares each arm with production. A2, B2 and C2 lifted attributed saves per user by 10.7%, 8.4% and 9.6%. Long clicks per user fell by 24.9%, 14.6% and 23.2% respectively.
+caveats:
+- The online test compares checkpoints. It does not measure developer productivity or the benefit of letting the agent work autonomously.
+unknown_fields:
+- Sitewide incremental saves and absolute serving cost
+sources:
+- title: 'Weight Coding: Evolving Web-Scale Recommenders through Direct Weight Edits with LLM Agents'
+  url: https://arxiv.org/html/2611.29613v1
+  type: paper
+version_note: The online results come from the author manuscript on arXiv. A separate proceedings edition is unconfirmed.
+fulltext:
+  pdf_url: https://arxiv.org/pdf/2611.29613v1
+  sections_read: Sections 3 and 4.7, Table 4. A2 saves +10.7%, long clicks −24.9% per user, source attribution and cannibalization. 1% users, about 10M per group.
+  verified_on: '2026-12-27'
+code:
+  status: none
+  checked_on: '2026-12-27'
+  repos: []
+  note: No public implementation was verified for this paper.
+core_idea: Let the agent propose weight changes and test them against the actions the product values.
+deployed_in: Pinterest Image Search, the main two-tower source
+scale_short: 147M parameters in the two towers
+key_result: A2 versus production, per user from this source only, saves +10.7% and long clicks −24.9%.
+results_table:
+  online:
+  - setting: Edited source per user, Table 4
+    method: Weight Coding
+    metric: A2 saves per user
+    result: +10.7%
+    versus: Production image search two-tower retriever
+  - setting: Edited source per user, Table 4
+    method: Weight Coding
+    metric: B2 saves per user
+    result: +8.4%
+    versus: Production image search two-tower retriever
+  - setting: Edited source per user, Table 4
+    method: Weight Coding
+    metric: C2 saves per user
+    result: +9.6%
+    versus: Production image search two-tower retriever
+  - setting: Edited source per user, Table 4
+    method: Weight Coding
+    metric: A2 long clicks per user
+    result: −24.9%
+    versus: Production image search two-tower retriever
+  - setting: Edited source per user, Table 4
+    method: Weight Coding
+    metric: B2 long clicks per user
+    result: −14.6%
+    versus: Production image search two-tower retriever
+  - setting: Edited source per user, Table 4
+    method: Weight Coding
+    metric: C2 long clicks per user
+    result: −23.2%
+    versus: Production image search two-tower retriever
+deployment:
+  online_evidence: online_numbers
+  scenario: Pinterest Image Search, the main two-tower source
+  ab_traffic: 1% of users, about 10M users per group
+  ab_duration: About a week
+  baseline: Production image search two-tower retriever
+  online_lifts:
+  - metric: A2 saves per user
+    value: +10.7%
+  - metric: B2 saves per user
+    value: +8.4%
+  - metric: C2 saves per user
+    value: +9.6%
+  - metric: A2 long clicks per user
+    value: −24.9%
+  - metric: B2 long clicks per user
+    value: −14.6%
+  - metric: C2 long clicks per user
+    value: −23.2%
+  training_compute: An edit loop averaged 8.6 GPU hours. Finding the reported best model took 4 loops, 24.6% of one surface-specific fine-tune at about 140 GPU hours on 8 A100s.
+  serving_latency: not_reported
+  serving_qps: not_reported
+  inference_cost: not_reported
+  hardware: not_reported
+  notes:
+  - The ranker gave the edited source more exposure at the expense of other sources. A2 gained 10.7% in saves per user attributed to this source while its long clicks fell 24.9%. The net change in sitewide saves is unknown.
+  fulltext_refs:
+  - Sections 3 and 4.7, Table 4. A2 saves +10.7%, long clicks −24.9% per user, source attribution and cannibalization. 1% users, about 10M per group.
+  - Section 4.1, edit loop 8.6 GPU hours on average. 4 loops vs about 140 GPU hours on 8 A100s, 24.6% of the post-training compute.
+  basis: full_text
+  checked_on: '2026-12-27'

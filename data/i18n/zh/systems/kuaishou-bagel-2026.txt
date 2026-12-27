@@ -1,0 +1,41 @@
+surface|快手本地生活直播推荐
+era_reason|解码器生成融入行为信息的主播标识。
+tldr|BAGEL 将用户行为与当时正在讲解的商品对应起来。14 天线上实验中，订单量提升 1.31%，GMV 提升 5.02%。
+summary|同一主播在一场直播里会多次切换商品。BAGEL 给短片段编码，让观看一种商品和购买另一种商品提供不同信号。训练时再检索其他可能匹配的主播，与日志中的正样本一起比较。
+core_idea|先把用户动作与当时的内容对齐，再用排序奖励比较主播。
+deployed_in|快手本地生活直播推荐
+scale_short|30 秒直播片段
+key_result|本地生活直播订单量 +1.31%，GMV +5.02%。
+results_reported|表 4 的 14 天实验中，曝光 +1.29%、订单量 +1.31%、去重买家数 +2.72%、GMV +5.02%。
+version_note|数字取自 CIKM 出版全文。
+serving_infra|线上实验评估完整推荐改动。近邻检索用于偏好训练时提供比较候选。
+stages.0.model_family|纯解码器生成
+stages.0.details|根据用户行为序列预测主播编码。
+id_tokenization.approach|行为引导的量化
+id_tokenization.details|结合片段与交互信息学习离散主播编码。
+features_signals.0|30 秒内容片段与交互时间
+features_signals.1|检索得到的主播和排序奖励
+training.mode|行为对齐和基于检索的偏好训练
+training.objectives.0|用连续奖励比较同一组近邻检索候选中的主播。
+scale.0.metric|内容粒度
+scale.0.value|30 秒直播片段
+results_table.online.0.setting|表 4，直播 A/B
+results_table.online.0.metric|曝光
+results_table.online.0.versus|未披露对照配置
+results_table.online.1.setting|表 4，直播 A/B
+results_table.online.1.metric|订单量
+results_table.online.1.versus|未披露对照配置
+results_table.online.2.setting|表 4，直播 A/B
+results_table.online.2.metric|去重买家数
+results_table.online.2.versus|未披露对照配置
+results_table.online.3.setting|表 4，直播 A/B
+results_table.online.3.versus|未披露对照配置
+caveats.0|线上实验未拆分片段对齐与偏好训练的贡献。
+unknown_fields.0|线上对照、分流和服务延迟
+code.note|尚未核实该论文的公开实现。
+deployment.scenario|快手本地生活直播推荐
+deployment.ab_duration|14 天
+deployment.notes.0|GMV 提升 5.02%，订单量提升 1.31%。两项都相对线上对照计算，论文未指明对照模型和各组流量。
+deployment.online_lifts.0.metric|曝光
+deployment.online_lifts.1.metric|订单量
+deployment.online_lifts.2.metric|去重买家数

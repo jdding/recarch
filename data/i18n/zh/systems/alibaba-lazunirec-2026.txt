@@ -1,0 +1,62 @@
+surface|电商有触发商品和无触发商品的推荐场景
+era_reason|召回与排序共享 Transformer 状态，无需逐步生成物品标识。
+tldr|LazUnirec 让召回和排序共享用户历史。两阶段同时更换模型后，无触发商品时订单量提升 5.75%，有触发商品时提升 4.64%。
+summary|多个可学习查询从同一段历史提取不同兴趣，触发商品可以引导这些查询。排序词元读取同一段历史并给候选打分。两个任务保留专用参数，同时共享缓存的键和值。
+core_idea|两阶段分别使用专用查询，读取同一份历史缓存。
+deployed_in|电商有触发商品和无触发商品的推荐场景
+scale_short|优化实验中跨场景合批使 QPS 提升 59%
+key_result|相对 MIMA 与 LazFormer 组合，无触发和有触发场景的订单量分别 +5.75%、+4.64%。
+results_reported|2026 年十月，无触发和有触发场景的商品浏览量分别提升 5.25% 和 4.01%，买家数分别提升 4.57% 和 3.06%。表 5 中无触发和有触发场景的 GMV 分别 +4.01%、+3.06%，对应订单量分别 +5.75%、+4.64%。
+version_note|线上结果取自 arXiv 作者稿，尚未确认独立的出版版本。
+serving_infra|在阶段间和请求间复用序列状态，合并不同场景的请求执行批处理。
+stages.0.model_family|多兴趣查询
+stages.0.details|将查询与触发表示组合，并行读取行为序列。
+stages.1.model_family|候选词元
+stages.1.details|在相同请求上下文中给多个目标打分。
+features_signals.0|用户序列与可选的触发商品
+features_signals.1|候选特征与场景
+training.mode|多任务蒸馏
+training.objectives.0|用不确定性估计平衡任务损失，将排序信息传递给召回。
+scale.0.metric|服务实验
+scale.0.value|优化实验中跨场景合批使 QPS 提升 59%
+results_table.online.0.setting|表 5，2026 年十月 A/B
+results_table.online.0.metric|无触发商品浏览量
+results_table.online.0.versus|MIMA 召回和 LazFormer 排序
+results_table.online.1.setting|表 5，2026 年十月 A/B
+results_table.online.1.metric|无触发订单量
+results_table.online.1.versus|MIMA 召回和 LazFormer 排序
+results_table.online.2.setting|表 5，2026 年十月 A/B
+results_table.online.2.metric|无触发买家数
+results_table.online.2.versus|MIMA 召回和 LazFormer 排序
+results_table.online.3.setting|表 5，2026 年十月 A/B
+results_table.online.3.metric|无触发 GMV
+results_table.online.3.versus|MIMA 召回和 LazFormer 排序
+results_table.online.4.setting|表 5，2026 年十月 A/B
+results_table.online.4.metric|有触发商品浏览量
+results_table.online.4.versus|MIMA 召回和 LazFormer 排序
+results_table.online.5.setting|表 5，2026 年十月 A/B
+results_table.online.5.metric|有触发订单量
+results_table.online.5.versus|MIMA 召回和 LazFormer 排序
+results_table.online.6.setting|表 5，2026 年十月 A/B
+results_table.online.6.metric|有触发买家数
+results_table.online.6.versus|MIMA 召回和 LazFormer 排序
+results_table.online.7.setting|表 5，2026 年十月 A/B
+results_table.online.7.metric|有触发 GMV
+results_table.online.7.versus|MIMA 召回和 LazFormer 排序
+caveats.0|吞吐实验单独评估服务优化，与线上订单实验分开。
+unknown_fields.0|各组流量占比、绝对延迟和服务成本
+code.note|尚未核实该论文的公开实现。
+deployment.scenario|电商有触发商品和无触发商品的推荐场景
+deployment.ab_traffic|合计 10% 流量，组间分配未披露
+deployment.ab_duration|一周
+deployment.baseline|MIMA 召回和 LazFormer 排序
+deployment.notes.0|实验同时替换了 MIMA 召回和 LazFormer 排序。订单量提升 5.75% 和 4.64% 分别对应两种场景的联合改动，无法单独归因于召回。
+deployment.online_lifts.0.metric|无触发商品浏览量
+deployment.online_lifts.1.metric|无触发订单量
+deployment.online_lifts.2.metric|无触发买家数
+deployment.online_lifts.3.metric|无触发 GMV
+deployment.online_lifts.4.metric|有触发商品浏览量
+deployment.online_lifts.5.metric|有触发订单量
+deployment.online_lifts.6.metric|有触发买家数
+deployment.online_lifts.7.metric|有触发 GMV
+deployment.training_compute|训练使用 H100，卡数和时长未报告。

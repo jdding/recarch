@@ -1,0 +1,125 @@
+id: kuaishou-gr4ad-2026
+name: GR4AD-X
+company: Kuaishou
+surface: Kuaishou production ad retrieval
+year: 2026
+era: generative
+era_reason: The model decodes several identifiers that can reach the same ad.
+first_public: 2026-02
+venue: null
+venue_year: null
+published_version_checked: null
+primary_source: https://arxiv.org/html/2610.38378v2
+added_on: '2026-12-27'
+last_verified: '2026-12-27'
+updates: []
+system_type: ads
+evidence_level: production_described
+tldr: GR4AD-X gives each ad several retrieval paths and prunes them by value. Revenue was 3.07% higher than with the deployed GR4AD.
+summary: A bad early token can exclude a valuable ad. Multiple codes give it another chance. The decoder estimates value before committing to a branch. A discriminative scorer then reorders the surviving candidates and the best path represents each ad.
+paradigms:
+- generative-retrieval
+- semantic-id
+- rl-alignment
+stages:
+- stage: retrieval
+  model_family: Multi-path generation
+  details: Use prefix-conditioned memory and value-guided beam search to limit expensive expansion.
+- stage: re-rank
+  model_family: Retrieval-side scorer
+  details: Score decoded candidates before handing the deduplicated ads downstream.
+id_tokenization:
+  approach: Multi-path semantic IDs
+  details: Use distinct prefixes for alternative routes to the same ad.
+features_signals:
+- Ad identifiers and user behavior
+- Path value and advertising feedback
+training:
+  mode: Generative training with value alignment
+  objectives:
+  - Align both path selection and final candidate scoring with value.
+serving_infra: Additional scoring uses the decoder states without another generation step.
+scale:
+- metric: Scaling study
+  value: 0.49B parameters after decision-depth scaling
+results_reported: Against GR4AD, Table 1 reports cumulative revenue gains of 0.58% with multiple paths, 2.00% after scaling and 3.07% after value alignment and reranking. The authors report significance at the 95% level.
+caveats:
+- The earlier GR4AD paper compared with a DLRM stack. Its gain cannot be added to these figures.
+unknown_fields:
+- Absolute serving QPS and end-to-end latency
+sources:
+- title: Towards Reliable, Scalable, and Value-Aligned Generative Recommendation for Large-Scale Advertising
+  url: https://arxiv.org/html/2610.38378v2
+  type: paper
+- title: Generative Recommendation for Large-Scale Advertising
+  url: https://arxiv.org/html/2602.22732v1
+  type: paper
+- title: GR4AD, RecSys 2026
+  url: https://doi.org/10.1145/3770855.3818424
+  type: paper
+version_note: Results use the GR4AD-X author manuscript, revision 2. The RecSys record belongs to GR4AD.
+fulltext:
+  pdf_url: https://arxiv.org/pdf/2610.38378v2
+  sections_read: Table 1, Section 4.3 and online experiment appendix. Cumulative +0.58%, +2.00%, +3.07%, each variant 5% for 7 days. Full retains 75% of Base QPS.
+  verified_on: '2026-12-27'
+code:
+  status: none
+  checked_on: '2026-12-27'
+  repos: []
+  note: No public implementation was verified for this paper.
+core_idea: Offer more than one path to each ad and spend the decoding budget on valuable branches.
+deployed_in: Kuaishou production ad retrieval
+scale_short: 0.49B parameters after decision-depth scaling
+key_result: Revenue +3.07% for the full system relative to GR4AD.
+version: GR4AD-X
+versions:
+- name: GR4AD
+  first_public: 2026-02
+  source: https://arxiv.org/html/2602.22732v1
+  note: Generated ad identifiers against a DLRM production stack.
+  venue: RecSys 2026
+- name: GR4AD-X
+  first_public: 2026-10
+  source: https://arxiv.org/html/2610.38378v2
+  note: Multiple paths and value-aware scoring against deployed GR4AD.
+results_table:
+  online:
+  - setting: Kuaishou ads, Table 1
+    method: GR4AD-X
+    metric: Revenue with multiple paths
+    result: +0.58%
+    versus: Deployed GR4AD
+  - setting: Kuaishou ads, Table 1
+    method: GR4AD-X
+    metric: Revenue through scaling
+    result: +2.00%
+    versus: Deployed GR4AD
+  - setting: Kuaishou ads, Table 1
+    method: GR4AD-X
+    metric: Revenue with the full system
+    result: +3.07%
+    versus: Deployed GR4AD
+deployment:
+  online_evidence: online_numbers
+  scenario: Kuaishou production ad retrieval
+  ab_traffic: 5% of randomly assigned traffic per variant
+  ab_duration: 7 days
+  baseline: Deployed GR4AD
+  online_lifts:
+  - metric: Revenue with multiple paths
+    value: +0.58%
+  - metric: Revenue through scaling
+    value: +2.00%
+  - metric: Revenue with the full system
+    value: +3.07%
+  training_compute: not_reported
+  serving_latency: not_reported
+  serving_qps: Full model retains 75% of Base throughput in the serving study
+  inference_cost: not_reported
+  hardware: not_reported
+  notes:
+  - Every row in Table 1 compares with deployed GR4AD. The 3.07% already includes the 2.00% from the earlier configuration. Throughput uses a separate Base reference.
+  fulltext_refs:
+  - Table 1, Section 4.3 and online experiment appendix. Cumulative +0.58%, +2.00%, +3.07%, each variant 5% for 7 days. Full retains 75% of Base QPS.
+  basis: full_text
+  checked_on: '2026-12-27'

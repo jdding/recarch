@@ -41,6 +41,10 @@ for (const lang of ["zh", "en"]) {
     ok(Array.isArray(c.facts) && c.facts.length > 0, L(`${c.id}: facts present`));
     ok(c.deployment.checked_on === byId[c.id].deployment.checked_on, L(c.id + ": deployment check date"));
     ok(c.published_version_checked === (byId[c.id].published_version_checked ?? undefined), L(c.id + ": preserves true, false and no publication"));
+    if (byId[c.id].versions) {
+      ok(c.version === byId[c.id].version && eq(c.versions.map(v => v.name), byId[c.id].versions.map(v => v.name)), L(c.id + ": featured version and chronology"));
+      ok(c.versions.find(v => v.name === c.version)?.source === c.primary_source, L(c.id + ": version matches primary source"));
+    }
     for (const f of c.facts) {
       const v = get(c, f.source);
       ok(typeof f.source === "string" && v !== undefined, L(`${c.id}: fact source ${f.source} resolves in the entry`));
@@ -69,6 +73,9 @@ for (const lang of ["zh", "en"]) {
   const pool = {}; let all = new Set();
   for (const id of ids) {
     const md = fs.readFileSync(`${d}/cards/${id}.md`, "utf8");
+    for (const version of byId[id].versions || []) {
+      ok(md.includes(version.note) && md.includes(version.source), L(id + ": Markdown includes version evidence"));
+    }
     pool[id] = NUM(JSON.stringify(clean(byId[id]))); pool[id].forEach((x) => all.add(x));
     ok(md.startsWith(`# ${byId[id].name}\n`), L(`${id}.md: H1 is the card name`));
     ok(md.includes(byId[id].deployment.checked_on) && (byId[id].deployment.notes || []).every(note => md.includes(note)), L(id + ": Markdown keeps the deployment context"));

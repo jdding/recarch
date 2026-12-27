@@ -1,0 +1,43 @@
+surface|电商搜索广告线上召回
+era_reason|部分标识离线生成，余下部分在线补全。
+tldr|ReuseGR 按查询缓存可能的前缀，再根据当前用户历史补全。每千次请求收入提升 1.05%，每次点击对应的订单数下降 0.21%。
+summary|输入相同查询的用户可能想买不同商品。规划模型只共享能从查询预测的编码层。线上模型挑选值得展开的缓存分支，再根据当前用户历史做剩余决策。
+core_idea|缓存搜索树中由查询决定的部分，把个性化选择留在线上。
+deployed_in|电商搜索广告线上召回
+scale_short|离线规划模型 70 亿参数，在线解码器 5 亿参数
+key_result|相对全在线解码，每千次请求收入 +1.05%，每次请求订单量 +0.78%。
+results_reported|对照为全在线解码的 5 亿参数模型。CTR 提升 0.93%，每 1000 次请求收入提升 1.05%，每次请求订单量提升 0.78%，每次点击订单量下降 0.21%。其他通道、配额、排序与竞价保持不变。
+version_note|线上结果取自 arXiv 作者稿，尚未确认独立的出版版本。
+serving_infra|未命中时立即调用原在线解码器。适合复用的查询另行排队，异步生成前缀。
+stages.0.model_family|查询前缀规划与个性化补全
+stages.0.details|离线规划子树，在线剪枝，再把高分编码展开为商品。
+id_tokenization.approach|可变深度前缀复用
+id_tokenization.details|缓存四层语义标识的一部分。深度为零时全部在线解码。
+features_signals.0|查询与当前交互历史
+training.mode|离线规划与路径蒸馏
+training.objectives.0|学习各查询可复用的深度和需要打分的后缀。
+scale.0.metric|模型规模
+scale.0.value|离线规划模型 70 亿参数，在线解码器 5 亿参数
+results_table.online.0.setting|搜索广告 A/B
+results_table.online.0.versus|全在线解码的 5 亿参数模型
+results_table.online.1.setting|搜索广告 A/B
+results_table.online.1.versus|全在线解码的 5 亿参数模型
+results_table.online.2.setting|搜索广告 A/B
+results_table.online.2.metric|每次请求订单量
+results_table.online.2.versus|全在线解码的 5 亿参数模型
+results_table.online.3.setting|搜索广告 A/B
+results_table.online.3.metric|每次点击订单量
+results_table.online.3.versus|全在线解码的 5 亿参数模型
+caveats.0|已有前缀的请求比缓存未命中时少做一些计算，不能从该实验推算全量流量延迟。
+unknown_fields.0|生产缓存命中率与全量流量的尾延迟
+code.note|尚未核实该论文的公开实现。
+deployment.scenario|电商搜索广告线上召回
+deployment.ab_traffic|按用户随机分组，每组 10%
+deployment.ab_duration|14 天
+deployment.baseline|全在线解码的 5 亿参数模型
+deployment.serving_latency|AE-PV 已准备前缀时平均 71.45 毫秒，比全在线解码低 38.9%。缓存命中和未命中时 P95 分别为 86.40 和 132.50 毫秒。
+deployment.hardware|基准测试使用 A100
+deployment.notes.0|71.45 毫秒是 AE-PV 中已准备好前缀时的平均耗时。缓存未命中时，原有的 5 亿参数模型立即解码完整标识，请求无需等待离线规划。
+deployment.online_lifts.2.metric|每次请求订单量
+deployment.online_lifts.3.metric|每次点击订单量
+deployment.inference_cost|离线规划每条查询耗时 88 毫秒。若每天刷新 100 万个条目中的 10%，每天需 2.44 GPU 小时。

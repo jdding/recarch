@@ -1,5 +1,5 @@
 title: 生成式重排
-summary: 比较四个已上线系统如何在延迟与多样性约束下，从给定候选中生成有序列表。
+summary: 五个生产系统如何在延迟与多样性约束下，从给定候选中生成有序列表。
 problem: 每选中一个物品，剩余位置的价值都会变化。整页还要在请求时限内生成，并且只能展示符合约束的物品。
 question: 生成器怎样从已有候选中选择，哪些决策可以提前到离线完成？
 framing:
@@ -29,6 +29,8 @@ members:
     approach: 每一步从完整候选集选择，并施加多样性约束。
   - id: alibaba-degre-2026
     approach: 把离线前瞻搜索的结果蒸馏给线上贪心生成器。
+  - id: kuaishou-sgeture-2026
+    approach: 选出目标用户状态，再通过引导式扩散对候选视频整体排列。
 differences:
   - heading: 怎样避免生成候选集之外的物品
     text: NextGen 每一步直接选候选。GloRank 生成 Semantic ID，用每次请求构建的前缀树剪掉非法前缀。前缀树限制搜索范围，论文没有给出端到端延迟。
@@ -49,3 +51,6 @@ differences:
   - heading: 各组实际分到多少流量
     text: NAR4Rec 在 10 天内接收了全站 20% 的流量，其余流量沿用 Edge-rerank。播放量提升 1.161%，完整播放量提升 2.45%。GloRank 与 GoalRank 在 14 天内各占 7.8% 的流量。出版版表 3 报告观看时长提升 0.095%，评论增加 0.462%。表中五项互动指标未包含预印本提到的活跃设备数，也无法据此判断留存变化。
     cards: [kuaishou-nar4rec-2024, kuaishou-glorank-2026]
+  - heading: 换了设备，对照也变了吗？
+    text: SGeture 对整张列表重新排列。手机端对比 CLIG，观看时长提升 0.15%。平板和电视端对比 PRM 变体，分别提升 0.39% 和 0.32%。三项增幅不能用于比较相同基线下的设备效果。论文报告各端耗时均低于 30 毫秒，未说明分位数。
+    cards: [kuaishou-sgeture-2026]

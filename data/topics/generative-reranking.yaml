@@ -1,5 +1,5 @@
 title: Generative reranking
-summary: How four production systems choose an ordered list from a known candidate pool under latency and diversity constraints.
+summary: How five production systems arrange an existing candidate pool under latency and diversity constraints.
 problem: Choosing an item changes the value of every remaining position. A page still has to fit the request budget and respect eligibility rules.
 question: How should a generator select from an existing pool, and which decisions can move off the request path?
 framing:
@@ -29,6 +29,8 @@ members:
     approach: Select from the full candidate set step by step with diversity constraints.
   - id: alibaba-degre-2026
     approach: Distill offline lookahead into a generator that makes greedy selections online.
+  - id: kuaishou-sgeture-2026
+    approach: Select a target user state and use guided diffusion to arrange the entire list of candidate videos.
 differences:
   - heading: How the generator stays inside the pool
     text: NextGen selects a candidate at each step. GloRank emits Semantic IDs, using a request-specific trie to prune invalid prefixes. The trie constrains the search space but supplies no end-to-end latency measurement.
@@ -49,3 +51,6 @@ differences:
   - heading: How much traffic reached each reranker?
     text: NAR4Rec received 20% of app traffic for 10 days. The rest stayed on Edge-rerank. Views rose 1.161% and complete views rose 2.45%. GloRank and GoalRank each received 7.8% for 14 days. The published Table 3 reports 0.095% more watch time and 0.462% more comments. Its five engagement metrics omit the active-device figure from the preprint and do not establish a retention effect.
     cards: [kuaishou-nar4rec-2024, kuaishou-glorank-2026]
+  - heading: What changes between devices?
+    text: SGeture rearranges the whole list. Mobile watch time rose 0.15% against CLIG. Tablet and TV watch time rose 0.39% and 0.32% against a PRM variant. The three lifts do not rank devices under a shared baseline. The paper reports less than 30 ms across platforms without specifying a percentile.
+    cards: [kuaishou-sgeture-2026]

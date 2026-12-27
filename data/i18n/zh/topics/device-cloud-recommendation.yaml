@@ -30,7 +30,7 @@ members:
   - id: kuaishou-playback-grf-2024
     approach: 端侧检测播放风险，从云端补充的手机缓存里选择替代视频。
   - id: taobao-recgpt-mobile
-    approach: 手机生成个性化查询，云端召回商品。意图复杂度和置信度决定端侧做多少计算。
+    approach: 手机生成查询，云端取回商品。端侧报告统计这一路贡献的曝光占比。同名的服务端 RecGPT 系列评估另一套召回管线。
 differences:
   - heading: 云端向手机下发什么
     text: EdgeRec 为拆分模型下发候选嵌入。快手短视频把云侧预估分交给端模型。Kwai Playback 在端上维护个性化视频缓存。RecGPT-Mobile 把查询交给云端发起新的召回。

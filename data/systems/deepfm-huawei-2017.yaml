@@ -1,7 +1,7 @@
 id: deepfm-huawei-2017
 name: DeepFM
 company: Huawei Noah's Ark Lab
-surface: CTR prediction, evaluated on a Huawei App Store game-center log, anonymised as "Company*")
+surface: "Offline CTR prediction on Criteo and an anonymized app store"
 year: 2017
 era: deep
 era_reason: "FM plus DNN for CTR"
@@ -11,7 +11,7 @@ venue_year: 2017
 published_version_checked: true
 primary_source: "https://doi.org/10.24963/ijcai.2017/239"
 added_on: "2026-10-30"
-last_verified: "2026-10-30"
+last_verified: '2026-12-27'
 system_type: research
 evidence_level: research_only
 tldr: "DeepFM swaps Wide & Deep's hand-crafted wide part for a factorization machine sharing embeddings with the deep part, beating Wide&Deep, LR and FM on Criteo."
@@ -23,7 +23,7 @@ paradigms:
 stages:
 - stage: rank
   model_family: FM component + deep component sharing one embedding layer
-  details: ''
+  details: The two branches use the same feature embeddings and contribute to one CTR prediction.
 id_tokenization:
   approach: Field-aware sparse embeddings shared by FM and DNN
   details: null
@@ -39,7 +39,7 @@ scale:
 - metric: Offline dataset
   value: ~1 billion click records over 8 days
   note: PDF
-results_reported: Paper reports outperforming Wide&Deep, LR, FM, FNN etc. in AUC/Logloss on a Criteo dataset and the company dataset.
+results_reported: "Table 2 reports AUC and LogLoss. On Company*, DeepFM scored 0.8715 and 0.02619 versus FM at 0.8679 and 0.02632. On Criteo the values were 0.8016 and 0.44985 versus 0.7894 and 0.46059 for FM."
 caveats:
 - Offline evaluation only; the PDF does not describe production deployment; the company is anonymised in the PDF and the authors are from Huawei.
 unknown_fields:
@@ -63,19 +63,28 @@ code:
     note: Popular third-party DeepFM. FuxiCTR (github.com/reczoo/FuxiCTR) is another widely used benchmark
       library. I found no repo released by the paper's authors.
 core_idea: Share embeddings between a factorization machine and a deep part, with no feature engineering.
-deployed_in: Evaluated offline on Criteo and a Huawei App Store game-center log
+deployed_in: "Offline evaluation on Criteo and an anonymized app store game center"
 scale_short: About 1 billion click records over 8 days, offline
-key_result: 'Offline: outperforms Wide&Deep, LR, FM and FNN in AUC and Logloss on Criteo and a company dataset, no figures in the card sources'
+key_result: "Offline Criteo AUC 0.8016 and LogLoss 0.44985. No online lift reported."
 results_table:
   offline:
-  - setting: Criteo and the company dataset
+  - setting: Company* logs, Table 2
     method: DeepFM
-    metric: AUC and Logloss
-    result: Better than every listed model, no figure
-    versus: Wide&Deep, LR, FM, FNN
+    metric: AUC and LogLoss
+    result: 0.8715 / 0.02619
+    versus: FM 0.8679 / 0.02632
+  - setting: Criteo, Table 2
+    method: DeepFM
+    metric: AUC and LogLoss
+    result: 0.8016 / 0.44985
+    versus: FM 0.7894 / 0.46059
+fulltext:
+  pdf_url: https://www.ijcai.org/proceedings/2017/0239.pdf
+  sections_read: Section 3, Table 2, p. 1729. Company* and Criteo, AUC and LogLoss.
+  verified_on: '2026-12-27'
 deployment:
   online_evidence: no_online_claim
-  scenario: Offline evaluation on Criteo and a Huawei App Store game-center log
+  scenario: "Offline evaluation on Criteo and Company* game-center clicks"
   ab_traffic: not_reported
   ab_duration: not_reported
   baseline: not_reported
@@ -85,5 +94,9 @@ deployment:
   serving_qps: not_reported
   inference_cost: not_reported
   hardware: not_reported
+  notes:
+  - "The authors are affiliated with Huawei, but the paper identifies the app store only as Company*. Table 2 reports offline CTR prediction on its game-center logs and on Criteo. It gives no production lift."
+  fulltext_refs:
+  - "IJCAI 2017 Sections 3.1–3.2, Table 2, p. 1729. Anonymized Company* and Criteo offline CTR prediction."
   basis: full_text
-  checked_on: '2026-10-31'
+  checked_on: '2026-12-27'

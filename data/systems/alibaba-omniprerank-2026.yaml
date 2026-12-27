@@ -1,0 +1,104 @@
+id: alibaba-omniprerank-2026
+name: OmniPreRank
+company: Alibaba
+surface: Alibaba advertising pre-ranking, fully deployed according to the authors
+year: 2026
+era: deep
+era_reason: A multi-task Transformer shares pre-ranking work between two depths.
+first_public: 2026-11
+venue: null
+venue_year: null
+published_version_checked: null
+primary_source: https://arxiv.org/html/2611.40289v1
+added_on: '2026-12-27'
+last_verified: '2026-12-27'
+updates: []
+system_type: ads
+evidence_level: production_described
+tldr: OmniPreRank resumes scoring shortlisted ads from cached hidden states. RPM rose 2.14% while P99 rose from 40 to 45 ms. Estimated machine demand fell 36.7% at equal load.
+summary: The shallow heads predict ranking and value signals for all candidates. After bidding and filtering, only the survivors resume computation. Reusing their hidden states across service calls makes this cheaper than applying the full model to every candidate.
+paradigms:
+- multi-task
+- learning-to-rank
+stages:
+- stage: pre-rank
+  model_family: Shallow and deep prediction heads
+  details: Retain 2,000 candidates after shallow scoring and pass 400 onward after deep scoring.
+id_tokenization:
+  approach: null
+  details: null
+features_signals:
+- Ad features and downstream ranking targets
+- Bids and value estimates
+training:
+  mode: Joint supervision at both depths
+  objectives:
+  - Learn ranking and GMV objectives at each exit.
+serving_infra: GPU bidding runs in the same data center. A late deep response falls back to shallow scores.
+scale:
+- metric: Shortlist sizes
+  value: 2,000 shallow survivors, 400 deep survivors
+results_reported: P99 rose from 40 to 45 ms. Table 3 reports RPM +2.14%, ROI +1.09% and CTR +1.34%. Deep scoring for all candidates instead reached RPM +2.35% at P99 of 56 ms.
+caveats:
+- The full deep alternative requires 54.4% more prediction machines than production under the same load assumption.
+unknown_fields:
+- Absolute fleet size and monetary cost
+sources:
+- title: 'OmniPreRank: Progressive Computation Reuse for Pre-Ranking as a Step toward Unified Ranking'
+  url: https://arxiv.org/html/2611.40289v1
+  type: paper
+version_note: The online results come from the author manuscript on arXiv. A separate proceedings edition is unconfirmed.
+fulltext:
+  pdf_url: https://arxiv.org/pdf/2611.40289v1
+  sections_read: Sections 3–5, Tables 2–3. P99 40 to 45 ms, RPM +2.14%, machine estimate −36.7% at equal load. 10% per group, 7 days. Pro5000 72 GB, 1950 vs 800 QPS.
+  verified_on: '2026-12-27'
+code:
+  status: none
+  checked_on: '2026-12-27'
+  repos: []
+  note: No public implementation was verified for this paper.
+core_idea: Carry intermediate states across the bidding step so only surviving ads pay for deeper layers.
+deployed_in: Alibaba advertising pre-ranking, fully deployed according to the authors
+scale_short: 2,000 shallow survivors, 400 deep survivors
+key_result: RPM +2.14% versus separate production models, P99 45 ms versus 40 ms.
+results_table:
+  online:
+  - setting: Advertising A/B, Table 3
+    method: OmniPreRank
+    metric: RPM
+    result: +2.14%
+    versus: Separate production LTR and GMV models
+  - setting: Advertising A/B, Table 3
+    method: OmniPreRank
+    metric: ROI
+    result: +1.09%
+    versus: Separate production LTR and GMV models
+  - setting: Advertising A/B, Table 3
+    method: OmniPreRank
+    metric: CTR
+    result: +1.34%
+    versus: Separate production LTR and GMV models
+deployment:
+  online_evidence: online_numbers
+  scenario: Alibaba advertising pre-ranking, fully deployed according to the authors
+  ab_traffic: 10% of traffic per group
+  ab_duration: 7 days
+  baseline: Separate production LTR and GMV models
+  online_lifts:
+  - metric: RPM
+    value: +2.14%
+  - metric: ROI
+    value: +1.09%
+  - metric: CTR
+    value: +1.34%
+  training_compute: not_reported
+  serving_latency: P99 45 ms, production 40 ms
+  serving_qps: 1,950 QPS at the benchmark utilization threshold, full deep 800 QPS
+  inference_cost: Estimated prediction machines −36.7% at equal traffic
+  hardware: Pro5000 GPUs with 72 GB in Table 2
+  notes:
+  - The authors estimate 36.7% fewer prediction machines from sustainable throughput at equal total load. P99 actually rose from 40 to 45 ms. The fleet estimate says nothing about the change in the total bill.
+  fulltext_refs:
+  - Sections 3–5, Tables 2–3. P99 40 to 45 ms, RPM +2.14%, machine estimate −36.7% at equal load. 10% per group, 7 days. Pro5000 72 GB, 1950 vs 800 QPS.
+  basis: full_text
+  checked_on: '2026-12-27'

@@ -21,6 +21,9 @@ decisions:
   - when: Several changes beat the current business baseline.
     then: Track the direct parent and the strongest compatible historical model as well. Use the business baseline for the launch decision and the lineage for the research decision.
     cards: [kuaishou-agentx]
+  - when: The optimizer can edit weights without retraining.
+    then: Use a held-out set for selecting edits and track competing actions and sources in the live test.
+    cards: [pinterest-weight-coding-2026]
 members:
   - id: youtube-self-evolving-recsys-2026
     approach: Screen optimizer, architecture and reward changes offline, then train selected versions in full and use delayed online metrics to decide which changes advance.
@@ -32,6 +35,8 @@ members:
     approach: Have proposal, review and coding agents share a research record. Compare a selected dual-tower retriever with the live production baseline.
   - id: kuaishou-agentx
     approach: Keep each model change in a business sandbox with its production baseline, direct parent and accumulated evidence.
+  - id: pinterest-weight-coding-2026
+    approach: Edit trained weights directly. Score each proposal on cached data before testing selected weights in Image Search.
 differences:
   - heading: Which earlier results steer the next trial
     text: RecHarness compares trial-allocation policies offline. Its bandit uses validation scores to choose the next edit direction. NOVA converts semantic failures into constraints. AgentX preserves model ancestry alongside evaluation results.
@@ -45,6 +50,9 @@ differences:
   - heading: How to measure the research process separately
     text: YouTube’s Gated Path launch improved a YouTube-wide metric by 0.06% and a surface-specific metric by 0.14%. These populations overlap. RecEvolve’s Table 2 compares the selected two-tower model with production retrieval. User satisfaction rose 3.77% and unique content rose 7.44%. To measure research productivity, compare how often competing workflows find a model that passes the same launch criteria under the same training budget.
     cards: [youtube-self-evolving-recsys-2026, google-recevolve-2026]
+  - heading: When the edited source takes exposure from its neighbors
+    text: Pinterest measured saves per user attributed to one retrieval source. In A2, saves rose 10.7% while long clicks fell 24.9%. Other sources lost exposure. A separate experiment would need to measure total saves per user across all sources. As with RecHarness, the live test evaluates the chosen model, leaving the productivity of the search process open.
+    cards: [pinterest-weight-coding-2026, kuaishou-recharness-2026]
 readings:
   - title: 'Try Before You Evolve: Ranking-Scored Trials for Recursive Self-Improvement of Recommender Systems'
     url: https://arxiv.org/html/2610.39352v1

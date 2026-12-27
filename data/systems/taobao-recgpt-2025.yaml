@@ -1,0 +1,142 @@
+id: taobao-recgpt-2025
+name: RecGPT
+company: Alibaba Taobao & Tmall Group
+surface: Taobao homepage recommendations in Guess What You Like
+year: 2025
+era: generative
+era_reason: The server generates intent tags and semantic IDs that guide product retrieval.
+first_public: 2025-07
+venue: null
+venue_year: null
+published_version_checked: null
+primary_source: https://arxiv.org/html/2607.15591v1
+added_on: '2026-12-27'
+last_verified: '2026-12-27'
+updates: []
+system_type: recommendation
+evidence_level: production_described
+tldr: RecGPT-V3 updates a memory of user interests and retrieves with both tags and item codes. GMV rose 3.97% in the feed and 7.51% in the item view versus RecGPT-V2.
+summary: The earlier planner repeatedly read the full user history. The new one updates a compact memory and delegates different interests to experts. They express the same intent in words and item codes. A downstream retriever uses both signals to select products.
+paradigms:
+- llm-based
+- foundation-model
+- semantic-id
+- generative-retrieval
+stages:
+- stage: other
+  model_family: Memory and intent planning
+  details: Organize recurring behavior into units and refresh them when interests change.
+- stage: retrieval
+  model_family: Intent-to-item retrieval
+  details: Combine open-ended text tags with codes grounded in the catalog.
+id_tokenization:
+  approach: Hybrid text and semantic IDs
+  details: Experts can use natural language for broad needs and codes for specific products.
+features_signals:
+- Long-term behavior and updated memory units
+- Text tags and collaborative product signals
+training:
+  mode: Hybrid pretraining and latent reasoning
+  objectives:
+  - Learn to predict tags and identifiers together, then compress explicit reasoning into latent tokens.
+serving_infra: Memory lowers the planner workload. The expert model itself requires more computation than its predecessor.
+scale:
+- metric: Compute accounting
+  value: The planner costs about 20 times as much as an expert model in this deployment
+results_reported: Table 6 compares RecGPT-V3 with RecGPT-V2. In the mixed feed, CTR rose 1.00% and GMV rose 3.97%. In the product grid, CTR rose 0.98% and GMV rose 7.51%. The authors report a 52.4% reduction in weighted serving compute.
+caveats:
+- The original journal experiment targeted the most active third of users. Its traffic and results belong to an earlier baseline.
+- RecGPT-Mobile generates a query on the phone. In this server report, Table 11 measures 295 s for latent reasoning versus 1,020 s for explicit reasoning over 1,000 samples. This is a batch comparison.
+unknown_fields:
+- Experiment duration and request latency for RecGPT-V3
+sources:
+- title: RecGPT-V3 Technical Report
+  url: https://arxiv.org/html/2607.15591v1
+  type: paper
+- title: 'RecGPT: A User Intent-Centric Next-Generation LLM-Powered Recommender System in Industrial Practice, ACM TOIS'
+  url: https://doi.org/10.1145/3846382
+  type: paper
+- title: RecGPT technical report
+  url: https://arxiv.org/abs/2507.22879
+  type: paper
+- title: RecGPT-V2 Technical Report
+  url: https://arxiv.org/html/2512.14503v1
+  type: paper
+version_note: The original study was checked in ACM TOIS, article 177. Current figures come from the RecGPT-V3 author report, Table 6. Mobile has its own version history.
+fulltext:
+  pdf_url: https://arxiv.org/pdf/2607.15591v1
+  sections_read: RecGPT-V3 Sections 2–5, Table 6, Figure 1 and Appendix B. Each arm 1%. Feed GMV +3.97%, grid GMV +7.51%. Original ACM TOIS 44(8), article 177, pp. 27–29, Table 8, CTR +5.65%.
+  verified_on: '2026-12-27'
+code:
+  status: none
+  checked_on: '2026-12-27'
+  repos: []
+  note: No public implementation was verified for this paper.
+core_idea: Reuse a structured memory of user interests and let expert models retrieve through both words and item identifiers.
+deployed_in: Taobao homepage recommendations in Guess What You Like
+scale_short: The planner costs about 20 times as much as an expert model in this deployment
+key_result: RecGPT-V3 versus RecGPT-V2, feed GMV +3.97% and item GMV +7.51%.
+version: RecGPT-V3
+versions:
+- name: RecGPT
+  first_public: 2025-07
+  source: https://doi.org/10.1145/3846382
+  note: The original Taobao test against the incumbent reached CTR +5.65% and item views +7.55% for the most active third of users, Table 8.
+  venue: ACM TOIS 2026
+- name: RecGPT-V2
+  first_public: 2025-12
+  source: https://arxiv.org/html/2512.14503v1
+  note: A planner divides a user’s interests among specialized agents.
+- name: RecGPT-V3
+  first_public: 2026-07
+  source: https://arxiv.org/html/2607.15591v1
+  note: Adds evolving memory and mixed text and identifier generation.
+results_table:
+  online:
+  - setting: Table 6, Taobao
+    method: RecGPT-V3
+    metric: Feed GMV
+    result: +3.97%
+    versus: RecGPT-V2
+  - setting: Table 6, Taobao
+    method: RecGPT-V3
+    metric: Item GMV
+    result: +7.51%
+    versus: RecGPT-V2
+  - setting: Table 6, Taobao
+    method: RecGPT-V3
+    metric: Feed CTR
+    result: +1.00%
+    versus: RecGPT-V2
+  - setting: Table 6, Taobao
+    method: RecGPT-V3
+    metric: Item CTR
+    result: +0.98%
+    versus: RecGPT-V2
+deployment:
+  online_evidence: online_numbers
+  scenario: Taobao homepage recommendations in Guess What You Like
+  ab_traffic: 1% of platform traffic per arm
+  ab_duration: not_reported
+  baseline: RecGPT-V2
+  online_lifts:
+  - metric: Feed GMV
+    value: +3.97%
+  - metric: Item GMV
+    value: +7.51%
+  - metric: Feed CTR
+    value: +1.00%
+  - metric: Item CTR
+    value: +0.98%
+  training_compute: not_reported
+  serving_latency: not_reported
+  serving_qps: not_reported
+  inference_cost: Weighted serving compute −52.4% versus RecGPT-V2, including the planner and experts
+  hardware: not_reported
+  notes:
+  - The 7.51% GMV gain is for the product grid. The mixed feed gained 3.97%. Both compare RecGPT-V3 with RecGPT-V2. The separate mobile study describes a query generated on the device.
+  fulltext_refs:
+  - RecGPT-V3 Sections 2–5, Table 6, Figure 1 and Appendix B. Each arm 1%. Feed GMV +3.97%, grid GMV +7.51%. Original ACM TOIS 44(8), article 177, pp. 27–29, Table 8, CTR +5.65%.
+  - Table 11, wall time over 1,000 samples is 295 s versus 1,020 s.
+  basis: full_text
+  checked_on: '2026-12-27'

@@ -28,11 +28,13 @@ results_table.online.1.versus|线上直接追加触发商品的生成式召回�
 caveats.0|收益按参试市场的流量加权汇总。部分市场的 GMV 未提升。
 caveats.1|10.5 毫秒是线上模型推理延迟。整条请求延迟和延迟分位数未报告。
 unknown_fields.0|平台名称和 A/B 指标绝对值
-unknown_fields.1|线上服务硬件、峰值吞吐、总训练算力和推理费用
+unknown_fields.1|线上硬件、峰值吞吐、训练 GPU 小时数及推理费用
 deployment.scenario|电商平台商品详情页，点击触发的信息流
 deployment.ab_traffic|随机抽取生产流量，每个分组 10%
 deployment.ab_duration|2026 年六月 28 日至七月 2 日
 deployment.baseline|线上直接追加触发商品的生成式召回模型
+deployment.serving_latency|线上模型推理约 10.5 毫秒，与对照相当
+deployment.notes.0|线上对照已经把点击商品追加到历史里。TriGen 改变了触发商品与历史交互以及引导解码的方式。六个市场按流量加权后，收入提升 3.27%。
 deployment.online_lifts.0.metric|流量加权收入
 deployment.online_lifts.1.metric|流量加权 GMV
-deployment.serving_latency|线上模型推理约 10.5 毫秒，与对照相当
+deployment.training_compute|工业模型在 8 张英伟达 L20 上训练，未报告时长

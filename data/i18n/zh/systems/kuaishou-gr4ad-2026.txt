@@ -1,0 +1,46 @@
+surface|快手线上广告召回
+era_reason|模型解码多条标识路径，可指向同一广告。
+tldr|GR4AD-X 给同一广告提供多条召回路径，并按价值剪枝。相对已部署的 GR4AD，收入提升 3.07%。
+summary|首个词元选错就可能漏掉高价值广告。多个编码给同一广告提供备选入口。解码时先估计分支价值，再决定保留哪些路径。判别模型重排候选，同一广告取最高分路径。
+core_idea|为同一广告提供多个入口，把解码预算留给高价值分支。
+deployed_in|快手线上广告召回
+scale_short|增加决策深度后参数量为 4.9 亿
+key_result|完整系统相对 GR4AD 的收入 +3.07%。
+results_reported|相对 GR4AD，表 1 中，多路径、加入扩展方案、再加入价值对齐与重排后，累计收入增幅依次为 0.58%、2.00%、3.07%。作者报告在 95% 置信水平下显著。
+version_note|结果取自 GR4AD-X 作者稿第 2 版。RecSys 记录属于初代 GR4AD。
+serving_infra|追加打分复用解码状态，无需再生成一个词元。
+stages.0.model_family|多路径生成
+stages.0.details|结合前缀记忆和价值引导的束搜索，控制路径展开开销。
+stages.1.model_family|召回侧打分器
+stages.1.details|给解码候选打分，广告去重后交给下游。
+id_tokenization.approach|多路径语义标识
+id_tokenization.details|用不同前缀为同一广告建立不同入口。
+features_signals.0|广告标识及用户行为
+features_signals.1|路径价值和广告反馈
+training.mode|生成训练与价值对齐
+training.objectives.0|让路径选择和末端打分都考虑广告价值。
+scale.0.metric|扩展实验
+scale.0.value|增加决策深度后参数量为 4.9 亿
+results_table.online.0.setting|表 1，快手广告
+results_table.online.0.metric|多路径收入
+results_table.online.0.versus|已部署的 GR4AD
+results_table.online.1.setting|表 1，快手广告
+results_table.online.1.metric|加入扩展方案后的收入
+results_table.online.1.versus|已部署的 GR4AD
+results_table.online.2.setting|表 1，快手广告
+results_table.online.2.metric|完整系统收入
+results_table.online.2.versus|已部署的 GR4AD
+caveats.0|初代 GR4AD 对比的是 DLRM 系统，其增幅不能与本轮相加。
+unknown_fields.0|线上绝对 QPS 和端到端延迟
+versions.0.note|生成广告标识，与生产 DLRM 系统比较。
+versions.1.note|用多路径和价值打分改进已上线的 GR4AD。
+code.note|尚未核实该论文的公开实现。
+deployment.scenario|快手线上广告召回
+deployment.ab_traffic|每个版本随机分配 5% 的流量
+deployment.ab_duration|7 天
+deployment.baseline|已部署的 GR4AD
+deployment.serving_qps|服务实验中完整模型保留 Base 吞吐量的 75%
+deployment.notes.0|表 1 各行都与已部署的 GR4AD 比较。完整方案的 3.07% 已包含前一配置的 2.00%。吞吐量另用 Base 作参照。
+deployment.online_lifts.0.metric|多路径收入
+deployment.online_lifts.1.metric|加入扩展方案后的收入
+deployment.online_lifts.2.metric|完整系统收入

@@ -1,0 +1,112 @@
+id: kuaishou-bagel-2026
+name: BAGEL
+company: Kuaishou
+surface: Kuaishou local services livestream recommendations
+year: 2026
+era: generative
+era_reason: A decoder generates host identifiers using behavior-aware codes.
+first_public: 2026-11
+venue: CIKM 2026 Applied Research
+venue_year: 2026
+published_version_checked: true
+primary_source: https://doi.org/10.1145/3799682.3840132
+added_on: '2026-12-27'
+last_verified: '2026-12-27'
+updates: []
+system_type: recommendation
+evidence_level: production_described
+tldr: BAGEL ties behavior to the product on screen when it happened. In a 14-day live test, orders rose 1.31% and GMV rose 5.02%.
+summary: A host can switch products many times during a stream. BAGEL encodes short segments so that viewing one product and buying another carry different signals. During training, retrieved alternatives let the model compare plausible hosts beyond the observed positives.
+paradigms:
+- semantic-id
+- generative-retrieval
+- rl-alignment
+stages:
+- stage: retrieval
+  model_family: Decoder-only generation
+  details: Predict host codes conditioned on a sequence of user actions.
+id_tokenization:
+  approach: Behavior-guided quantization
+  details: Use segment and interaction information to learn discrete host codes.
+features_signals:
+- 30-second content segments and interaction timestamps
+- Retrieved hosts and ranking rewards
+training:
+  mode: Behavior alignment and retrieval-based preference training
+  objectives:
+  - Compare hosts within an ANN candidate group using graded rewards.
+serving_infra: The online study evaluates the whole recommendation change. ANN supplies comparison candidates during preference training.
+scale:
+- metric: Content granularity
+  value: 30-second livestream segments
+results_reported: Table 4 reports exposure +1.29%, orders +1.31%, unique buyers +2.72% and GMV +5.02% over 14 days.
+caveats:
+- The experiment does not separate segment alignment from preference training.
+unknown_fields:
+- Live control, traffic allocation and serving latency
+sources:
+- title: 'BAGEL: Behavior and Preference Alignment for Generative Live-Streaming Recommendation'
+  url: https://doi.org/10.1145/3799682.3840132
+  type: paper
+version_note: The figures come from the CIKM proceedings.
+fulltext:
+  pdf_url: https://dl.acm.org/doi/pdf/10.1145/3799682.3840132
+  sections_read: CIKM 2026 Applied Research pp. 8212–8219. Section 4.2, Table 4 p. 8218. 14 days, orders +1.31%, GMV +5.02%.
+  verified_on: '2026-12-27'
+code:
+  status: none
+  checked_on: '2026-12-27'
+  repos: []
+  note: No public implementation was verified for this paper.
+core_idea: Match actions to what was on screen, then compare hosts using rewards from the ranker.
+deployed_in: Kuaishou local services livestream recommendations
+scale_short: 30-second livestream segments
+key_result: Orders +1.31% and GMV +5.02% in local services livestreams.
+results_table:
+  online:
+  - setting: Livestream A/B, Table 4
+    method: BAGEL
+    metric: Exposure
+    result: +1.29%
+    versus: Control configuration undisclosed
+  - setting: Livestream A/B, Table 4
+    method: BAGEL
+    metric: Orders
+    result: +1.31%
+    versus: Control configuration undisclosed
+  - setting: Livestream A/B, Table 4
+    method: BAGEL
+    metric: Unique buyers
+    result: +2.72%
+    versus: Control configuration undisclosed
+  - setting: Livestream A/B, Table 4
+    method: BAGEL
+    metric: GMV
+    result: +5.02%
+    versus: Control configuration undisclosed
+deployment:
+  online_evidence: online_numbers
+  scenario: Kuaishou local services livestream recommendations
+  ab_traffic: not_reported
+  ab_duration: 14 days
+  baseline: not_reported
+  online_lifts:
+  - metric: Exposure
+    value: +1.29%
+  - metric: Orders
+    value: +1.31%
+  - metric: Unique buyers
+    value: +2.72%
+  - metric: GMV
+    value: +5.02%
+  training_compute: not_reported
+  serving_latency: not_reported
+  serving_qps: not_reported
+  inference_cost: not_reported
+  hardware: not_reported
+  notes:
+  - GMV rose 5.02% while order count rose 1.31%. Both are changes over the online control. The paper does not identify that control or disclose arm sizes.
+  fulltext_refs:
+  - CIKM 2026 Applied Research pp. 8212–8219. Section 4.2, Table 4 p. 8218. 14 days, orders +1.31%, GMV +5.02%.
+  basis: full_text
+  checked_on: '2026-12-27'

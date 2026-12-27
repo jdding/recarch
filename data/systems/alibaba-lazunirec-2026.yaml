@@ -1,0 +1,144 @@
+id: alibaba-lazunirec-2026
+name: LazUnirec
+company: Alibaba International
+surface: E-commerce recommendations with and without a triggering item
+year: 2026
+era: deep
+era_reason: Shared Transformer states support retrieval and ranking without decoding item IDs.
+first_public: 2026-11
+venue: null
+venue_year: null
+published_version_checked: null
+primary_source: https://arxiv.org/html/2611.32590v1
+added_on: '2026-12-27'
+last_verified: '2026-12-27'
+updates: []
+system_type: recommendation
+evidence_level: production_described
+tldr: LazUnirec shares user history between retrieval and ranking. Orders rose 5.75% without a triggering item and 4.64% with one when both models changed together.
+summary: Learned queries extract several interests from a shared history. A trigger can steer these queries. Ranking tokens read the same history for candidate scoring. The two tasks keep specialized parameters while sharing cached keys and values.
+paradigms:
+- sequential-transformer
+- embedding-based-retrieval
+- multi-task
+stages:
+- stage: retrieval
+  model_family: Multi-interest queries
+  details: Combine each query with the trigger representation and read the sequence in parallel.
+- stage: rank
+  model_family: Candidate tokens
+  details: Score several targets under the same request context.
+id_tokenization:
+  approach: null
+  details: null
+features_signals:
+- User sequence and optional trigger
+- Candidate features and scenario
+training:
+  mode: Multi-task distillation
+  objectives:
+  - Balance task losses with uncertainty estimates and transfer ranking information to retrieval.
+serving_infra: Reuse sequence states across stages and requests. Combine requests from different scenarios into batches.
+scale:
+- metric: Serving study
+  value: Cross-scenario batching lifted QPS by 59% in the optimization study
+results_reported: In October 2026, item views rose 5.25% and 4.01% and buyers rose 4.57% and 3.06%, respectively, without and with a trigger. Table 5 reports GMV +4.01% without a trigger and +3.06% with one. The corresponding order lifts were +5.75% and +4.64%.
+caveats:
+- The QPS study evaluates serving optimizations separately from the live order metrics.
+unknown_fields:
+- Allocation by arm, absolute latency and serving cost
+sources:
+- title: 'LazUnirec: Unifying Retrieval and Ranking in Multi-scenario Industrial Recommendation'
+  url: https://arxiv.org/html/2611.32590v1
+  type: paper
+version_note: The online results come from the author manuscript on arXiv. A separate proceedings edition is unconfirmed.
+fulltext:
+  pdf_url: https://arxiv.org/pdf/2611.32590v1
+  sections_read: Sections 3, 4.7–4.8, Table 5. 10% traffic. Orders +5.75% and +4.64%, GMV +4.01% and +3.06%.
+  verified_on: '2026-12-27'
+code:
+  status: none
+  checked_on: '2026-12-27'
+  repos: []
+  note: No public implementation was verified for this paper.
+core_idea: Represent each stage with its own queries so both can read a single cached history.
+deployed_in: E-commerce recommendations with and without a triggering item
+scale_short: Cross-scenario batching lifted QPS by 59% in the optimization study
+key_result: Orders +5.75% without a trigger and +4.64% with a trigger versus MIMA and LazFormer.
+results_table:
+  online:
+  - setting: October 2026 A/B, Table 5
+    method: LazUnirec
+    metric: Trigger-free item views
+    result: +5.25%
+    versus: MIMA retrieval and LazFormer ranking
+  - setting: October 2026 A/B, Table 5
+    method: LazUnirec
+    metric: Trigger-free orders
+    result: +5.75%
+    versus: MIMA retrieval and LazFormer ranking
+  - setting: October 2026 A/B, Table 5
+    method: LazUnirec
+    metric: Trigger-free buyers
+    result: +4.57%
+    versus: MIMA retrieval and LazFormer ranking
+  - setting: October 2026 A/B, Table 5
+    method: LazUnirec
+    metric: Trigger-free GMV
+    result: +4.01%
+    versus: MIMA retrieval and LazFormer ranking
+  - setting: October 2026 A/B, Table 5
+    method: LazUnirec
+    metric: Triggered item views
+    result: +4.01%
+    versus: MIMA retrieval and LazFormer ranking
+  - setting: October 2026 A/B, Table 5
+    method: LazUnirec
+    metric: Triggered orders
+    result: +4.64%
+    versus: MIMA retrieval and LazFormer ranking
+  - setting: October 2026 A/B, Table 5
+    method: LazUnirec
+    metric: Triggered buyers
+    result: +3.06%
+    versus: MIMA retrieval and LazFormer ranking
+  - setting: October 2026 A/B, Table 5
+    method: LazUnirec
+    metric: Triggered GMV
+    result: +3.06%
+    versus: MIMA retrieval and LazFormer ranking
+deployment:
+  online_evidence: online_numbers
+  scenario: E-commerce recommendations with and without a triggering item
+  ab_traffic: 10% traffic in total, split unspecified
+  ab_duration: One week
+  baseline: MIMA retrieval and LazFormer ranking
+  online_lifts:
+  - metric: Trigger-free item views
+    value: +5.25%
+  - metric: Trigger-free orders
+    value: +5.75%
+  - metric: Trigger-free buyers
+    value: +4.57%
+  - metric: Trigger-free GMV
+    value: +4.01%
+  - metric: Triggered item views
+    value: +4.01%
+  - metric: Triggered orders
+    value: +4.64%
+  - metric: Triggered buyers
+    value: +3.06%
+  - metric: Triggered GMV
+    value: +3.06%
+  training_compute: Training used H100 GPUs. GPU count and duration were not reported.
+  serving_latency: not_reported
+  serving_qps: not_reported
+  inference_cost: not_reported
+  hardware: not_reported
+  notes:
+  - The experiment replaced MIMA retrieval and LazFormer ranking together. The order gains of 5.75% and 4.64% measure the combined change in different scenarios. Neither isolates retrieval.
+  fulltext_refs:
+  - Sections 3, 4.7–4.8, Table 5. 10% traffic. Orders +5.75% and +4.64%, GMV +4.01% and +3.06%.
+  - Implementation details. Training uses NVIDIA H100 GPUs.
+  basis: full_text
+  checked_on: '2026-12-27'

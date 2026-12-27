@@ -11,11 +11,11 @@ venue_year: null
 published_version_checked: null
 primary_source: "https://arxiv.org/abs/2607.28895"
 added_on: "2026-10-30"
-last_verified: "2026-10-30"
+last_verified: '2026-12-27'
 updates: []
 system_type: recommendation
 evidence_level: production_described
-tldr: "Snap's LLM-based generative retriever, a Qwen3-0.6B LLM over multimodal semantic IDs, launched as a retrieval source; 7-day A/B vs a TIGER-style baseline: View Time +0.37%, Time Spent +0.09%."
+tldr: "SnapLGR replaces a legacy T5 retrieval channel with a new tokenizer, model and serving stack. View Time rose 0.37% in a 7-day Snapchat test."
 summary: 'SnapLGR builds semantic IDs by residually quantizing Qwen3-VL multimodal video embeddings with an RQ-VAE plus a Personalized PageRank co-engagement contrastive loss that raises codebook utilization and reduces collisions. A Qwen3-0.6B decoder-only LLM gets the new SID tokens in a continued-pretraining stage that trains only the SID embeddings to generate video descriptions, then is fully fine-tuned on user SID interaction histories, with hourly incremental SFT. Serving is offline: daily TensorRT-LLM batch beam search with width 32 generates each user top-k SIDs, which are materialized to videos via a value-weighted SID-to-video table and written to a serving index used as a retrieval source before ranking.'
 paradigms:
 - semantic-id
@@ -51,7 +51,7 @@ scale:
 - metric: Codebook sizes
   value: 1024 x 512 x 256
   note: Three SID levels
-results_reported: 'Online 7-day A/B vs the legacy TIGER-style T5 generative retrieval, where the launched system changes tokenizer, backbone and serving stack together: View Time +0.37% (+/-0.27%, p=0.007), Time Spent +0.09% (p=0.048), Deep Sessions +0.18% (p=0.027), Deep Sessions Unique User +0.11% (p=0.017). Offline SID retrieval vs a 13M T5 on the same Qwen3-VL SIDs: Pass@10 21.78% vs 8.685% (2.51x), Pass@32 2.27x, Recall@32 11.11% vs 4.624% (2.40x). Decoder-only architecture is the largest offline gain; CPT adds +0.83% Pass@10 and +1.51% Recall@10 over pretrained+SFT. SID uniqueness 32.1% vs 16.8% without co-engagement; training +3.63x, inference +45.7x per-GPU throughput.'
+results_reported: "Table 8 compares SnapLGR with the legacy T5 retriever over 7 days. View Time rose 0.37% ±0.27%, p=0.007. Time Spent rose 0.09%, Deep Sessions 0.18% and Deep Sessions Unique User 0.11%, with respective p-values of 0.048, 0.027 and 0.017. Offline, with the same Qwen3-VL IDs, Pass@10 reached 21.78% versus 8.685% for the 13M T5, a 2.51x ratio. Pass@32 reached 2.27x. Recall@32 reached 11.11% versus 4.624%, a 2.40x ratio. SID uniqueness rose from 16.8% to 32.1%. The 3.63x training gain includes a hardware change. The 45.7x figure measures inference throughput per GPU."
 caveats:
 - 'The A/B compares the whole launched system against a T5 TIGER-style baseline with CLIP-based SIDs, so it does not isolate the LLM, tokenizer or serving contributions.'
 - 'Lifts are small in relative terms and absolute metric values are not given.'
@@ -138,13 +138,15 @@ deployment:
   training_compute: Training throughput up 3.63x cumulative on a single node of 8 GPUs, including a move from A100
     to H100
   serving_latency: not_reported
-  serving_qps: not_reported
-  inference_cost: Per-GPU inference throughput up 45.7x against the legacy centralized Python baseline
+  serving_qps: "Relative throughput per A100 GPU reached 45.7 times the legacy implementation. Absolute QPS is undisclosed."
+  inference_cost: "not_reported"
   hardware: NVIDIA A100 and H100 GPUs; production GPU count not reported
   notes:
   - The launched system changes tokenizer, backbone and serving stack together, so the lift is not for one change.
+  - "Table 7 measures cumulative inference throughput per A100 GPU against the original Python service, reaching 45.7 times the baseline. Table 8 reports View Time +0.37% against the legacy T5 retriever. Neither gives per-request latency."
   fulltext_refs:
   - 'Sec 4.4: all experiments use a single node with 8 A100 GPUs, besides the last row which uses a single node
     of 8 H100 GPUs; speedups cumulative, H100 GPUs 3.63x'
+  - "Tables 6–8. Training throughput 3.63x includes H100 migration, inference throughput 45.7x on A100, 7-day A/B View Time +0.37%."
   basis: full_text
-  checked_on: '2026-10-31'
+  checked_on: '2026-12-27'

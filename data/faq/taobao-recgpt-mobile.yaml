@@ -2,9 +2,16 @@
 id: taobao-recgpt-mobile
 reviewed: true
 generated_by: templates and editorial questions over card fields
-content_hash: 650077557f05efa8
+content_hash: f4beac7664b12e12
 drop: []
 items:
+- key: scope_check
+  q_en: Does the mobile query path measure the server model’s business gain?
+  q_zh: 端侧查询通道的占比能代表服务端模型的业务收益吗？
+  a_en: Table 8 measures the share of exposed page views supplied by phone-generated queries, 0.12% on Android and 0.18% on iOS. The server RecGPT experiment compares generations of the server model on different metrics.
+  a_zh: 表 8 统计手机生成查询贡献的曝光页面浏览量占比，安卓为 0.12%，iOS 为 0.18%。服务端 RecGPT 实验比较不同代服务端模型，衡量的是另一组指标。
+  fields:
+  - deployment.notes.1
 - key: evidence
   q_en: Do the RecGPT-Mobile exposure numbers measure A/B lift?
   a_en: The 0.12% on Android and 0.18% on iOS are the absolute shares of exposed page views attributed to the phone-generated query route in a production snapshot. No randomized business lift was reported for this version.
@@ -63,9 +70,9 @@ items:
   - caveats.1
 - key: training
   q_en: How is RecGPT-Mobile trained?
-  a_en: 'Training mode: Domain adaptation, supervised alignment, quality-gated reinforcement learning and distillation. Objectives: Predict a grounded and valid product query from the available behavior.; Reduce reasoning cost only for outputs that satisfy the quality gate.'
+  a_en: 'Training mode: Domain adaptation, supervised alignment, quality-gated reinforcement learning and distillation. Objectives: Predict a grounded and valid product query from the available behavior; Reduce reasoning cost only for outputs that satisfy the quality gate.'
   q_zh: RecGPT-Mobile 是怎么训练的？
-  a_zh: 训练方式：领域适配、监督对齐、带质量门槛的强化学习与蒸馏。 训练目标：依据已有行为生成有根据且可用于检索的商品查询。；查询通过质量门槛后再压缩推理开销。
+  a_zh: 训练方式：领域适配、监督对齐、带质量门槛的强化学习与蒸馏。 训练目标：依据已有行为生成有根据且可用于检索的商品查询；查询通过质量门槛后再压缩推理开销。
   fields:
   - training.mode
   - training.objectives

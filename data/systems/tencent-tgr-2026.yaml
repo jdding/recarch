@@ -11,7 +11,7 @@ venue_year: null
 published_version_checked: null
 primary_source: "https://arxiv.org/abs/2609.00986"
 added_on: "2026-10-30"
-last_verified: "2026-10-30"
+last_verified: '2026-12-27'
 updates: []
 system_type: recommendation
 evidence_level: production_described
@@ -96,7 +96,7 @@ code:
   note: 'No code link in the report; GitHub searches on 2026-10-30 for TGR, CCFormer, BARGE and HiGR found no repository.'
 core_idea: A generative stack replaces the cascade piece by piece, with a generative ranker, semantic-ID retrieval and slate generation, and offline LLM reasoning tokens.
 deployed_in: Tencent PCG news, video, web novel and advertising surfaces serving hundreds of millions of users
-scale_short: Hundreds of millions of users, 4 billion training samples, A/B tests of 6% of traffic and more
+scale_short: "BARGE treatment 6% of traffic, HiGR scenario one 5%"
 key_result: CCFormer lifts video CTR +3.57% and advertising revenue +1.71%, and BARGE lifts retrieval CTR +0.60% on 6% of traffic
 results_table:
   online:
@@ -134,8 +134,7 @@ results_table:
 deployment:
   online_evidence: online_numbers
   scenario: Tencent PCG news, video, web novel and advertising surfaces
-  ab_traffic: CCFormer over one million exposed users per day per group; BARGE 6% of live traffic; HiGR 5% in one
-    scenario
+  ab_traffic: "CCFormer over one million exposed users per day per group. BARGE treatment 6%. HiGR 5% in one scenario."
   ab_duration: Two weeks for CCFormer and BARGE
   baseline: Production DLRM for CCFormer video, deployed HSTU for ads, multi-stage incumbent for BARGE
   online_lifts:
@@ -152,5 +151,9 @@ deployment:
   serving_qps: not_reported
   inference_cost: not_reported
   hardware: Training on NVIDIA H20 clusters; online serving on NVIDIA L20 GPUs with KV caching
+  notes:
+  - "BARGE received 6% of live traffic in the treatment arm for two weeks. HiGR reports 5% of live traffic for one scenario. Its P99 below 50 ms applies to slate generation. These are separate deployments."
+  fulltext_refs:
+  - "Sections 4.2 and 4.3. BARGE treatment 6%, HiGR scenario one 5%, P99 under 50 ms."
   basis: full_text
-  checked_on: '2026-10-31'
+  checked_on: '2026-12-27'

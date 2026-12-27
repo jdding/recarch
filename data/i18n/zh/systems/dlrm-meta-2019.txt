@@ -5,8 +5,8 @@ summary|开源的参考架构 Deep Learning Recommendation Model：稀疏特征�
 core_idea|稀疏特征用 embedding 表，稠密特征用 bottom MLP，做点积交互，再接 top MLP。
 deployed_in|开源参考实现，不绑定具体命名的产品场景
 scale_short|没有报告线上规模
-key_result|没有报告指标：这是公开基准和系统性能的刻画，不是线上 A/B
-results_reported|公开基准和系统性能的刻画，不是线上 A/B。
+key_result|在 Criteo 单轮训练实验中验证准确率略高于 DCN，未报告生产 A/B。
+results_reported|图 5 在 Criteo 上比较约 5.4 亿参数的两个模型。未充分调参、训练一轮时，DLRM 的训练和验证准确率略高于 DCN。
 serving_infra|论文刻画了受内存容量和带宽限制的 embedding 查找，以及对系统的影响。
 stages.0.model_family|Embedding 加 bottom MLP，加两两点积交互，再加 top MLP
 stages.0.details|为 CTR 类预测设计；在 Criteo 数据上做基准测试，用 PyTorch 和 Caffe2 实现。
@@ -25,3 +25,4 @@ code.repos.0.note|DLRM 的 PyTorch 和 Caffe2 参考实现，带基准测试工�
 deployment.scenario|开源参考实现，不绑定具体命名的产品场景
 deployment.hardware|刻画实验在 Big Basin 平台上进行，配有双路 Intel Xeon 6138 CPU 和八块 Nvidia Tesla V100 16GB GPU
 code.repos.0.owner|Meta 的 facebookresearch
+deployment.notes.0|图 5 在 Criteo 上比较 DLRM 和 DCN，训练一轮，二者均约 5.4 亿参数。在未充分调参时，DLRM 的训练和验证准确率略高。没有报告线上 CTR 增幅。

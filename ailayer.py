@@ -102,6 +102,10 @@ def public_card(c, L, lang, site_url, nr_label):
         "updates": [dict(u) for u in c.get("updates") or []],
         "url": f"{site_url}/{pre}systems/{c['id']}/", "md_url": f"{site_url}/{pre}cards/{c['id']}.md",
     }
+    if c.get("versions"):
+        card["version"] = c["version"]
+        card["versions"] = [{k: v[k] for k in ("name", "first_public", "source", "venue", "note") if k in v}
+                            for v in c["versions"]]
     card["facts"] = facts(card, nr_label)
     card["faq"] = [{"q": x["q"], "a": x["a"], "fields": x["fields"]} for x in published_faq(c["id"], lang)]
     return {k: v for k, v in card.items() if v is not None}
@@ -199,6 +203,15 @@ def card_md(card, lang):
         if isinstance(dep.get("online_lifts"), list):
             for x in dep["online_lifts"]: a(f'- {x["metric"]}: {x["value"]}')
         for x in dep.get("notes") or []: a(f"- {x}")
+        a("")
+    if card.get("versions"):
+        a("## 版本沿革" if lang == "zh" else "## Version history")
+        a("")
+        for v in card["versions"]:
+            label = v["name"]
+            if label == card["version"]:
+                label += " · 本卡版本" if lang == "zh" else " · Featured version"
+            a(f'- {v["first_public"]} **{label}** — {v["note"]} <{v["source"]}>')
         a("")
     if card.get("caveats") or card.get("version_note"):
         a(f'## {m["caveats"]}'); a("")

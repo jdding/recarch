@@ -54,6 +54,12 @@ members:
     approach: Quantizes frozen CLIP and Q-Former multimodal item embeddings with 2-level 512-entry RQ-VAE SIDs to compress user histories of up to 10,000 interactions into interest agents.
   - id: snap-snaplgr-2026
     approach: Three-level RQ-VAE with codebooks of 1024, 512 and 256 over multimodal embeddings, adding a co-engagement contrastive loss, LayerNorm and full-codebook straight-through estimation to curb collapse.
+  - id: kuaishou-gr4ad-2026
+    approach: Assign multiple paths to the same ad, then keep its best path before passing it downstream.
+  - id: kuaishou-bagel-2026
+    approach: Tie the code of a host to changing livestream segments and learn from behavior within each segment.
+  - id: taobao-ts-gear-2026
+    approach: Fix the geographic prefix before decoding content codes for merchants.
 differences:
   - heading: Hierarchy, flat codebook or parallel tokens
     text: Most production tokenizers follow a 3-level or 4-level residual hierarchy such as TIGER, FORGE, HiGR, OneLoc, QuaSID, GEAR and SnapLGR, trading deeper trees for finer item granularity. HiSAC stays compact at 2 levels of 512 entries for history compression. UNIQUE abandons its earlier 128 x 128 hierarchy for one flat codebook of 16,384 codes to simplify retrieval and scoring. Tlow removes sequential dependency across tokens altogether by normalizing embeddings with a flow and tokenizing into 16 independent codebooks of size 256.
@@ -73,4 +79,10 @@ differences:
   - heading: Did the baseline already use semantic IDs?
     text: MMQ received a random 10% of users and raised ad revenue 0.90% over an Item ID system. FORGE compared tuned and base SID recipes. QuaSID replaced a production tokenizer for about 5% of traffic over five days. Completed orders rose 6.42% in cold-start retrieval for videos with fewer than 100 views in their first 48 hours. The 2.38% gain is ranking GMV-S2. SiDec added a decoder to a ranker that already used SID embeddings. Satisfied engagement rose 0.80% on the watchpage and 0.09% sitewide for the same change.
     cards: [alibaba-mmq-2025, kuaishou-quasid-2026, youtube-sidec-2026, alibaba-forge-2025]
+  - heading: When several codes point to one item
+    text: A collision makes different items share a code. GR4AD-X deliberately gives one ad several codes so it can survive early pruning. Multiple paths alone lifted revenue 0.58% over GR4AD. The 3.07% full result includes scaling, value alignment and reranking.
+    cards: [kuaishou-gr4ad-2026]
+  - heading: What changes while the merchant or host stays the same?
+    text: TS-GEAR limits possible prefixes using the user’s location. BAGEL lines up actions with 30-second segments because the product being shown changes inside a stream. The former limits where decoding can start. The latter changes the feedback used to learn codes.
+    cards: [taobao-ts-gear-2026, kuaishou-bagel-2026]
 scope: Covers papers and technical reports from 2023 through November 2026 on item tokenization into Semantic IDs, codebook health, collision handling and downstream reuse.

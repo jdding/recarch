@@ -111,3 +111,10 @@ events:
     note: "Early HiGR preprints reported 2% of live traffic. The published paper specifies 5% and compares GPU use separately against OneRec. PinFM increased Fresh Saves on Home Feed and reduced them on Related Items. Both the surface and the cold-start treatment differed, so the tests cannot isolate the effect of cold-start handling."
     note_zh: "HiGR 早期预印本写的是 2% 流量，正式论文写明线上实验覆盖 5%。GPU 用量则单独与 OneRec 比较。接入 PinFM 后，首页的新内容收藏量上升，相关内容页下降。两次实验的页面和冷启动方案都不同，无法单独判断冷启动处理的作用。"
     topics: [generative-retrieval, generative-reranking, semantic-id-tokenization, long-user-sequence-modeling, pre-ranking, device-cloud-recommendation, recommendation-rsi, agentic-recommendation]
+  - date: "2026-12-27"
+    title: "13 new systems, OneSearch-V2 and 8 updated topics"
+    title_zh: "新增 13 张系统卡，更新 OneSearch-V2 与 8 个专题"
+    note: "With ReuseGR, revenue per thousand requests rose while orders per click fell. Weight Coding separates saves attributed to one source from overall engagement. The new RecGPT card follows the server models separately from the phone-generated query path."
+    note_zh: "ReuseGR 让每千次请求收入上升，每次点击的订单量却下降。Weight Coding 区分单路召回归因与全站收益。淘宝 RecGPT 的服务端模型与手机端查询分别建卡，方便对照两条路径。"
+    cards: [alibaba-reusegr-2026, pinterest-weight-coding-2026, taobao-recgpt-2025, kuaishou-onesearch-2025, alibaba-omniprerank-2026]
+    topics: [generative-retrieval, pre-ranking, generative-reranking, semantic-id-tokenization, long-user-sequence-modeling, recommendation-rsi, agentic-recommendation, device-cloud-recommendation]

@@ -30,7 +30,7 @@ members:
   - id: kuaishou-playback-grf-2024
     approach: Use an on-device playback gate to replace a risky upcoming video with an item from a cloud-replenished phone cache.
   - id: taobao-recgpt-mobile
-    approach: Generate a personalized query on the phone and retrieve products in the cloud. Intent complexity and confidence guide how much work the device does.
+    approach: The phone generates a query and the cloud retrieves products. The mobile report measures the exposure share of this path. The separate server RecGPT series evaluates a different retrieval pipeline.
 differences:
   - heading: What crosses the device and cloud boundary
     text: EdgeRec sends candidate embeddings to its split model. The Kuaishou next-video system passes cloud scores as features to its mobile model. Kwai Playback maintains a personalized video cache. RecGPT-Mobile passes a query to the cloud for a new retrieval.

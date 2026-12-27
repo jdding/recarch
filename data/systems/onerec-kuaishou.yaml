@@ -11,10 +11,10 @@ venue_year: null
 published_version_checked: null
 primary_source: https://arxiv.org/abs/2508.20900
 added_on: '2026-10-29'
-last_verified: '2026-10-30'
+last_verified: '2026-12-27'
 system_type: recommendation
 evidence_level: production_described
-tldr: 'OneRec-V2: a lazy decoder-only generator over semantic IDs with real-feedback RL; A/B vs OneRec-V1 gave App Stay Time +0.467% (Kuaishou), +0.741% (Lite).'
+tldr: "OneRec-V2 generates semantic IDs and learns from user feedback. Versus OneRec-V1, app stay time rose 0.467% on Kuaishou and 0.741% on Lite."
 summary: 'Technical report on OneRec-V2: replaces OneRec-V1''s encoder-decoder with a ''lazy'' decoder-only generator over 3-level semantic IDs, where context is processed once into shared KV and cross-attention skips KV projections and uses GQA, and post-trains with real user-feedback rewards, using duration-aware reward shaping and adaptive ratio clipping in GBPO. Evaluated by A/B tests on Kuaishou and Kuaishou Lite.'
 paradigms:
 - generative-retrieval
@@ -23,7 +23,7 @@ paradigms:
 stages:
 - stage: single-stage
   model_family: Lazy decoder-only generative recommender (end-to-end generation of semantic IDs)
-  details: 'Paper''s motivation: in V1''s encoder-decoder, 97.66% of compute went to context encoding rather than target generation. Item = 3 semantic IDs from the OneRec-V1 tokenizer; training input is [BOS, s1, s2]; loss averages over 3 tokens (V1 summed). Context = static user features + short- and long-term behavior sequences; online model uses 1B parameters and a context length (N_s + T_short + T_long) of about 3000 (about 512 in the architecture ablations).'
+  details: "OneRec-V1 spent 97.66% of computation on context encoding. The new decoder retains the original tokenizer and averages loss across 3 tokens instead of summing it. Training uses [BOS, s1, s2]. The live 1B model uses about 3000 context tokens for static features and short and long histories. The architecture ablations used about 512."
 id_tokenization:
   approach: Semantic IDs (from OneRec-V1)
   details: null
@@ -51,7 +51,7 @@ scale:
 - metric: Online experiment
   value: 5% traffic group for one week on the Kuaishou and Kuaishou Lite feeds, platform with 400 million daily active users
   note: paper, Sec 4
-results_reported: 'A/B of OneRec-V2 on the Kuaishou and Kuaishou Lite feeds versus OneRec-V1 (5% traffic group, one week, 1B model, user-feedback signals only): App Stay Time +0.467% / +0.741%, LT7 +0.069% / +0.034% (Table 8). Platform with 400 million daily active users. Compared with OneRec-V1 at 1B parameters in Fig 1 right and Table 7.'
+results_reported: "Table 8 compares OneRec-V2 with OneRec-V1 for one week. The treatment received 5% of traffic and used a 1B model with user feedback only. App stay time rose 0.467% on Kuaishou and 0.741% on Lite. LT7 rose 0.069% and 0.034% respectively. The 400 million daily active users describe platform scale. Figure 1 and Table 7 compare models at 1B parameters."
 caveats:
 - Gains are relative to OneRec-V1, not to a non-OneRec baseline; the A/B used only user-feedback reward signals, to reduce system complexity.
 - In a separate 1% experiment with caching disabled (Appendix D), the paper reports cold-start video views down 44.7% on Kuaishou and 36.7% on Kuaishou Lite, an ecosystem-level cost.
@@ -134,7 +134,7 @@ version_note: This card presents OneRec-V2, one of 3 versions of one system. One
 deployment:
   online_evidence: online_numbers
   scenario: Kuaishou and Kuaishou Lite short-video feeds
-  ab_traffic: 5% traffic group
+  ab_traffic: "5% of traffic in the experimental arm. Control share undisclosed."
   ab_duration: One week
   baseline: OneRec-V1
   online_lifts:
@@ -147,5 +147,9 @@ deployment:
   serving_qps: not_reported
   inference_cost: not_reported
   hardware: L20 GPUs with 62% model FLOPs utilization
+  notes:
+  - "OneRec-V2 ran on L20 with 1B parameters, context length 3000 and beam size 512. It used user feedback only and reported 36 ms latency. The 5% share belongs to the experimental arm against OneRec-V1 over one week."
+  fulltext_refs:
+  - "Table 8 and online setup. 1B, L20, 3000 context, beam 512, 36 ms, 5% treatment."
   basis: full_text
-  checked_on: '2026-10-31'
+  checked_on: '2026-12-27'

@@ -1,0 +1,120 @@
+id: xiaohongshu-moeformer-2026
+name: MoEFormer
+company: Xiaohongshu
+surface: Xiaohongshu advertising ranking across five domains
+year: 2026
+era: deep
+era_reason: A Transformer routes information across experts for multi-domain ranking.
+first_public: 2026-11
+venue: CIKM 2026
+venue_year: 2026
+published_version_checked: true
+primary_source: https://doi.org/10.1145/3799682.3841007
+added_on: '2026-12-27'
+last_verified: '2026-12-27'
+updates: []
+system_type: ads
+evidence_level: production_described
+tldr: MoEFormer treats experts as tokens and restricts what different domains can share. Conversion gains ranged from 0.60% to 6.37% across five domains.
+summary: When a few experts receive most requests, the remaining capacity contributes little. MoEFormer organizes fields, context, reasoning and domain representations as tokens. A mask controls which tokens can interact, while domain-specific transformations preserve local patterns.
+paradigms:
+- multi-task
+- learning-to-rank
+stages:
+- stage: rank
+  model_family: Domain-masked Transformer
+  details: Share context selectively and produce a score for the target domain.
+id_tokenization:
+  approach: null
+  details: null
+features_signals:
+- Field features, request context and domain identity
+training:
+  mode: Joint multi-domain learning
+  objectives:
+  - Route information among experts through masked attention.
+serving_infra: Table 7 compares inference on H20. At FP16, MFU rose from 6.42% to 27.86% while latency rose from 23 to 24 ms.
+scale:
+- metric: Model sizes
+  value: About 5M parameters for OnlineBase and 248M for MoEFormer
+results_reported: Table 5 reports conversion changes in D1, D2, D3, D4 and D5 of +0.60%, +4.87%, +6.37%, +3.87% and +2.03% over 10 days. Table 7 reports 23 and 24 ms for the baseline and MoEFormer.
+caveats:
+- The paper does not provide weights for a traffic-weighted aggregate across domains.
+unknown_fields:
+- Traffic split, latency percentile and serving bill
+sources:
+- title: 'MoEFormer: A Unified Mixture-of-Experts and Transformer Architecture for Multi-Domain Recommendation'
+  url: https://doi.org/10.1145/3799682.3841007
+  type: paper
+version_note: The figures come from the CIKM proceedings.
+fulltext:
+  pdf_url: https://dl.acm.org/doi/pdf/10.1145/3799682.3841007
+  sections_read: CIKM 2026 pp. 2653–2664. Tables 5 and 7, pp. 2659–2660. D1, D2, D3, D4, D5. H20 FP16, 23 vs 24 ms.
+  verified_on: '2026-12-27'
+code:
+  status: official_full
+  checked_on: '2026-12-27'
+  repos:
+  - url: https://github.com/salmon1802/MoEFormer
+    owner: MoEFormer authors
+    official: true
+    note: Public model and dataset instructions. Production ad serving is separate.
+core_idea: Control what is shared between business domains through attention masks instead of routing every example through the same small set of experts.
+deployed_in: Xiaohongshu advertising ranking across five domains
+scale_short: About 5M parameters for OnlineBase and 248M for MoEFormer
+key_result: Conversion +0.60% to +6.37% across domains versus OnlineBase.
+results_table:
+  online:
+  - setting: Advertising A/B, Table 5
+    method: MoEFormer
+    metric: D1 conversion
+    result: +0.60%
+    versus: OnlineBase
+  - setting: Advertising A/B, Table 5
+    method: MoEFormer
+    metric: D2 conversion
+    result: +4.87%
+    versus: OnlineBase
+  - setting: Advertising A/B, Table 5
+    method: MoEFormer
+    metric: D3 conversion
+    result: +6.37%
+    versus: OnlineBase
+  - setting: Advertising A/B, Table 5
+    method: MoEFormer
+    metric: D4 conversion
+    result: +3.87%
+    versus: OnlineBase
+  - setting: Advertising A/B, Table 5
+    method: MoEFormer
+    metric: D5 conversion
+    result: +2.03%
+    versus: OnlineBase
+deployment:
+  online_evidence: online_numbers
+  scenario: Xiaohongshu advertising ranking across five domains
+  ab_traffic: not_reported
+  ab_duration: 10 days
+  baseline: OnlineBase
+  online_lifts:
+  - metric: D1 conversion
+    value: +0.60%
+  - metric: D2 conversion
+    value: +4.87%
+  - metric: D3 conversion
+    value: +6.37%
+  - metric: D4 conversion
+    value: +3.87%
+  - metric: D5 conversion
+    value: +2.03%
+  training_compute: not_reported
+  serving_latency: 24 ms versus 23 ms in Table 7, percentile unspecified
+  serving_qps: not_reported
+  inference_cost: not_reported
+  hardware: NVIDIA H20, FP16
+  notes:
+  - Table 5 reports ΔCost alongside conversions by advertising domain. It does not measure GPU savings. Table 7 separately reports inference latency of 23 ms for OnlineBase and 24 ms for MoEFormer.
+  fulltext_refs:
+  - CIKM 2026 pp. 2653–2664. Tables 5 and 7, pp. 2659–2660. D1, D2, D3, D4, D5. H20 FP16, 23 vs 24 ms.
+  basis: full_text
+  checked_on: '2026-12-27'

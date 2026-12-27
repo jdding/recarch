@@ -24,6 +24,9 @@ decisions:
 - when: 你还没想清楚模型应该写出什么。
   then: 先定这一点，因为它决定了除模型之外你还必须构建什么。DPGR 写出少量意图编码，AIGQ 写出 query 文本，GenPage 写出整个页面。
   cards: [meituan-dpgr-2026, taobao-aigq-2026, netflix-genpage-2026]
+- when: 查询经常重复，用户偏好却在变化。
+  then: 缓存共享前缀，个性化生成后缀。将命中和未命中分开测试，同时核算刷新缓存的成本。
+  cards: [alibaba-reusegr-2026]
 members:
 - id: tiger-google-2023
   approach: 用 RQ-VAE 将物品内容量化为 Semantic ID，再用 Transformer 解码下一个物品的 ID。TIGER 只报告公开数据集上的结果。
@@ -52,7 +55,7 @@ members:
 - id: tencent-sgrec-2026
   approach: 基于 Semantic ID 的小型生成器。LLM 评判器只在训练期间离线使用，服务时不用。
 - id: kuaishou-onesearch-2025
-  approach: 一个 encoder-decoder 为商城搜索生成 item 的 Semantic ID，取代召回、预排序和排序的级联。
+  approach: 初代 OneSearch 替换级联。OneSearch-V2 在训练时利用扩展查询，线上仍然输入原始查询。
 - id: baidu-unique-2026
   approach: 用同一个 Transformer 预测单层语义编码并为召回物品打分。UNIQUE 提供了手机百度约 22.5% 的召回候选，服务使用约 400 块 GPU。
 - id: tencent-tgr-2026
@@ -63,11 +66,19 @@ members:
   approach: 一个跨场景预训练、再按场景微调的生成式召回模型。每个生成的 embedding 做一次最近邻查询，结果条件化把召回预算按结果类型拆分。
 - id: tencent-higr-2025
   approach: 基于 3 级 Semantic ID 的层级 slate 解码器。粗粒度 planner 为每个 slate 位置写一个 embedding，共享的物品生成器解码每个物品的 ID，再用 ORPO 对齐结果。对比的是多阶段系统。
+- id: taobao-ts-gear-2026
+  approach: 在淘宝闪购广告的关键词与向量召回之外，新增按地理位置生成商家的通道。
+- id: alibaba-reusegr-2026
+  approach: 预先计算查询前缀，结合实时历史补全。未命中缓存时走原全在线链路。
+- id: alibaba-trigen-2026
+  approach: 用点击商品引导解码，同时保留独立的历史偏好路径。
+- id: kuaishou-s2t-po-2026
+  approach: 固定线上服务流程，把页面长期奖励分配给生成物品时用到的词元。
 differences:
 - heading: 模型写出的是什么
   text: 大多数系统写出 Semantic ID。DPGR 写出少量意图编码，再让 ANN 搜索为每个编码找到 item。AIGQ 写出 query 文本。URM 让 LLM 根据对目标的文字描述给出一组 item。GenPage 写出整个页面，每一行和每个实体各用一个 token。HiGR 写出整个 slate 的 Semantic ID，规划时每个 slate 位置一个 embedding。先检查这一点，因为它决定了除模型之外你还必须构建什么。
 - heading: 替换召回器、接管级联或新增通道
-  text: DPGR 连续做了三轮实验，每轮 7 天，在 15% 随机流量分桶中进行。三轮均以生产判别式双塔召回为对照，固定下游排序和融合。桶内组间比例未报告。GPR 和 OneSearch 取代整个级联。Gwhere 和 OneRec 使用单阶段系统，HiGR 将展示列表生成器与多阶段系统比较。GEAR、BARGE、URM、AIGQ 和 SnapLGR 新增一路召回。
+  text: DPGR 连续做了三轮实验，每轮 7 天，在 15% 随机流量分桶中进行。三轮均以生产判别式双塔召回为对照，固定下游排序和融合。桶内组间比例未报告。GPR 和 OneSearch 取代整个级联。Gwhere 和 OneRec 使用单阶段系统，HiGR 将展示列表生成器与多阶段系统比较。GEAR、BARGE、URM 和 AIGQ 新增一路召回。SnapLGR 替换的是原有的生成式召回模型。
 - heading: tokenizer 是难点
   text: 有几张卡片把大部分精力花在 Semantic ID 本身。TIGER 加上第四个 token 来区分冲突的 item。QuaSID 把冲突的 item 推开。GEAR 使用旨在避免死码的残差量化器。SnapLGR 加入共同互动损失，提高码本利用率并减少冲突。HiGR 加入前缀级对比损失，让共享前缀的物品彼此接近。UNIQUE 从 128 x 128 的分层结构，改成了 16,384 个编码的单层扁平码本。
 - heading: 延迟测到了哪一步
@@ -76,4 +87,10 @@ differences:
   text: PLUM 把同等增量的候选名额给了对照组 LEM+。URM 预印本报告广告收入提升 3.01%。出版版更换了实验窗口和对照条件，按用户 ID 哈希分桶，整个实验覆盖 5% 的流量，持续 7 天。两组服务配额相同，新增 URM 后广告收入提升 3.13%。表 7 的 2.23% 衡量长尾广告曝光量的增幅，不能读作曝光占比。
 - heading: 同一系统为什么会有不同的对照
   text: GPR 出版版的首版 v1 比原有级联提高了 2.11% 的 GMV。每轮覆盖 20% 流量，持续至少 14 天。后续版本各自对比前一版，增幅不能相加。v4 的增幅在表 4 中为 0.71%，正文写作 0.58%。HiGR 早期预印本写的是 2% 流量，正式论文写明覆盖 5%。与现网多阶段系统相比，平均观看时长提升 1.22%。GPU 需求减少约 60% 来自另一次与 OneRec 同吞吐的比较，此时 HiGR 的 P99 低于 50 ms。
-scope: 资料覆盖 2023 年至 2026 年 11 月的论文、技术报告与官方工程文章，关注生成式召回、Semantic ID 解码与整页或列表生成。
+- heading: 输入和服务流程固定后，实验能解释什么
+  text: TriGen 的对照模型已经看到了点击商品。改变它引导解码的方式后，按流量加权的收入增加 3.27%。OneSearch-V2 和初代都从原始查询直接返回商品。新版对比初代，订单量提升 2.11%。早先的 3.22% 比较的是初代与级联系统。
+  cards: [alibaba-trigen-2026, kuaishou-onesearch-2025]
+- heading: 广告召回的三种改法
+  text: TS-GEAR 在原有候选池之外补充一路。ReuseGR 替换全在线解码，固定配额、排序和竞价，平均 71.45 毫秒只对应已准备前缀的查询。缓存命中和未命中时 P95 分别为 86.40 和 132.50 毫秒。S2T-PO 从同一起始权重出发，固定服务流程，对比不同于 GRPO 的训练目标。它的 Cost 列衡量广告消耗。
+  cards: [taobao-ts-gear-2026, alibaba-reusegr-2026, kuaishou-s2t-po-2026]
+scope: 资料覆盖 2023 年至 2026 年 12 月的论文、技术报告与官方工程文章，关注生成式召回、Semantic ID 解码与整页或列表生成。

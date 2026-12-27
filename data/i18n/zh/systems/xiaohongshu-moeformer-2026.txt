@@ -1,0 +1,48 @@
+surface|小红书五个业务域的广告排序
+era_reason|Transformer 在多域排序中调度专家信息。
+tldr|MoEFormer 将专家表示为词元，限制业务域之间共享的信息。五个域的转化增幅从 0.60% 到 6.37%。
+summary|如果请求集中到少数专家，其余容量就难以发挥作用。MoEFormer 将字段、上下文、推理和业务域表示为词元，用掩码控制交互，再通过各域专用的变换保留局部规律。
+core_idea|用注意力掩码控制业务域之间共享的信息，减轻样本集中到少数专家的问题。
+deployed_in|小红书五个业务域的广告排序
+scale_short|OnlineBase 约 500 万参数，MoEFormer 约 2.48 亿参数
+key_result|相对 OnlineBase，各域转化增幅为 +0.60% 至 +6.37%。
+results_reported|表 5 的 10 天实验中，D1、D2、D3、D4、D5 的转化分别 +0.60%、+4.87%、+6.37%、+3.87%、+2.03%。表 7 的基线与 MoEFormer 延迟分别为 23 和 24 毫秒。
+version_note|数字取自 CIKM 出版全文。
+serving_infra|表 7 在 H20 上比较推理。FP16 下，MFU 从 6.42% 增至 27.86%，延迟从 23 增至 24 毫秒。
+stages.0.model_family|带业务域掩码的 Transformer
+stages.0.details|有选择地共享上下文，为目标域打分。
+features_signals.0|字段特征、请求上下文和业务域标识
+training.mode|多域联合学习
+training.objectives.0|利用带掩码的注意力机制在专家之间分配信息。
+scale.0.metric|模型规模
+scale.0.value|OnlineBase 约 500 万参数，MoEFormer 约 2.48 亿参数
+results_table.online.0.setting|表 5，广告 A/B
+results_table.online.0.metric|D1 转化
+results_table.online.0.versus|线上基线 OnlineBase
+results_table.online.1.setting|表 5，广告 A/B
+results_table.online.1.metric|D2 转化
+results_table.online.1.versus|线上基线 OnlineBase
+results_table.online.2.setting|表 5，广告 A/B
+results_table.online.2.metric|D3 转化
+results_table.online.2.versus|线上基线 OnlineBase
+results_table.online.3.setting|表 5，广告 A/B
+results_table.online.3.metric|D4 转化
+results_table.online.3.versus|线上基线 OnlineBase
+results_table.online.4.setting|表 5，广告 A/B
+results_table.online.4.metric|D5 转化
+results_table.online.4.versus|线上基线 OnlineBase
+caveats.0|论文未给出跨域汇总所需的流量权重。
+unknown_fields.0|分流、延迟分位数与推理费用
+code.repos.0.owner|MoEFormer 作者
+code.repos.0.note|提供模型和数据集说明，未包含生产广告服务。
+deployment.scenario|小红书五个业务域的广告排序
+deployment.ab_duration|10 天
+deployment.baseline|线上基线 OnlineBase
+deployment.serving_latency|表 7 为 24 毫秒，对照 23 毫秒，未注明分位数
+deployment.hardware|英伟达 H20，FP16
+deployment.notes.0|表 5 的 ΔCost 与广告转化按业务域列出，不能用于估算 GPU 节省。表 7 单列推理延迟，OnlineBase 为 23 毫秒，MoEFormer 为 24 毫秒。
+deployment.online_lifts.0.metric|D1 转化
+deployment.online_lifts.1.metric|D2 转化
+deployment.online_lifts.2.metric|D3 转化
+deployment.online_lifts.3.metric|D4 转化
+deployment.online_lifts.4.metric|D5 转化

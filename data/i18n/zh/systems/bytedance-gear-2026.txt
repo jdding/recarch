@@ -1,6 +1,6 @@
 surface|抖音广告召回，作为额外的生成式召回通道加入
 era_reason|召回是对 Semantic ID token 序列的自回归生成，分词器、生成器和重排器端到端联合训练。
-tldr|字节跳动在抖音广告中上线生成式广告召回，包含 BasisRQ 分词器和联合重排头；全局 A/B 每组 5% 流量、7 天：ADSS +0.563%，ADVV +0.658%。
+tldr|抖音广告新增 GEAR 生成式召回通道。7 天实验中，每个实验组占 5% 流量，广告主评分提升 0.563%，广告主价值提升 0.658%。
 summary|GEAR 训练一个 item 分词器，用前缀感知的 BasisRQ 量化双塔 item embedding，这是一种残差量化器，其码本由正交基重新参数化，以避免死码；再配一个小型 encoder-decoder 生成器，通过 beam search 解码 item token 序列；以及一个重排头，多花一步解码来为共享同一 token 序列的 item 排序。它在抖音广告中作为额外的召回通道，与现有的稠密召回系统并行运行。
 core_idea|把 item embedding 量化成 token 序列，并作为额外的召回通道解码。
 deployed_in|抖音广告召回，作为额外的生成式通道
@@ -9,7 +9,7 @@ key_result|在抖音广告上做 7 天线上 A/B，GEAR 作为额外召回路径
 results_reported|抖音广告线上 A/B，7 天，每个实验组 5% 流量，GEAR 作为额外召回路径，对比没有它的线上系统：ADSS +0.563%，ADVV +0.658%；新广告主冷启动激活率 +1.46%。子集消融，指标为 ADSS 和 ADVV：GEAR +0.446/+0.498，去掉前缀感知 BasisRQ 为 +0.288/+0.219，去掉重排为 +0.358/+0.341，去掉 secpm 重加权为 +0.395/+0.354。分词器分析见表 2：前缀感知 BasisRQ，码本大小 2048、512、128，利用率 8.83%，碰撞率 52.3%，MSE 1.82e-3；带 EMA 的普通 RQ 分别为 4.22%、84.2%、2.32e-3。
 version_note|30 Sep 2026 的 arXiv v1 是最新版本；2026-10-30 查看 arXiv 页面时只有 v1。论文标注为预印本，没有找到发表会议。
 serving_infra|流式训练，参数服务器保存每个 item 的 token 序列和 embedding；准实时索引构建器以分钟级刷新类似 CSR 的索引，并随模型一起发布；带 KV 缓存的 beam search、token 生成、序列到 item 的展开以及 item 打分都在同一个计算图里；重排器打分使用 INT4 的用户和 item embedding。
-stages.0.model_family|Encoder-decoder 生成器：编码器把非序列用户特征，即 28 个分组 token、长度 200 的点击序列和长度 100 的转化序列，投影成共享的 key 和 value；2 层解码器，6 个头，head dim 64，门控 FFN 384，通过 cross-attention 和 beam search 生成 3 个 token，宽度分别为 256、256、512。
+stages.0.model_family|编码器把 28 组特征、长度为 200 的点击序列和长度为 100 的转化序列映射为共享的键和值。解码器有 2 层、6 个宽度为 64 的注意力头和宽度为 384 的门控前馈层，依次用 256、256 和 512 的束宽生成 3 个词元。
 stages.0.details|每个生成的 token 序列通过准实时的类 CSR 索引展开成对应的 item，索引以分钟级刷新；重排头用 INT4 点积为 item 打分，并按序列截断。
 id_tokenization.approach|在双塔 item embedding 之上的三层前缀感知 BasisRQ，与生成器联合训练
 id_tokenization.details|码本大小 2048、512、128，码维度 128，item embedding 维度 96；通过 5 次 Newton-Schulz 迭代得到正交基；仿射码本变换以前面的码为条件；token 序列和 item embedding 按 item 存在参数服务器里，并通过流式训练更新。
@@ -56,3 +56,4 @@ deployment.ab_traffic|每个实验组占总流量的 5%
 deployment.ab_duration|7 天
 deployment.baseline|没有 GEAR 通道的线上系统
 deployment.online_lifts.2.metric|新广告主冷启动激活率
+deployment.notes.0|GEAR 与原有向量召回并行，其他组件保持不变。每个实验组分到 5% 的流量，持续 7 天。新增通道后 ADSS 提升 0.563%，ADVV 提升 0.658%。

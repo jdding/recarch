@@ -12,11 +12,11 @@ venue_year: null
 published_version_checked: null
 primary_source: "https://arxiv.org/abs/2609.39327"
 added_on: "2026-10-30"
-last_verified: "2026-10-30"
+last_verified: '2026-12-27'
 updates: []
 system_type: ads
 evidence_level: production_described
-tldr: "ByteDance generative ad retrieval with BasisRQ tokenizer and a joint reranking head on Douyin Ads; global A/B on 5% traffic per group for 7 days: ADSS +0.563%, ADVV +0.658%."
+tldr: "GEAR adds a generative ad retrieval path on Douyin. In a 7-day test with 5% of traffic per treatment, advertiser score rose 0.563% and advertiser value rose 0.658%."
 summary: 'GEAR trains an item tokenizer that quantizes two-tower item embeddings with prefix-aware BasisRQ, a residual quantizer whose codebook is re-parameterized by an orthogonal basis to avoid dead codes, a small encoder-decoder generator that decodes item token sequences by beam search, and a reranking head that spends one extra decoder step to order the items that share a token sequence. It runs as an additional retrieval channel next to the existing dense retrieval systems on Douyin Ads.'
 paradigms:
 - semantic-id
@@ -24,7 +24,7 @@ paradigms:
 - learning-to-rank
 stages:
 - stage: retrieval
-  model_family: 'Encoder-decoder generator: encoder projects non-sequence user features (28 group tokens), a 200-step click sequence and a 100-step conversion sequence into shared keys/values; 2-layer decoder (6 heads, head dim 64, gated FFN 384) with cross-attention generates 3 tokens by beam search (widths 256, 256, 512).'
+  model_family: "The encoder maps 28 feature groups, 200 clicks and 100 conversions into shared keys and values. The 2-layer decoder uses 6 heads of width 64 and a gated FFN of width 384. It generates 3 tokens at beam widths 256, 256 and 512."
   details: 'Each generated token sequence is expanded to its items through a nearline CSR-like index (refreshed at minute level); the reranking head scores items with INT4 dot products and truncates per sequence.'
 id_tokenization:
   approach: Three-layer prefix-aware BasisRQ over two-tower item embeddings, trained jointly with the generator
@@ -48,7 +48,7 @@ scale:
 - metric: Tokenizer codebook
   value: 2048 x 512 x 128
   note: Three-layer prefix-aware BasisRQ
-results_reported: 'Online A/B on Douyin Ads, 7 days, 5% of traffic per treatment group, GEAR as an extra retrieval path vs the production system without it: ADSS +0.563%, ADVV +0.658%; cold-start activation rate of new advertisers +1.46%. Subset ablation (ADSS/ADVV): GEAR +0.446/+0.498, w/o prefix-aware BasisRQ +0.288/+0.219, w/o rerank +0.358/+0.341, w/o secpm reweight +0.395/+0.354. Tokenizer analysis per Table 2: prefix-aware BasisRQ (2048, 512, 128) utilization 8.83%, collision rate 52.3%, MSE 1.82e-3; vanilla RQ with EMA 4.22%, 84.2%, 2.32e-3.'
+results_reported: 'Online A/B on Douyin Ads, 7 days, 5% of traffic per treatment group, GEAR as an extra retrieval path vs the production system without it: ADSS +0.563%, ADVV +0.658%; cold-start activation rate of new advertisers +1.46%. Subset ablations report ADSS and ADVV in that order. GEAR +0.446/+0.498, without prefix-aware BasisRQ +0.288/+0.219, without rerank +0.358/+0.341, without secpm reweight +0.395/+0.354. Tokenizer analysis per Table 2: prefix-aware BasisRQ (2048, 512, 128) utilization 8.83%, collision rate 52.3%, MSE 1.82e-3; vanilla RQ with EMA 4.22%, 84.2%, 2.32e-3.'
 caveats:
 - 'arXiv preprint (v1); no peer-reviewed venue found, so there is no published version to check.'
 - 'The paper reports revenue-style metrics (ADSS, ADVV) as relative gains only; no absolute values, confidence intervals or per-segment results.'
@@ -133,5 +133,9 @@ deployment:
   serving_qps: not_reported
   inference_cost: not_reported
   hardware: not_reported
+  notes:
+  - "GEAR ran alongside the existing dense retrievers. All other components stayed fixed. Each treatment received 5% of traffic for 7 days. The additional path lifted ADSS by 0.563% and ADVV by 0.658%."
+  fulltext_refs:
+  - "Online A/B, Table 1. Additional channel on Douyin Ads, 7 days, 5% per treatment. ADSS +0.563%, ADVV +0.658%."
   basis: full_text
-  checked_on: '2026-10-31'
+  checked_on: '2026-12-27'

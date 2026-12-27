@@ -1,0 +1,45 @@
+surface|快手小游戏与小说阅读场景的广告召回
+era_reason|策略更新作用于解码语义标识的生成模型。
+tldr|S2T-PO 将后续互动的收益分配给生成页面时用到的词元。相对 GRPO，小游戏和小说阅读场景的广告主价值分别提升 2.56% 和 9.36%。
+summary|一次曝光可能影响用户在同一会话中的后续行为。多个评估模型共同估计页面长期价值，并下调不确定的估计。页面的相对优势先分给物品，再分给对应生成路径上的词元。
+core_idea|根据页面的长期效果判断应强化哪些词元选择。
+deployed_in|快手小游戏与小说阅读场景的广告召回
+scale_short|小游戏每组数千万次广告曝光
+key_result|对比 GRPO，小游戏 ADVV +2.56%，小说阅读 ADVV +9.36%。
+results_reported|表 5 中，S2T-PO 在小游戏和小说阅读场景的 ADVV 分别提升 2.56% 和 9.36%。相应曝光量 +0.65% 和 +0.83%，广告消耗 +0.54% 和 +0.62%。
+version_note|作者稿标注 KDD 2027，尚未核实会议出版版。
+serving_infra|两组使用相同骨干网络和服务流程。作者报告随后在多个广告场景全量部署。
+stages.0.model_family|完成后训练的生成策略
+stages.0.details|保持线上服务流程不变，改变策略从会话结果中学习的方式。
+id_tokenization.approach|物品语义标识
+id_tokenization.details|沿着物品生成路径分配词元级收益。
+features_signals.0|会话互动、页面构成和物品生成路径
+training.mode|从会话到词元的策略优化
+training.objectives.0|保守估计页面优势，根据词元贡献调整更新权重。
+scale.0.metric|实验规模
+scale.0.value|小游戏每组数千万次广告曝光
+results_table.online.0.setting|表 5，广告 A/B
+results_table.online.0.metric|小游戏 ADVV
+results_table.online.0.versus|从同一起始权重训练的 GRPO
+results_table.online.1.setting|表 5，广告 A/B
+results_table.online.1.metric|小说阅读 ADVV
+results_table.online.1.versus|从同一起始权重训练的 GRPO
+results_table.online.2.setting|表 5，广告 A/B
+results_table.online.2.metric|小游戏广告消耗
+results_table.online.2.versus|从同一起始权重训练的 GRPO
+results_table.online.3.setting|表 5，广告 A/B
+results_table.online.3.metric|小说阅读广告消耗
+results_table.online.3.versus|从同一起始权重训练的 GRPO
+caveats.0|广告主价值衡量已交付流量的可收费价值，不能用来表示用户长期留存。
+unknown_fields.0|实验总流量占比和线上推理算力
+code.repos.0.owner|S2T-PO 作者
+code.repos.0.note|作者公开核心算法与后训练接口，数据集和生产服务另需准备。
+deployment.scenario|快手小游戏与小说阅读场景的广告召回
+deployment.ab_traffic|按设备固定随机分组，两组流量相等，合计占比未披露
+deployment.ab_duration|7 天
+deployment.baseline|从同一起始权重训练的 GRPO
+deployment.notes.0|表 5 的 Cost 是即期广告消耗，小游戏增加 0.54%，小说阅读增加 0.62%。两组保持服务流程不变，未披露推理费用。
+deployment.online_lifts.0.metric|小游戏 ADVV
+deployment.online_lifts.1.metric|小说阅读 ADVV
+deployment.online_lifts.2.metric|小游戏广告消耗
+deployment.online_lifts.3.metric|小说阅读广告消耗

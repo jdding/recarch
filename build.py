@@ -95,6 +95,7 @@ def load_cards():
             if p not in PARADIGMS: errs.append(f"{n}: unknown paradigm {p}")
         for s in c.get("stages", []):
             if s.get("stage") not in STAGES: errs.append(f"{n}: unknown stage {s.get('stage')}")
+        if not isinstance(c.get("id_tokenization"), dict): errs.append(f"{n}: id_tokenization must be a mapping, use null values for unreported fields")
         if not c.get("sources"): errs.append(f"{n}: needs >=1 source")
         for s in c.get("sources", []):
             if not str(s.get("url","")).startswith("https://") or not s.get("title"): errs.append(f"{n}: bad source {s}")

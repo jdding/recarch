@@ -1,0 +1,114 @@
+id: kuaishou-s2t-po-2026
+name: S2T-PO
+company: Kuaishou
+surface: Kuaishou ad retrieval in mini-games and the novel reader
+year: 2026
+era: generative
+era_reason: The policy updates a generator that decodes semantic identifiers.
+first_public: 2026-12
+venue: null
+venue_year: null
+published_version_checked: null
+primary_source: https://arxiv.org/html/2612.35210v1
+added_on: '2026-12-27'
+last_verified: '2026-12-27'
+updates: []
+system_type: ads
+evidence_level: production_described
+tldr: S2T-PO assigns credit for later engagement to the tokens that produced a page. Advertiser value rose 2.56% in mini-games and 9.36% in the novel reader versus GRPO.
+summary: An impression can affect what a user does later in a session. An ensemble estimates long-term page value and discounts uncertain estimates. Relative page advantages pass to items and then to the tokens along their generation paths.
+paradigms:
+- rl-alignment
+- generative-retrieval
+- semantic-id
+stages:
+- stage: retrieval
+  model_family: Post-trained generative policy
+  details: Keep the serving pipeline fixed and change how the policy learns from session outcomes.
+id_tokenization:
+  approach: Semantic item IDs
+  details: Follow the item generation path to assign token-level credit.
+features_signals:
+- Session engagement, page composition and item paths
+training:
+  mode: Session-to-token policy optimization
+  objectives:
+  - Estimate a conservative page advantage and weight token updates by their contribution.
+serving_infra: Both arms use the same backbone and serving pipeline. The authors report subsequent production rollout across multiple advertising scenarios.
+scale:
+- metric: Experiment volume
+  value: Tens of millions of mini-game ad impressions per arm
+results_reported: In Table 5, S2T-PO lifts ADVV by 2.56% and 9.36% in mini-games and the novel reader. The corresponding exposure changes are +0.65% and +0.83%, with ad consumption +0.54% and +0.62%.
+caveats:
+- Advertiser value is a measure of chargeable value for delivered traffic. Longer-term user retention is not measured by that figure.
+unknown_fields:
+- Total experiment share and serving compute
+sources:
+- title: 'From Sessions to Tokens: Pathwise Credit Assignment for Long-Term User Engagement in Generative Recommendation'
+  url: https://arxiv.org/html/2612.35210v1
+  type: paper
+version_note: The author manuscript names KDD 2027. A proceedings edition has not been verified.
+fulltext:
+  pdf_url: https://arxiv.org/pdf/2612.35210v1
+  sections_read: Sections 3 and 4, Table 5. Fixed device assignment for 7 days, same checkpoint, architecture and serving. ADVV +2.56% and +9.36%.
+  verified_on: '2026-12-27'
+code:
+  status: official_full
+  checked_on: '2026-12-27'
+  repos:
+  - url: https://github.com/Applied-Machine-Learning-Lab/KDD2027-S2TPO
+    owner: S2T-PO authors
+    official: true
+    note: The release includes the method and post-training interfaces. Datasets and production serving are separate.
+core_idea: Use the long-term page outcome to decide which token choices to reinforce.
+deployed_in: Kuaishou ad retrieval in mini-games and the novel reader
+scale_short: Tens of millions of mini-game ad impressions per arm
+key_result: ADVV +2.56% in mini-games and +9.36% in the novel reader versus GRPO.
+results_table:
+  online:
+  - setting: Advertising A/B, Table 5
+    method: S2T-PO
+    metric: Mini-games ADVV
+    result: +2.56%
+    versus: GRPO from the same initial checkpoint
+  - setting: Advertising A/B, Table 5
+    method: S2T-PO
+    metric: Novel reader ADVV
+    result: +9.36%
+    versus: GRPO from the same initial checkpoint
+  - setting: Advertising A/B, Table 5
+    method: S2T-PO
+    metric: Mini-games ad consumption
+    result: +0.54%
+    versus: GRPO from the same initial checkpoint
+  - setting: Advertising A/B, Table 5
+    method: S2T-PO
+    metric: Novel reader ad consumption
+    result: +0.62%
+    versus: GRPO from the same initial checkpoint
+deployment:
+  online_evidence: online_numbers
+  scenario: Kuaishou ad retrieval in mini-games and the novel reader
+  ab_traffic: Equal traffic per arm, fixed assignment by device, total share undisclosed
+  ab_duration: 7 days
+  baseline: GRPO from the same initial checkpoint
+  online_lifts:
+  - metric: Mini-games ADVV
+    value: +2.56%
+  - metric: Novel reader ADVV
+    value: +9.36%
+  - metric: Mini-games ad consumption
+    value: +0.54%
+  - metric: Novel reader ad consumption
+    value: +0.62%
+  training_compute: not_reported
+  serving_latency: not_reported
+  serving_qps: not_reported
+  inference_cost: not_reported
+  hardware: not_reported
+  notes:
+  - Cost in Table 5 measures immediate ad consumption, up 0.54% in mini-games and 0.62% in the novel reader. Both arms kept the serving pipeline fixed. No inference bill was reported.
+  fulltext_refs:
+  - Sections 3 and 4, Table 5. Fixed device assignment for 7 days, same checkpoint, architecture and serving. ADVV +2.56% and +9.36%.
+  basis: full_text
+  checked_on: '2026-12-27'

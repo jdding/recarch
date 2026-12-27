@@ -69,14 +69,8 @@ def norm(t): return re.sub(r"[^a-z0-9 ]", "", (t or "").lower().replace("-", " "
 def sim(a, b): return difflib.SequenceMatcher(None, norm(a), norm(b)).ratio()
 
 def ids_of(c):
-    dois, arx = [], []
-    urls = [c["primary_source"]] + [s["url"] for s in c["sources"]]
-    for u in urls:
-        m = re.search(r"doi\.org/(10\.\S+)$", u, re.I)
-        if m and m.group(1).lower() not in dois: dois.append(m.group(1).lower())
-        m = re.search(r"arxiv\.org/abs/(\d{4}\.\d{4,5})", u)
-        if m and m.group(1) not in arx: arx.append(m.group(1))
-    return dois, arx
+    ids = ids_from_urls([c["primary_source"]] + [s["url"] for s in c["sources"]])
+    return [v for k, v in ids if k == "doi"], [v for k, v in ids if k == "arxiv"]
 
 S2CACHE = {}   # "DOI:x"/"arXiv:y" -> record or None (not in S2); filled by one POST /paper/batch (unauthenticated GETs get 429 constantly)
 
@@ -142,7 +136,7 @@ def ids_from_urls(urls):
     for u in urls:
         m = re.search(r"doi\.org/(10\.\S+)$", u, re.I)
         if m and m.group(1).lower() not in dois: dois.append(m.group(1).lower())
-        m = re.search(r"arxiv\.org/abs/(\d{4}\.\d{4,5})", u)
+        m = re.search(r"arxiv\.org/(?:abs|pdf|html)/(\d{4}\.\d{4,5})", u)
         if m and m.group(1) not in arx: arx.append(m.group(1))
     return [("doi", d) for d in dois] + [("arxiv", a) for a in arx]
 

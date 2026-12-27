@@ -1,5 +1,5 @@
 title: Industrial pre-ranking
-summary: How Instagram, Toutiao, Tencent and Google Discover decide what reaches the expensive ranker.
+summary: How production systems decide which candidates deserve deeper scoring and how much computation can be reused.
 problem: A cheap early pass saves work but can discard the very items that the final ranker would promote.
 question: Which candidates deserve expensive scoring, and how can we measure what the early stage loses?
 framing:
@@ -19,6 +19,9 @@ decisions:
     then: Measure stale impressions and dismissals alongside engagement. Hold each filter back separately to estimate its own contribution.
     cards:
       - google-discover-sdf-2026
+  - when: The same ad features are scored on both sides of bidding.
+    then: Test whether cached intermediate states survive filtering. Measure timeout fallback, tail latency and machine demand at the same load.
+    cards: [alibaba-omniprerank-2026]
 members:
   - id: instagram-explore-2023
     approach: Distill the later ranker into a two-tower model that can reuse item embeddings.
@@ -28,6 +31,8 @@ members:
     approach: Learn feature interactions during training while keeping the towers separate at serving time.
   - id: google-discover-sdf-2026
     approach: Filter superseded stories and items whose relevance has faded before ranking.
+  - id: alibaba-omniprerank-2026
+    approach: Carry shallow states across bidding and continue deep scoring only for the shortlisted ads.
 differences:
   - heading: Where the additional signal comes from
     text: Explore learns which candidates the next ranker would keep. HIT learns user–ad interactions during training. In the five-day test against MVKE, both arms used identical downstream modules. The abstract and Table 4 agree on GMV up 1.66% and ROI up 1.55%. A sentence in the results section assigns 1.55% to GMV. The labeled columns resolve the discrepancy.
@@ -44,3 +49,6 @@ differences:
     cards:
       - bytedance-hap-2026
       - google-discover-sdf-2026
+  - heading: What survives the first pass?
+    text: HAP routes about 30% of each request to a stronger model. OmniPreRank also keeps the computation already done on the survivors. Deep scoring narrows the pool from 2,000 to 400. Compared with separate production models, RPM rose 2.14% and P99 went from 40 to 45 ms. The estimate of 36.7% fewer machines assumes the same request load.
+    cards: [bytedance-hap-2026, alibaba-omniprerank-2026]

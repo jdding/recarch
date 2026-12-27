@@ -1,0 +1,54 @@
+surface|Pinterest 图片搜索的主双塔召回通道
+era_reason|线上仍是双塔召回，智能体在离线阶段修改权重。
+tldr|智能体直接修改训练好的权重，线上推理流程不变。A2 组中，该通道归因的人均收藏增加 10.7%，人均长点击下降 24.9%。
+summary|智能体选择要改的权重，在缓存数据上测试修改效果，再据此设计下一轮操作。优化目标决定了取舍。偏向收藏的修改会改变送入公共排序模型的图片，也会改变其他召回通道获得的曝光。
+core_idea|让智能体提出权重修改方案，用产品关注的用户行为检验效果。
+deployed_in|Pinterest 图片搜索的主双塔召回通道
+scale_short|双塔共 1.47 亿参数
+key_result|A2 对比线上模型，仅计该通道归因，人均收藏 +10.7%，人均长点击 −24.9%。
+results_reported|表 4 各组分别与线上模型比较。A2、B2、C2 的通道归因人均收藏分别增加 10.7%、8.4%、9.6%，人均长点击分别下降 24.9%、14.6%、23.2%。
+version_note|线上结果取自 arXiv 作者稿，尚未确认独立的出版版本。
+serving_infra|修改引擎离线运行，线上沿用原计算图。
+stages.0.model_family|大模型搜索权重修改方案
+stages.0.details|组合多次修改，复用缓存的激活值，通过前向计算评估候选方案。
+stages.1.model_family|图片搜索双塔
+stages.1.details|将修改后的权重加载到原召回服务，结果进入公共排序。
+features_signals.0|查询与图片表示
+features_signals.1|收藏、放大查看和长点击
+training.mode|对已训练权重做前向评估
+training.objectives.0|比较不同召回目标，同时限制其他行为指标的损失。
+scale.0.metric|线上召回模型
+scale.0.value|双塔共 1.47 亿参数
+results_table.online.0.setting|表 4，按该通道人均归因
+results_table.online.0.metric|A2 人均收藏
+results_table.online.0.versus|线上图片搜索双塔
+results_table.online.1.setting|表 4，按该通道人均归因
+results_table.online.1.metric|B2 人均收藏
+results_table.online.1.versus|线上图片搜索双塔
+results_table.online.2.setting|表 4，按该通道人均归因
+results_table.online.2.metric|C2 人均收藏
+results_table.online.2.versus|线上图片搜索双塔
+results_table.online.3.setting|表 4，按该通道人均归因
+results_table.online.3.metric|A2 人均长点击
+results_table.online.3.versus|线上图片搜索双塔
+results_table.online.4.setting|表 4，按该通道人均归因
+results_table.online.4.metric|B2 人均长点击
+results_table.online.4.versus|线上图片搜索双塔
+results_table.online.5.setting|表 4，按该通道人均归因
+results_table.online.5.metric|C2 人均长点击
+results_table.online.5.versus|线上图片搜索双塔
+caveats.0|线上比较不同权重的效果，无法据此衡量研发效率或智能体自主工作的收益。
+unknown_fields.0|全站新增收藏和线上服务绝对成本
+code.note|尚未核实该论文的公开实现。
+deployment.scenario|Pinterest 图片搜索的主双塔召回通道
+deployment.ab_traffic|用户占比 1%，每组约 1000 万人
+deployment.ab_duration|约一周
+deployment.baseline|线上图片搜索双塔
+deployment.notes.0|排序模型给了该通道更多曝光，其他通道的曝光受挤压。A2 的通道归因人均收藏增加 10.7%，人均长点击却下降 24.9%。全站收藏净变化未报告。
+deployment.online_lifts.0.metric|A2 人均收藏
+deployment.online_lifts.1.metric|B2 人均收藏
+deployment.online_lifts.2.metric|C2 人均收藏
+deployment.online_lifts.3.metric|A2 人均长点击
+deployment.online_lifts.4.metric|B2 人均长点击
+deployment.online_lifts.5.metric|C2 人均长点击
+deployment.training_compute|每轮修改平均消耗 8.6 GPU 小时。找到论文所报最优模型用了 4 轮，相当于一次场景微调计算量的 24.6%。后者用 8 张 A100，共约 140 GPU 小时。

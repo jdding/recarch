@@ -11,7 +11,7 @@ venue_year: null
 published_version_checked: null
 primary_source: https://arxiv.org/abs/2608.24295
 added_on: '2026-11-26'
-last_verified: '2026-11-26'
+last_verified: '2026-12-27'
 system_type: recommendation
 evidence_level: production_described
 tldr: Taobao generates personalized queries on the phone and retrieves items in the cloud. Ambiguous or expensive requests can use a stronger service.
@@ -31,7 +31,7 @@ features_signals:
 training:
   mode: Domain adaptation, supervised alignment, quality-gated reinforcement learning and distillation
   objectives:
-    - Predict a grounded and valid product query from the available behavior.
+    - Predict a grounded and valid product query from the available behavior
     - Reduce reasoning cost only for outputs that satisfy the quality gate.
   notes: The teacher trains with explicit reasoning. The compressed student learns from its queries and selected intermediate representations.
 serving_infra: The phone runs a mixed-precision, structurally compressed student and routes difficult or over-budget requests to a stronger service. Query recall is served by the product retrieval stack.
@@ -61,7 +61,7 @@ versions:
     first_public: '2026-08'
     source: https://arxiv.org/abs/2608.24295
     note: Adds adaptive reasoning and device-cloud routing, and reports query path contribution by client platform.
-version_note: This card presents the August technical report. The original production A/B belongs to the earlier SIGIR system.
+version_note: "This card tracks phone-generated queries. Its earlier A/B belongs to the SIGIR system. Server-side RecGPT has a separate lineage."
 code:
   status: none
   checked_on: '2026-11-26'
@@ -97,8 +97,10 @@ deployment:
   hardware: Mobile accelerator benchmark path. Chip and device models are undisclosed.
   notes:
     - Exposure shares are absolute online traffic measurements. The latency figures come from a separate serving benchmark.
+    - "Table 8 measures the share of exposed page views supplied by phone-generated queries, 0.12% on Android and 0.18% on iOS. The server RecGPT experiment compares generations of the server model on different metrics."
   fulltext_refs:
     - Section 4.3 describes the routing decision. Section 10.4 and Table 8 report contributions and user coverage for the client query paths.
     - Section 10.8 and Figure 12 give the accelerator latency comparison against the reference model.
+    - "RecGPT-Mobile-V2 Table 8. Exposure contributions 0.12% and 0.18%."
   basis: full_text
-  checked_on: '2026-11-26'
+  checked_on: '2026-12-27'

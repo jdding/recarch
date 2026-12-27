@@ -1,0 +1,105 @@
+id: taobao-ts-gear-2026
+name: TS-GEAR
+company: Alibaba
+surface: Taobao Shangou search advertising
+year: 2026
+era: generative
+era_reason: An encoder-decoder generates merchant IDs with geographic prefixes.
+first_public: 2026-11
+venue: null
+venue_year: null
+published_version_checked: null
+primary_source: https://arxiv.org/html/2611.12180v2
+added_on: '2026-12-27'
+last_verified: '2026-12-27'
+updates: []
+system_type: ads
+evidence_level: production_described
+tldr: TS-GEAR starts generation from reachable areas and adds merchants to the existing retrieval pool. Ad revenue rose 4.2% in a 7-day test.
+summary: A relevant merchant may be too far away to deliver. The system looks up reachable geographic prefixes before decoding content codes. Existing keyword and vector channels continue to serve the same request. Ranking and bidding consume the merged candidates.
+paradigms:
+- semantic-id
+- generative-retrieval
+- rl-alignment
+stages:
+- stage: retrieval
+  model_family: Geo-constrained encoder-decoder
+  details: Prefill at most 9 geographic prefixes and reuse their cached states.
+id_tokenization:
+  approach: Geo-semantic ID
+  details: Geohash cells precede residual codes of merchant representations.
+features_signals:
+- Search query and current location
+- Merchant attributes and user history
+training:
+  mode: Supervised training followed by GMPO
+  objectives:
+  - Align generated paths with multiple advertising objectives.
+serving_infra: TensorRT with mixed precision on A10. Geographic prefill skips the first two decoding steps.
+scale:
+- metric: Full rollout
+  value: Over 150M search requests per day
+results_reported: Table 5 reports ad impressions +3.8%, ad efficiency +0.4% and revenue +4.2% with the 0.1B model. The authors report p < 0.01 for all three.
+caveats:
+- This is a Taobao Shangou system. Douyin GEAR has a different ad inventory and experiment.
+unknown_fields:
+- Traffic shares by arm and measured latency percentiles
+sources:
+- title: 'TS-GEAR: Taobao Shangou GEnerative Ad Retrieval'
+  url: https://arxiv.org/html/2611.12180v2
+  type: paper
+version_note: The online results come from the author manuscript on arXiv. A separate proceedings edition is unconfirmed.
+fulltext:
+  pdf_url: https://arxiv.org/pdf/2611.12180v2
+  sections_read: Sections 3 and 4.3, Table 5. 0.1B, 20% traffic for 7 days, A10 budget 70 ms, over 150M searches daily. Revenue +4.2%.
+  verified_on: '2026-12-27'
+code:
+  status: none
+  checked_on: '2026-12-27'
+  repos: []
+  note: No public implementation was verified for this paper.
+core_idea: Use location to decide where decoding can start, then learn which merchants to retrieve.
+deployed_in: Taobao Shangou search advertising
+scale_short: Over 150M search requests per day
+key_result: Ad revenue +4.2% after adding the new retrieval channel.
+results_table:
+  online:
+  - setting: Search ads, Table 5
+    method: TS-GEAR
+    metric: Ad impressions
+    result: +3.8%
+    versus: Existing channels including keyword matching and two-tower retrieval
+  - setting: Search ads, Table 5
+    method: TS-GEAR
+    metric: Ad efficiency
+    result: +0.4%
+    versus: Existing channels including keyword matching and two-tower retrieval
+  - setting: Search ads, Table 5
+    method: TS-GEAR
+    metric: Ad revenue
+    result: +4.2%
+    versus: Existing channels including keyword matching and two-tower retrieval
+deployment:
+  online_evidence: online_numbers
+  scenario: Taobao Shangou search advertising
+  ab_traffic: 20% of traffic overall
+  ab_duration: 7 days
+  baseline: Existing channels including keyword matching and two-tower retrieval
+  online_lifts:
+  - metric: Ad impressions
+    value: +3.8%
+  - metric: Ad efficiency
+    value: +0.4%
+  - metric: Ad revenue
+    value: +4.2%
+  training_compute: not_reported
+  serving_latency: 70 ms budget, measured percentile undisclosed
+  serving_qps: not_reported
+  inference_cost: not_reported
+  hardware: NVIDIA A10
+  notes:
+  - The 70 ms figure is a latency budget for TS-GEAR on A10. The paper reports no matching measured percentile. The 4.2% revenue gain comes from adding this channel alongside existing retrieval.
+  fulltext_refs:
+  - Sections 3 and 4.3, Table 5. 0.1B, 20% traffic for 7 days, A10 budget 70 ms, over 150M searches daily. Revenue +4.2%.
+  basis: full_text
+  checked_on: '2026-12-27'

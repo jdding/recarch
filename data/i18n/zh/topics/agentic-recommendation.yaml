@@ -27,6 +27,8 @@ members:
     approach: 在近线推断需求和选择召回工具，为现有线上排序提供补充候选。
   - id: meta-shape-your-feed-2026
     approach: 将用户反馈写入语义画像，结合现有互动分筛除或重排候选。
+  - id: taobao-recgpt-2025
+    approach: 规划器把推断出的兴趣交给专家，专家将标签和商品标识传给召回模型，由后者选出信息流候选。
 differences:
   - heading: Agent 给推荐组件传什么
     text: RecBot 传有类型的约束和偏好。Spotify 用请求和当前收听会话决定下一步操作。Meta 保留语义兴趣画像。EvoRec 输出召回计划和候选查询。
@@ -40,6 +42,9 @@ differences:
   - heading: 怎样单独衡量一次工具调用的价值
     text: RecBot 和 Spotify 的实验衡量了整套体验。要单独检验过滤工具，可以固定交互入口和候选池，只改变过滤步骤。Meta 分别观察反馈入口和下游信息流的表现。EvoRec 新增候选通路时保留了原有的下游排序。
     cards: [alibaba-recbot-2025, spotify-conversational-agent-2026, meta-shape-your-feed-2026, kuaishou-evorec-2026]
+  - heading: Agent 可以把什么交给商品召回模型？
+    text: RecBot 从用户的明确指令出发。淘宝 RecGPT 的规划器读取行为记忆，由专家把推断的需求表达为文本标签和商品标识，再交给召回模型联合选品。相对上一代 RecGPT，混合信息流 GMV 提升 3.97%。同时改变的还有记忆和推理方式，无法单独归因于两种信号的联合使用。
+    cards: [alibaba-recbot-2025, taobao-recgpt-2025]
 readings:
   - InteRecAgent 把对话规划器接到独立的查询、召回和排序工具。
   - TAIRA 研究如何用学到的规划模式协调推荐子任务。

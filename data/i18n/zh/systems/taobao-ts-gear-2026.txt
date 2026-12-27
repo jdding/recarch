@@ -1,0 +1,43 @@
+surface|淘宝闪购搜索广告
+era_reason|编码器和解码器生成带地理前缀的商家标识。
+tldr|TS-GEAR 从可达区域开始生成商家，补充已有召回池。7 天实验中广告收入提升 4.2%。
+summary|相关商家可能超出配送范围。系统先查可达区域对应的地理前缀，再解码内容编码。原有关键词和向量通道并行工作，候选合流后参加排序与竞价。
+core_idea|先根据位置确定解码起点，再学习召回哪些商家。
+deployed_in|淘宝闪购搜索广告
+scale_short|每日超过 1.5 亿次搜索请求
+key_result|新增召回通道后广告收入 +4.2%。
+results_reported|表 5 中，使用 1 亿参数模型后，广告曝光 +3.8%、广告效率 +0.4%、收入 +4.2%。三项均报告 p < 0.01。
+version_note|线上结果取自 arXiv 作者稿，尚未确认独立的出版版本。
+serving_infra|A10 上用 TensorRT 混合精度推理。预填充地理前缀后可以跳过前两步解码。
+stages.0.model_family|带地理约束的编码器和解码器
+stages.0.details|预填充最多 9 个地理前缀，复用缓存状态。
+id_tokenization.approach|地理语义标识
+id_tokenization.details|先编码地理网格，再对商家向量做残差量化。
+features_signals.0|搜索词与当前位置
+features_signals.1|商家属性与用户历史
+training.mode|监督训练后使用 GMPO 对齐
+training.objectives.0|让生成路径兼顾多个广告目标。
+scale.0.metric|全量部署
+scale.0.value|每日超过 1.5 亿次搜索请求
+results_table.online.0.setting|表 5，搜索广告
+results_table.online.0.metric|广告曝光
+results_table.online.0.versus|含关键词和双塔召回的原多通道系统
+results_table.online.1.setting|表 5，搜索广告
+results_table.online.1.metric|广告效率
+results_table.online.1.versus|含关键词和双塔召回的原多通道系统
+results_table.online.2.setting|表 5，搜索广告
+results_table.online.2.metric|广告收入
+results_table.online.2.versus|含关键词和双塔召回的原多通道系统
+caveats.0|这是淘宝闪购的系统，抖音 GEAR 的广告库和实验不同。
+unknown_fields.0|各组分流和实测延迟分位数
+code.note|尚未核实该论文的公开实现。
+deployment.scenario|淘宝闪购搜索广告
+deployment.ab_traffic|合计 20% 流量
+deployment.ab_duration|7 天
+deployment.baseline|含关键词和双塔召回的原多通道系统
+deployment.serving_latency|预算 70 毫秒，实测分位数未披露
+deployment.hardware|英伟达 A10
+deployment.notes.0|70 毫秒是 TS-GEAR 在 A10 上的延迟预算，论文没有给出对应的实测分位数。收入提升 4.2% 来自在原有召回之外追加该通道的实验。
+deployment.online_lifts.0.metric|广告曝光
+deployment.online_lifts.1.metric|广告效率
+deployment.online_lifts.2.metric|广告收入

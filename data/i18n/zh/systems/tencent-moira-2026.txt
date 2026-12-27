@@ -1,0 +1,38 @@
+surface|腾讯 PCAD 广告排序，覆盖腾讯新闻、腾讯视频和 QQ 等媒体
+era_reason|请求价值决定调用哪种规模的排序网络。
+tldr|Moira 把大模型留给高价值流量。整体 GMV 提升 1.96%，推理资源增加 11.7%。
+summary|不同请求从增加排序算力中获得的收益不同。Moira 训练两种规模的 MoMixer，按价值分配请求。两个版本都编码当前场景，适应不同媒体的流量。
+core_idea|把更大模型用在预期收益足以覆盖额外推理成本的请求上。
+deployed_in|腾讯 PCAD 广告排序，覆盖腾讯新闻、腾讯视频和 QQ 等媒体
+scale_short|完整版 1 亿参数，轻量版 3500 万参数
+key_result|相对线上基线，整体 GMV +1.96%，推理资源 +11.7%。
+results_reported|表 IV 中高价值流量 GMV +2.64%，低价值流量 +0.64%，计入未分层的合约广告后整体 +1.96%。表 III 中推理资源相对 600 万参数基线增加 11.7%。
+version_note|线上结果取自 arXiv 作者稿，尚未确认独立的出版版本。
+serving_infra|路由实验中完整分支处理 20% 的请求，轻量分支处理 80%。
+stages.0.model_family|按价值分流的 MoMixer
+stages.0.details|高价值流量交给完整分支，其余参与分层的流量交给轻量分支。
+features_signals.0|媒体场景、广告上下文和流量价值估计
+training.mode|双分支联合训练
+training.objectives.0|通过稀疏词元混合学习各场景的特征交互。
+scale.0.metric|排序分支
+scale.0.value|完整版 1 亿参数，轻量版 3500 万参数
+results_table.online.0.setting|表 IV，腾讯 PCAD
+results_table.online.0.metric|高价值流量 GMV
+results_table.online.0.versus|线上 PNN 与 MLP，600 万参数
+results_table.online.1.setting|表 IV，腾讯 PCAD
+results_table.online.1.metric|低价值流量 GMV
+results_table.online.1.versus|线上 PNN 与 MLP，600 万参数
+results_table.online.2.setting|表 IV，腾讯 PCAD
+results_table.online.2.metric|整体 GMV
+results_table.online.2.versus|线上 PNN 与 MLP，600 万参数
+caveats.0|整体包含保量合约广告，不能用两个分层组加权还原。
+unknown_fields.0|实验分流、绝对吞吐量和延迟
+code.note|尚未核实该论文的公开实现。
+deployment.scenario|腾讯 PCAD 广告排序，覆盖腾讯新闻、腾讯视频和 QQ 等媒体
+deployment.ab_duration|12 天
+deployment.baseline|线上 PNN 与 MLP，600 万参数
+deployment.inference_cost|相对线上基线，两分支合计推理资源 +11.7%
+deployment.notes.0|20% 和 80% 表示 Moira 将多少请求送到完整和轻量分支。论文没有披露 12 天 A/B 实验中对照组和实验组各占多少流量。
+deployment.online_lifts.0.metric|高价值流量 GMV
+deployment.online_lifts.1.metric|低价值流量 GMV
+deployment.online_lifts.2.metric|整体 GMV

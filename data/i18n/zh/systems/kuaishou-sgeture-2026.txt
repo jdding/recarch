@@ -1,0 +1,37 @@
+surface|快手手机、平板和电视端视频重排
+era_reason|扩散模型生成候选列表的排列。
+tldr|SGeture 先预测希望达到的用户状态，再据此调整整张列表。手机、平板和电视端观看时长分别提升 0.15%、0.39%、0.32%。
+summary|逐条选择视频时，很难直接表达整张列表的目标。状态评估器先比较用户可能进入的状态，选出目标状态，再引导扩散模型安排每个位置上的视频。
+core_idea|用预测的用户反应指导整张已有列表的排列。
+deployed_in|快手手机、平板和电视端视频重排
+scale_short|手机、平板和电视
+key_result|手机、平板、电视端观看时长依次 +0.15%、+0.39%、+0.32%。
+results_reported|表 6 中手机端对照为 CLIG，平板和电视端对照为 PRM 变体。观看时长依次增加 0.15%、0.39% 和 0.32%。
+version_note|数字取自 CIKM 出版全文。
+serving_infra|生成器在各端时间预算内重排传入列表。
+stages.0.model_family|引导式扩散排列
+stages.0.details|对候选与展示位置之间的匹配关系整体去噪。
+features_signals.0|已排序候选与用户历史反馈
+training.mode|未来状态预测和排列学习
+training.objectives.0|学习评估可能结果，并在给定目标状态时还原候选位置。
+scale.0.metric|线上平台
+scale.0.value|手机、平板和电视
+results_table.online.0.setting|表 6，手机
+results_table.online.0.metric|手机观看时长
+results_table.online.1.setting|表 6，平板
+results_table.online.1.metric|平板观看时长
+results_table.online.1.versus|PRM 变体
+results_table.online.2.setting|表 6，电视
+results_table.online.2.metric|电视观看时长
+results_table.online.2.versus|PRM 变体
+caveats.0|跨设备的差异还受到对照模型和用户群体影响。
+unknown_fields.0|各端分流比例和延迟分位数
+code.note|尚未核实该论文的公开实现。
+deployment.scenario|快手手机、平板和电视端视频重排
+deployment.ab_duration|超过一周
+deployment.baseline|手机端用 CLIG，平板与电视端用 PRM 变体
+deployment.serving_latency|各端均低于 30 毫秒，未注明分位数
+deployment.notes.0|手机端与 CLIG 比较，平板和电视端与 PRM 变体比较。增幅各自相对于本端基线，不能据此判断统一对照下哪个设备获益最大。
+deployment.online_lifts.0.metric|手机观看时长
+deployment.online_lifts.1.metric|平板观看时长
+deployment.online_lifts.2.metric|电视观看时长

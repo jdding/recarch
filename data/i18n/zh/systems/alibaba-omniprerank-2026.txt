@@ -1,0 +1,37 @@
+surface|阿里巴巴广告预排序，作者报告已全量部署
+era_reason|多任务 Transformer 在两种深度之间共享预排序计算。
+tldr|OmniPreRank 复用浅层状态继续计算入围广告。RPM 提升 2.14%，P99 从 40 增至 45 毫秒。相同负载下，估算所需预测机器减少 36.7%。
+summary|浅层预测头为全部候选估计排序和价值信号。经过竞价、过滤，只有留下的广告继续计算。服务跨请求复用中间状态，省去对全部候选运行完整模型的开销。
+core_idea|跨竞价环节保存中间状态，只给入围广告增加计算深度。
+deployed_in|阿里巴巴广告预排序，作者报告已全量部署
+scale_short|浅层保留 2000 个，深层保留 400 个
+key_result|相对线上分立模型，RPM +2.14%，P99 为 45 毫秒，对照为 40 毫秒。
+results_reported|P99 从 40 增至 45 毫秒。表 3 中 RPM +2.14%、ROI +1.09%、CTR +1.34%。对全部候选运行深层模型时，RPM +2.35%，P99 达到 56 毫秒。
+version_note|线上结果取自 arXiv 作者稿，尚未确认独立的出版版本。
+serving_infra|竞价在同机房 GPU 上执行。深层结果超时则回退到浅层分数。
+stages.0.model_family|浅层与深层预测头
+stages.0.details|浅层筛到 2000 个候选，深层再选出 400 个向下游传递。
+features_signals.0|广告特征及下游排序目标
+features_signals.1|出价与价值估计
+training.mode|两种深度联合监督
+training.objectives.0|每个出口同时学习排序和 GMV 目标。
+scale.0.metric|候选规模
+scale.0.value|浅层保留 2000 个，深层保留 400 个
+results_table.online.0.setting|表 3，广告 A/B
+results_table.online.0.versus|线上分立的 LTR 和 GMV 模型
+results_table.online.1.setting|表 3，广告 A/B
+results_table.online.1.versus|线上分立的 LTR 和 GMV 模型
+results_table.online.2.setting|表 3，广告 A/B
+results_table.online.2.versus|线上分立的 LTR 和 GMV 模型
+caveats.0|相同负载假设下，全量深层方案所需预测机器比生产对照多 54.4%。
+unknown_fields.0|机器总数和货币成本
+code.note|尚未核实该论文的公开实现。
+deployment.scenario|阿里巴巴广告预排序，作者报告已全量部署
+deployment.ab_traffic|每组 10% 流量
+deployment.ab_duration|7 天
+deployment.baseline|线上分立的 LTR 和 GMV 模型
+deployment.serving_latency|P99 为 45 毫秒，线上对照为 40 毫秒
+deployment.serving_qps|相同利用率门槛下为 1950 QPS，全量深层为 800 QPS
+deployment.inference_cost|等流量下估算所需预测机器 −36.7%
+deployment.hardware|表 2 使用 72 GB 的 Pro5000 GPU
+deployment.notes.0|作者按相同总负载下单机可持续吞吐量估算，所需预测机器减少 36.7%。P99 实际从 40 增至 45 毫秒。机器数量的推算不能直接换算为总费用的变化。

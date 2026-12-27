@@ -1,0 +1,111 @@
+id: alibaba-reusegr-2026
+name: ReuseGR
+company: Alibaba International
+surface: Production e-commerce search advertising
+year: 2026
+era: generative
+era_reason: The system generates an identifier partly offline and completes it online.
+first_public: 2026-11
+venue: null
+venue_year: null
+published_version_checked: null
+primary_source: https://arxiv.org/html/2611.04259v1
+added_on: '2026-12-27'
+last_verified: '2026-12-27'
+updates: []
+system_type: ads
+evidence_level: production_described
+tldr: ReuseGR caches likely prefixes for each query and completes them using current user history. RPM rose 1.05% while orders per click fell 0.21%.
+summary: People who type the same query may want different products. The planner shares only the levels that are predictable from the query. The online model chooses which cached branches to expand and uses the current history for the remaining decisions.
+paradigms:
+- generative-retrieval
+- semantic-id
+stages:
+- stage: retrieval
+  model_family: Query prefix planning and personalized completion
+  details: Plan subtrees offline, prune branches online and expand the highest scoring codes to items.
+id_tokenization:
+  approach: Variable-depth prefix reuse
+  details: Cache part of a four-level semantic identifier. Depth zero leaves all steps online.
+features_signals:
+- Search query and current interaction history
+training:
+  mode: Offline planning and path distillation
+  objectives:
+  - Learn how deep to reuse each query and which suffixes to score.
+serving_infra: A miss runs the original online decoder immediately. Eligible misses enter a separate queue for later planning.
+scale:
+- metric: Model sizes
+  value: 7B offline planner and 0.5B online decoder
+results_reported: Against fully online 0.5B decoding, CTR rose 0.93%, revenue per 1,000 requests rose 1.05% and orders per request rose 0.78%. Orders per click fell 0.21%. Other channels, quotas, ranking and bidding were fixed.
+caveats:
+- Requests with prepared prefixes need less work than cache misses. The serving benchmark cannot establish fleet-wide latency.
+unknown_fields:
+- Production cache hit rate and fleet-wide tail latency
+sources:
+- title: 'ReuseGR: Offline–Online Decoupled Generative Retrieval via Adaptive Prefix Reuse'
+  url: https://arxiv.org/html/2611.04259v1
+  type: paper
+version_note: The online results come from the author manuscript on arXiv. A separate proceedings edition is unconfirmed.
+fulltext:
+  pdf_url: https://arxiv.org/pdf/2611.04259v1
+  sections_read: Serving and online evaluation, RQ5 and RQ6, Table 13 and appendix. 10% per arm, 14 days. AE-PV 71.45 ms mean, 38.9% lower than 0.5B on A100.
+  verified_on: '2026-12-27'
+code:
+  status: none
+  checked_on: '2026-12-27'
+  repos: []
+  note: No public implementation was verified for this paper.
+core_idea: Cache the query-dependent part of the search tree and keep personal choices online.
+deployed_in: Production e-commerce search advertising
+scale_short: 7B offline planner and 0.5B online decoder
+key_result: RPM +1.05% and orders per request +0.78% versus fully online decoding.
+results_table:
+  online:
+  - setting: Search advertising A/B
+    method: ReuseGR
+    metric: CTR
+    result: +0.93%
+    versus: Fully online 0.5B decoder
+  - setting: Search advertising A/B
+    method: ReuseGR
+    metric: RPM
+    result: +1.05%
+    versus: Fully online 0.5B decoder
+  - setting: Search advertising A/B
+    method: ReuseGR
+    metric: Orders per request
+    result: +0.78%
+    versus: Fully online 0.5B decoder
+  - setting: Search advertising A/B
+    method: ReuseGR
+    metric: Orders per click
+    result: −0.21%
+    versus: Fully online 0.5B decoder
+deployment:
+  online_evidence: online_numbers
+  scenario: Production e-commerce search advertising
+  ab_traffic: 10% per arm, randomized by user
+  ab_duration: 14 days
+  baseline: Fully online 0.5B decoder
+  online_lifts:
+  - metric: CTR
+    value: +0.93%
+  - metric: RPM
+    value: +1.05%
+  - metric: Orders per request
+    value: +0.78%
+  - metric: Orders per click
+    value: −0.21%
+  training_compute: not_reported
+  serving_latency: Prepared mean 71.45 ms on AE-PV, 38.9% below all-online decoding. Warm and cold P95 were 86.40 and 132.50 ms.
+  serving_qps: not_reported
+  inference_cost: Offline planning takes 88 ms per query. Refreshing 10% of 1M entries daily would consume 2.44 GPU hours per day.
+  hardware: A100 in the benchmark
+  notes:
+  - The 71.45 ms mean applies to AE-PV queries with prepared prefixes. On a miss, the original 0.5B model decodes the whole ID immediately. Requests never wait for the offline planner.
+  fulltext_refs:
+  - Serving and online evaluation, RQ5 and RQ6, Table 13 and appendix. 10% per arm, 14 days. AE-PV 71.45 ms mean, 38.9% lower than 0.5B on A100.
+  - Appendix, RQ5. Warm and cold P95 86.40 and 132.50 ms. Refreshing 10% of 1M entries requires 2.44 GPU hours at 88 ms per query.
+  basis: full_text
+  checked_on: '2026-12-27'

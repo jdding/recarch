@@ -1,0 +1,47 @@
+surface|淘宝首页猜你喜欢
+era_reason|服务端生成意图标签和语义标识，用来引导商品召回。
+tldr|RecGPT-V3 持续更新兴趣记忆，结合标签和物品编码召回商品。相对 RecGPT-V2，混合信息流和商品场景的 GMV 分别提升 3.97% 和 7.51%。
+summary|过去规划器需要反复读取完整历史。新版只更新精简的用户记忆，再把不同兴趣交给相应专家。专家用文字和物品编码表达同一意图，下游召回模型结合两类信号选品。
+core_idea|复用结构化兴趣记忆，让专家模型通过文本和商品标识共同召回。
+deployed_in|淘宝首页猜你喜欢
+scale_short|在该部署中，规划器的计算量约为单个专家模型的 20 倍
+key_result|RecGPT-V3 对比 RecGPT-V2，混合信息流 GMV +3.97%，商品场景 GMV +7.51%。
+results_reported|表 6 将 RecGPT-V3 与 RecGPT-V2 比较。混合信息流 CTR 提升 1.00%，GMV 提升 3.97%。商品网格 CTR 提升 0.98%，GMV 提升 7.51%。作者按模块加权估算，服务计算量降低 52.4%。
+version_note|初代核对了 ACM TOIS 第 177 篇出版全文。当前数据来自 RecGPT-V3 作者报告表 6。端侧版另有独立的演进记录。
+serving_infra|记忆机制减少了规划器工作量，专家模型自身的计算量高于上一版。
+stages.0.model_family|记忆更新与意图规划
+stages.0.details|把重复行为整理成记忆单元，兴趣变化时更新。
+stages.1.model_family|意图到商品的召回
+stages.1.details|融合开放文本标签和关联商品库的离散编码。
+id_tokenization.approach|文本与语义标识混合编码
+id_tokenization.details|专家用自然语言表达宽泛需求，用编码指向具体商品。
+features_signals.0|长期行为与更新后的记忆单元
+features_signals.1|文本标签与商品协同信号
+training.mode|混合预训练与隐式推理
+training.objectives.0|联合学习预测标签与标识，再将显式推理压缩为隐式词元。
+scale.0.metric|计算口径
+scale.0.value|在该部署中，规划器的计算量约为单个专家模型的 20 倍
+results_table.online.0.setting|表 6，淘宝
+results_table.online.0.metric|混合信息流 GMV
+results_table.online.1.setting|表 6，淘宝
+results_table.online.1.metric|商品场景 GMV
+results_table.online.2.setting|表 6，淘宝
+results_table.online.2.metric|混合信息流 CTR
+results_table.online.3.setting|表 6，淘宝
+results_table.online.3.metric|商品场景 CTR
+caveats.0|初代期刊实验针对活跃度最高的三分之一用户，实验流量和结果对应早期基线。
+caveats.1|RecGPT-Mobile 在手机端生成查询。本卡所用服务端报告的表 11 测量了 1000 个样本的总耗时，隐式推理为 295 秒，显式推理为 1020 秒。这是整批比较。
+unknown_fields.0|RecGPT-V3 实验时长及请求延迟
+versions.0.note|表 8 的淘宝初代实验针对活跃度最高的三分之一用户，相对原系统 CTR +5.65%，商品浏览量 +7.55%。
+versions.1.note|规划器把用户的不同兴趣交给专门的智能体。
+versions.2.note|引入持续更新的记忆，同时生成文本和物品标识。
+code.note|尚未核实该论文的公开实现。
+deployment.scenario|淘宝首页猜你喜欢
+deployment.ab_traffic|每组各占平台流量 1%
+deployment.baseline|上一代 RecGPT-V2
+deployment.inference_cost|包含规划器和专家的加权服务计算量相对 RecGPT-V2 降低 52.4%
+deployment.notes.0|GMV 提升 7.51% 对应商品网格，混合信息流提升 3.97%。两者都是 RecGPT-V3 与 RecGPT-V2 的比较。端侧研究另外考察了手机生成查询的路径。
+deployment.online_lifts.0.metric|混合信息流 GMV
+deployment.online_lifts.1.metric|商品场景 GMV
+deployment.online_lifts.2.metric|混合信息流 CTR
+deployment.online_lifts.3.metric|商品场景 CTR

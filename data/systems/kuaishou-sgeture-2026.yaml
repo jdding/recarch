@@ -1,0 +1,102 @@
+id: kuaishou-sgeture-2026
+name: SGeture
+company: Kuaishou
+surface: Kuaishou video reranking on mobile, tablet and TV
+year: 2026
+era: generative
+era_reason: A diffusion model generates a permutation of a candidate list.
+first_public: 2026-11
+venue: CIKM 2026
+venue_year: 2026
+published_version_checked: true
+primary_source: https://doi.org/10.1145/3799682.3840577
+added_on: '2026-12-27'
+last_verified: '2026-12-27'
+updates: []
+system_type: recommendation
+evidence_level: production_described
+tldr: SGeture predicts a desired user state and rearranges the whole list toward it. Watch time rose 0.15% on mobile, 0.39% on tablet and 0.32% on TV.
+summary: Choosing the next video one at a time makes it hard to express a goal for the entire list. A status assessor evaluates possible future user states. The chosen state guides a diffusion model that decides which video should occupy each position.
+paradigms:
+- learning-to-rank
+stages:
+- stage: re-rank
+  model_family: Guided diffusion over permutations
+  details: Denoise the assignment between existing candidates and positions as a whole.
+id_tokenization:
+  approach: null
+  details: null
+features_signals:
+- Ranked candidates and past user feedback
+training:
+  mode: Future status prediction and permutation learning
+  objectives:
+  - Learn to assess possible outcomes and reconstruct candidate positions conditioned on a selected outcome.
+serving_infra: The generator reorders the supplied list within each platform’s time budget.
+scale:
+- metric: Online platforms
+  value: Mobile, tablet and TV
+results_reported: Table 6 compares mobile with CLIG and tablet and TV with a PRM variant. Watch time rose 0.15%, 0.39% and 0.32% respectively.
+caveats:
+- Differences across devices also reflect different controls and audiences.
+unknown_fields:
+- Allocation by device and latency percentile
+sources:
+- title: 'SGeture: Self-Guided Generative Reranking via Picturing the Permutation'
+  url: https://doi.org/10.1145/3799682.3840577
+  type: paper
+version_note: The figures come from the CIKM proceedings.
+fulltext:
+  pdf_url: https://dl.acm.org/doi/pdf/10.1145/3799682.3840577
+  sections_read: CIKM 2026 pp. 1606–1616, Section 4.3, Table 6 p. 1614. Watch time +0.15%, +0.39%, +0.32%. Below 30 ms.
+  verified_on: '2026-12-27'
+code:
+  status: none
+  checked_on: '2026-12-27'
+  repos: []
+  note: No public implementation was verified for this paper.
+core_idea: Generate the arrangement of an existing list using the predicted user response to guide all positions.
+deployed_in: Kuaishou video reranking on mobile, tablet and TV
+scale_short: Mobile, tablet and TV
+key_result: Watch time +0.15% on mobile, +0.39% on tablet and +0.32% on TV.
+results_table:
+  online:
+  - setting: Table 6, mobile
+    method: SGeture
+    metric: Mobile watch time
+    result: +0.15%
+    versus: CLIG
+  - setting: Table 6, tablet
+    method: SGeture
+    metric: Tablet watch time
+    result: +0.39%
+    versus: PRM variant
+  - setting: Table 6, TV
+    method: SGeture
+    metric: TV watch time
+    result: +0.32%
+    versus: PRM variant
+deployment:
+  online_evidence: online_numbers
+  scenario: Kuaishou video reranking on mobile, tablet and TV
+  ab_traffic: not_reported
+  ab_duration: More than one week
+  baseline: CLIG on mobile and a PRM variant on tablet and TV
+  online_lifts:
+  - metric: Mobile watch time
+    value: +0.15%
+  - metric: Tablet watch time
+    value: +0.39%
+  - metric: TV watch time
+    value: +0.32%
+  training_compute: not_reported
+  serving_latency: Below 30 ms across platforms, percentile unspecified
+  serving_qps: not_reported
+  inference_cost: not_reported
+  hardware: not_reported
+  notes:
+  - The mobile experiment used CLIG. Tablet and TV used a PRM variant. Each lift compares with its own platform baseline, so the largest lift cannot establish which device benefits most under a common control.
+  fulltext_refs:
+  - CIKM 2026 pp. 1606–1616, Section 4.3, Table 6 p. 1614. Watch time +0.15%, +0.39%, +0.32%. Below 30 ms.
+  basis: full_text
+  checked_on: '2026-12-27'

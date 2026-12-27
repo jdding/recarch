@@ -24,6 +24,9 @@ decisions:
   - when: You are not sure what the model should write.
     then: Decide that first, because it sets what you must build besides the model. DPGR writes a few intent codes, AIGQ writes query text and GenPage writes a whole page.
     cards: [meituan-dpgr-2026, taobao-aigq-2026, netflix-genpage-2026]
+  - when: Queries repeat but user preferences change.
+    then: Cache shared prefixes and personalize the suffix. Test hits and misses separately, including the cost of refreshing the cache.
+    cards: [alibaba-reusegr-2026]
 members:
   - id: tiger-google-2023
     approach: Quantizes item content with RQ-VAE and decodes the next item’s ID with a Transformer. TIGER reports public benchmark results only.
@@ -52,7 +55,7 @@ members:
   - id: tencent-sgrec-2026
     approach: A small generator over semantic IDs. An LLM judge is used offline during training and not at serving.
   - id: kuaishou-onesearch-2025
-    approach: One encoder-decoder generates item semantic IDs for mall search, replacing the recall, pre-rank and rank cascade.
+    approach: OneSearch replaced the cascade. OneSearch-V2 learns from enriched queries during training while keeping the raw query as its live input.
   - id: baidu-unique-2026
     approach: One Transformer predicts a flat semantic code and scores retrieved items. UNIQUE supplied about 22.5% of Mobile Baidu candidates. The service runs on roughly 400 GPUs.
   - id: tencent-tgr-2026
@@ -63,12 +66,20 @@ members:
     approach: One generative retriever pre-trained across surfaces and fine-tuned per surface. Each generated embedding runs a nearest-neighbor query, and outcome conditioning splits the retrieval budget.
   - id: tencent-higr-2025
     approach: A hierarchical slate decoder over 3-level semantic IDs. A coarse planner writes one embedding per slate position, a shared item generator decodes each item's IDs, and ORPO aligns the result. Tested against a multi-stage system.
+  - id: taobao-ts-gear-2026
+    approach: Add a geographic merchant retrieval path alongside keyword and vector retrieval in Taobao Shangou ads.
+  - id: alibaba-reusegr-2026
+    approach: Precompute query prefixes and use current history to complete them. A cache miss takes the original fully online path.
+  - id: alibaba-trigen-2026
+    approach: Let the clicked product guide decoding and keep a separate path for historical preferences.
+  - id: kuaishou-s2t-po-2026
+    approach: Keep serving fixed and assign a long-term page reward to the tokens that generated the items.
 differences:
   - heading: What the model writes
     text: Most systems write semantic IDs. DPGR writes a few intent codes and lets ANN search find the items for each code. AIGQ writes query text. URM asks an LLM for a set of items from a text description of the goal. GenPage writes a whole page, with one token for each row and each entity. HiGR writes a whole slate of semantic IDs, planned with one embedding per slate position. Check this first, because it decides what you must build besides the model.
     cards: [tiger-google-2023, meituan-dpgr-2026, taobao-aigq-2026, alibaba-urm-2025, netflix-genpage-2026, tencent-higr-2025]
   - heading: Replace a retriever, replace a cascade or add a channel
-    text: DPGR runs three successive 7-day tests, each in a 15% random traffic bucket. All three use the production discriminative two-tower retriever as the control and keep downstream ranking and fusion fixed. The split within the bucket is unreported. GPR and OneSearch replace the full cascade. Gwhere and OneRec use a single stage, and HiGR compares a slate generator with a multi-stage system. GEAR, BARGE, URM, AIGQ and SnapLGR add a retrieval source.
+    text: DPGR runs three successive 7-day tests, each in a 15% random traffic bucket. All three use the production discriminative two-tower retriever as the control and keep downstream ranking and fusion fixed. The split within the bucket is unreported. GPR and OneSearch replace the full cascade. Gwhere and OneRec use a single stage, and HiGR compares a slate generator with a multi-stage system. GEAR, BARGE, URM and AIGQ add a retrieval source. SnapLGR replaced an existing generative retriever.
     cards: [tencent-gpr-2025, kuaishou-onesearch-2025, amap-gwhere-2026, onerec-kuaishou, tencent-higr-2025, bytedance-gear-2026, tencent-tgr-2026, meituan-dpgr-2026, alibaba-urm-2025, taobao-aigq-2026, snap-snaplgr-2026]
   - heading: The tokenizer is the hard part
     text: Several cards spend most of their effort on semantic IDs themselves. TIGER adds a fourth token to separate items that collide. QuaSID pushes colliding items apart. GEAR uses a residual quantizer meant to avoid dead codes. SnapLGR adds a co-engagement loss that raises codebook utilization and reduces collisions. HiGR adds a prefix-level contrastive loss so that items sharing a prefix are close. UNIQUE moved to one flat codebook of 16,384 codes, from a 128 x 128 hierarchical layout.
@@ -82,4 +93,10 @@ differences:
   - heading: When the control changes
     text: GPR’s published v1 raised GMV 2.11% over the cascade. Each test covered 20% of traffic for at least 14 days. Later versions faced their immediate predecessor, so the lifts cannot be added. For v4, Table 4 gives 0.71% and the prose gives 0.58%. Early HiGR preprints report 2% of traffic. The proceedings specify 5% and report 1.22% more average watch time over the incumbent multi-stage system. The roughly 60% reduction in GPU demand came from a separate comparison with OneRec at equal throughput, with HiGR P99 below 50 ms.
     cards: [tencent-gpr-2025, tencent-higr-2025]
-scope: Covers papers, technical reports and official engineering write-ups from 2023 through November 2026 on generative retrieval, semantic-ID decoding and slate generation.
+  - heading: What a fixed input or serving path rules out
+    text: TriGen’s control already saw the clicked product. Changing how that product steers decoding raised traffic-weighted revenue 3.27%. OneSearch-V2 and its predecessor both take a raw query and return items. Orders rose 2.11% over the predecessor. The earlier 3.22% compared against the cascade.
+    cards: [alibaba-trigen-2026, kuaishou-onesearch-2025]
+  - heading: Three different changes to ad retrieval
+    text: TS-GEAR added a path to the existing pool. ReuseGR replaced fully online decoding while keeping quotas, ranking and bidding fixed. Its 71.45 ms mean applies to prepared prefixes. Warm and cold P95 were 86.40 and 132.50 ms. S2T-PO changed the training objective against GRPO with the same starting checkpoint and serving pipeline. Its Cost column measures ad consumption.
+    cards: [taobao-ts-gear-2026, alibaba-reusegr-2026, kuaishou-s2t-po-2026]
+scope: Covers papers, technical reports and official engineering write-ups from 2023 through December 2026 on generative retrieval, semantic-ID decoding and slate generation.

@@ -10,7 +10,7 @@ features_signals.0|最近的搜索、点击、收藏、加购和购买
 features_signals.1|压缩后的较长期行为与当前上下文
 features_signals.2|用于服务分流的请求复杂度和置信度预估
 training.mode|领域适配、监督对齐、带质量门槛的强化学习与蒸馏
-training.objectives.0|依据已有行为生成有根据且可用于检索的商品查询。
+training.objectives.0|依据已有行为生成有根据且可用于检索的商品查询
 training.objectives.1|查询通过质量门槛后再压缩推理开销。
 training.notes|教师训练保留显式推理。压缩后的学生学习教师的查询输出和选定的中间表示。
 serving_infra|端侧运行经结构压缩和混合精度处理的学生模型。困难或超出预算的请求交给更强的服务，商品召回由检索服务完成。
@@ -25,7 +25,7 @@ unknown_fields.1|移动加速器型号与生产吞吐
 unknown_fields.2|整条信息流请求的延迟与能耗
 versions.0.note|淘宝在手机端生成意图查询，并与原有信息流策略做线上 A/B。
 versions.1.note|补充自适应推理、端云路由及按客户端划分的查询通道贡献。
-version_note|本卡呈现八月技术报告。生产 A/B 见早期 SIGIR 版本。
+version_note|本卡跟踪手机端生成查询的版本，早期 A/B 来自 SIGIR 系统。服务端 RecGPT 单独记录。
 code.note|技术报告没有提供生产端模型和检索链路的公开实现。
 core_idea|手机用端侧行为生成查询，再交给云侧服务召回商品。
 deployed_in|淘宝 Android 与 iOS 信息流的查询召回
@@ -63,3 +63,4 @@ deployment.online_lifts.1.metric|iOS 查询路径的曝光 PV 份额
 deployment.serving_latency|加速器上的查询服务测试中，平均为 0.76 秒、P95 为 1.70 秒，对照分别为 3.00 秒和 8.00 秒
 deployment.hardware|移动加速器测试环境。芯片与设备型号未披露。
 deployment.notes.0|曝光份额是线上绝对占比，延迟取自单独的查询服务测试。
+deployment.notes.1|表 8 统计手机生成查询贡献的曝光页面浏览量占比，安卓为 0.12%，iOS 为 0.18%。服务端 RecGPT 实验比较不同代服务端模型，衡量的是另一组指标。

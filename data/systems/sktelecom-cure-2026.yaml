@@ -11,7 +11,7 @@ venue_year: 2026
 published_version_checked: false
 primary_source: https://arxiv.org/pdf/2612.04785v1
 added_on: '2026-12-26'
-last_verified: '2026-12-26'
+last_verified: '2026-12-27'
 updates: []
 system_type: recommendation
 evidence_level: production_described
@@ -55,14 +55,14 @@ sources:
 - title: 'CURE: Coupled User-Grouped Reinforcement Learning for Cross-Domain Recommendation with Non-Overlapping Users'
   url: https://arxiv.org/pdf/2612.04785v1
   type: paper
-- title: NeurIPS 2026 accepted papers
-  url: https://neurips.cc/Downloads/2026
+- title: CURE, NeurIPS 2026 program
+  url: https://neurips.cc/virtual/2026/poster/151750
   type: documentation
 version_note: The NeurIPS 2026 listing confirms acceptance. Figures were checked against arXiv v1. The proceedings edition has not been checked.
 fulltext:
   pdf_url: https://arxiv.org/pdf/2612.04785v1
   sections_read: Sections 3–5, Table 4, Appendix H.3 Table 15 and Appendix I, pages 23–24. Production ML 120 ms, popularity 94 ms, GRPO 132 ms and CURE 138 ms per call. CTR +5.03 percentage points over ML.
-  verified_on: '2026-12-26'
+  verified_on: '2026-12-27'
 code:
   status: official_partial
   checked_on: '2026-12-26'
@@ -115,4 +115,4 @@ deployment:
   fulltext_refs:
   - Sections 3–5, Table 4, Appendix H.3 Table 15 and Appendix I, pages 23–24. Production ML 120 ms, popularity 94 ms, GRPO 132 ms and CURE 138 ms per call. CTR +5.03 percentage points over ML.
   basis: full_text
-  checked_on: '2026-12-26'
+  checked_on: '2026-12-27'

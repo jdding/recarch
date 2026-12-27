@@ -1,16 +1,16 @@
 surface|快手 App 中的短视频推荐
 era_reason|带 Semantic ID 的端到端生成式推荐
-tldr|OneRec-V2：在 Semantic ID 上的 lazy decoder-only 生成器，带真实反馈的 RL；A/B 对比 OneRec-V1，App 停留时长 +0.467%，快手，+0.741%，极速版。
+tldr|OneRec-V2 生成语义标识，并用用户反馈学习。相对 OneRec-V1，快手和快手极速版的应用停留时长分别提升 0.467% 和 0.741%。
 summary|OneRec-V2 的技术报告：把 OneRec-V1 的 encoder-decoder 换成在 3 级 Semantic ID 上的 lazy decoder-only 生成器，其中上下文只处理一次、共享 KV，cross-attention 跳过 KV 投影并使用 GQA，并用真实的用户反馈奖励做后训练，在 GBPO 中使用时长感知的奖励塑形和自适应的比例裁剪。通过快手和快手极速版上的 A/B 测试评估。
 core_idea|在 3 级 Semantic ID 上的 lazy decoder-only 生成器，用真实的用户反馈奖励做后训练。
 deployed_in|快手和快手极速版的短视频信息流，A/B 用 5% 的流量组
 scale_short|线上模型 1B 参数，实验中扩展到 8B
 key_result|相比 OneRec-V1，在 5% 流量上为期一周的 A/B 中，快手的 App 停留时长 +0.467%，快手极速版 +0.741%
-results_reported|OneRec-V2 在快手和快手极速版信息流上相对 OneRec-V1 的 A/B：5% 流量组，一周，1B 模型，只用用户反馈信号：App 停留时长 +0.467% / +0.741%，LT7 +0.069% / +0.034%，见表 8。平台有四亿日活用户。在图 1 右侧和表 7 中，与 1B 参数的 OneRec-V1 对比。
+results_reported|表 8 对比 OneRec-V2 和 OneRec-V1，持续一周。实验组占 5% 流量，使用 10 亿参数模型，只采用用户反馈。快手与快手极速版应用停留时长分别提升 0.467% 和 0.741%，LT7 分别提升 0.069% 和 0.034%。四亿日活是平台规模。图 1 和表 7 在 10 亿参数下比较模型。
 version_note|这张卡片展示 OneRec-V2，它是同一系统 3 个版本中的一个。OneRec-V1 是第一个版本，OneRec-Think 是最新的；它们只作为来源和出现在版本列表中。
 serving_infra|线上 A/B 模型在 L20 GPU 上，延迟 36 ms，MFU 62%，beam 大小 512，见第 4 节；未说明 QPS。
 stages.0.model_family|Lazy decoder-only 生成式推荐，端到端生成 Semantic ID
-stages.0.details|论文的动机：在 V1 的 encoder-decoder 中，97.66% 的计算花在上下文编码上，而不是目标生成上。一个 item 是来自 OneRec-V1 tokenizer 的 3 个 Semantic ID；训练输入为 [BOS, s1, s2]；损失对 3 个 token 取平均，V1 是求和。上下文是静态用户特征加短期和长期行为序列；线上模型使用 1B 参数，上下文长度 N_s + T_short + T_long 约为 3000，架构消融中约为 512。
+stages.0.details|OneRec-V1 有 97.66% 的计算用于上下文编码。新版解码器沿用初代分词器，将 3 个词元的损失从求和改为取平均。训练输入为 [BOS, s1, s2]。线上 10 亿参数模型用约 3000 个上下文词元编码静态特征与长短期历史，架构消融则约为 512 个。
 id_tokenization.approach|Semantic ID，来自 OneRec-V1
 features_signals.0|用户行为序列
 features_signals.1|真实的用户交互作为奖励
@@ -46,7 +46,8 @@ code.repos.0.note|该团队的开源发布：基于 Qwen3 的 OneRec-Foundation 
 code.repos.1.owner|Shiyao Wang，论文共同第一作者，快手；论文中有链接
 code.repos.1.note|在公开 Amazon 数据上的 Qwen3-1.7B 流水线：itemic 对齐、推理激活、评估。不包含已部署的 Think-Ahead 线上系统。
 deployment.scenario|快手和快手极速版的短视频信息流
-deployment.ab_traffic|5% 流量组
+deployment.ab_traffic|实验组占流量 5%，对照组份额未披露。
 deployment.ab_duration|一周
 deployment.serving_latency|线上延迟 36 ms，上下文长度 3000，beam 大小 512
 deployment.hardware|L20 GPU，模型 FLOPs 利用率 62%
+deployment.notes.0|OneRec-V2 在 L20 上使用 10 亿参数、长度 3000 的上下文和 512 的束宽，只采用用户反馈信号，报告延迟为 36 毫秒。5% 是对比 OneRec-V1 的实验组流量，持续一周。

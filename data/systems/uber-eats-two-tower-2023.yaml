@@ -11,27 +11,27 @@ venue_year: null
 published_version_checked: null
 primary_source: "https://arxiv.org/abs/2401.09572"
 added_on: "2026-10-30"
-last_verified: "2026-10-30"
+last_verified: '2026-12-27'
 system_type: recommendation
 evidence_level: production_described
-tldr: "Uber Eats retrieves with a two-tower model: store embeddings are precomputed and ANN-indexed, while the eater embedding is computed in real time per request."
+tldr: "Uber Eats indexes store embeddings ahead of time. At each request, the user tower generates the query vector that retrieves relevant stores."
 summary: >-
   First-pass retrieval with a two-tower model: store embeddings precomputed offline and indexed for ANN, eater embedding computed in real time per request.
 paradigms: [two-tower, embedding-based-retrieval]
 stages:
   - stage: retrieval
-    model_family: Two-tower (query tower for eater, item tower for stores/groceries/places) with ANN over an inverted index (SIA)
+    model_family: "User and store towers with approximate nearest-neighbor search in SIA"
     details: Retrieves top several hundred stores from several million; labels from past engagement between query and item.
   - stage: rank
     model_family: Second-pass ranker (SPR) consuming the embeddings
     details: Embeddings are fed to rankers as features.
-id_tokenization: {approach: "Bag-of-words over high-cardinality UUID histories with layer sharing to cut model size (2024 Uber paper)", details: null}
+id_tokenization: {approach: "A bag of previously ordered stores represents the eater. Both towers share a store embedding table.", details: null}
 features_signals: [Eater profile and query, Store / grocery item / geo features, Past engagement]
 training: {mode: null, objectives: [Engagement between query and item], notes: null}
 serving_infra: Offline item-tower inference; real-time query-tower inference; SIA unified search platform ANN.
 scale:
   - {metric: Stores per eater, value: "several million candidates narrowed to top several hundred", note: "blog"}
-results_reported: null
+results_reported: "Table 1 reports offline Hit Rate@500 of 0.8165 without a bag of words, 0.9232 with it, and 0.9243 with layer sharing as well. Section 3.1 reports model size down to 1/25 and training time down from days to hours."
 caveats: [A separate 2025 Uber post describes an LLM-backbone (Qwen) two-tower semantic search model for delivery search; not covered in this card.]
 unknown_fields: [model size, latency numbers, A/B results]
 sources:
@@ -47,9 +47,19 @@ code:
 core_idea: A two-tower model with store embeddings precomputed offline and the eater embedding computed per request.
 deployed_in: Uber Eats home feed store recommendations
 scale_short: Several million candidate stores per eater, narrowed to the top several hundred
-key_result: No reported metrics in the sources
+key_result: "Offline Hit Rate@500 rose from 0.8165 to 0.9243. No quantified online lift."
 results_table:
-  note: The sources describe the retrieval design and report no A/B results.
+  note: The table labels the metric Hit Rate and the text calls it Recall. These values follow the table.
+  offline:
+  - setting: Offline retrieval, Table 1
+    method: Bag of words with layer sharing
+    metric: Hit Rate@500
+    result: '0.9243'
+    versus: Without bag of words 0.8165
+fulltext:
+  pdf_url: https://arxiv.org/pdf/2401.09572v1
+  sections_read: Sections 3.1, 3.2 and 4, Table 1. Hit Rate@500 measured offline.
+  verified_on: '2026-12-27'
 deployment:
   online_evidence: deployed_only
   scenario: Uber Eats home feed store recommendations
@@ -63,9 +73,10 @@ deployment:
   inference_cost: not_reported
   hardware: not_reported
   notes:
-  - The paper reports that a bag-of-words item tower is 25x smaller and cuts training time from days to a few hours.
-    No A/B results are given.
+  - Replacing eater IDs with previously ordered stores reduced model size to 1/25 of the original and cut training from days to hours.
+  - "Section 4 reports offline retrieval. Hit Rate@500 rose from 0.8165 to 0.9243 with a bag of previously ordered stores and layer sharing. The paper mentions online evaluation but gives no order lift or allocation."
   fulltext_refs:
-  - 'Conclusion: model size reduced by 25x; training time reduced from days to a few hours'
+  - 'Section 3.1: model size reduced by 25x; training time reduced from days to a few hours'
+  - "Sections 3.1–3.2 and 4, Table 1. Model size reduced by a factor of 25. Hit Rate@500 0.8165, 0.9232, 0.9243."
   basis: full_text
-  checked_on: '2026-10-31'
+  checked_on: '2026-12-27'

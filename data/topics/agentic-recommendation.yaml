@@ -27,6 +27,8 @@ members:
     approach: Infer demand and select retrieval tools nearline. Supply additional candidates for the existing online ranker.
   - id: meta-shape-your-feed-2026
     approach: Write feedback to a semantic profile and use it with production engagement scores to filter and re-rank the feed.
+  - id: taobao-recgpt-2025
+    approach: A planner delegates inferred interests to experts. They send tags and product identifiers to a retriever that selects items for the feed.
 differences:
   - heading: What the agent passes to the recommender
     text: RecBot passes typed constraints and preferences. Spotify uses the request and the current listening session to choose the next operation. Meta retains a semantic interest profile. EvoRec produces a retrieval plan and candidate queries.
@@ -40,6 +42,9 @@ differences:
   - heading: How to isolate a tool’s contribution
     text: RecBot and Spotify changed the user experience as a whole. To test a filter on its own, keep the interface and candidate pool fixed and vary only the filter. Meta tracks feedback entry and downstream feed outcomes separately. EvoRec holds downstream ranking fixed when adding a candidate source.
     cards: [alibaba-recbot-2025, spotify-conversational-agent-2026, meta-shape-your-feed-2026, kuaishou-evorec-2026]
+  - heading: What can an agent pass to a product retriever?
+    text: RecBot starts with the user’s words. The Taobao RecGPT planner instead reads a memory of behavior. Experts turn an inferred need into both text tags and item identifiers. A retriever combines those signals. Feed GMV rose 3.97% over the prior RecGPT generation. That comparison also changes memory and reasoning, so it cannot isolate the benefit of sending both signals.
+    cards: [alibaba-recbot-2025, taobao-recgpt-2025]
 readings:
   - title: 'Recommender AI Agent: Integrating Large Language Models for Interactive Recommendations'
     url: https://doi.org/10.1145/3731446
