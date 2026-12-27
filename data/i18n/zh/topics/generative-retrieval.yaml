@@ -74,6 +74,16 @@ members:
   approach: 用点击商品引导解码，同时保留独立的历史偏好路径。
 - id: kuaishou-s2t-po-2026
   approach: 固定线上服务流程，把页面长期奖励分配给生成物品时用到的词元。
+- id: tencent-car-2026
+  approach: CAR 让召回过程以收藏歌曲等行为为条件，QQ 音乐和全民 K 歌分别与 HSTU 对照。
+- id: shopee-unirec-2026
+  approach: UniRec 先生成商品属性再生成商品码，接管候选生成与排序。
+- id: taobao-tsgr-2026
+  approach: TSGR 在解码时给商品打分，搜索实验将短名单直接送入精排。
+- id: taobao-pailitao-mmsearch-2026
+  approach: 拍立淘联合读取图片和买家指令，部分入口在展示时把生成列表与既有结果交错编排。
+- id: kuaishou-rolegen-2026
+  approach: RoleGen 用每周推理得到的特征增强沉默买家的实时召回通道。
 differences:
 - heading: 模型写出的是什么
   text: 大多数系统写出 Semantic ID。DPGR 写出少量意图编码，再让 ANN 搜索为每个编码找到 item。AIGQ 写出 query 文本。URM 让 LLM 根据对目标的文字描述给出一组 item。GenPage 写出整个页面，每一行和每个实体各用一个 token。HiGR 写出整个 slate 的 Semantic ID，规划时每个 slate 位置一个 embedding。先检查这一点，因为它决定了除模型之外你还必须构建什么。
@@ -93,4 +103,10 @@ differences:
 - heading: 广告召回的三种改法
   text: TS-GEAR 在原有候选池之外补充一路。ReuseGR 替换全在线解码，固定配额、排序和竞价，平均 71.45 毫秒只对应已准备前缀的查询。缓存命中和未命中时 P95 分别为 86.40 和 132.50 毫秒。S2T-PO 从同一起始权重出发，固定服务流程，对比不同于 GRPO 的训练目标。它的 Cost 列衡量广告消耗。
   cards: [taobao-ts-gear-2026, alibaba-reusegr-2026, kuaishou-s2t-po-2026]
+- heading: 解码之后还有哪些排序步骤
+  text: TSGR 在实验中把 1500 件商品交给原有精排。UniRec 连核心排序也一起接管，但保留准入规则。拍立淘还可以在展示时混排两份成品列表，这种场景下的 GMV 变化衡量的是组合展示策略。
+  cards: [shopee-unirec-2026, taobao-tsgr-2026, taobao-pailitao-mmsearch-2026]
+- heading: 业务如何调节召回目标的配比
+  text: CAR 给解码器传入目标动作。Multi-Decoder OneRec 共享编码器，为不同解码路径分配配额。巴西试验按设备分组并固定下游排序，OneRec 主卡中的代际比较来自另一场实验。
+  cards: [tencent-car-2026, onerec-kuaishou]
 scope: 资料覆盖 2023 年至 2026 年 12 月的论文、技术报告与官方工程文章，关注生成式召回、Semantic ID 解码与整页或列表生成。

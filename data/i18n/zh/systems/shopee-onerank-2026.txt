@@ -1,0 +1,38 @@
+surface|Shopee 商品多任务排序
+era_reason|OneRank 将任务推理放入 Transformer，让每件候选商品的得分随请求中的其他信息变化。
+tldr|OneRank 将任务推理放入 Transformer，让每件候选商品的得分随请求中的其他信息变化。
+summary|不同任务表示在编码器中交换上下文，选择性截断梯度以减轻目标间的干扰。动态匹配打分取代静态任务头，线上仍通过分数融合兼顾体验和业务目标。
+core_idea|在排序网络内让候选与各任务的上下文动态匹配。
+deployed_in|Shopee 商品多任务排序
+scale_short|每组 10% 流量，7 天
+key_result|人均 GMV 提升 1.01%，不良查询率下降 2.29%。
+results_reported|表 3, 附录 B.2。OneRank 的对照为现网 Transformer 编码器和多任务预测器。每组 10% 流量，7 天。GMV/UU +1.01%、支付 GMV/UU +1.17%、不良查询率 -2.29%。
+version_note|已核对 KDD 2026 出版全文。
+serving_infra|动态匹配打分取代静态任务头，线上仍通过分数融合兼顾体验和业务目标。
+stages.0.model_family|任务路径
+stages.0.details|不同任务表示在编码器中交换上下文，选择性截断梯度以减轻目标间的干扰。
+stages.1.model_family|动态匹配
+stages.1.details|动态匹配打分取代静态任务头，线上仍通过分数融合兼顾体验和业务目标。
+features_signals.0|用户行为、候选分组和任务上下文
+training.mode|联合优化多项排序目标
+scale.0.metric|线上评估
+scale.0.value|每组 10% 流量，7 天
+results_table.note|线上对照见 表 3, 附录 B.2。
+results_table.online.0.setting|Shopee 商品多任务排序
+results_table.online.0.versus|现网 Transformer 编码器和多任务预测器
+results_table.online.1.setting|Shopee 商品多任务排序
+results_table.online.1.metric|支付 GMV/UU
+results_table.online.1.versus|现网 Transformer 编码器和多任务预测器
+results_table.online.2.setting|Shopee 商品多任务排序
+results_table.online.2.metric|不良查询率
+results_table.online.2.versus|现网 Transformer 编码器和多任务预测器
+caveats.0|实验升级多阶段链路中的排序器，线上继续使用下游融合步骤。
+unknown_fields.0|每次生产请求的成本
+code.note|所引资料未找到线上系统的实现代码。
+deployment.scenario|Shopee 商品多任务排序
+deployment.ab_traffic|每组 10% 流量
+deployment.ab_duration|7 天
+deployment.baseline|现网 Transformer 编码器和多任务预测器
+deployment.notes.0|实验升级多阶段链路中的排序器，线上继续使用下游融合步骤。
+deployment.online_lifts.1.metric|支付 GMV/UU
+deployment.online_lifts.2.metric|不良查询率

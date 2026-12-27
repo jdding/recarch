@@ -1,0 +1,35 @@
+surface|TikTok 多场景共享图上的信息流召回
+era_reason|TTGL 把图表示共享给多个 TikTok 业务，各业务分别选择适合的召回路径。
+tldr|TTGL 把图表示共享给多个 TikTok 业务，各业务分别选择适合的召回路径。
+summary|用户、视频和查询构成不同类型的节点，聚合时保留交互边的语义。信息流可以从相似视频、用户向量或查询出发，各路径独立提供候选。
+core_idea|让多条召回路径共享异构节点表示。
+deployed_in|TikTok 多场景共享图上的信息流召回
+scale_short|线上对照
+key_result|信息流的物品相似召回策略让停留时长提升 0.12%。
+results_reported|§5.2, 表 4。TTGL 的对照为TikTok 既有信息流召回链路。线上对照。信息流物品相似召回停留时长 +0.12%、信息流物品相似召回 LT-7 +0.039%。
+version_note|已核对 KDD 2025 出版全文。
+serving_infra|信息流可以从相似视频、用户向量或查询出发，各路径独立提供候选。
+stages.0.model_family|异构图
+stages.0.details|用户、视频和查询构成不同类型的节点，聚合时保留交互边的语义。
+stages.1.model_family|TTGraph 图服务
+stages.1.details|信息流可以从相似视频、用户向量或查询出发，各路径独立提供候选。
+features_signals.0|用户对视频和搜索查询的交互
+training.mode|跨场景训练共享图表示
+scale.0.metric|线上评估
+scale.0.value|线上对照
+results_table.note|线上对照见 §5.2, 表 4。
+results_table.online.0.setting|TikTok 多场景共享图上的信息流召回
+results_table.online.0.metric|信息流物品相似召回停留时长
+results_table.online.0.versus|TikTok 既有信息流召回链路
+results_table.online.1.setting|TikTok 多场景共享图上的信息流召回
+results_table.online.1.metric|信息流物品相似召回 LT-7
+results_table.online.1.versus|TikTok 既有信息流召回链路
+caveats.0|表格按策略与业务分别列出结果，各路增幅不能相加。
+unknown_fields.0|每次生产请求的成本
+code.note|所引资料未找到线上系统的实现代码。
+deployment.scenario|TikTok 多场景共享图上的信息流召回
+deployment.baseline|TikTok 既有信息流召回链路
+deployment.notes.0|表格按策略与业务分别列出结果，各路增幅不能相加。
+deployment.online_lifts.0.metric|信息流物品相似召回停留时长
+deployment.online_lifts.1.metric|信息流物品相似召回 LT-7
+deployment.training_compute|图模型训练使用 12 台服务器，每台配备 4 张 NVIDIA A10。

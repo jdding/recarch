@@ -1,0 +1,102 @@
+id: kuaishou-glass-2026
+name: GLASS
+company: Kuaishou
+surface: Short-video generative retrieval
+year: 2026
+era: generative
+era_reason: GLASS changes how long history enters generation after the model chooses the first semantic code.
+first_public: 2026-02
+venue: RecSys 2026
+venue_year: 2026
+published_version_checked: false
+primary_source: https://doi.org/10.1145/3773078.3831769
+added_on: '2026-12-27'
+last_verified: '2026-12-27'
+updates: []
+system_type: recommendation
+evidence_level: production_described
+tldr: GLASS changes how long history enters generation after the model chooses the first semantic code.
+summary: A summary of long-term interactions informs the initial token before the model has chosen a semantic branch. The first codeword selects related events from the long history. The decoder uses this smaller set for later codewords.
+paradigms:
+- semantic-id
+- generative-retrieval
+stages:
+- stage: retrieval
+  model_family: SID-Tier
+  details: A summary of long-term interactions informs the initial token before the model has chosen a semantic branch.
+- stage: retrieval
+  model_family: Semantic search
+  details: The first codeword selects related events from the long history. The decoder uses this smaller set for later codewords.
+id_tokenization:
+  approach: Semantic ID
+  details: The first codeword doubles as the key for searching user history.
+features_signals:
+- Long-term behaviors and generated prefixes
+training:
+  mode: Coarse-to-fine prediction over semantic codes
+  objectives: []
+serving_infra: The first codeword selects related events from the long history. The decoder uses this smaller set for later codewords.
+scale:
+- metric: Online evaluation
+  value: 3% of users per arm, 2 weeks
+results_reported: 'p. 9, online experiment · GLASS vs. Production short-video control, model unspecified. 3% of users per arm, 2 weeks. Total app time +0.056%, Time per user +0.052%. '
+caveats:
+- The reported recall change uses percentage points. Usage-time lifts are relative changes.
+unknown_fields:
+- Production cost per request
+sources:
+- title: Coarse-to-fine long-term interest modeling for generative recommendation
+  url: https://doi.org/10.1145/3773078.3831769
+  type: paper
+- title: Author manuscript · arXiv 2602.05663v2
+  url: https://arxiv.org/pdf/2602.05663v2
+  type: paper
+version_note: The DOI identifies the RecSys 2026 paper. Results follow the author manuscript, arXiv 2602.05663v2.
+fulltext:
+  pdf_url: https://arxiv.org/pdf/2602.05663v2
+  sections_read: Architecture and serving, p. 9, online experiment
+  verified_on: '2026-12-27'
+code:
+  status: none
+  checked_on: '2026-12-27'
+  repos: []
+  note: No implementation of the deployed system was identified in the cited material.
+core_idea: Use a generated prefix to choose which past interactions the decoder should read next.
+deployed_in: Short-video generative retrieval
+scale_short: 3% of users per arm, 2 weeks
+key_result: Time per user rose 0.052% in the two-week test.
+results_table:
+  note: Online comparison in p. 9, online experiment.
+  online:
+  - setting: Short-video generative retrieval
+    method: GLASS
+    metric: Total app time
+    result: +0.056%
+    versus: Production short-video control, model unspecified
+  - setting: Short-video generative retrieval
+    method: GLASS
+    metric: Time per user
+    result: +0.052%
+    versus: Production short-video control, model unspecified
+deployment:
+  online_evidence: online_numbers
+  scenario: Short-video generative retrieval
+  ab_traffic: 3% of users per arm
+  ab_duration: 2 weeks
+  baseline: Production short-video control, model unspecified
+  online_lifts:
+  - metric: Total app time
+    value: +0.056%
+  - metric: Time per user
+    value: +0.052%
+  training_compute: not_reported
+  serving_latency: not_reported
+  serving_qps: not_reported
+  inference_cost: not_reported
+  hardware: not_reported
+  notes:
+  - The reported recall change uses percentage points. Usage-time lifts are relative changes.
+  fulltext_refs:
+  - p. 9, online experiment 3% of users per arm, 2 weeks
+  basis: full_text
+  checked_on: '2026-12-27'

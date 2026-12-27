@@ -1,0 +1,36 @@
+surface|腾讯视频内容推荐
+era_reason|PLE 逐层分开任务专属专家与共享专家，让每个视频预测任务选择需要的信息。
+tldr|PLE 逐层分开任务专属专家与共享专家，让每个视频预测任务选择需要的信息。
+summary|各任务门控从专属专家和共享池取信息，共享门控为下一层汇集信号。独立预测塔估计 VTR 和 VCR，线上排序器融合两项预测给视频排序。
+core_idea|让跨任务信息通过共享专家传递，保留各任务的专属路径。
+deployed_in|腾讯视频内容推荐
+scale_short|用户随机分桶，比例未披露，4 周
+key_result|相对单任务模型，人均观看次数提升 4.17%，人均观看时长提升 3.57%。
+results_reported|§5.1.6, 表 3。PLE 的对照为单任务模型。用户随机分桶，比例未披露，4 周。人均观看次数 +4.17%、人均观看时长 +3.57%。
+version_note|已核对 RecSys 2020 出版全文。
+serving_infra|独立预测塔估计 VTR 和 VCR，线上排序器融合两项预测给视频排序。
+stages.0.model_family|定制门控
+stages.0.details|各任务门控从专属专家和共享池取信息，共享门控为下一层汇集信号。
+stages.1.model_family|多任务预测
+stages.1.details|独立预测塔估计 VTR 和 VCR，线上排序器融合两项预测给视频排序。
+features_signals.0|用户与视频特征、观看和完播标签
+training.mode|联合训练视频观看和完播任务
+scale.0.metric|线上评估
+scale.0.value|用户随机分桶，比例未披露，4 周
+results_table.note|线上对照见 §5.1.6, 表 3。
+results_table.online.0.setting|腾讯视频内容推荐
+results_table.online.0.metric|人均观看次数
+results_table.online.0.versus|单任务模型
+results_table.online.1.setting|腾讯视频内容推荐
+results_table.online.1.metric|人均观看时长
+results_table.online.1.versus|单任务模型
+caveats.0|线上表格中包括 MMOE 在内的各行都以单任务模型为参照。
+unknown_fields.0|每次生产请求的成本
+code.note|所引资料未找到线上系统的实现代码。
+deployment.scenario|腾讯视频内容推荐
+deployment.ab_traffic|用户随机分桶，比例未披露
+deployment.ab_duration|4 周
+deployment.baseline|单任务模型
+deployment.notes.0|线上表格中包括 MMOE 在内的各行都以单任务模型为参照。
+deployment.online_lifts.0.metric|人均观看次数
+deployment.online_lifts.1.metric|人均观看时长

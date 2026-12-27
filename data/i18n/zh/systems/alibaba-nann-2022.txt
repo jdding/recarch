@@ -1,0 +1,35 @@
+surface|淘宝展示广告，含猜你喜欢
+era_reason|NANN 用学习到的用户与物品匹配分数搜索物品图，让召回阶段可以表达固定向量距离难以刻画的交互。
+tldr|NANN 用学习到的用户与物品匹配分数搜索物品图，让召回阶段可以表达固定向量距离难以刻画的交互。
+summary|相似图连接物品，对抗训练减小建图相似度与神经打分函数之间的偏差。遍历时匹配网络对相邻节点打分，送入排序的候选数与树模型基线保持一致。
+core_idea|在物品图上每走一步都用神经相关性分数选择下一批邻居。
+deployed_in|淘宝展示广告，含猜你喜欢
+scale_short|超过 1 个月
+key_result|相对 TDM，CTR 最高提升 2.4%，RPM 最高提升 3.1%。
+results_reported|§5.3。NANN 的对照为现网使用束搜索的 TDM。超过 1 个月。CTR 最高 +2.4%、RPM 最高 +3.1%。
+version_note|正式来源为 CIKM 2022，实验数据依据作者稿 arXiv 2202.10226v2，尚未逐项比对出版版。
+serving_infra|遍历时匹配网络对相邻节点打分，送入排序的候选数与树模型基线保持一致。
+stages.0.model_family|图结构对齐
+stages.0.details|相似图连接物品，对抗训练减小建图相似度与神经打分函数之间的偏差。
+stages.1.model_family|贪心图搜索
+stages.1.details|遍历时匹配网络对相邻节点打分，送入排序的候选数与树模型基线保持一致。
+features_signals.0|用户历史、候选属性与图邻居
+training.mode|神经匹配配合对抗辅助目标
+scale.0.metric|线上评估
+scale.0.value|超过 1 个月
+results_table.note|线上对照见 §5.3。
+results_table.online.0.setting|淘宝展示广告，含猜你喜欢
+results_table.online.0.result|最高 +2.4%
+results_table.online.0.versus|现网使用束搜索的 TDM
+results_table.online.1.setting|淘宝展示广告，含猜你喜欢
+results_table.online.1.result|最高 +3.1%
+results_table.online.1.versus|现网使用束搜索的 TDM
+caveats.0|论文给出的是最高增幅，实验固定下游候选预算。
+unknown_fields.0|每次生产请求的成本
+code.note|所引资料未找到线上系统的实现代码。
+deployment.scenario|淘宝展示广告，含猜你喜欢
+deployment.ab_duration|超过 1 个月
+deployment.baseline|现网使用束搜索的 TDM
+deployment.notes.0|论文给出的是最高增幅，实验固定下游候选预算。
+deployment.online_lifts.0.value|最高 +2.4%
+deployment.online_lifts.1.value|最高 +3.1%

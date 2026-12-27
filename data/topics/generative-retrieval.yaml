@@ -74,6 +74,16 @@ members:
     approach: Let the clicked product guide decoding and keep a separate path for historical preferences.
   - id: kuaishou-s2t-po-2026
     approach: Keep serving fixed and assign a long-term page reward to the tokens that generated the items.
+  - id: tencent-car-2026
+    approach: CAR conditions retrieval on actions such as collecting a song. QQ Music and WeSing each compared it with HSTU.
+  - id: shopee-unirec-2026
+    approach: UniRec generates attributes before product codes and takes over both candidate generation and ranking.
+  - id: taobao-tsgr-2026
+    approach: TSGR scores items during decoding. Its search trial forwarded the shortlist directly to ranking.
+  - id: taobao-pailitao-mmsearch-2026
+    approach: PailitaoMMSearch combines the image and the shopper’s instruction. Some surfaces interleave its list with existing results.
+  - id: kuaishou-rolegen-2026
+    approach: RoleGen uses weekly reasoning to enrich the real-time retrieval channel for dormant shoppers.
 differences:
   - heading: What the model writes
     text: Most systems write semantic IDs. DPGR writes a few intent codes and lets ANN search find the items for each code. AIGQ writes query text. URM asks an LLM for a set of items from a text description of the goal. GenPage writes a whole page, with one token for each row and each entity. HiGR writes a whole slate of semantic IDs, planned with one embedding per slate position. Check this first, because it decides what you must build besides the model.
@@ -99,4 +109,10 @@ differences:
   - heading: Three different changes to ad retrieval
     text: TS-GEAR added a path to the existing pool. ReuseGR replaced fully online decoding while keeping quotas, ranking and bidding fixed. Its 71.45 ms mean applies to prepared prefixes. Warm and cold P95 were 86.40 and 132.50 ms. S2T-PO changed the training objective against GRPO with the same starting checkpoint and serving pipeline. Its Cost column measures ad consumption.
     cards: [taobao-ts-gear-2026, alibaba-reusegr-2026, kuaishou-s2t-po-2026]
+  - heading: What happens after decoding?
+    text: TSGR forwards 1500 items to the existing ranker in its trial. UniRec replaces the core ranking path as well, while eligibility rules remain. Pailitao can instead interleave finished lists at display time. A GMV change in the last setting measures the combined display policy.
+    cards: [shopee-unirec-2026, taobao-tsgr-2026, taobao-pailitao-mmsearch-2026]
+  - heading: How can a product change the mix of retrieval goals?
+    text: CAR supplies a target action to the decoder. Multi-Decoder OneRec shares an encoder and assigns quotas to separate routes. Its Brazil test kept the later rankers fixed and split by device. The main OneRec card compares two model generations in a different test.
+    cards: [tencent-car-2026, onerec-kuaishou]
 scope: Covers papers, technical reports and official engineering write-ups from 2023 through December 2026 on generative retrieval, semantic-ID decoding and slate generation.

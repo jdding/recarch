@@ -1,5 +1,5 @@
 title: Semantic IDs and item tokenization
-summary: How industrial recommenders quantize items into Semantic IDs, manage collisions and codebook health, and reuse codes, across sixteen RecArch cards.
+summary: How systems build item codes, detect collisions and use the codes in retrieval and ranking.
 framing:
   - In a classic recommender, every item has an opaque integer ID with its own row in a massive embedding table. Semantic IDs replace or augment that table with a short sequence of discrete codes learned from content, multimodal and behavioral signals. All systems below report production use except TIGER, which reports public datasets only.
   - Shipping a Semantic-ID system is as much a tokenizer-interface problem as a generator problem. Teams must choose between hierarchical residual trees, flat codebooks and parallel codebooks, decide whether item collisions should be eliminated or embraced, prevent codebook collapse and invalid generations, and decide whether codes feed retrieval, ranking or embedding compression.
@@ -60,6 +60,12 @@ members:
     approach: Tie the code of a host to changing livestream segments and learn from behavior within each segment.
   - id: taobao-ts-gear-2026
     approach: Fix the geographic prefix before decoding content codes for merchants.
+  - id: shopee-unirec-2026
+    approach: UniRec balances code utilization by exposure and predicts product attributes before decoding a semantic ID.
+  - id: tencent-asymrec-2026
+    approach: AsymRec keeps continuous input embeddings and quantizes the targets. Production scoring maps the codes back into a vector space.
+  - id: kuaishou-glass-2026
+    approach: GLASS uses the first codeword to search a long behavior history before generating the remaining codewords.
 differences:
   - heading: Hierarchy, flat codebook or parallel tokens
     text: Most production tokenizers follow a 3-level or 4-level residual hierarchy such as TIGER, FORGE, HiGR, OneLoc, QuaSID, GEAR and SnapLGR, trading deeper trees for finer item granularity. HiSAC stays compact at 2 levels of 512 entries for history compression. UNIQUE abandons its earlier 128 x 128 hierarchy for one flat codebook of 16,384 codes to simplify retrieval and scoring. Tlow removes sequential dependency across tokens altogether by normalizing embeddings with a flow and tokenizing into 16 independent codebooks of size 256.
@@ -85,4 +91,7 @@ differences:
   - heading: What changes while the merchant or host stays the same?
     text: TS-GEAR limits possible prefixes using the user’s location. BAGEL lines up actions with 30-second segments because the product being shown changes inside a stream. The former limits where decoding can start. The latter changes the feedback used to learn codes.
     cards: [taobao-ts-gear-2026, kuaishou-bagel-2026]
+  - heading: What consumes the first code?
+    text: UniRec supplies attributes before item generation. GLASS uses the decoded prefix to select evidence for later tokens. AsymRec returns to continuous similarity scoring. When testing a new codebook, hold the downstream use of the codes fixed or describe the whole path as the treatment.
+    cards: [shopee-unirec-2026, tencent-asymrec-2026, kuaishou-glass-2026]
 scope: Covers papers and technical reports from 2023 through November 2026 on item tokenization into Semantic IDs, codebook health, collision handling and downstream reuse.

@@ -1,0 +1,31 @@
+surface|Instagram 与 Threads 用户表示
+era_reason|DV365 离线编码最多 70,000 条历史事件，召回和排序模型复用同一份长期表示。
+tldr|DV365 离线编码最多 70,000 条历史事件，召回和排序模型复用同一份长期表示。
+summary|上游模型从长历史的多个切片学习，将稳定兴趣汇总到用户向量。用户向量补充原有序列特征，论文报告已在 15 个产品模型中上线，覆盖召回和排序。
+core_idea|让多个下游模型分摊长历史编码开销。
+deployed_in|Instagram 与 Threads 用户表示
+scale_short|线上对照
+key_result|多次上线累计带来 Instagram 应用使用时长提升 0.7%。
+results_reported|页码 7–8, 附录。DV365 的对照为各下游模型接入 DV365 前的配置。线上对照。Instagram 应用使用时长 +0.7%。
+version_note|正式来源为 KDD 2025，实验数据依据作者稿 arXiv 2506.00450v1，尚未逐项比对出版版。
+serving_infra|用户向量补充原有序列特征，论文报告已在 15 个产品模型中上线，覆盖召回和排序。
+stages.0.model_family|多切片汇总
+stages.0.details|上游模型从长历史的多个切片学习，将稳定兴趣汇总到用户向量。
+stages.1.model_family|下游特征复用
+stages.1.details|用户向量补充原有序列特征，论文报告已在 15 个产品模型中上线，覆盖召回和排序。
+features_signals.0|Instagram 各入口的历史交互
+training.mode|跨历史切片离线训练用户表示
+scale.0.metric|线上评估
+scale.0.value|线上对照
+results_table.note|线上对照见 页码 7–8, 附录。
+results_table.online.0.setting|Instagram 与 Threads 用户表示
+results_table.online.0.metric|Instagram 应用使用时长
+results_table.online.0.versus|各下游模型接入 DV365 前的配置
+caveats.0|原文汇总多次上线的收益，无法将其归给单个 Reels 模型。
+unknown_fields.0|每次生产请求的成本
+code.note|所引资料未找到线上系统的实现代码。
+deployment.scenario|Instagram 与 Threads 用户表示
+deployment.baseline|各下游模型接入 DV365 前的配置
+deployment.notes.0|原文汇总多次上线的收益，无法将其归给单个 Reels 模型。
+deployment.online_lifts.0.metric|Instagram 应用使用时长
+deployment.training_compute|IG Reels 对照方案若端到端训练，需额外预留 338 张 A100。跨产品估算按 10 倍外推。

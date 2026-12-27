@@ -1,0 +1,101 @@
+id: alibaba-tdm-2018
+name: TDM
+company: Alibaba
+surface: Taobao display ad retrieval
+year: 2018
+era: deep
+era_reason: TDM makes a deep matching model practical for large catalogs by searching a hierarchy of items from broad interests to individual ads.
+first_public: 2018-01
+venue: KDD 2018
+venue_year: 2018
+published_version_checked: true
+primary_source: https://doi.org/10.1145/3219819.3219826
+added_on: '2026-12-27'
+last_verified: '2026-12-27'
+updates: []
+system_type: ads
+evidence_level: production_described
+tldr: TDM makes a deep matching model practical for large catalogs by searching a hierarchy of items from broad interests to individual ads.
+summary: The model learns to score an internal node from the user history. Positive leaves supply training targets along their ancestor paths. At each level only the best branches expand. Leaf candidates merge with the outputs of the other production channels.
+paradigms:
+- embedding-based-retrieval
+stages:
+- stage: other
+  model_family: Item tree
+  details: The model learns to score an internal node from the user history. Positive leaves supply training targets along their ancestor paths.
+- stage: retrieval
+  model_family: Layer-wise pruning
+  details: At each level only the best branches expand. Leaf candidates merge with the outputs of the other production channels.
+id_tokenization:
+  approach: null
+  details: null
+features_signals:
+- User behavior and item hierarchy
+training:
+  mode: Level-wise discrimination with sampled negative nodes
+  objectives: []
+serving_infra: At each level only the best branches expand. Leaf candidates merge with the outputs of the other production channels.
+scale:
+- metric: Online evaluation
+  value: 5% of traffic per bucket
+results_reported: Table 5 · TDM vs. The strongest existing retrieval channel, with other modules fixed. 5% of traffic per bucket. CTR +2.1%, RPM +6.4%. About 6 ms per TDM recommendation on average.
+caveats:
+- The trial substituted one channel in a multi-source system. Timing covers the deployed TDM model.
+unknown_fields:
+- Production cost per request
+sources:
+- title: Learning tree-based deep model for recommender systems
+  url: https://doi.org/10.1145/3219819.3219826
+  type: paper
+- title: Author manuscript · arXiv 1801.02294
+  url: https://arxiv.org/pdf/1801.02294
+  type: paper
+version_note: Checked against the KDD 2018 publication.
+fulltext:
+  pdf_url: https://dl.acm.org/doi/pdf/10.1145/3219819.3219826
+  sections_read: Architecture and serving, Table 5
+  verified_on: '2026-12-27'
+code:
+  status: none
+  checked_on: '2026-12-27'
+  repos: []
+  note: No implementation of the deployed system was identified in the cited material.
+core_idea: Score subtrees before spending computation on individual leaves.
+deployed_in: Taobao display ad retrieval
+scale_short: 5% of traffic per bucket
+key_result: Replacing one channel increased CTR by 2.1% and RPM by 6.4%.
+results_table:
+  note: Online comparison in Table 5.
+  online:
+  - setting: Taobao display ad retrieval
+    method: TDM
+    metric: CTR
+    result: +2.1%
+    versus: The strongest existing retrieval channel, with other modules fixed
+  - setting: Taobao display ad retrieval
+    method: TDM
+    metric: RPM
+    result: +6.4%
+    versus: The strongest existing retrieval channel, with other modules fixed
+deployment:
+  online_evidence: online_numbers
+  scenario: Taobao display ad retrieval
+  ab_traffic: 5% of traffic per bucket
+  ab_duration: not_reported
+  baseline: The strongest existing retrieval channel, with other modules fixed
+  online_lifts:
+  - metric: CTR
+    value: +2.1%
+  - metric: RPM
+    value: +6.4%
+  training_compute: not_reported
+  serving_latency: About 6 ms per TDM recommendation on average.
+  serving_qps: not_reported
+  inference_cost: not_reported
+  hardware: not_reported
+  notes:
+  - The trial substituted one channel in a multi-source system. Timing covers the deployed TDM model.
+  fulltext_refs:
+  - Table 5 5% of traffic per bucket, About 6 ms per TDM recommendation on average.
+  basis: full_text
+  checked_on: '2026-12-27'

@@ -1,0 +1,109 @@
+id: shopee-unirec-2026
+name: UniRec
+company: Shopee
+surface: Shopee feed and landing page recommendation
+year: 2026
+era: generative
+era_reason: UniRec predicts item attributes before generating item codes, giving a single decoder access to signals that a cascade would use during ranking.
+first_public: 2026-04
+venue: RecSys 2026
+venue_year: 2026
+published_version_checked: true
+primary_source: https://doi.org/10.1145/3773078.3831776
+added_on: '2026-12-27'
+last_verified: '2026-12-27'
+updates: []
+system_type: recommendation
+evidence_level: production_described
+tldr: UniRec predicts item attributes before generating item codes, giving a single decoder access to signals that a cascade would use during ranking.
+summary: The tokenizer balances code usage by exposure. Attribute prediction gives the decoder an intermediate target before item selection. The decoder replaces core candidate generation and ranking while retaining eligibility rules and exposure constraints.
+paradigms:
+- generative-retrieval
+- semantic-id
+stages:
+- stage: other
+  model_family: Capacity-constrained coding
+  details: The tokenizer balances code usage by exposure. Attribute prediction gives the decoder an intermediate target before item selection.
+- stage: single-stage
+  model_family: Unified decoder
+  details: The decoder replaces core candidate generation and ranking while retaining eligibility rules and exposure constraints.
+id_tokenization:
+  approach: Semantic ID
+  details: Item attributes precede the capacity-constrained semantic code.
+features_signals:
+- User behavior, category, seller, brand and multimodal item features
+training:
+  mode: Autoregressive learning over attributes and item codes across surfaces
+  objectives: []
+serving_infra: The decoder replaces core candidate generation and ranking while retaining eligibility rules and exposure constraints.
+scale:
+- metric: Online evaluation
+  value: 20% randomized user traffic in the published protocol, 14 days
+results_reported: pp. 600–601, Table 5 · UniRec vs. Multi-channel retrieval, pre-ranking, ranking and rules. 20% randomized user traffic in the published protocol, 14 days. Overall orders +4.76%, Overall GMV +5.60%, Overall PVCTR +5.37%. 110 ms end to end versus 266 ms for the traditional pipeline.
+caveats:
+- The author manuscript describes allocation per bucket. The published paper gives a traffic figure without repeating that qualifier.
+unknown_fields:
+- Production cost per request
+sources:
+- title: 'UniRec: a unified expressive-aligned generative recommendation framework for E-commerce'
+  url: https://doi.org/10.1145/3773078.3831776
+  type: paper
+- title: Author manuscript · arXiv 2604.12234v1
+  url: https://arxiv.org/pdf/2604.12234v1
+  type: paper
+version_note: Checked against the RecSys 2026 publication.
+fulltext:
+  pdf_url: https://dl.acm.org/doi/pdf/10.1145/3773078.3831776
+  sections_read: Architecture and serving, pp. 600–601, Table 5
+  verified_on: '2026-12-27'
+code:
+  status: none
+  checked_on: '2026-12-27'
+  repos: []
+  note: No implementation of the deployed system was identified in the cited material.
+core_idea: Recover candidate-side information by generating attributes on the way to an item identifier.
+deployed_in: Shopee feed and landing page recommendation
+scale_short: 20% randomized user traffic in the published protocol, 14 days
+key_result: GMV rose 5.60% across the two surfaces. The paper reports 110 ms end to end.
+results_table:
+  note: Online comparison in pp. 600–601, Table 5.
+  online:
+  - setting: Shopee feed and landing page recommendation
+    method: UniRec
+    metric: Overall orders
+    result: +4.76%
+    versus: Multi-channel retrieval, pre-ranking, ranking and rules
+  - setting: Shopee feed and landing page recommendation
+    method: UniRec
+    metric: Overall GMV
+    result: +5.60%
+    versus: Multi-channel retrieval, pre-ranking, ranking and rules
+  - setting: Shopee feed and landing page recommendation
+    method: UniRec
+    metric: Overall PVCTR
+    result: +5.37%
+    versus: Multi-channel retrieval, pre-ranking, ranking and rules
+deployment:
+  online_evidence: online_numbers
+  scenario: Shopee feed and landing page recommendation
+  ab_traffic: 20% randomized user traffic in the published protocol
+  ab_duration: 14 days
+  baseline: Multi-channel retrieval, pre-ranking, ranking and rules
+  online_lifts:
+  - metric: Overall orders
+    value: +4.76%
+  - metric: Overall GMV
+    value: +5.60%
+  - metric: Overall PVCTR
+    value: +5.37%
+  training_compute: not_reported
+  serving_latency: 110 ms end to end versus 266 ms for the traditional pipeline.
+  serving_qps: not_reported
+  inference_cost: not_reported
+  hardware: not_reported
+  notes:
+  - The author manuscript describes allocation per bucket. The published paper gives a traffic figure without repeating that qualifier.
+  fulltext_refs:
+  - pp. 600–601, Table 5 20% randomized user traffic in the published protocol, 14 days, 110 ms end to end versus 266 ms for the traditional pipeline.
+  basis: full_text
+  checked_on: '2026-12-27'

@@ -1,0 +1,98 @@
+id: youtube-dpp-2018
+name: YouTube DPP
+company: Google / YouTube
+surface: YouTube homepage diversification
+year: 2018
+era: deep
+era_reason: YouTube scores each next video by the value it adds to the slate given what the viewer will already see.
+first_public: 2018-10
+venue: CIKM 2018
+venue_year: 2018
+published_version_checked: true
+primary_source: https://doi.org/10.1145/3269206.3272018
+added_on: '2026-12-27'
+last_verified: '2026-12-27'
+updates: []
+system_type: recommendation
+evidence_level: production_described
+tldr: YouTube scores each next video by the value it adds to the slate given what the viewer will already see.
+summary: Video quality scores and embedding similarities jointly define a determinantal point process over the candidate set. Greedy selection accounts for recent choices in the feed. A sliding window limits the cost of comparing the next video with earlier selections.
+paradigms:
+- learning-to-rank
+stages:
+- stage: rank
+  model_family: Quality and similarity
+  details: Video quality scores and embedding similarities jointly define a determinantal point process over the candidate set.
+- stage: re-rank
+  model_family: Windowed selection
+  details: Greedy selection accounts for recent choices in the feed. A sliding window limits the cost of comparing the next video with earlier selections.
+id_tokenization:
+  approach: null
+  details: null
+features_signals:
+- Candidate quality, pairwise similarity and viewing sessions
+training:
+  mode: Estimate quality and diversity trade-offs from user responses
+  objectives: []
+serving_infra: Greedy selection accounts for recent choices in the feed. A sliding window limits the cost of comparing the next video with earlier selections.
+scale:
+- metric: Online evaluation
+  value: About 1 week for the short test
+results_reported: 'Table 1, Figure 6 · YouTube DPP vs. Homepage ranking without diversification. About 1 week for the short test. Satisfied homepage watchers, DPP +0.63%, Satisfied homepage watchers, Deep DPP +1.72%. '
+caveats:
+- The deeper model also moved secondary metrics. The long-term holdback tracks a different outcome.
+unknown_fields:
+- Production cost per request
+sources:
+- title: Practical diversified recommendations on YouTube with determinantal point processes
+  url: https://doi.org/10.1145/3269206.3272018
+  type: paper
+version_note: Checked against the CIKM 2018 publication.
+fulltext:
+  pdf_url: https://dl.acm.org/doi/pdf/10.1145/3269206.3272018
+  sections_read: Architecture and serving, Table 1, Figure 6
+  verified_on: '2026-12-27'
+code:
+  status: none
+  checked_on: '2026-12-27'
+  repos: []
+  note: No implementation of the deployed system was identified in the cited material.
+core_idea: Reward quality and diversity together as each position is filled.
+deployed_in: YouTube homepage diversification
+scale_short: About 1 week for the short test
+key_result: The DPP and Deep DPP treatments raised the homepage satisfaction proxy by 0.63% and 1.72% respectively.
+results_table:
+  note: Online comparison in Table 1, Figure 6.
+  online:
+  - setting: YouTube homepage diversification
+    method: YouTube DPP
+    metric: Satisfied homepage watchers, DPP
+    result: +0.63%
+    versus: Homepage ranking without diversification
+  - setting: YouTube homepage diversification
+    method: YouTube DPP
+    metric: Satisfied homepage watchers, Deep DPP
+    result: +1.72%
+    versus: Homepage ranking without diversification
+deployment:
+  online_evidence: online_numbers
+  scenario: YouTube homepage diversification
+  ab_traffic: not_reported
+  ab_duration: About 1 week for the short test
+  baseline: Homepage ranking without diversification
+  online_lifts:
+  - metric: Satisfied homepage watchers, DPP
+    value: +0.63%
+  - metric: Satisfied homepage watchers, Deep DPP
+    value: +1.72%
+  training_compute: not_reported
+  serving_latency: not_reported
+  serving_qps: not_reported
+  inference_cost: not_reported
+  hardware: not_reported
+  notes:
+  - The deeper model also moved secondary metrics. The long-term holdback tracks a different outcome.
+  fulltext_refs:
+  - Table 1, Figure 6 About 1 week for the short test
+  basis: full_text
+  checked_on: '2026-12-27'

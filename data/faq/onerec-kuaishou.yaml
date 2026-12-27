@@ -2,16 +2,23 @@
 id: onerec-kuaishou
 reviewed: true
 generated_by: templates and editorial questions over card fields
-content_hash: 6b35f27d3382b239
+content_hash: 4a66e2ac7d445ea1
 drop: []
 items:
-- key: scope_check
-  q_en: Which deployment configuration produced the reported OneRec latency?
-  q_zh: OneRec 论文中的延迟对应哪种部署配置？
-  a_en: OneRec-V2 ran on L20 with 1B parameters, context length 3000 and beam size 512. It used user feedback only and reported 36 ms latency. The 5% share belongs to the experimental arm against OneRec-V1 over one week.
+- a_en: OneRec-V2 ran on L20 with 1B parameters, context length 3000 and beam size 512. It used user feedback only and reported 36 ms latency. The 5% share belongs to the experimental arm against OneRec-V1 over one week.
   a_zh: OneRec-V2 在 L20 上使用 10 亿参数、长度 3000 的上下文和 512 的束宽，只采用用户反馈信号，报告延迟为 36 毫秒。5% 是对比 OneRec-V1 的实验组流量，持续一周。
   fields:
   - deployment.notes.0
+  key: scope_check
+  q_en: Which deployment configuration produced the reported OneRec latency?
+  q_zh: OneRec 论文中的延迟对应哪种部署配置？
+- a_en: Kwai Brazil added watch-time, share and cold-start decoders under fixed downstream ranking. Over 7 days, 7.32% of device IDs received the treatment and 14.64% used single-decoder OneRec. Usage time per device rose 0.37%.
+  a_zh: Kwai 巴西在固定下游排序的条件下增加时长、分享与冷启动解码器。实验持续 7 天，实验组占设备标识的 7.32%，单解码器 OneRec 对照组占 14.64%，每台设备使用时长提升 0.37%。
+  fields:
+  - versions.4.note
+  key: brazil_traffic
+  q_en: How did the Kwai Brazil trial split devices between the two versions of OneRec?
+  q_zh: Kwai 巴西试验如何在两个 OneRec 版本之间分配设备？
 - key: what
   q_en: What is OneRec, in one sentence?
   a_en: OneRec-V2 generates semantic IDs and learns from user feedback. Versus OneRec-V1, app stay time rose 0.467% on Kuaishou and 0.741% on Lite.

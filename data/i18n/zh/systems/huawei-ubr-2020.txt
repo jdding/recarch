@@ -1,0 +1,48 @@
+surface|华为应用市场首页广告排序
+era_reason|UBR 针对每次广告请求检索少量历史行为，让点击模型利用更长时间范围内的相关行为。
+tldr|UBR 针对每次广告请求检索少量历史行为，让点击模型利用更长时间范围内的相关行为。
+summary|UBR-R 借助 Redis 倒排索引，按当前请求对用户过去一年的行为排序。原点击模型在既有特征之外读取检索到的历史，作者报告随后覆盖该场景全部流量。
+core_idea|把当前广告请求变成面向用户历史的检索查询。
+deployed_in|华为应用市场首页广告排序
+scale_short|首阶段覆盖 20% 用户并均分，后阶段覆盖 50% 用户。各阶段先做 5 天 A/A，再做 7 天 A/B
+key_result|两阶段 A/B 的 CTR 分别提升 6.6% 和 11.1%。
+results_reported|§8, 页码 98:26–27。UBR-R 的对照为没有引入检索历史的同一点击率模型。首阶段覆盖 20% 用户并均分，后阶段覆盖 50% 用户。各阶段先做 5 天 A/A，再做 7 天 A/B。首阶段 eCPM +4.5%、首阶段 CTR +6.6%、后阶段 eCPM +6.6%、后阶段 CTR +11.1%。
+version_note|已核对 ACM TOIS 2023 出版全文。
+serving_infra|原点击模型在既有特征之外读取检索到的历史，作者报告随后覆盖该场景全部流量。
+stages.0.model_family|行为检索
+stages.0.details|UBR-R 借助 Redis 倒排索引，按当前请求对用户过去一年的行为排序。
+stages.1.model_family|点击率估计
+stages.1.details|原点击模型在既有特征之外读取检索到的历史，作者报告随后覆盖该场景全部流量。
+features_signals.0|应用交互、用户上下文与目标广告
+training.mode|以点击预测为目标学习历史行为的排序
+scale.0.metric|线上评估
+scale.0.value|首阶段覆盖 20% 用户并均分，后阶段覆盖 50% 用户。各阶段先做 5 天 A/A，再做 7 天 A/B
+results_table.note|线上对照见 §8, 页码 98:26–27。
+results_table.online.0.setting|华为应用市场首页广告排序
+results_table.online.0.metric|首阶段 eCPM
+results_table.online.0.versus|没有引入检索历史的同一点击率模型
+results_table.online.1.setting|华为应用市场首页广告排序
+results_table.online.1.metric|首阶段 CTR
+results_table.online.1.versus|没有引入检索历史的同一点击率模型
+results_table.online.2.setting|华为应用市场首页广告排序
+results_table.online.2.metric|后阶段 eCPM
+results_table.online.2.versus|没有引入检索历史的同一点击率模型
+results_table.online.3.setting|华为应用市场首页广告排序
+results_table.online.3.metric|后阶段 CTR
+results_table.online.3.versus|没有引入检索历史的同一点击率模型
+caveats.0|总计 24 天包含两段 A/A，线上模型使用 UBR-R。
+unknown_fields.0|每次生产请求的成本
+versions.0.note|针对每次广告请求检索历史行为。
+versions.1.note|引入可学习的行为排序，在华为应用市场验证。
+code.note|公开实现无法确认生产系统的完整配置。
+code.repos.0.owner|=
+code.repos.0.note|会议前作的研究代码。
+deployment.scenario|华为应用市场首页广告排序
+deployment.ab_traffic|首阶段覆盖 20% 用户并均分，后阶段覆盖 50% 用户。
+deployment.ab_duration|各阶段先做 5 天 A/A，再做 7 天 A/B
+deployment.baseline|没有引入检索历史的同一点击率模型
+deployment.notes.0|总计 24 天包含两段 A/A，线上模型使用 UBR-R。
+deployment.online_lifts.0.metric|首阶段 eCPM
+deployment.online_lifts.1.metric|首阶段 CTR
+deployment.online_lifts.2.metric|后阶段 eCPM
+deployment.online_lifts.3.metric|后阶段 CTR

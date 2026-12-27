@@ -1,0 +1,101 @@
+id: tmall-gs-2026
+name: TmallGS
+company: Tmall
+surface: Tmall app search ranking
+year: 2026
+era: deep
+era_reason: TmallGS uses one ranking backbone for feature groups and long histories, spending more of its serving budget on sequence length than depth.
+first_public: 2026-07
+venue: KDD 2026
+venue_year: 2026
+published_version_checked: false
+primary_source: https://doi.org/10.1145/3770855.3818493
+added_on: '2026-12-27'
+last_verified: '2026-12-27'
+updates: []
+system_type: search
+evidence_level: production_described
+tldr: TmallGS uses one ranking backbone for feature groups and long histories, spending more of its serving budget on sequence length than depth.
+summary: The model calibrates feature groups and warms up with frozen legacy embeddings before joint training. The serving configuration uses 4 layers and a sequence length of 1500 to combine context with long-term interest.
+paradigms:
+- sequential-transformer
+stages:
+- stage: other
+  model_family: Representation alignment
+  details: The model calibrates feature groups and warms up with frozen legacy embeddings before joint training.
+- stage: rank
+  model_family: Shallow sequence ranker
+  details: The serving configuration uses 4 layers and a sequence length of 1500 to combine context with long-term interest.
+id_tokenization:
+  approach: null
+  details: null
+features_signals:
+- Query context, item fields and behavior sequences
+training:
+  mode: Two-stage warm-up and joint fine-tuning
+  objectives: []
+serving_infra: The serving configuration uses 4 layers and a sequence length of 1500 to combine context with long-term interest.
+scale:
+- metric: Online evaluation
+  value: 30 days
+results_reported: §5.5.2, Table 4 · TmallGS vs. Tmall Search production control, exact online model unclear. 30 days. UCTCVR +1.38%, GMV +1.52%. Average latency increased by 6 ms.
+caveats:
+- The paper uses DIN in scaling comparisons and also describes a DNN with RankMixer. The online table does not identify the exact control.
+unknown_fields:
+- Production cost per request
+sources:
+- title: 'TMallGS: scaling unified feature and sequence modeling for generative E-commerce search'
+  url: https://doi.org/10.1145/3770855.3818493
+  type: paper
+- title: Author manuscript · arXiv 2607.13398v1
+  url: https://arxiv.org/pdf/2607.13398v1
+  type: paper
+version_note: The DOI identifies the KDD 2026 paper. Results follow the author manuscript, arXiv 2607.13398v1.
+fulltext:
+  pdf_url: https://arxiv.org/pdf/2607.13398v1
+  sections_read: Architecture and serving, §5.5.2, Table 4
+  verified_on: '2026-12-27'
+code:
+  status: none
+  checked_on: '2026-12-27'
+  repos: []
+  note: No implementation of the deployed system was identified in the cited material.
+core_idea: Reuse mature feature embeddings and align the sequence backbone before joint tuning.
+deployed_in: Tmall app search ranking
+scale_short: 30 days
+key_result: GMV rose 1.52% with an average latency increase of 6 ms.
+results_table:
+  note: Online comparison in §5.5.2, Table 4.
+  online:
+  - setting: Tmall app search ranking
+    method: TmallGS
+    metric: UCTCVR
+    result: +1.38%
+    versus: Tmall Search production control, exact online model unclear
+  - setting: Tmall app search ranking
+    method: TmallGS
+    metric: GMV
+    result: +1.52%
+    versus: Tmall Search production control, exact online model unclear
+deployment:
+  online_evidence: online_numbers
+  scenario: Tmall app search ranking
+  ab_traffic: not_reported
+  ab_duration: 30 days
+  baseline: Tmall Search production control, exact online model unclear
+  online_lifts:
+  - metric: UCTCVR
+    value: +1.38%
+  - metric: GMV
+    value: +1.52%
+  training_compute: not_reported
+  serving_latency: Average latency increased by 6 ms.
+  serving_qps: not_reported
+  inference_cost: not_reported
+  hardware: not_reported
+  notes:
+  - The paper uses DIN in scaling comparisons and also describes a DNN with RankMixer. The online table does not identify the exact control.
+  fulltext_refs:
+  - §5.5.2, Table 4 30 days, Average latency increased by 6 ms.
+  basis: full_text
+  checked_on: '2026-12-27'

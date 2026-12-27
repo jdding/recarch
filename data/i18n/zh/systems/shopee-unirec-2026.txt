@@ -1,0 +1,43 @@
+surface|Shopee 主信息流和落地页推荐
+era_reason|UniRec 先预测商品属性再生成物品码，让单个解码器用上级联排序阶段的商品信号。
+tldr|UniRec 先预测商品属性再生成物品码，让单个解码器用上级联排序阶段的商品信号。
+summary|分词器按曝光量平衡编码负载，属性预测在选出商品前提供中间目标。解码器接管核心候选生成与排序，保留商品资格规则和曝光约束。
+core_idea|在生成物品标识的过程中补入候选侧属性信息。
+deployed_in|Shopee 主信息流和落地页推荐
+scale_short|出版版披露 20% 随机用户流量，14 天
+key_result|两个场景合计 GMV 提升 5.60%，论文报告端到端耗时 110 ms。
+results_reported|页码 600–601, 表 5。UniRec 的对照为多路召回、预排、精排与规则重排组成的现网链路。出版版披露 20% 随机用户流量，14 天。总体订单量 +4.76%、总体 GMV +5.60%、总体 PVCTR +5.37%。端到端 110 ms，传统链路 266 ms。
+version_note|已核对 RecSys 2026 出版全文。
+serving_infra|解码器接管核心候选生成与排序，保留商品资格规则和曝光约束。
+stages.0.model_family|容量约束编码
+stages.0.details|分词器按曝光量平衡编码负载，属性预测在选出商品前提供中间目标。
+stages.1.model_family|统一解码器
+stages.1.details|解码器接管核心候选生成与排序，保留商品资格规则和曝光约束。
+id_tokenization.approach|=
+id_tokenization.details|先生成商品属性，再生成带容量约束的语义码。
+features_signals.0|用户行为、类目、卖家、品牌和多模态商品特征
+training.mode|在多个场景中自回归学习属性与商品码
+scale.0.metric|线上评估
+scale.0.value|出版版披露 20% 随机用户流量，14 天
+results_table.note|线上对照见 页码 600–601, 表 5。
+results_table.online.0.setting|Shopee 主信息流和落地页推荐
+results_table.online.0.metric|总体订单量
+results_table.online.0.versus|多路召回、预排、精排与规则重排组成的现网链路
+results_table.online.1.setting|Shopee 主信息流和落地页推荐
+results_table.online.1.metric|总体 GMV
+results_table.online.1.versus|多路召回、预排、精排与规则重排组成的现网链路
+results_table.online.2.setting|Shopee 主信息流和落地页推荐
+results_table.online.2.metric|总体 PVCTR
+results_table.online.2.versus|多路召回、预排、精排与规则重排组成的现网链路
+caveats.0|作者稿按桶描述分流，出版版只给出流量比例，无法据此确定每桶占比。
+unknown_fields.0|每次生产请求的成本
+code.note|所引资料未找到线上系统的实现代码。
+deployment.scenario|Shopee 主信息流和落地页推荐
+deployment.ab_traffic|出版版披露 20% 随机用户流量
+deployment.ab_duration|14 天
+deployment.baseline|多路召回、预排、精排与规则重排组成的现网链路
+deployment.serving_latency|端到端 110 ms，传统链路 266 ms。
+deployment.notes.0|作者稿按桶描述分流，出版版只给出流量比例，无法据此确定每桶占比。
+deployment.online_lifts.0.metric|总体订单量
+deployment.online_lifts.1.metric|总体 GMV
+deployment.online_lifts.2.metric|总体 PVCTR

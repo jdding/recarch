@@ -1,0 +1,38 @@
+surface|微信看一看人群扩展
+era_reason|RALM 把潜在读者与已读用户形成的多个群体进行比较，为文章寻找新读者。
+tldr|RALM 把潜在读者与已读用户形成的多个群体进行比较，为文章寻找新读者。
+summary|系统把种子人群压缩为多个簇，控制注意力计算的开销。全局注意力汇总种子人群，局部注意力针对目标用户选择相关簇用于匹配。
+core_idea|先压缩种子人群，再针对每位读者挑选相关簇。
+deployed_in|微信看一看人群扩展
+scale_short|按用户标识等比例分桶，绝对占比未披露，2018 年 11 月至 12 月
+key_result|CTR 提升 1.09%，类目多样性提升 8.435%。
+results_reported|§6.7。RALM 的对照为看一看线上对照，模型未具名。按用户标识等比例分桶，绝对占比未披露，2018 年 11 月至 12 月。曝光量 +9.112%、CTR +1.09%、类目多样性 +8.435%。
+version_note|已核对 KDD 2019 出版全文。
+serving_infra|全局注意力汇总种子人群，局部注意力针对目标用户选择相关簇用于匹配。
+stages.0.model_family|种子聚类
+stages.0.details|系统把种子人群压缩为多个簇，控制注意力计算的开销。
+stages.1.model_family|全局与局部注意力
+stages.1.details|全局注意力汇总种子人群，局部注意力针对目标用户选择相关簇用于匹配。
+features_signals.0|读者特征与聚类后的种子用户
+training.mode|通过特征域和种子注意力学习人群相似度
+scale.0.metric|线上评估
+scale.0.value|按用户标识等比例分桶，绝对占比未披露，2018 年 11 月至 12 月
+results_table.note|线上对照见 §6.7。
+results_table.online.0.setting|微信看一看人群扩展
+results_table.online.0.metric|曝光量
+results_table.online.0.versus|看一看线上对照，模型未具名
+results_table.online.1.setting|微信看一看人群扩展
+results_table.online.1.versus|看一看线上对照，模型未具名
+results_table.online.2.setting|微信看一看人群扩展
+results_table.online.2.metric|类目多样性
+results_table.online.2.versus|看一看线上对照，模型未具名
+caveats.0|曝光按用户阅读内容统计，原文只给出实验所在月份。
+unknown_fields.0|每次生产请求的成本
+code.note|所引资料未找到线上系统的实现代码。
+deployment.scenario|微信看一看人群扩展
+deployment.ab_traffic|按用户标识等比例分桶，绝对占比未披露
+deployment.ab_duration|2018 年 11 月至 12 月
+deployment.baseline|看一看线上对照，模型未具名
+deployment.notes.0|曝光按用户阅读内容统计，原文只给出实验所在月份。
+deployment.online_lifts.0.metric|曝光量
+deployment.online_lifts.2.metric|类目多样性

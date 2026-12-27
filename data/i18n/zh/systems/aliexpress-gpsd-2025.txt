@@ -1,0 +1,42 @@
+surface|速卖通商品排序
+era_reason|GPSD 把生成模型的稀疏参数迁移到判别排序器中，每轮排序更新时固定这部分参数。
+tldr|GPSD 把生成模型的稀疏参数迁移到判别排序器中，每轮排序更新时固定这部分参数。
+summary|序列模型从行为历史学习商品表示，把稀疏参数传给排序器。排序器冻结迁入的嵌入，只更新稠密权重。线上为控制服务开销用小型 L3H160A4 Transformer 替换目标注意力模块。
+core_idea|训练排序稠密参数时冻结迁入的嵌入。
+deployed_in|速卖通商品排序
+scale_short|30 天
+key_result|相对现网排序器，GMV 提升 7.03%，订单量提升 2.11%。
+results_reported|§3.9, 图 7, 表 7。GPSD 的对照为使用丰富特征的现网多任务排序器。30 天。GMV +7.03%、订单量 +2.11%、买家数 +1.86%、CTR +3.78%。
+version_note|正式来源为 KDD 2025，实验数据依据作者稿 arXiv 2506.03699v2，尚未逐项比对出版版。
+serving_infra|排序器冻结迁入的嵌入，只更新稠密权重。线上为控制服务开销用小型 L3H160A4 Transformer 替换目标注意力模块。
+stages.0.model_family|生成式预训练
+stages.0.details|序列模型从行为历史学习商品表示，把稀疏参数传给排序器。
+stages.1.model_family|增量迁移
+stages.1.details|排序器冻结迁入的嵌入，只更新稠密权重。线上为控制服务开销用小型 L3H160A4 Transformer 替换目标注意力模块。
+features_signals.0|行为序列与多任务排序特征
+training.mode|交替执行增量预训练、稀疏迁移与冻结训练
+scale.0.metric|线上评估
+scale.0.value|30 天
+results_table.note|线上对照见 §3.9, 图 7, 表 7。
+results_table.online.0.setting|速卖通商品排序
+results_table.online.0.versus|使用丰富特征的现网多任务排序器
+results_table.online.1.setting|速卖通商品排序
+results_table.online.1.metric|订单量
+results_table.online.1.versus|使用丰富特征的现网多任务排序器
+results_table.online.2.setting|速卖通商品排序
+results_table.online.2.metric|买家数
+results_table.online.2.versus|使用丰富特征的现网多任务排序器
+results_table.online.3.setting|速卖通商品排序
+results_table.online.3.versus|使用丰富特征的现网多任务排序器
+caveats.0|离线扩展曲线还包括更大的配置，线上表格衡量整套改动。
+unknown_fields.0|每次生产请求的成本
+code.note|公开实现无法确认生产系统的完整配置。
+code.repos.0.owner|=
+code.repos.0.note|GPSD 研究实现。
+deployment.scenario|速卖通商品排序
+deployment.ab_duration|30 天
+deployment.baseline|使用丰富特征的现网多任务排序器
+deployment.notes.0|离线扩展曲线还包括更大的配置，线上表格衡量整套改动。
+deployment.online_lifts.1.metric|订单量
+deployment.online_lifts.2.metric|买家数
+deployment.training_compute|训练配置使用单张或多张 A100

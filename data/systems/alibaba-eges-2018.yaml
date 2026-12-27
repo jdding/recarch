@@ -1,0 +1,89 @@
+id: alibaba-eges-2018
+name: EGES
+company: Alibaba / Taobao
+surface: Mobile Taobao homepage matching
+year: 2018
+era: deep
+era_reason: EGES learns how much each item should rely on its own ID and on side information when the behavior graph is sparse.
+first_public: 2018-03
+venue: KDD 2018
+venue_year: 2018
+published_version_checked: true
+primary_source: https://doi.org/10.1145/3219819.3219869
+added_on: '2026-12-27'
+last_verified: '2026-12-27'
+updates: []
+system_type: recommendation
+evidence_level: production_described
+tldr: EGES learns how much each item should rely on its own ID and on side information when the behavior graph is sparse.
+summary: Random walks over item transitions supply training pairs. A learned weighted average combines the item's embedding with its attribute embeddings. A seed item retrieves its nearest products. All tested channels use the same downstream neural ranking model.
+paradigms:
+- random-walk
+- item-cf
+stages:
+- stage: other
+  model_family: Weighted graph embedding
+  details: Random walks over item transitions supply training pairs. A learned weighted average combines the item's embedding with its attribute embeddings.
+- stage: retrieval
+  model_family: Similar-item lookup
+  details: A seed item retrieves its nearest products. All tested channels use the same downstream neural ranking model.
+id_tokenization:
+  approach: null
+  details: null
+features_signals:
+- Item sequences, brands, shops and categories
+training:
+  mode: Predict graph context from a weighted representation
+  objectives: []
+serving_infra: A seed item retrieves its nearest products. All tested channels use the same downstream neural ranking model.
+scale:
+- metric: Online evaluation
+  value: 7 days
+results_reported: Figure 4 compares all methods for 7 days using the same neural ranker. EGES consistently beat the tuned collaborative filter on CTR. The basic graph embedding fell behind that control.
+caveats:
+- Figure 4 gives daily curves. The paper does not tabulate a single aggregate percentage lift.
+unknown_fields:
+- Production cost per request
+sources:
+- title: Billion-scale commodity embedding for E-commerce recommendation in Alibaba
+  url: https://doi.org/10.1145/3219819.3219869
+  type: paper
+- title: Author manuscript · arXiv 1803.02349
+  url: https://arxiv.org/pdf/1803.02349
+  type: paper
+version_note: Checked against the KDD 2018 publication.
+fulltext:
+  pdf_url: https://dl.acm.org/doi/pdf/10.1145/3219819.3219869
+  sections_read: Architecture and serving, §3.2, Figure 4
+  verified_on: '2026-12-27'
+code:
+  status: none
+  checked_on: '2026-12-27'
+  repos: []
+  note: No implementation of the deployed system was identified in the cited material.
+core_idea: Let each product learn its own weighting of side information on a behavior graph.
+deployed_in: Mobile Taobao homepage matching
+scale_short: 7 days
+key_result: EGES consistently beat the tuned collaborative filter on CTR. The basic graph embedding fell behind that control.
+results_table:
+  note: EGES consistently beat the tuned collaborative filter on CTR. The basic graph embedding fell behind that control.
+  online: []
+deployment:
+  online_evidence: online_qualitative
+  scenario: Mobile Taobao homepage matching
+  ab_traffic: not_reported
+  ab_duration: 7 days
+  baseline: Tuned item-based collaborative filtering
+  online_lifts: not_reported
+  training_compute: Embedding used 100 GPUs. The full offline pipeline processed 150 billion samples in under 6 hours.
+  serving_latency: not_reported
+  serving_qps: not_reported
+  inference_cost: not_reported
+  hardware: not_reported
+  notes:
+  - Figure 4 gives daily curves. The paper does not tabulate a single aggregate percentage lift.
+  fulltext_refs:
+  - §3.2, Figure 4 7 days
+  - §4, offline subsystem · Embedding used 100 GPUs. The full offline pipeline processed 150 billion samples in under 6 hours.
+  basis: full_text
+  checked_on: '2026-12-27'

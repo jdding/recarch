@@ -1,0 +1,38 @@
+surface|工业点击与转化排序
+era_reason|RA-CoT 预先生成结构化推理信息，用它修正 SIM 分数，线上请求无需等待语言模型。
+tldr|RA-CoT 预先生成结构化推理信息，用它修正 SIM 分数，线上请求无需等待语言模型。
+summary|语言模型在请求链路外处理检索证据，通过校验的记录写入缓存。有界残差修正主模型预测，缓存未命中时走回退路径并异步刷新。
+core_idea|限制缓存推理对分数的修正幅度，为缓存未命中保留回退路径。
+deployed_in|工业点击与转化排序
+scale_short|按用户分流，每组 10%，2 周
+key_result|整套服务改动使 CTR 提升 2.48%，RPM 提升 2.12%。
+results_reported|§4.5, 表 5。RA-CoT 的对照为现网 SIM。按用户分流，每组 10%，2 周。CTR +2.48%、CVR +1.95%、RPM +2.12%。RA-CoT 与 SIM 联用时 P99 为 54 ms。
+version_note|已核对 CIKM 2026 出版全文。
+serving_infra|有界残差修正主模型预测，缓存未命中时走回退路径并异步刷新。
+stages.0.model_family|异步推理
+stages.0.details|语言模型在请求链路外处理检索证据，通过校验的记录写入缓存。
+stages.1.model_family|残差校正
+stages.1.details|有界残差修正主模型预测，缓存未命中时走回退路径并异步刷新。
+features_signals.0|行为证据、缓存推理字段和主模型预测
+training.mode|训练残差分支并与主模型联合校准
+scale.0.metric|线上评估
+scale.0.value|按用户分流，每组 10%，2 周
+results_table.note|线上对照见 §4.5, 表 5。
+results_table.online.0.setting|工业点击与转化排序
+results_table.online.0.versus|现网 SIM
+results_table.online.1.setting|工业点击与转化排序
+results_table.online.1.versus|现网 SIM
+results_table.online.2.setting|工业点击与转化排序
+results_table.online.2.versus|现网 SIM
+caveats.0|缓存统计以候选打分请求为单位，业务指标以实际展示为统计范围。
+unknown_fields.0|每次生产请求的成本
+code.note|公开实现无法确认生产系统的完整配置。
+code.repos.0.owner|=
+code.repos.0.note|论文所列研究实现。
+deployment.scenario|工业点击与转化排序
+deployment.ab_traffic|按用户分流，每组 10%
+deployment.ab_duration|2 周
+deployment.baseline|现网 SIM
+deployment.serving_latency|RA-CoT 与 SIM 联用时 P99 为 54 ms。
+deployment.notes.0|缓存统计以候选打分请求为单位，业务指标以实际展示为统计范围。
+deployment.hardware|仅离线实验披露使用 NVIDIA A100

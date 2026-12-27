@@ -1,0 +1,41 @@
+surface|Tubi 影片、内容栏与搜索排序
+era_reason|TubiFM 把浏览与搜索串成同一序列，在三个内容发现入口直接给候选打分。
+tldr|TubiFM 把浏览与搜索串成同一序列，在三个内容发现入口直接给候选打分。
+summary|序列中交错放入语言词元和观看、搜索、内容栏事件，保留每次交互的来源。单个排序器接管多个召回与打分组件。实验后搜索和内容栏正式采用该模型，影片排序只报告了试验。
+core_idea|把用户做过什么、发生在哪个入口写入同一词元序列。
+deployed_in|Tubi 影片、内容栏与搜索排序
+scale_short|线上对照
+key_result|搜索 TVT 提升 3.9%，请求到返回列表的 P99 从约 500 ms 降到 200 ms。
+results_reported|表 6。TubiFM 的对照为各入口原有的生产系统。线上对照。搜索 TVT +3.9%、内容栏 TVT +0.30%、影片 TVT +0.14%。请求到返回列表的 P99 从约 500 ms 降到 200 ms。
+version_note|正式来源为 RecSys 2026，实验数据依据作者稿 arXiv 2605.23702v1，尚未逐项比对出版版。
+serving_infra|单个排序器接管多个召回与打分组件。实验后搜索和内容栏正式采用该模型，影片排序只报告了试验。
+stages.0.model_family|用户事件序列
+stages.0.details|序列中交错放入语言词元和观看、搜索、内容栏事件，保留每次交互的来源。
+stages.1.model_family|共享序列排序器
+stages.1.details|单个排序器接管多个召回与打分组件。实验后搜索和内容栏正式采用该模型，影片排序只报告了试验。
+features_signals.0|观看会话、入口上下文、搜索词和属性
+training.mode|每天用近期交互窗口重训
+scale.0.metric|线上评估
+scale.0.value|线上对照
+results_table.note|线上对照见 表 6。
+results_table.online.0.setting|Tubi 影片、内容栏与搜索排序
+results_table.online.0.metric|搜索 TVT
+results_table.online.0.versus|各入口原有的生产系统
+results_table.online.1.setting|Tubi 影片、内容栏与搜索排序
+results_table.online.1.metric|内容栏 TVT
+results_table.online.1.versus|各入口原有的生产系统
+results_table.online.2.setting|Tubi 影片、内容栏与搜索排序
+results_table.online.2.metric|影片 TVT
+results_table.online.2.versus|各入口原有的生产系统
+caveats.0|作者认为影片 TVT 持平，时延覆盖从请求到返回有序列表的路径。
+unknown_fields.0|每次生产请求的成本
+code.note|所引资料未找到线上系统的实现代码。
+deployment.scenario|Tubi 影片、内容栏与搜索排序
+deployment.baseline|各入口原有的生产系统
+deployment.serving_latency|请求到返回列表的 P99 从约 500 ms 降到 200 ms。
+deployment.hardware|线上使用 NVIDIA L40S
+deployment.notes.0|作者认为影片 TVT 持平，时延覆盖从请求到返回有序列表的路径。
+deployment.online_lifts.0.metric|搜索 TVT
+deployment.online_lifts.1.metric|内容栏 TVT
+deployment.online_lifts.2.metric|影片 TVT
+deployment.training_compute|8 张 H100 训练 120,000 个宏步约需 22 小时

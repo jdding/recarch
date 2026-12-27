@@ -1,0 +1,102 @@
+id: youtube-ndr-two-tower-2019
+name: YouTube Neural Deep Retrieval
+company: Google / YouTube
+surface: YouTube video nomination
+year: 2019
+era: deep
+era_reason: YouTube adds a neural retrieval channel and corrects the training bias that comes from sampling popular videos more often.
+first_public: 2019-09
+venue: RecSys 2019
+venue_year: 2019
+published_version_checked: true
+primary_source: https://doi.org/10.1145/3298689.3346996
+added_on: '2026-12-27'
+last_verified: '2026-12-27'
+updates: []
+system_type: recommendation
+evidence_level: production_described
+tldr: YouTube adds a neural retrieval channel and corrects the training bias that comes from sampling popular videos more often.
+summary: A sketch estimates how often videos occur in the training stream. The loss corrects in-batch logits using those frequencies. Separate query and video towers produce embeddings. The nomination stage adds their matches to the existing candidate pool.
+paradigms:
+- two-tower
+- embedding-based-retrieval
+stages:
+- stage: other
+  model_family: Streaming frequency estimator
+  details: A sketch estimates how often videos occur in the training stream. The loss corrects in-batch logits using those frequencies.
+- stage: retrieval
+  model_family: Two towers
+  details: Separate query and video towers produce embeddings. The nomination stage adds their matches to the existing candidate pool.
+id_tokenization:
+  approach: null
+  details: null
+features_signals:
+- Query features, video features and engagement after a click
+training:
+  mode: Reward-weighted sampled softmax with in-batch negatives
+  objectives: []
+serving_infra: Separate query and video towers produce embeddings. The nomination stage adds their matches to the existing candidate pool.
+scale:
+- metric: Online evaluation
+  value: Live comparison
+results_reported: '§6.3, Table 3 · YouTube Neural Deep Retrieval vs. Production recommendations without this channel. Engagement with correction +0.37%, Engagement without correction +0.20%. '
+caveats:
+- Both lifts use the same production control. The larger number includes the effect of adding a channel.
+unknown_fields:
+- Production cost per request
+sources:
+- title: Sampling-bias-corrected neural modeling for large corpus item recommendations
+  url: https://doi.org/10.1145/3298689.3346996
+  type: paper
+- title: Sampling-Bias-Corrected Neural Modeling for Large Corpus Item Recommendations, RecSys 2019
+  url: https://research.google/pubs/sampling-bias-corrected-neural-modeling-for-large-corpus-item-recommendations/
+  type: paper
+version_note: Checked against the RecSys 2019 publication.
+fulltext:
+  pdf_url: https://dl.acm.org/doi/pdf/10.1145/3298689.3346996
+  sections_read: Architecture and serving, §6.3, Table 3
+  verified_on: '2026-12-27'
+code:
+  status: none
+  checked_on: '2026-12-27'
+  repos: []
+  note: No implementation of the deployed system was identified in the cited material.
+core_idea: Keep high-frequency items from dominating the sampled denominator by estimating their sampling probabilities online.
+deployed_in: YouTube video nomination
+scale_short: Live comparison
+key_result: With sampling correction, engagement rose 0.37% over the production control.
+results_table:
+  note: Online comparison in §6.3, Table 3.
+  online:
+  - setting: YouTube video nomination
+    method: YouTube Neural Deep Retrieval
+    metric: Engagement with correction
+    result: +0.37%
+    versus: Production recommendations without this channel
+  - setting: YouTube video nomination
+    method: YouTube Neural Deep Retrieval
+    metric: Engagement without correction
+    result: +0.20%
+    versus: Production recommendations without this channel
+deployment:
+  online_evidence: online_numbers
+  scenario: YouTube video nomination
+  ab_traffic: not_reported
+  ab_duration: not_reported
+  baseline: Production recommendations without this channel
+  online_lifts:
+  - metric: Engagement with correction
+    value: +0.37%
+  - metric: Engagement without correction
+    value: +0.20%
+  training_compute: not_reported
+  serving_latency: not_reported
+  serving_qps: not_reported
+  inference_cost: not_reported
+  hardware: not_reported
+  notes:
+  - Both lifts use the same production control. The larger number includes the effect of adding a channel.
+  fulltext_refs:
+  - '§6.3, Table 3 '
+  basis: full_text
+  checked_on: '2026-12-27'

@@ -1,0 +1,108 @@
+id: taobao-ice-2026
+name: ICE
+company: Alibaba / Taobao
+surface: Taobao list reranking
+year: 2026
+era: deep
+era_reason: ICE estimates how far a shopper will browse before predicting clicks, so unseen items have less influence on the list score.
+first_public: 2026-11
+venue: CIKM 2026
+venue_year: 2026
+published_version_checked: false
+primary_source: https://doi.org/10.1145/3799682.3840169
+added_on: '2026-12-27'
+last_verified: '2026-12-27'
+updates: []
+system_type: recommendation
+evidence_level: production_described
+tldr: ICE estimates how far a shopper will browse before predicting clicks, so unseen items have less influence on the list score.
+summary: The evaluator converts a distribution over browsing depth into an impression probability for each position. Predicted visibility filters list context for click prediction. The experiment keeps the candidate list generator fixed.
+paradigms:
+- learning-to-rank
+stages:
+- stage: re-rank
+  model_family: Browsing depth
+  details: The evaluator converts a distribution over browsing depth into an impression probability for each position.
+- stage: re-rank
+  model_family: Impression-aware clicks
+  details: Predicted visibility filters list context for click prediction. The experiment keeps the candidate list generator fixed.
+id_tokenization:
+  approach: null
+  details: null
+features_signals:
+- Displayed positions, impressions and clicks
+training:
+  mode: Jointly learn impression probabilities and the within-list click distribution
+  objectives: []
+serving_infra: Predicted visibility filters list context for click prediction. The experiment keeps the candidate list generator fixed.
+scale:
+- metric: Online evaluation
+  value: 5% of traffic, 14 days
+results_reported: p. 7, online experiment · ICE vs. Transformer evaluator with the same list generator. 5% of traffic, 14 days. Impressions +0.58%, Clicks +0.70%, Commercial revenue +3.67%. Mean response time increased by less than 0.5 ms.
+caveats:
+- The replacement affects list evaluation. The experiment does not isolate the individual losses.
+unknown_fields:
+- Production cost per request
+sources:
+- title: 'Beyond independent predictions: learning the browsing journey for sequence-level Re-ranking'
+  url: https://doi.org/10.1145/3799682.3840169
+  type: paper
+- title: Author manuscript · arXiv 2611.07591v1
+  url: https://arxiv.org/pdf/2611.07591v1
+  type: paper
+version_note: The DOI identifies the CIKM 2026 paper. Results follow the author manuscript, arXiv 2611.07591v1.
+fulltext:
+  pdf_url: https://arxiv.org/pdf/2611.07591v1
+  sections_read: Architecture and serving, p. 7, online experiment
+  verified_on: '2026-12-27'
+code:
+  status: none
+  checked_on: '2026-12-27'
+  repos: []
+  note: No implementation of the deployed system was identified in the cited material.
+core_idea: Discount unseen list positions before estimating competition for clicks.
+deployed_in: Taobao list reranking
+scale_short: 5% of traffic, 14 days
+key_result: Clicks rose 0.70% and commercial revenue rose 3.67%.
+results_table:
+  note: Online comparison in p. 7, online experiment.
+  online:
+  - setting: Taobao list reranking
+    method: ICE
+    metric: Impressions
+    result: +0.58%
+    versus: Transformer evaluator with the same list generator
+  - setting: Taobao list reranking
+    method: ICE
+    metric: Clicks
+    result: +0.70%
+    versus: Transformer evaluator with the same list generator
+  - setting: Taobao list reranking
+    method: ICE
+    metric: Commercial revenue
+    result: +3.67%
+    versus: Transformer evaluator with the same list generator
+deployment:
+  online_evidence: online_numbers
+  scenario: Taobao list reranking
+  ab_traffic: 5% of traffic
+  ab_duration: 14 days
+  baseline: Transformer evaluator with the same list generator
+  online_lifts:
+  - metric: Impressions
+    value: +0.58%
+  - metric: Clicks
+    value: +0.70%
+  - metric: Commercial revenue
+    value: +3.67%
+  training_compute: not_reported
+  serving_latency: Mean response time increased by less than 0.5 ms.
+  serving_qps: not_reported
+  inference_cost: not_reported
+  hardware: not_reported
+  notes:
+  - The replacement affects list evaluation. The experiment does not isolate the individual losses.
+  fulltext_refs:
+  - p. 7, online experiment 5% of traffic, 14 days, Mean response time increased by less than 0.5 ms.
+  basis: full_text
+  checked_on: '2026-12-27'

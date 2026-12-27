@@ -1,0 +1,32 @@
+surface|淘宝展示广告召回
+era_reason|TDM 从粗粒度兴趣逐层搜索到具体广告，让深度匹配模型可以在大规模商品库中召回候选。
+tldr|TDM 从粗粒度兴趣逐层搜索到具体广告，让深度匹配模型可以在大规模商品库中召回候选。
+summary|模型根据用户历史给内部节点打分，正样本叶子沿祖先路径提供监督信号。每层只展开得分靠前的分支，叶子候选再和其他生产通道合流。
+core_idea|先评估整个子树，再把计算留给入选分支的叶子。
+deployed_in|淘宝展示广告召回
+scale_short|每桶 5% 流量
+key_result|替换一路召回后，CTR 提升 2.1%，RPM 提升 6.4%。
+results_reported|表 5。TDM 的对照为其余模块固定时原有最强召回通道。每桶 5% 流量。CTR +2.1%、RPM +6.4%。TDM 每次推荐平均约 6 ms。
+version_note|已核对 KDD 2018 出版全文。
+serving_infra|每层只展开得分靠前的分支，叶子候选再和其他生产通道合流。
+stages.0.model_family|物品树
+stages.0.details|模型根据用户历史给内部节点打分，正样本叶子沿祖先路径提供监督信号。
+stages.1.model_family|逐层剪枝
+stages.1.details|每层只展开得分靠前的分支，叶子候选再和其他生产通道合流。
+features_signals.0|用户行为与物品层级
+training.mode|逐层采样负节点，学习区分正负分支
+scale.0.metric|线上评估
+scale.0.value|每桶 5% 流量
+results_table.note|线上对照见 表 5。
+results_table.online.0.setting|淘宝展示广告召回
+results_table.online.0.versus|其余模块固定时原有最强召回通道
+results_table.online.1.setting|淘宝展示广告召回
+results_table.online.1.versus|其余模块固定时原有最强召回通道
+caveats.0|实验只替换多路召回中的一路，耗时对应部署的 TDM 模型。
+unknown_fields.0|每次生产请求的成本
+code.note|所引资料未找到线上系统的实现代码。
+deployment.scenario|淘宝展示广告召回
+deployment.ab_traffic|每桶 5% 流量
+deployment.baseline|其余模块固定时原有最强召回通道
+deployment.serving_latency|TDM 每次推荐平均约 6 ms。
+deployment.notes.0|实验只替换多路召回中的一路，耗时对应部署的 TDM 模型。

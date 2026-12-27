@@ -1,0 +1,106 @@
+id: taobao-tsgr-2026
+name: TSGR
+company: Alibaba / Taobao
+surface: Taobao search retrieval and pre-ranking
+year: 2026
+era: generative
+era_reason: TSGR generates candidates and estimates their business value with one model before sending a shortlist to the ranker.
+first_public: 2026-07
+venue: null
+venue_year: null
+published_version_checked: null
+primary_source: https://arxiv.org/pdf/2607.18796v2
+added_on: '2026-12-27'
+last_verified: '2026-12-27'
+updates: []
+system_type: search
+evidence_level: production_described
+tldr: TSGR generates candidates and estimates their business value with one model before sending a shortlist to the ranker.
+summary: Beam search follows a prefix tree for the first two code levels. The final level completes the item codes. The value head scores candidates during generation. The test forwards the top 1500 directly to ranking, bypassing the conventional pre-ranker.
+paradigms:
+- semantic-id
+- generative-retrieval
+stages:
+- stage: retrieval
+  model_family: Constrained decoding
+  details: Beam search follows a prefix tree for the first two code levels. The final level completes the item codes.
+- stage: pre-rank
+  model_family: Value-aware scoring
+  details: The value head scores candidates during generation. The test forwards the top 1500 directly to ranking, bypassing the conventional pre-ranker.
+id_tokenization:
+  approach: Semantic ID
+  details: A prefix constraint keeps partial codes on valid paths.
+features_signals:
+- Search query, context and item codes
+training:
+  mode: Multi-positive supervision and joint value learning
+  objectives: []
+serving_infra: The value head scores candidates during generation. The test forwards the top 1500 directly to ranking, bypassing the conventional pre-ranker.
+scale:
+- metric: Online evaluation
+  value: 1% of live traffic, 38 days
+results_reported: §4.4 · TSGR vs. Production search retrieval and pre-ranking. 1% of live traffic, 38 days. IPV +0.43%, Transactions +1.12%, GMV +1.64%. The v2 report specifies a 65 ms latency budget.
+caveats:
+- The paper also describes using TSGR as an extra channel. The A/B paragraph specifies stage replacement. The latency figure is a budget.
+unknown_fields:
+- Production cost per request
+sources:
+- title: 'TSGR: taobao search generative retrieval'
+  url: https://arxiv.org/pdf/2607.18796v2
+  type: paper
+version_note: Observation period. Evidence from arXiv 2607.18796v2.
+fulltext:
+  pdf_url: https://arxiv.org/pdf/2607.18796v2
+  sections_read: Architecture and serving, §4.4
+  verified_on: '2026-12-27'
+code:
+  status: none
+  checked_on: '2026-12-27'
+  repos: []
+  note: No implementation of the deployed system was identified in the cited material.
+core_idea: Score generated candidates from decoder states before forwarding them to ranking.
+deployed_in: Taobao search retrieval and pre-ranking
+scale_short: 1% of live traffic, 38 days
+key_result: Replacing the two stages raised transactions 1.12% and GMV 1.64%.
+results_table:
+  note: Online comparison in §4.4.
+  online:
+  - setting: Taobao search retrieval and pre-ranking
+    method: TSGR
+    metric: IPV
+    result: +0.43%
+    versus: Production search retrieval and pre-ranking
+  - setting: Taobao search retrieval and pre-ranking
+    method: TSGR
+    metric: Transactions
+    result: +1.12%
+    versus: Production search retrieval and pre-ranking
+  - setting: Taobao search retrieval and pre-ranking
+    method: TSGR
+    metric: GMV
+    result: +1.64%
+    versus: Production search retrieval and pre-ranking
+deployment:
+  online_evidence: online_numbers
+  scenario: Taobao search retrieval and pre-ranking
+  ab_traffic: 1% of live traffic
+  ab_duration: 38 days
+  baseline: Production search retrieval and pre-ranking
+  online_lifts:
+  - metric: IPV
+    value: +0.43%
+  - metric: Transactions
+    value: +1.12%
+  - metric: GMV
+    value: +1.64%
+  training_compute: not_reported
+  serving_latency: The v2 report specifies a 65 ms latency budget.
+  serving_qps: not_reported
+  inference_cost: not_reported
+  hardware: NVIDIA H20 for serving
+  notes:
+  - The paper also describes using TSGR as an extra channel. The A/B paragraph specifies stage replacement. The latency figure is a budget.
+  fulltext_refs:
+  - §4.4 1% of live traffic, 38 days, The v2 report specifies a 65 ms latency budget. NVIDIA H20 for serving
+  basis: full_text
+  checked_on: '2026-12-27'

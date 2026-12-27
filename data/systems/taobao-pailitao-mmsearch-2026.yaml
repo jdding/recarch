@@ -1,0 +1,109 @@
+id: taobao-pailitao-mmsearch-2026
+name: PailitaoMMSearch 2.0
+company: Alibaba / Taobao
+surface: Taobao Pailitao multimodal product search
+year: 2026
+era: generative
+era_reason: PailitaoMMSearch generates product codes directly from a photo and an instruction so a shopper can specify what should change or match.
+first_public: 2026-10
+venue: null
+venue_year: null
+published_version_checked: null
+primary_source: https://arxiv.org/pdf/2610.36958v1
+added_on: '2026-12-27'
+last_verified: '2026-12-27'
+updates: []
+system_type: search
+evidence_level: production_described
+tldr: PailitaoMMSearch generates product codes directly from a photo and an instruction so a shopper can specify what should change or match.
+summary: The model learns product knowledge and several relationships between queries and items. A reasoning budget controls how much computation precedes decoding. The generator returns a product list. Surfaces with a mature cascade interleave its output with existing results at presentation time.
+paradigms:
+- semantic-id
+- generative-retrieval
+stages:
+- stage: other
+  model_family: Multi-intent training
+  details: The model learns product knowledge and several relationships between queries and items. A reasoning budget controls how much computation precedes decoding.
+- stage: retrieval
+  model_family: Product code decoding
+  details: The generator returns a product list. Surfaces with a mature cascade interleave its output with existing results at presentation time.
+id_tokenization:
+  approach: Semantic ID
+  details: A shared product code vocabulary supports multiple shopping intents.
+features_signals:
+- Query image, instruction and product codes
+training:
+  mode: Continual pretraining, mixed-budget supervision and intent-balanced reinforcement learning
+  objectives: []
+serving_infra: The generator returns a product list. Surfaces with a mature cascade interleave its output with existing results at presentation time.
+scale:
+- metric: Online evaluation
+  value: About 10% treatment traffic per test, About 14 days
+results_reported: '§7.6 · PailitaoMMSearch 2.0 vs. Incumbent multimodal search configuration. About 10% treatment traffic per test, about 14 days. Item page views +17.90%, Transactions +27.04%, GMV +8.94%. '
+caveats:
+- These numbers cover the multimodal search application. The authors report a subsequent full rollout in the corresponding scenarios.
+unknown_fields:
+- Production cost per request
+sources:
+- title: 'PailitaoMMSearch2.0 technical report: scaling generative retrieval to unified end-to-end multimodal search'
+  url: https://arxiv.org/pdf/2610.36958v1
+  type: paper
+- title: Visual Search at Alibaba · Pailitao background
+  url: https://doi.org/10.1145/3219819.3219820
+  type: paper
+version_note: Observation period. Evidence from arXiv 2610.36958v1.
+fulltext:
+  pdf_url: https://arxiv.org/pdf/2610.36958v1
+  sections_read: Architecture and serving, §7.6
+  verified_on: '2026-12-27'
+code:
+  status: none
+  checked_on: '2026-12-27'
+  repos: []
+  note: No implementation of the deployed system was identified in the cited material.
+core_idea: Encode visual edits and product relationships as requests for items in the same catalog.
+deployed_in: Taobao Pailitao multimodal product search
+scale_short: About 10% treatment traffic per test, About 14 days
+key_result: Transactions rose 27.04% and GMV rose 8.94% in multimodal search.
+results_table:
+  note: Online comparison in §7.6.
+  online:
+  - setting: Taobao Pailitao multimodal product search
+    method: PailitaoMMSearch 2.0
+    metric: Item page views
+    result: +17.90%
+    versus: Incumbent multimodal search configuration
+  - setting: Taobao Pailitao multimodal product search
+    method: PailitaoMMSearch 2.0
+    metric: Transactions
+    result: +27.04%
+    versus: Incumbent multimodal search configuration
+  - setting: Taobao Pailitao multimodal product search
+    method: PailitaoMMSearch 2.0
+    metric: GMV
+    result: +8.94%
+    versus: Incumbent multimodal search configuration
+deployment:
+  online_evidence: online_numbers
+  scenario: Taobao Pailitao multimodal product search
+  ab_traffic: About 10% treatment traffic per test
+  ab_duration: About 14 days
+  baseline: Incumbent multimodal search configuration
+  online_lifts:
+  - metric: Item page views
+    value: +17.90%
+  - metric: Transactions
+    value: +27.04%
+  - metric: GMV
+    value: +8.94%
+  training_compute: not_reported
+  serving_latency: not_reported
+  serving_qps: not_reported
+  inference_cost: not_reported
+  hardware: not_reported
+  notes:
+  - These numbers cover the multimodal search application. The authors report a subsequent full rollout in the corresponding scenarios.
+  fulltext_refs:
+  - §7.6 About 10% treatment traffic per test, About 14 days
+  basis: full_text
+  checked_on: '2026-12-27'

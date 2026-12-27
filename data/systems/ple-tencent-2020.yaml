@@ -1,0 +1,98 @@
+id: ple-tencent-2020
+name: PLE
+company: Tencent
+surface: Tencent video recommendation
+year: 2020
+era: deep
+era_reason: PLE separates task experts from shared experts at successive layers so that each video prediction task can select the information it uses.
+first_public: 2020-09
+venue: RecSys 2020
+venue_year: 2020
+published_version_checked: true
+primary_source: https://doi.org/10.1145/3383313.3412236
+added_on: '2026-12-27'
+last_verified: '2026-12-27'
+updates: []
+system_type: recommendation
+evidence_level: production_described
+tldr: PLE separates task experts from shared experts at successive layers so that each video prediction task can select the information it uses.
+summary: A task gate draws from its own experts and the shared pool. A shared gate collects signals for the next extraction layer. Separate towers predict VTR and VCR. The production ranker combines their predictions to order videos.
+paradigms:
+- multi-task
+stages:
+- stage: rank
+  model_family: Customized Gate Control
+  details: A task gate draws from its own experts and the shared pool. A shared gate collects signals for the next extraction layer.
+- stage: rank
+  model_family: Multi-task prediction
+  details: Separate towers predict VTR and VCR. The production ranker combines their predictions to order videos.
+id_tokenization:
+  approach: null
+  details: null
+features_signals:
+- User and video features with viewing and completion labels
+training:
+  mode: Joint training of video viewing and completion tasks
+  objectives: []
+serving_infra: Separate towers predict VTR and VCR. The production ranker combines their predictions to order videos.
+scale:
+- metric: Online evaluation
+  value: Random user buckets, shares undisclosed, 4 weeks
+results_reported: '§5.1.6, Table 3 · PLE vs. Single-task models. Random user buckets, shares undisclosed, 4 weeks. Views per user +4.17%, Watch time per user +3.57%. '
+caveats:
+- The online table uses single-task models as the reference for every row, including MMOE.
+unknown_fields:
+- Production cost per request
+sources:
+- title: 'Progressive layered extraction (PLE): a novel multi-task learning (MTL) model for personalized recommendations'
+  url: https://doi.org/10.1145/3383313.3412236
+  type: paper
+version_note: Checked against the RecSys 2020 publication.
+fulltext:
+  pdf_url: https://dl.acm.org/doi/pdf/10.1145/3383313.3412236
+  sections_read: Architecture and serving, §5.1.6, Table 3
+  verified_on: '2026-12-27'
+code:
+  status: none
+  checked_on: '2026-12-27'
+  repos: []
+  note: No implementation of the deployed system was identified in the cited material.
+core_idea: Route useful cross-task knowledge through shared experts while protecting task-specific paths.
+deployed_in: Tencent video recommendation
+scale_short: Random user buckets, shares undisclosed, 4 weeks
+key_result: Views per user rose 4.17% and watch time per user rose 3.57% over single-task models.
+results_table:
+  note: Online comparison in §5.1.6, Table 3.
+  online:
+  - setting: Tencent video recommendation
+    method: PLE
+    metric: Views per user
+    result: +4.17%
+    versus: Single-task models
+  - setting: Tencent video recommendation
+    method: PLE
+    metric: Watch time per user
+    result: +3.57%
+    versus: Single-task models
+deployment:
+  online_evidence: online_numbers
+  scenario: Tencent video recommendation
+  ab_traffic: Random user buckets, shares undisclosed
+  ab_duration: 4 weeks
+  baseline: Single-task models
+  online_lifts:
+  - metric: Views per user
+    value: +4.17%
+  - metric: Watch time per user
+    value: +3.57%
+  training_compute: not_reported
+  serving_latency: not_reported
+  serving_qps: not_reported
+  inference_cost: not_reported
+  hardware: not_reported
+  notes:
+  - The online table uses single-task models as the reference for every row, including MMOE.
+  fulltext_refs:
+  - §5.1.6, Table 3 Random user buckets, shares undisclosed, 4 weeks
+  basis: full_text
+  checked_on: '2026-12-27'

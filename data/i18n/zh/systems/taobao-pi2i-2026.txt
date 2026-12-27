@@ -1,0 +1,37 @@
+surface|淘宝个性化相似商品召回
+era_reason|PI2I 在离线商品索引中保留更多邻居，再利用买家上下文筛选要返回的商品。
+tldr|PI2I 在离线商品索引中保留更多邻居，再利用买家上下文筛选要返回的商品。
+summary|构建索引时放宽截断阈值，保留过早按热度裁剪可能丢掉的匹配。点击商品后异步计算用户与邻居商品的匹配分数，后续请求从缓存读取个性化结果。
+core_idea|等拿到个性化信号后再缩小相似物品候选池。
+deployed_in|淘宝个性化相似商品召回
+scale_short|淘宝 5% 流量，随机分配，15 天
+key_result|按通道比较，PI2I 的 CTR 比 Swing 高 51.27%。
+results_reported|§4.7, 表 4。在原有 Swing 和 DM++ 组合上增加 PI2I，表 4 分通道与 Swing 比较。淘宝 5% 流量，随机分配，15 天。PI2I 相对 Swing 的 CTR +51.27%、PI2I 相对 Swing 的 TPM +116.09%。论文报告缓存路径耗时 5 ms，命中率超过 95%。
+version_note|正式来源为 WWW 2026，实验数据依据作者稿 arXiv 2601.16815v1，尚未逐项比对出版版。
+serving_infra|点击商品后异步计算用户与邻居商品的匹配分数，后续请求从缓存读取个性化结果。
+stages.0.model_family|宽候选索引
+stages.0.details|构建索引时放宽截断阈值，保留过早按热度裁剪可能丢掉的匹配。
+stages.1.model_family|近线打分
+stages.1.details|点击商品后异步计算用户与邻居商品的匹配分数，后续请求从缓存读取个性化结果。
+features_signals.0|触发商品、相邻商品与用户特征
+training.mode|结合触发商品关系采负例，训练交互打分模型
+scale.0.metric|线上评估
+scale.0.value|淘宝 5% 流量，随机分配，15 天
+results_table.note|线上对照见 §4.7, 表 4。
+results_table.online.0.setting|淘宝个性化相似商品召回
+results_table.online.0.metric|PI2I 相对 Swing 的 CTR
+results_table.online.0.versus|Swing 通道
+results_table.online.1.setting|淘宝个性化相似商品召回
+results_table.online.1.metric|PI2I 相对 Swing 的 TPM
+results_table.online.1.versus|Swing 通道
+caveats.0|表 4 按通道与 Swing 比较，不能用这些数字推断新增 PI2I 后的全站增幅。
+unknown_fields.0|每次生产请求的成本
+code.note|所引资料未找到线上系统的实现代码。
+deployment.scenario|淘宝个性化相似商品召回
+deployment.ab_traffic|淘宝 5% 流量，随机分配
+deployment.ab_duration|15 天
+deployment.baseline|Swing 通道
+deployment.serving_latency|论文报告缓存路径耗时 5 ms，命中率超过 95%。
+deployment.notes.0|表 4 按通道与 Swing 比较，不能用这些数字推断新增 PI2I 后的全站增幅。
+deployment.online_lifts.0.metric|PI2I 相对 Swing 的 CTR
+deployment.online_lifts.1.metric|PI2I 相对 Swing 的 TPM

@@ -1,0 +1,41 @@
+surface|淘宝列表重排
+era_reason|ICE 先估计用户会浏览到哪个位置，再预测点击，减少未曝光商品对整列打分的干扰。
+tldr|ICE 先估计用户会浏览到哪个位置，再预测点击，减少未曝光商品对整列打分的干扰。
+summary|评估器把浏览深度分布换算成各位置的曝光概率。预测可见性用于过滤点击模型读取的列表上下文，实验固定候选列表生成器。
+core_idea|估计列表内点击竞争时，先降低未曝光位置的权重。
+deployed_in|淘宝列表重排
+scale_short|5% 流量，14 天
+key_result|点击量提升 0.70%，商业收入提升 3.67%。
+results_reported|页码 7, 线上实验。ICE 的对照为使用相同列表生成器的 Transformer 评估器。5% 流量，14 天。曝光量 +0.58%、点击量 +0.70%、商业收入 +3.67%。平均响应时间增加不到 0.5 ms。
+version_note|正式来源为 CIKM 2026，实验数据依据作者稿 arXiv 2611.07591v1，尚未逐项比对出版版。
+serving_infra|预测可见性用于过滤点击模型读取的列表上下文，实验固定候选列表生成器。
+stages.0.model_family|浏览深度
+stages.0.details|评估器把浏览深度分布换算成各位置的曝光概率。
+stages.1.model_family|曝光感知点击预测
+stages.1.details|预测可见性用于过滤点击模型读取的列表上下文，实验固定候选列表生成器。
+features_signals.0|展示位置、实际曝光和点击
+training.mode|联合学习曝光概率与列表内的点击分布
+scale.0.metric|线上评估
+scale.0.value|5% 流量，14 天
+results_table.note|线上对照见 页码 7, 线上实验。
+results_table.online.0.setting|淘宝列表重排
+results_table.online.0.metric|曝光量
+results_table.online.0.versus|使用相同列表生成器的 Transformer 评估器
+results_table.online.1.setting|淘宝列表重排
+results_table.online.1.metric|点击量
+results_table.online.1.versus|使用相同列表生成器的 Transformer 评估器
+results_table.online.2.setting|淘宝列表重排
+results_table.online.2.metric|商业收入
+results_table.online.2.versus|使用相同列表生成器的 Transformer 评估器
+caveats.0|改动发生在列表评估环节，实验无法拆分各损失项的贡献。
+unknown_fields.0|每次生产请求的成本
+code.note|所引资料未找到线上系统的实现代码。
+deployment.scenario|淘宝列表重排
+deployment.ab_traffic|5% 流量
+deployment.ab_duration|14 天
+deployment.baseline|使用相同列表生成器的 Transformer 评估器
+deployment.serving_latency|平均响应时间增加不到 0.5 ms。
+deployment.notes.0|改动发生在列表评估环节，实验无法拆分各损失项的贡献。
+deployment.online_lifts.0.metric|曝光量
+deployment.online_lifts.1.metric|点击量
+deployment.online_lifts.2.metric|商业收入

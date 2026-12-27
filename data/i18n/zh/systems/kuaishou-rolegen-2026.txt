@@ -1,0 +1,35 @@
+surface|快手电商沉默买家召回
+era_reason|RoleGen 在近线推断购物需求，由流式更新的召回模型结合用户最新行为选择商品。
+tldr|RoleGen 在近线推断购物需求，由流式更新的召回模型结合用户最新行为选择商品。
+summary|每周推理一次，估计商品在购买轨迹中可能承担的角色并缓存结果。召回器读取缓存特征与最新交互，作为线上多路召回中的一路预测下一件商品。
+core_idea|分别安排耗时推理与实时行为更新的执行频率。
+deployed_in|快手电商沉默买家召回
+scale_short|10% 流量，未披露各组占比，数周
+key_result|表 4 报告沉默用户群体的日活买家数提升 5.57%。
+results_reported|§5.5, 表 4, 附录 B.2。RoleGen 的对照为面向沉默用户的原有推荐链路。10% 流量，未披露各组占比，数周。日活买家数 +5.57%、CTCVR +5.38%。
+version_note|观察期，依据 arXiv 2602.13134v1 全文。
+serving_infra|召回器读取缓存特征与最新交互，作为线上多路召回中的一路预测下一件商品。
+stages.0.model_family|角色推理
+stages.0.details|每周推理一次，估计商品在购买轨迹中可能承担的角色并缓存结果。
+stages.1.model_family|行为主干
+stages.1.details|召回器读取缓存特征与最新交互，作为线上多路召回中的一路预测下一件商品。
+features_signals.0|购物历史、推断角色与当前上下文
+training.mode|训练轨迹推理器与流式行为模型
+scale.0.metric|线上评估
+scale.0.value|10% 流量，未披露各组占比，数周
+results_table.note|线上对照见 §5.5, 表 4, 附录 B.2。
+results_table.online.0.setting|快手电商沉默买家召回
+results_table.online.0.metric|日活买家数
+results_table.online.0.versus|面向沉默用户的原有推荐链路
+results_table.online.1.setting|快手电商沉默买家召回
+results_table.online.1.versus|面向沉默用户的原有推荐链路
+caveats.0|摘要称订单量提升 7.3%，表 4 和线上实验段给出 6.71%。两处不一致，因此不采用单一订单增幅。
+unknown_fields.0|每次生产请求的成本
+code.note|所引资料未找到线上系统的实现代码。
+deployment.scenario|快手电商沉默买家召回
+deployment.ab_traffic|10% 流量，未披露各组占比
+deployment.ab_duration|数周
+deployment.baseline|面向沉默用户的原有推荐链路
+deployment.notes.0|摘要称订单量提升 7.3%，表 4 和线上实验段给出 6.71%。两处不一致，因此不采用单一订单增幅。
+deployment.online_lifts.0.metric|日活买家数
+deployment.training_compute|转化轨迹推理模型在 32 张 NVIDIA A800 上微调。

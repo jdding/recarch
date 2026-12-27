@@ -1,0 +1,40 @@
+surface|淘宝拍立淘多模态商品搜索
+era_reason|拍立淘从图片和文字要求直接生成商品码，让用户说明想找相似款、修改部分属性还是搭配商品。
+tldr|拍立淘从图片和文字要求直接生成商品码，让用户说明想找相似款、修改部分属性还是搭配商品。
+summary|模型学习商品知识和多种查询与商品关系，通过推理预算控制解码前的计算量。生成器直接返回商品列表，已有成熟级联的入口在展示时将新旧结果交错编排。
+core_idea|把视觉修改和商品关系转换为对同一商品库的检索请求。
+deployed_in|淘宝拍立淘多模态商品搜索
+scale_short|各场实验组约占 10% 流量，约 14 天
+key_result|多模态搜索中成交笔数提升 27.04%，GMV 提升 8.94%。
+results_reported|§7.6。PailitaoMMSearch 2.0 的对照为多模态搜索原有配置。各场实验组约占 10% 流量，约 14 天。商品详情页浏览量 +17.90%、成交笔数 +27.04%、GMV +8.94%。
+version_note|观察期，依据 arXiv 2610.36958v1 全文。
+serving_infra|生成器直接返回商品列表，已有成熟级联的入口在展示时将新旧结果交错编排。
+stages.0.model_family|多意图训练
+stages.0.details|模型学习商品知识和多种查询与商品关系，通过推理预算控制解码前的计算量。
+stages.1.model_family|商品码解码
+stages.1.details|生成器直接返回商品列表，已有成熟级联的入口在展示时将新旧结果交错编排。
+id_tokenization.approach|=
+id_tokenization.details|不同购物意图共享商品语义码词表。
+features_signals.0|查询图片、文字指令与商品码
+training.mode|持续预训练、混合预算监督学习与意图均衡强化学习
+scale.0.metric|线上评估
+scale.0.value|各场实验组约占 10% 流量，约 14 天
+results_table.note|线上对照见 §7.6。
+results_table.online.0.setting|淘宝拍立淘多模态商品搜索
+results_table.online.0.metric|商品详情页浏览量
+results_table.online.0.versus|多模态搜索原有配置
+results_table.online.1.setting|淘宝拍立淘多模态商品搜索
+results_table.online.1.metric|成交笔数
+results_table.online.1.versus|多模态搜索原有配置
+results_table.online.2.setting|淘宝拍立淘多模态商品搜索
+results_table.online.2.versus|多模态搜索原有配置
+caveats.0|这些数字对应多模态搜索应用，作者报告随后已在相关场景全量上线。
+unknown_fields.0|每次生产请求的成本
+code.note|所引资料未找到线上系统的实现代码。
+deployment.scenario|淘宝拍立淘多模态商品搜索
+deployment.ab_traffic|各场实验组约占 10% 流量
+deployment.ab_duration|约 14 天
+deployment.baseline|多模态搜索原有配置
+deployment.notes.0|这些数字对应多模态搜索应用，作者报告随后已在相关场景全量上线。
+deployment.online_lifts.0.metric|商品详情页浏览量
+deployment.online_lifts.1.metric|成交笔数

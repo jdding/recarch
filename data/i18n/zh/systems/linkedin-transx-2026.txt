@@ -1,0 +1,36 @@
+surface|LinkedIn 社交推荐
+era_reason|TransX 复用近线生成的会员行为编码，结合当前请求预测候选上的动作。
+tldr|TransX 复用近线生成的会员行为编码，结合当前请求预测候选上的动作。
+summary|编码器在打分循环外汇总历史交互并缓存注意力的键和值。每个候选事件通过交叉注意力读取共享历史，用户行为编码与候选打分可以分别计算。
+core_idea|把可复用的历史计算移到请求级候选打分之前。
+deployed_in|LinkedIn 社交推荐
+scale_short|每组 50%
+key_result|与 DLRM 相比，CTR 提升 6.0%，转化提升 4.4%。
+results_reported|表 4 和 9。TransX 的对照为现网 DLRM。每组 50%。CTR +6.0%、转化 +4.4%、DAU +0.26%。启用 KV 缓存后，各候选规模分桶的模型 P99 为 43 ms 至 74 ms。
+version_note|正式来源为 KDD 2026，实验数据依据作者稿 arXiv 2607.28940v1，尚未逐项比对出版版。
+serving_infra|每个候选事件通过交叉注意力读取共享历史，用户行为编码与候选打分可以分别计算。
+stages.0.model_family|行为编码器
+stages.0.details|编码器在打分循环外汇总历史交互并缓存注意力的键和值。
+stages.1.model_family|线上解码器
+stages.1.details|每个候选事件通过交叉注意力读取共享历史，用户行为编码与候选打分可以分别计算。
+features_signals.0|会员事件与实时候选上下文
+training.mode|根据行为流和服务事件流预测动作
+scale.0.metric|线上评估
+scale.0.value|每组 50%
+results_table.note|线上对照见 表 4 和 9。
+results_table.online.0.setting|LinkedIn 社交推荐
+results_table.online.0.versus|现网 DLRM
+results_table.online.1.setting|LinkedIn 社交推荐
+results_table.online.1.metric|转化
+results_table.online.1.versus|现网 DLRM
+results_table.online.2.setting|LinkedIn 社交推荐
+results_table.online.2.versus|现网 DLRM
+caveats.0|模型时延不含上游召回、网络传输和打分后的处理。
+unknown_fields.0|每次生产请求的成本
+code.note|所引资料未找到线上系统的实现代码。
+deployment.scenario|LinkedIn 社交推荐
+deployment.ab_traffic|每组 50%
+deployment.baseline|现网 DLRM
+deployment.serving_latency|启用 KV 缓存后，各候选规模分桶的模型 P99 为 43 ms 至 74 ms。
+deployment.notes.0|模型时延不含上游召回、网络传输和打分后的处理。
+deployment.online_lifts.1.metric|转化

@@ -1,0 +1,38 @@
+surface|Pinterest 首页、详情页与搜索购物推荐
+era_reason|ItemSage 让用户、图片和搜索词触发的推荐共用一份商品表示。
+tldr|ItemSage 让用户、图片和搜索词触发的推荐共用一份商品表示。
+summary|图模型结合商品信息、相关图像与文本，生成可复用的商品向量。各入口把自己的查询映射到共享向量空间，检索匹配商品。
+core_idea|将购物信号对齐到文字和图像查询共用的商品空间。
+deployed_in|Pinterest 首页、详情页与搜索购物推荐
+scale_short|线上对照
+key_result|相对各自对照，首页点击量提升 11.34%，搜索点击量提升 2.3%。
+results_reported|表 4。ItemSage 的对照为首页与详情页使用 Sum，搜索使用 Sum-MLP。线上对照。首页点击量 +11.34%、详情页点击量 +9.97%、搜索点击量 +2.3%。
+version_note|正式来源为 KDD 2022，实验数据依据作者稿 arXiv 2205.11728v1，尚未逐项比对出版版。
+serving_infra|各入口把自己的查询映射到共享向量空间，检索匹配商品。
+stages.0.model_family|多模态商品编码
+stages.0.details|图模型结合商品信息、相关图像与文本，生成可复用的商品向量。
+stages.1.model_family|跨场景召回
+stages.1.details|各入口把自己的查询映射到共享向量空间，检索匹配商品。
+features_signals.0|商品图像、文本、图邻居和购物行为
+training.mode|在共享空间中联合优化多种购物交互
+scale.0.metric|线上评估
+scale.0.value|线上对照
+results_table.note|线上对照见 表 4。
+results_table.online.0.setting|Pinterest 首页、详情页与搜索购物推荐
+results_table.online.0.metric|首页点击量
+results_table.online.0.versus|首页与详情页使用 Sum，搜索使用 Sum-MLP
+results_table.online.1.setting|Pinterest 首页、详情页与搜索购物推荐
+results_table.online.1.metric|详情页点击量
+results_table.online.1.versus|首页与详情页使用 Sum，搜索使用 Sum-MLP
+results_table.online.2.setting|Pinterest 首页、详情页与搜索购物推荐
+results_table.online.2.metric|搜索点击量
+results_table.online.2.versus|首页与详情页使用 Sum，搜索使用 Sum-MLP
+caveats.0|搜索查询向量与原始图像空间不兼容，因此单独设置了搜索对照。
+unknown_fields.0|每次生产请求的成本
+code.note|所引资料未找到线上系统的实现代码。
+deployment.scenario|Pinterest 首页、详情页与搜索购物推荐
+deployment.baseline|首页与详情页使用 Sum，搜索使用 Sum-MLP
+deployment.notes.0|搜索查询向量与原始图像空间不兼容，因此单独设置了搜索对照。
+deployment.online_lifts.0.metric|首页点击量
+deployment.online_lifts.1.metric|详情页点击量
+deployment.online_lifts.2.metric|搜索点击量

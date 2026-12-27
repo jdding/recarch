@@ -1,0 +1,100 @@
+id: ant-reland-2024
+name: ReLand
+company: Ant Group
+surface: Alipay recommendation ranking
+year: 2024
+era: generative
+era_reason: ReLand asks an LLM to reason about a sample of users, then reuses the resulting explanations for similar requests.
+first_public: 2024-10
+venue: RecSys 2024
+venue_year: 2024
+published_version_checked: true
+primary_source: https://doi.org/10.1145/3640457.3688131
+added_on: '2026-12-27'
+last_verified: '2026-12-27'
+updates: []
+system_type: recommendation
+evidence_level: production_described
+tldr: ReLand asks an LLM to reason about a sample of users, then reuses the resulting explanations for similar requests.
+summary: Offline generation produces a pool of rationales for seed users. Retrieval selects relevant evidence for other users. The ranker combines the retrieved signals with user and item features on the existing serving cluster.
+paradigms:
+- llm-based
+- learning-to-rank
+stages:
+- stage: other
+  model_family: Reasoning pool
+  details: Offline generation produces a pool of rationales for seed users. Retrieval selects relevant evidence for other users.
+- stage: rank
+  model_family: Augmented prediction
+  details: The ranker combines the retrieved signals with user and item features on the existing serving cluster.
+id_tokenization:
+  approach: null
+  details: null
+features_signals:
+- Behavior sequences, profiles and retrieved rationales
+training:
+  mode: Train the enhanced model on the same data as the baseline
+  objectives: []
+serving_infra: The ranker combines the retrieved signals with user and item features on the existing serving cluster.
+scale:
+- metric: Online evaluation
+  value: 10% of users per arm, 5 days
+results_reported: 'Table 4 · ReLand vs. MaskNet-based production model. 10% of users per arm, 5 days. CTR +3.19%, CVR +1.08%. '
+caveats:
+- These are aggregate results. Daily CVR changes varied in sign.
+unknown_fields:
+- Production cost per request
+sources:
+- title: 'ReLand: integrating large language models'' insights into industrial recommenders via a controllable reasoning pool'
+  url: https://doi.org/10.1145/3640457.3688131
+  type: paper
+version_note: Checked against the RecSys 2024 publication.
+fulltext:
+  pdf_url: https://dl.acm.org/doi/pdf/10.1145/3640457.3688131
+  sections_read: Architecture and serving, Table 4
+  verified_on: '2026-12-27'
+code:
+  status: none
+  checked_on: '2026-12-27'
+  repos: []
+  note: No implementation of the deployed system was identified in the cited material.
+core_idea: Amortize language-model inference by retrieving explanations generated for other users.
+deployed_in: Alipay recommendation ranking
+scale_short: 10% of users per arm, 5 days
+key_result: CTR rose 3.19% and CVR rose 1.08% over the full test.
+results_table:
+  note: Online comparison in Table 4.
+  online:
+  - setting: Alipay recommendation ranking
+    method: ReLand
+    metric: CTR
+    result: +3.19%
+    versus: MaskNet-based production model
+  - setting: Alipay recommendation ranking
+    method: ReLand
+    metric: CVR
+    result: +1.08%
+    versus: MaskNet-based production model
+deployment:
+  online_evidence: online_numbers
+  scenario: Alipay recommendation ranking
+  ab_traffic: 10% of users per arm
+  ab_duration: 5 days
+  baseline: MaskNet-based production model
+  online_lifts:
+  - metric: CTR
+    value: +3.19%
+  - metric: CVR
+    value: +1.08%
+  training_compute: not_reported
+  serving_latency: not_reported
+  serving_qps: not_reported
+  inference_cost: Offline reasoning for about 75,000 seed users took roughly 3 hours on 4 NVIDIA A100 GPUs.
+  hardware: not_reported
+  notes:
+  - These are aggregate results. Daily CVR changes varied in sign.
+  fulltext_refs:
+  - Table 4 10% of users per arm, 5 days
+  - p. 6, seed user reasoning · Offline reasoning for about 75,000 seed users took roughly 3 hours on 4 NVIDIA A100 GPUs.
+  basis: full_text
+  checked_on: '2026-12-27'

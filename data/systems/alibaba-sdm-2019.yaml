@@ -1,0 +1,109 @@
+id: alibaba-sdm-2019
+name: SDM
+company: Alibaba / Taobao
+surface: Mobile Taobao item matching
+year: 2019
+era: deep
+era_reason: SDM learns when the current shopping session should outweigh a shopper's longer history.
+first_public: 2019-09
+venue: CIKM 2019
+venue_year: 2019
+published_version_checked: true
+primary_source: https://doi.org/10.1145/3357384.3357818
+added_on: '2026-12-27'
+last_verified: '2026-12-27'
+updates: []
+system_type: recommendation
+evidence_level: production_described
+tldr: SDM learns when the current shopping session should outweigh a shopper's longer history.
+summary: A recurrent encoder models the current session. Attention selects longer-term signals that match the session, and a gate combines the two vectors. The fused user vector retrieves candidate items directly in place of looking up neighbors of individual triggers and reranking those neighbors.
+paradigms:
+- attention-ctr
+- embedding-based-retrieval
+stages:
+- stage: other
+  model_family: Gated interests
+  details: A recurrent encoder models the current session. Attention selects longer-term signals that match the session, and a gate combines the two vectors.
+- stage: retrieval
+  model_family: Vector retrieval
+  details: The fused user vector retrieves candidate items directly in place of looking up neighbors of individual triggers and reranking those neighbors.
+id_tokenization:
+  approach: null
+  details: null
+features_signals:
+- Short sessions and longer-term behavior across item attributes
+training:
+  mode: Sequence-based prediction of the next item
+  objectives: []
+serving_infra: The fused user vector retrieves candidate items directly in place of looking up neighbors of individual triggers and reranking those neighbors.
+scale:
+- metric: Online evaluation
+  value: 7 consecutive days
+results_reported: Figure 3 · SDM vs. Item-based CF with gradient-boosted reranking. 7 consecutive days. pCTR +7.04%, pGMV +4.50%, Discovery +24.37%. About 15 ms to retrieve the top 300 items.
+caveats:
+- The figures are averages for the model with both histories. The session-only arm has its own curve.
+unknown_fields:
+- Production cost per request
+sources:
+- title: 'SDM: sequential deep matching model for online large-scale recommender system'
+  url: https://doi.org/10.1145/3357384.3357818
+  type: paper
+- title: Author manuscript · arXiv 1909.00385
+  url: https://arxiv.org/pdf/1909.00385
+  type: paper
+version_note: Checked against the CIKM 2019 publication.
+fulltext:
+  pdf_url: https://dl.acm.org/doi/pdf/10.1145/3357384.3357818
+  sections_read: Architecture and serving, Figure 3
+  verified_on: '2026-12-27'
+code:
+  status: none
+  checked_on: '2026-12-27'
+  repos: []
+  note: No implementation of the deployed system was identified in the cited material.
+core_idea: Use session context to select relevant parts of long-term history before matching.
+deployed_in: Mobile Taobao item matching
+scale_short: 7 consecutive days
+key_result: The model with both histories raised pCTR by 7.04% and pGMV by 4.50%.
+results_table:
+  note: Online comparison in Figure 3.
+  online:
+  - setting: Mobile Taobao item matching
+    method: SDM
+    metric: pCTR
+    result: +7.04%
+    versus: Item-based CF with gradient-boosted reranking
+  - setting: Mobile Taobao item matching
+    method: SDM
+    metric: pGMV
+    result: +4.50%
+    versus: Item-based CF with gradient-boosted reranking
+  - setting: Mobile Taobao item matching
+    method: SDM
+    metric: Discovery
+    result: +24.37%
+    versus: Item-based CF with gradient-boosted reranking
+deployment:
+  online_evidence: online_numbers
+  scenario: Mobile Taobao item matching
+  ab_traffic: not_reported
+  ab_duration: 7 consecutive days
+  baseline: Item-based CF with gradient-boosted reranking
+  online_lifts:
+  - metric: pCTR
+    value: +7.04%
+  - metric: pGMV
+    value: +4.50%
+  - metric: Discovery
+    value: +24.37%
+  training_compute: not_reported
+  serving_latency: About 15 ms to retrieve the top 300 items.
+  serving_qps: not_reported
+  inference_cost: not_reported
+  hardware: not_reported
+  notes:
+  - The figures are averages for the model with both histories. The session-only arm has its own curve.
+  fulltext_refs:
+  - Figure 3 7 consecutive days, About 15 ms to retrieve the top 300 items.
+  basis: full_text
+  checked_on: '2026-12-27'

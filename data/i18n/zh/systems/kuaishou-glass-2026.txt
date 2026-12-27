@@ -1,0 +1,38 @@
+surface|短视频生成式召回
+era_reason|GLASS 在选出首个语义码后，改变生成器读取长期历史的方式。
+tldr|GLASS 在选出首个语义码后，改变生成器读取长期历史的方式。
+summary|模型还未选定语义分支时，先用长期交互摘要辅助生成首个词元。首个码字从长历史中筛选相关事件，解码器根据这个子集预测后续码字。
+core_idea|用已生成的前缀选择解码器下一步读取的历史交互。
+deployed_in|短视频生成式召回
+scale_short|每组 3% 用户，2 周
+key_result|两周实验中人均使用时长提升 0.052%。
+results_reported|页码 9, 线上实验。GLASS 的对照为短视频现网对照，模型未具名。每组 3% 用户，2 周。应用总时长 +0.056%、人均时长 +0.052%。
+version_note|正式来源为 RecSys 2026，实验数据依据作者稿 arXiv 2602.05663v2，尚未逐项比对出版版。
+serving_infra|首个码字从长历史中筛选相关事件，解码器根据这个子集预测后续码字。
+stages.0.model_family|SID-Tier 前缀预测
+stages.0.details|模型还未选定语义分支时，先用长期交互摘要辅助生成首个词元。
+stages.1.model_family|语义搜索
+stages.1.details|首个码字从长历史中筛选相关事件，解码器根据这个子集预测后续码字。
+id_tokenization.approach|=
+id_tokenization.details|首个码字同时充当用户历史检索键。
+features_signals.0|长期行为和已生成的前缀
+training.mode|从粗到细预测语义码
+scale.0.metric|线上评估
+scale.0.value|每组 3% 用户，2 周
+results_table.note|线上对照见 页码 9, 线上实验。
+results_table.online.0.setting|短视频生成式召回
+results_table.online.0.metric|应用总时长
+results_table.online.0.versus|短视频现网对照，模型未具名
+results_table.online.1.setting|短视频生成式召回
+results_table.online.1.metric|人均时长
+results_table.online.1.versus|短视频现网对照，模型未具名
+caveats.0|论文的召回率变化按百分点报告，时长指标采用相对变化。
+unknown_fields.0|每次生产请求的成本
+code.note|所引资料未找到线上系统的实现代码。
+deployment.scenario|短视频生成式召回
+deployment.ab_traffic|每组 3% 用户
+deployment.ab_duration|2 周
+deployment.baseline|短视频现网对照，模型未具名
+deployment.notes.0|论文的召回率变化按百分点报告，时长指标采用相对变化。
+deployment.online_lifts.0.metric|应用总时长
+deployment.online_lifts.1.metric|人均时长

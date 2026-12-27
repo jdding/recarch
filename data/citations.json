@@ -71,6 +71,42 @@
    }
   ]
  },
+ "alibaba-aliboost": {
+  "count": 10,
+  "source": "OpenAlex",
+  "source_url": "https://openalex.org/W7152402125",
+  "fetched_on": "2026-12-27",
+  "matched_title": "AliBoostV2: CTR-Growth Balanced Boosting Framework in Billion-Scale Recommendation Platform",
+  "matched_year": 2026,
+  "ids": [
+   "doi:10.1145/3711896.3737188",
+   "doi:10.1145/3774904.3792800"
+  ],
+  "papers": [
+   {
+    "name": "AliBoost",
+    "count": 9,
+    "source": "OpenAlex",
+    "source_url": "https://openalex.org/W4412877099",
+    "matched_title": "AliBoost: Ecological Boosting Framework in Alibaba Platform",
+    "matched_year": 2025,
+    "ids": [
+     "doi:10.1145/3711896.3737188"
+    ]
+   },
+   {
+    "name": "AliBoost V2",
+    "count": 1,
+    "source": "OpenAlex",
+    "source_url": "https://openalex.org/W7152402125",
+    "matched_title": "AliBoostV2: CTR-Growth Balanced Boosting Framework in Billion-Scale Recommendation Platform",
+    "matched_year": 2026,
+    "ids": [
+     "doi:10.1145/3774904.3792800"
+    ]
+   }
+  ]
+ },
  "alibaba-bar-2025": {
   "count": 2,
   "source": "Semantic Scholar",
@@ -115,6 +151,54 @@
     "matched_year": 2026,
     "ids": [
      "doi:10.1145/3770855.3818363"
+    ]
+   }
+  ]
+ },
+ "alibaba-eges-2018": {
+  "count": 659,
+  "source": "OpenAlex",
+  "source_url": "https://openalex.org/W2963601856",
+  "fetched_on": "2026-12-27",
+  "matched_title": "Billion-scale Commodity Embedding for E-commerce Recommendation in Alibaba",
+  "matched_year": 2018,
+  "ids": [
+   "doi:10.1145/3219819.3219869"
+  ],
+  "papers": [
+   {
+    "name": "EGES",
+    "count": 659,
+    "source": "OpenAlex",
+    "source_url": "https://openalex.org/W2963601856",
+    "matched_title": "Billion-scale Commodity Embedding for E-commerce Recommendation in Alibaba",
+    "matched_year": 2018,
+    "ids": [
+     "doi:10.1145/3219819.3219869"
+    ]
+   }
+  ]
+ },
+ "alibaba-evorec-2026": {
+  "count": 9,
+  "source": "OpenAlex",
+  "source_url": "https://openalex.org/W7166716135",
+  "fetched_on": "2026-12-27",
+  "matched_title": "EvoRec: Self Evolving Agentic Recommender Systems",
+  "matched_year": 2026,
+  "ids": [
+   "arxiv:2606.28368"
+  ],
+  "papers": [
+   {
+    "name": "Alibaba EvoRec",
+    "count": 9,
+    "source": "OpenAlex",
+    "source_url": "https://openalex.org/W7166716135",
+    "matched_title": "EvoRec: Self Evolving Agentic Recommender Systems",
+    "matched_year": 2026,
+    "ids": [
+     "arxiv:2606.28368"
     ]
    }
   ]
@@ -287,6 +371,30 @@
    }
   ]
  },
+ "alibaba-nann-2022": {
+  "count": 68,
+  "source": "OpenAlex",
+  "source_url": "https://openalex.org/W4306317682",
+  "fetched_on": "2026-12-27",
+  "matched_title": "Approximate Nearest Neighbor Search under Neural Similarity Metric for Large-Scale Recommendation",
+  "matched_year": 2022,
+  "ids": [
+   "doi:10.1145/3511808.3557098"
+  ],
+  "papers": [
+   {
+    "name": "NANN",
+    "count": 68,
+    "source": "OpenAlex",
+    "source_url": "https://openalex.org/W4306317682",
+    "matched_title": "Approximate Nearest Neighbor Search under Neural Similarity Metric for Large-Scale Recommendation",
+    "matched_year": 2022,
+    "ids": [
+     "doi:10.1145/3511808.3557098"
+    ]
+   }
+  ]
+ },
  "alibaba-nezha-2025": {
   "count": 25,
   "source": "Semantic Scholar",
@@ -359,6 +467,30 @@
    }
   ]
  },
+ "alibaba-sdm-2019": {
+  "count": 202,
+  "source": "OpenAlex",
+  "source_url": "https://openalex.org/W2987999026",
+  "fetched_on": "2026-12-27",
+  "matched_title": "SDM: Sequential Deep Matching Model for Online Large-scale Recommender System",
+  "matched_year": 2019,
+  "ids": [
+   "doi:10.1145/3357384.3357818"
+  ],
+  "papers": [
+   {
+    "name": "SDM",
+    "count": 202,
+    "source": "OpenAlex",
+    "source_url": "https://openalex.org/W2987999026",
+    "matched_title": "SDM: Sequential Deep Matching Model for Online Large-scale Recommender System",
+    "matched_year": 2019,
+    "ids": [
+     "doi:10.1145/3357384.3357818"
+    ]
+   }
+  ]
+ },
  "alibaba-sort-2026": {
   "count": 4,
   "source": "Semantic Scholar",
@@ -379,6 +511,54 @@
     "matched_year": 2026,
     "ids": [
      "doi:10.1145/3799682.3840109"
+    ]
+   }
+  ]
+ },
+ "alibaba-tdm-2018": {
+  "count": 414,
+  "source": "OpenAlex",
+  "source_url": "https://openalex.org/W2783666221",
+  "fetched_on": "2026-12-27",
+  "matched_title": "Learning Tree-based Deep Model for Recommender Systems",
+  "matched_year": 2018,
+  "ids": [
+   "doi:10.1145/3219819.3219826"
+  ],
+  "papers": [
+   {
+    "name": "TDM",
+    "count": 414,
+    "source": "OpenAlex",
+    "source_url": "https://openalex.org/W2783666221",
+    "matched_title": "Learning Tree-based Deep Model for Recommender Systems",
+    "matched_year": 2018,
+    "ids": [
+     "doi:10.1145/3219819.3219826"
+    ]
+   }
+  ]
+ },
+ "alibaba-transretrieval-2026": {
+  "count": 0,
+  "source": "OpenAlex",
+  "source_url": "https://openalex.org/W7204485222",
+  "fetched_on": "2026-12-27",
+  "matched_title": "TransRetrieval: Scaling Up Transformer-Based Retrieval for Industrial Recommendation",
+  "matched_year": 2026,
+  "ids": [
+   "doi:10.1145/3799682.3840118"
+  ],
+  "papers": [
+   {
+    "name": "TransRetrieval",
+    "count": 0,
+    "source": "OpenAlex",
+    "source_url": "https://openalex.org/W7204485222",
+    "matched_title": "TransRetrieval: Scaling Up Transformer-Based Retrieval for Industrial Recommendation",
+    "matched_year": 2026,
+    "ids": [
+     "doi:10.1145/3799682.3840118"
     ]
    }
   ]
@@ -427,6 +607,30 @@
     "matched_year": 2025,
     "ids": [
      "arxiv:2502.03041"
+    ]
+   }
+  ]
+ },
+ "aliexpress-gpsd-2025": {
+  "count": 32,
+  "source": "OpenAlex",
+  "source_url": "https://openalex.org/W4412877069",
+  "fetched_on": "2026-12-27",
+  "matched_title": "Scaling Transformers for Discriminative Recommendation via Generative Pretraining",
+  "matched_year": 2025,
+  "ids": [
+   "doi:10.1145/3711896.3737117"
+  ],
+  "papers": [
+   {
+    "name": "GPSD",
+    "count": 32,
+    "source": "OpenAlex",
+    "source_url": "https://openalex.org/W4412877069",
+    "matched_title": "Scaling Transformers for Discriminative Recommendation via Generative Pretraining",
+    "matched_year": 2025,
+    "ids": [
+     "doi:10.1145/3711896.3737117"
     ]
    }
   ]
@@ -523,6 +727,30 @@
     "matched_year": 2003,
     "ids": [
      "doi:10.1109/mic.2003.1167344"
+    ]
+   }
+  ]
+ },
+ "ant-reland-2024": {
+  "count": 18,
+  "source": "OpenAlex",
+  "source_url": "https://openalex.org/W4403220034",
+  "fetched_on": "2026-12-27",
+  "matched_title": "ReLand: Integrating Large Language Models' Insights into Industrial Recommenders via a Controllable Reasoning Pool",
+  "matched_year": 2024,
+  "ids": [
+   "doi:10.1145/3640457.3688131"
+  ],
+  "papers": [
+   {
+    "name": "ReLand",
+    "count": 18,
+    "source": "OpenAlex",
+    "source_url": "https://openalex.org/W4403220034",
+    "matched_title": "ReLand: Integrating Large Language Models' Insights into Industrial Recommenders via a Controllable Reasoning Pool",
+    "matched_year": 2024,
+    "ids": [
+     "doi:10.1145/3640457.3688131"
     ]
    }
   ]
@@ -719,6 +947,54 @@
    }
   ]
  },
+ "bytedance-steps-2026": {
+  "count": 0,
+  "source": "OpenAlex",
+  "source_url": "https://openalex.org/W7172388258",
+  "fetched_on": "2026-12-27",
+  "matched_title": "A Self-Triggered Agentic Push Recommendation System",
+  "matched_year": 2026,
+  "ids": [
+   "doi:10.1145/3773078.3831932"
+  ],
+  "papers": [
+   {
+    "name": "STEPS",
+    "count": 0,
+    "source": "OpenAlex",
+    "source_url": "https://openalex.org/W7172388258",
+    "matched_title": "A Self-Triggered Agentic Push Recommendation System",
+    "matched_year": 2026,
+    "ids": [
+     "doi:10.1145/3773078.3831932"
+    ]
+   }
+  ]
+ },
+ "bytedance-streaming-vq-2025": {
+  "count": 23,
+  "source": "OpenAlex",
+  "source_url": "https://openalex.org/W4412877043",
+  "fetched_on": "2026-12-27",
+  "matched_title": "Real-time Indexing for Large-scale Recommendation by Streaming Vector Quantization Retriever",
+  "matched_year": 2025,
+  "ids": [
+   "doi:10.1145/3711896.3737259"
+  ],
+  "papers": [
+   {
+    "name": "Streaming VQ",
+    "count": 23,
+    "source": "OpenAlex",
+    "source_url": "https://openalex.org/W4412877043",
+    "matched_title": "Real-time Indexing for Large-scale Recommendation by Streaming Vector Quantization Retriever",
+    "matched_year": 2025,
+    "ids": [
+     "doi:10.1145/3711896.3737259"
+    ]
+   }
+  ]
+ },
  "dcn-google": {
   "count": 2607,
   "source": "Semantic Scholar",
@@ -871,6 +1147,30 @@
     "matched_year": 2017,
     "ids": [
      "doi:10.1145/3219819.3219823"
+    ]
+   }
+  ]
+ },
+ "disney-dranker-2026": {
+  "count": 0,
+  "source": "OpenAlex",
+  "source_url": "https://openalex.org/W7214354930",
+  "fetched_on": "2026-12-27",
+  "matched_title": "DRanker: A Transformer-Based Multi-Task Ranking Model for the Disney+ Homepage",
+  "matched_year": 2026,
+  "ids": [
+   "doi:10.1145/3773078.3831875"
+  ],
+  "papers": [
+   {
+    "name": "DRanker",
+    "count": 0,
+    "source": "OpenAlex",
+    "source_url": "https://openalex.org/W7214354930",
+    "matched_title": "DRanker: A Transformer-Based Multi-Task Ranking Model for the Disney+ Homepage",
+    "matched_year": 2026,
+    "ids": [
+     "doi:10.1145/3773078.3831875"
     ]
    }
   ]
@@ -1043,6 +1343,30 @@
    }
   ]
  },
+ "google-ha-moe-2026": {
+  "count": 0,
+  "source": "OpenAlex",
+  "source_url": "https://openalex.org/W7172128842",
+  "fetched_on": "2026-12-27",
+  "matched_title": "Heterogeneous Ranking in Industrial-Scale Recommender Systems: A Case Study",
+  "matched_year": 2026,
+  "ids": [
+   "doi:10.1145/3773078.3831848"
+  ],
+  "papers": [
+   {
+    "name": "HA-MoE",
+    "count": 0,
+    "source": "OpenAlex",
+    "source_url": "https://openalex.org/W7172128842",
+    "matched_title": "Heterogeneous Ranking in Industrial-Scale Recommender Systems: A Case Study",
+    "matched_year": 2026,
+    "ids": [
+     "doi:10.1145/3773078.3831848"
+    ]
+   }
+  ]
+ },
  "hstu-meta-2024": {
   "count": 400,
   "source": "Semantic Scholar",
@@ -1087,6 +1411,42 @@
     "matched_year": 2026,
     "ids": [
      "doi:10.1145/3774904.3792790"
+    ]
+   }
+  ]
+ },
+ "huawei-ubr-2020": {
+  "count": 227,
+  "source": "OpenAlex",
+  "source_url": "https://openalex.org/W4313828922",
+  "fetched_on": "2026-12-27",
+  "matched_title": "Learning to Retrieve User Behaviors for Click-through Rate Estimation",
+  "matched_year": 2023,
+  "ids": [
+   "doi:10.1145/3397271.3401440",
+   "doi:10.1145/3579354"
+  ],
+  "papers": [
+   {
+    "name": "UBR",
+    "count": 188,
+    "source": "OpenAlex",
+    "source_url": "https://openalex.org/W3032044946",
+    "matched_title": "User Behavior Retrieval for Click-Through Rate Prediction",
+    "matched_year": 2020,
+    "ids": [
+     "doi:10.1145/3397271.3401440"
+    ]
+   },
+   {
+    "name": "UBR-R",
+    "count": 39,
+    "source": "OpenAlex",
+    "source_url": "https://openalex.org/W4313828922",
+    "matched_title": "Learning to Retrieve User Behaviors for Click-through Rate Estimation",
+    "matched_year": 2023,
+    "ids": [
+     "doi:10.1145/3579354"
     ]
    }
   ]
@@ -1159,6 +1519,54 @@
     "matched_year": 2026,
     "ids": [
      "doi:10.1145/3773078.3831883"
+    ]
+   }
+  ]
+ },
+ "kuaishou-dimerec-2024": {
+  "count": 77,
+  "source": "OpenAlex",
+  "source_url": "https://openalex.org/W4407953541",
+  "fetched_on": "2026-12-27",
+  "matched_title": "DimeRec: A Unified Framework for Enhanced Sequential Recommendation via Generative Diffusion Models",
+  "matched_year": 2025,
+  "ids": [
+   "doi:10.1145/3701551.3703555"
+  ],
+  "papers": [
+   {
+    "name": "DimeRec",
+    "count": 77,
+    "source": "OpenAlex",
+    "source_url": "https://openalex.org/W4407953541",
+    "matched_title": "DimeRec: A Unified Framework for Enhanced Sequential Recommendation via Generative Diffusion Models",
+    "matched_year": 2025,
+    "ids": [
+     "doi:10.1145/3701551.3703555"
+    ]
+   }
+  ]
+ },
+ "kuaishou-glass-2026": {
+  "count": 9,
+  "source": "OpenAlex",
+  "source_url": "https://openalex.org/W7171254520",
+  "fetched_on": "2026-12-27",
+  "matched_title": "Coarse-to-Fine Long-term Interest Modeling for Generative Recommendation",
+  "matched_year": 2026,
+  "ids": [
+   "doi:10.1145/3773078.3831769"
+  ],
+  "papers": [
+   {
+    "name": "GLASS",
+    "count": 9,
+    "source": "OpenAlex",
+    "source_url": "https://openalex.org/W7171254520",
+    "matched_title": "Coarse-to-Fine Long-term Interest Modeling for Generative Recommendation",
+    "matched_year": 2026,
+    "ids": [
+     "doi:10.1145/3773078.3831769"
     ]
    }
   ]
@@ -1355,6 +1763,30 @@
    }
   ]
  },
+ "kuaishou-poem-2026": {
+  "count": 0,
+  "source": "OpenAlex",
+  "source_url": "https://openalex.org/W7214291971",
+  "fetched_on": "2026-12-27",
+  "matched_title": "POEM: Partial-Order Enhanced Real-Time Sequential Modeling for Recommendation",
+  "matched_year": 2026,
+  "ids": [
+   "doi:10.1145/3773078.3831872"
+  ],
+  "papers": [
+   {
+    "name": "POEM",
+    "count": 0,
+    "source": "OpenAlex",
+    "source_url": "https://openalex.org/W7214291971",
+    "matched_title": "POEM: Partial-Order Enhanced Real-Time Sequential Modeling for Recommendation",
+    "matched_year": 2026,
+    "ids": [
+     "doi:10.1145/3773078.3831872"
+    ]
+   }
+  ]
+ },
  "kuaishou-quasid-2026": {
   "count": 16,
   "source": "Semantic Scholar",
@@ -1375,6 +1807,30 @@
     "matched_year": 2026,
     "ids": [
      "doi:10.1145/3770855.3818486"
+    ]
+   }
+  ]
+ },
+ "kuaishou-rolegen-2026": {
+  "count": 3,
+  "source": "OpenAlex",
+  "source_url": "https://openalex.org/W7129059842",
+  "fetched_on": "2026-12-27",
+  "matched_title": "Awakening Dormant Users: Modeling Intent Evolution via LLM-based Functional Role Reasoning for Generative Recommendation",
+  "matched_year": 2026,
+  "ids": [
+   "arxiv:2602.13134"
+  ],
+  "papers": [
+   {
+    "name": "RoleGen",
+    "count": 3,
+    "source": "OpenAlex",
+    "source_url": "https://openalex.org/W7129059842",
+    "matched_title": "Awakening Dormant Users: Modeling Intent Evolution via LLM-based Functional Role Reasoning for Generative Recommendation",
+    "matched_year": 2026,
+    "ids": [
+     "arxiv:2602.13134"
     ]
    }
   ]
@@ -1571,6 +2027,78 @@
    }
   ]
  },
+ "linkedin-transx-2026": {
+  "count": 0,
+  "source": "OpenAlex",
+  "source_url": "https://openalex.org/W7172381820",
+  "fetched_on": "2026-12-27",
+  "matched_title": "TransX: Scaling Transformer-based Recommendation via Behavioral and Serving Stream Crossings",
+  "matched_year": 2026,
+  "ids": [
+   "doi:10.1145/3770855.3818497"
+  ],
+  "papers": [
+   {
+    "name": "TransX",
+    "count": 0,
+    "source": "OpenAlex",
+    "source_url": "https://openalex.org/W7172381820",
+    "matched_title": "TransX: Scaling Transformer-based Recommendation via Behavioral and Serving Stream Crossings",
+    "matched_year": 2026,
+    "ids": [
+     "doi:10.1145/3770855.3818497"
+    ]
+   }
+  ]
+ },
+ "mashang-racot-2026": {
+  "count": 0,
+  "source": "OpenAlex",
+  "source_url": "https://openalex.org/W7225112640",
+  "fetched_on": "2026-12-27",
+  "matched_title": "Beyond End-to-End: A Low-Latency, Retrieval-Augmented Chain-of-Thought for Scalable and Explainable Industrial Recommendation",
+  "matched_year": 2026,
+  "ids": [
+   "doi:10.1145/3799682.3840164"
+  ],
+  "papers": [
+   {
+    "name": "RA-CoT",
+    "count": 0,
+    "source": "OpenAlex",
+    "source_url": "https://openalex.org/W7225112640",
+    "matched_title": "Beyond End-to-End: A Low-Latency, Retrieval-Augmented Chain-of-Thought for Scalable and Explainable Industrial Recommendation",
+    "matched_year": 2026,
+    "ids": [
+     "doi:10.1145/3799682.3840164"
+    ]
+   }
+  ]
+ },
+ "meesho-reef-2026": {
+  "count": 0,
+  "source": "OpenAlex",
+  "source_url": "https://openalex.org/W7214297652",
+  "fetched_on": "2026-12-27",
+  "matched_title": "REEF: Real-time end-to-end Explore-Exploit framework for e-commerce Feeds",
+  "matched_year": 2026,
+  "ids": [
+   "doi:10.1145/3773078.3831934"
+  ],
+  "papers": [
+   {
+    "name": "REEF",
+    "count": 0,
+    "source": "OpenAlex",
+    "source_url": "https://openalex.org/W7214297652",
+    "matched_title": "REEF: Real-time end-to-end Explore-Exploit framework for e-commerce Feeds",
+    "matched_year": 2026,
+    "ids": [
+     "doi:10.1145/3773078.3831934"
+    ]
+   }
+  ]
+ },
  "meituan-dpgr-2026": {
   "count": 0,
   "source": "Semantic Scholar",
@@ -1591,6 +2119,30 @@
     "matched_year": 2026,
     "ids": [
      "doi:10.1145/3773078.3831742"
+    ]
+   }
+  ]
+ },
+ "meituan-m2gnn-2023": {
+  "count": 34,
+  "source": "OpenAlex",
+  "source_url": "https://openalex.org/W4366399542",
+  "fetched_on": "2026-12-27",
+  "matched_title": "M2GNN: Metapath and Multi-interest Aggregated Graph Neural Network for Tag-based Cross-domain Recommendation",
+  "matched_year": 2023,
+  "ids": [
+   "doi:10.1145/3539618.3591720"
+  ],
+  "papers": [
+   {
+    "name": "M2GNN",
+    "count": 34,
+    "source": "OpenAlex",
+    "source_url": "https://openalex.org/W4366399542",
+    "matched_title": "M2GNN: Metapath and Multi-interest Aggregated Graph Neural Network for Tag-based Cross-domain Recommendation",
+    "matched_year": 2023,
+    "ids": [
+     "doi:10.1145/3539618.3591720"
     ]
    }
   ]
@@ -1642,6 +2194,30 @@
     "matched_year": 2025,
     "ids": [
      "doi:10.1145/3746252.3761565"
+    ]
+   }
+  ]
+ },
+ "meta-dv365-2025": {
+  "count": 26,
+  "source": "OpenAlex",
+  "source_url": "https://openalex.org/W4412877092",
+  "fetched_on": "2026-12-27",
+  "matched_title": "DV365: Extremely Long User History Modeling at Instagram",
+  "matched_year": 2025,
+  "ids": [
+   "doi:10.1145/3711896.3737209"
+  ],
+  "papers": [
+   {
+    "name": "DV365",
+    "count": 26,
+    "source": "OpenAlex",
+    "source_url": "https://openalex.org/W4412877092",
+    "matched_title": "DV365: Extremely Long User History Modeling at Instagram",
+    "matched_year": 2025,
+    "ids": [
+     "doi:10.1145/3711896.3737209"
     ]
    }
   ]
@@ -1983,23 +2559,36 @@
   ]
  },
  "onerec-kuaishou": {
-  "count": 156,
-  "source": "Semantic Scholar",
-  "source_url": "https://www.semanticscholar.org/paper/a17b161fadf577a28aad22752a15ccfb4d49bf16",
-  "fetched_on": "2026-11-02",
+  "count": 972,
+  "source": "OpenAlex",
+  "source_url": "https://openalex.org/W4414450175",
+  "fetched_on": "2026-12-27",
   "matched_title": "OneRec-V2 Technical Report",
   "matched_year": 2025,
   "ids": [
+   "arxiv:2502.18965",
    "arxiv:2506.13695",
    "arxiv:2508.20900",
-   "arxiv:2510.11639"
+   "arxiv:2510.11639",
+   "arxiv:2607.26500"
   ],
   "papers": [
    {
+    "name": "OneRec preference alignment",
+    "count": 502,
+    "source": "OpenAlex",
+    "source_url": "https://openalex.org/W4416043540",
+    "matched_title": "OneRec: Unifying Retrieve and Rank with Generative Recommender and Iterative Preference Alignment",
+    "matched_year": 2025,
+    "ids": [
+     "arxiv:2502.18965"
+    ]
+   },
+   {
     "name": "OneRec",
-    "count": 34,
-    "source": "Semantic Scholar",
-    "source_url": "https://www.semanticscholar.org/paper/911b068fe51ec1f7aa9f69cedf8e56e684a450ee",
+    "count": 183,
+    "source": "OpenAlex",
+    "source_url": "https://openalex.org/W4415109261",
     "matched_title": "OneRec Technical Report",
     "matched_year": 2025,
     "ids": [
@@ -2008,9 +2597,9 @@
    },
    {
     "name": "OneRec-V2",
-    "count": 31,
-    "source": "Semantic Scholar",
-    "source_url": "https://www.semanticscholar.org/paper/a17b161fadf577a28aad22752a15ccfb4d49bf16",
+    "count": 144,
+    "source": "OpenAlex",
+    "source_url": "https://openalex.org/W4414450175",
     "matched_title": "OneRec-V2 Technical Report",
     "matched_year": 2025,
     "ids": [
@@ -2019,13 +2608,24 @@
    },
    {
     "name": "OneRec-Think",
-    "count": 91,
-    "source": "Semantic Scholar",
-    "source_url": "https://www.semanticscholar.org/paper/be38e4f5551caf5ce158dc15d1d08eff01e2fb75",
+    "count": 141,
+    "source": "OpenAlex",
+    "source_url": "https://openalex.org/W4417104348",
     "matched_title": "OneRec-Think: In-Text Reasoning for Generative Recommendation",
-    "matched_year": 2025,
+    "matched_year": 2026,
     "ids": [
      "arxiv:2510.11639"
+    ]
+   },
+   {
+    "name": "Multi-Decoder OneRec",
+    "count": 2,
+    "source": "OpenAlex",
+    "source_url": "https://openalex.org/W7171874973",
+    "matched_title": "Multi-Decoder OneRec: Controllable Generative Retrieval for Multi-Objective Industrial Recommendation",
+    "matched_year": 2026,
+    "ids": [
+     "arxiv:2607.26500"
     ]
    }
   ]
@@ -2098,6 +2698,30 @@
     "matched_year": 2018,
     "ids": [
      "doi:10.1145/3219819.3219890"
+    ]
+   }
+  ]
+ },
+ "pinterest-itemsage-2022": {
+  "count": 76,
+  "source": "OpenAlex",
+  "source_url": "https://openalex.org/W4291127187",
+  "fetched_on": "2026-12-27",
+  "matched_title": "ItemSage: Learning Product Embeddings for Shopping Recommendations at Pinterest",
+  "matched_year": 2022,
+  "ids": [
+   "doi:10.1145/3534678.3539170"
+  ],
+  "papers": [
+   {
+    "name": "ItemSage",
+    "count": 76,
+    "source": "OpenAlex",
+    "source_url": "https://openalex.org/W4291127187",
+    "matched_title": "ItemSage: Learning Product Embeddings for Shopping Recommendations at Pinterest",
+    "matched_year": 2022,
+    "ids": [
+     "doi:10.1145/3534678.3539170"
     ]
    }
   ]
@@ -2285,6 +2909,30 @@
    }
   ]
  },
+ "ple-tencent-2020": {
+  "count": 1028,
+  "source": "OpenAlex",
+  "source_url": "https://openalex.org/W3087931390",
+  "fetched_on": "2026-12-27",
+  "matched_title": "Progressive Layered Extraction (PLE): A Novel Multi-Task Learning (MTL) Model for Personalized Recommendations",
+  "matched_year": 2020,
+  "ids": [
+   "doi:10.1145/3383313.3412236"
+  ],
+  "papers": [
+   {
+    "name": "PLE",
+    "count": 1028,
+    "source": "OpenAlex",
+    "source_url": "https://openalex.org/W3087931390",
+    "matched_title": "Progressive Layered Extraction (PLE): A Novel Multi-Task Learning (MTL) Model for Personalized Recommendations",
+    "matched_year": 2020,
+    "ids": [
+     "doi:10.1145/3383313.3412236"
+    ]
+   }
+  ]
+ },
  "related-pins-pinterest-2017": {
   "count": 139,
   "source": "Semantic Scholar",
@@ -2305,6 +2953,54 @@
     "matched_year": 2017,
     "ids": [
      "doi:10.1145/3041021.3054202"
+    ]
+   }
+  ]
+ },
+ "shopee-onerank-2026": {
+  "count": 5,
+  "source": "OpenAlex",
+  "source_url": "https://openalex.org/W7197011042",
+  "fetched_on": "2026-12-27",
+  "matched_title": "OneRank: Unified Transformer-Native Ranking Architecture for Multi-Task Recommendation",
+  "matched_year": 2026,
+  "ids": [
+   "doi:10.1145/3770855.3818457"
+  ],
+  "papers": [
+   {
+    "name": "OneRank",
+    "count": 5,
+    "source": "OpenAlex",
+    "source_url": "https://openalex.org/W7197011042",
+    "matched_title": "OneRank: Unified Transformer-Native Ranking Architecture for Multi-Task Recommendation",
+    "matched_year": 2026,
+    "ids": [
+     "doi:10.1145/3770855.3818457"
+    ]
+   }
+  ]
+ },
+ "shopee-unirec-2026": {
+  "count": 4,
+  "source": "OpenAlex",
+  "source_url": "https://openalex.org/W7214349206",
+  "fetched_on": "2026-12-27",
+  "matched_title": "UniRec: A Unified Expressive-Aligned Generative Recommendation Framework for E-commerce",
+  "matched_year": 2026,
+  "ids": [
+   "doi:10.1145/3773078.3831776"
+  ],
+  "papers": [
+   {
+    "name": "UniRec",
+    "count": 4,
+    "source": "OpenAlex",
+    "source_url": "https://openalex.org/W7214349206",
+    "matched_title": "UniRec: A Unified Expressive-Aligned Generative Recommendation Framework for E-commerce",
+    "matched_year": 2026,
+    "ids": [
+     "doi:10.1145/3773078.3831776"
     ]
    }
   ]
@@ -2429,6 +3125,30 @@
    }
   ]
  },
+ "taobao-ice-2026": {
+  "count": 0,
+  "source": "OpenAlex",
+  "source_url": "https://openalex.org/W7225089263",
+  "fetched_on": "2026-12-27",
+  "matched_title": "Beyond Independent Predictions: Learning the Browsing Journey for Sequence-Level Re-ranking",
+  "matched_year": 2026,
+  "ids": [
+   "doi:10.1145/3799682.3840169"
+  ],
+  "papers": [
+   {
+    "name": "ICE",
+    "count": 0,
+    "source": "OpenAlex",
+    "source_url": "https://openalex.org/W7225089263",
+    "matched_title": "Beyond Independent Predictions: Learning the Browsing Journey for Sequence-Level Re-ranking",
+    "matched_year": 2026,
+    "ids": [
+     "doi:10.1145/3799682.3840169"
+    ]
+   }
+  ]
+ },
  "taobao-nextgen-2026": {
   "count": 28,
   "source": "Semantic Scholar",
@@ -2461,6 +3181,54 @@
     "matched_year": 2026,
     "ids": [
      "doi:10.1145/3773078.3831881"
+    ]
+   }
+  ]
+ },
+ "taobao-pailitao-mmsearch-2026": {
+  "count": 164,
+  "source": "OpenAlex",
+  "source_url": "https://openalex.org/W2808965910",
+  "fetched_on": "2026-12-27",
+  "matched_title": "Visual Search at Alibaba",
+  "matched_year": 2018,
+  "ids": [
+   "doi:10.1145/3219819.3219820"
+  ],
+  "papers": [
+   {
+    "name": "PailitaoMMSearch 2.0",
+    "count": 164,
+    "source": "OpenAlex",
+    "source_url": "https://openalex.org/W2808965910",
+    "matched_title": "Visual Search at Alibaba",
+    "matched_year": 2018,
+    "ids": [
+     "doi:10.1145/3219819.3219820"
+    ]
+   }
+  ]
+ },
+ "taobao-pi2i-2026": {
+  "count": 3,
+  "source": "OpenAlex",
+  "source_url": "https://openalex.org/W7152445632",
+  "fetched_on": "2026-12-27",
+  "matched_title": "PI2I: A Personalized Item-Based Collaborative Filtering Retrieval Framework",
+  "matched_year": 2026,
+  "ids": [
+   "doi:10.1145/3774904.3792792"
+  ],
+  "papers": [
+   {
+    "name": "PI2I",
+    "count": 3,
+    "source": "OpenAlex",
+    "source_url": "https://openalex.org/W7152445632",
+    "matched_title": "PI2I: A Personalized Item-Based Collaborative Filtering Retrieval Framework",
+    "matched_year": 2026,
+    "ids": [
+     "doi:10.1145/3774904.3792792"
     ]
    }
   ]
@@ -2573,6 +3341,78 @@
    }
   ]
  },
+ "taobao-tsgr-2026": {
+  "count": 9,
+  "source": "OpenAlex",
+  "source_url": "https://openalex.org/W7170038150",
+  "fetched_on": "2026-12-27",
+  "matched_title": "TSGR: Taobao Search Generative Retrieval",
+  "matched_year": 2026,
+  "ids": [
+   "arxiv:2607.18796"
+  ],
+  "papers": [
+   {
+    "name": "TSGR",
+    "count": 9,
+    "source": "OpenAlex",
+    "source_url": "https://openalex.org/W7170038150",
+    "matched_title": "TSGR: Taobao Search Generative Retrieval",
+    "matched_year": 2026,
+    "ids": [
+     "arxiv:2607.18796"
+    ]
+   }
+  ]
+ },
+ "tencent-asymrec-2026": {
+  "count": 4,
+  "source": "OpenAlex",
+  "source_url": "https://openalex.org/W7161275253",
+  "fetched_on": "2026-12-27",
+  "matched_title": "Asymmetric Generative Recommendation via Kronecker Residual Bridge and Multi-Faceted Hierarchical Quantization",
+  "matched_year": 2026,
+  "ids": [
+   "arxiv:2605.14512"
+  ],
+  "papers": [
+   {
+    "name": "AsymRec",
+    "count": 4,
+    "source": "OpenAlex",
+    "source_url": "https://openalex.org/W7161275253",
+    "matched_title": "Asymmetric Generative Recommendation via Kronecker Residual Bridge and Multi-Faceted Hierarchical Quantization",
+    "matched_year": 2026,
+    "ids": [
+     "arxiv:2605.14512"
+    ]
+   }
+  ]
+ },
+ "tencent-car-2026": {
+  "count": 0,
+  "source": "OpenAlex",
+  "source_url": "https://openalex.org/W7225119607",
+  "fetched_on": "2026-12-27",
+  "matched_title": "Controllable Autoregressive Retrieval with Long-term Action Perception for Recommendations",
+  "matched_year": 2026,
+  "ids": [
+   "doi:10.1145/3799682.3840168"
+  ],
+  "papers": [
+   {
+    "name": "CAR",
+    "count": 0,
+    "source": "OpenAlex",
+    "source_url": "https://openalex.org/W7225119607",
+    "matched_title": "Controllable Autoregressive Retrieval with Long-term Action Perception for Recommendations",
+    "matched_year": 2026,
+    "ids": [
+     "doi:10.1145/3799682.3840168"
+    ]
+   }
+  ]
+ },
  "tencent-gpr-2025": {
   "count": 43,
   "source": "Semantic Scholar",
@@ -2669,6 +3509,30 @@
    }
   ]
  },
+ "tencent-ralm-2019": {
+  "count": 66,
+  "source": "OpenAlex",
+  "source_url": "https://openalex.org/W2950260856",
+  "fetched_on": "2026-12-27",
+  "matched_title": "Real-time Attention Based Look-alike Model for Recommender System",
+  "matched_year": 2019,
+  "ids": [
+   "doi:10.1145/3292500.3330707"
+  ],
+  "papers": [
+   {
+    "name": "RALM",
+    "count": 66,
+    "source": "OpenAlex",
+    "source_url": "https://openalex.org/W2950260856",
+    "matched_title": "Real-time Attention Based Look-alike Model for Recommender System",
+    "matched_year": 2019,
+    "ids": [
+     "doi:10.1145/3292500.3330707"
+    ]
+   }
+  ]
+ },
  "tencent-sgrec-2026": {
   "count": 3,
   "source": "Semantic Scholar",
@@ -2737,6 +3601,78 @@
     "matched_year": 2023,
     "ids": [
      "arxiv:2305.05065"
+    ]
+   }
+  ]
+ },
+ "tiktok-ttgl-2025": {
+  "count": 7,
+  "source": "OpenAlex",
+  "source_url": "https://openalex.org/W4412877136",
+  "fetched_on": "2026-12-27",
+  "matched_title": "TTGL: Large-scale Multi-scenario Universal Graph Learning at TikTok",
+  "matched_year": 2025,
+  "ids": [
+   "doi:10.1145/3711896.3737269"
+  ],
+  "papers": [
+   {
+    "name": "TTGL",
+    "count": 7,
+    "source": "OpenAlex",
+    "source_url": "https://openalex.org/W4412877136",
+    "matched_title": "TTGL: Large-scale Multi-scenario Universal Graph Learning at TikTok",
+    "matched_year": 2025,
+    "ids": [
+     "doi:10.1145/3711896.3737269"
+    ]
+   }
+  ]
+ },
+ "tmall-gs-2026": {
+  "count": 2,
+  "source": "OpenAlex",
+  "source_url": "https://openalex.org/W7169620714",
+  "fetched_on": "2026-12-27",
+  "matched_title": "TMallGS: Scaling Unified Feature and Sequence Modeling for Generative E-commerce Search",
+  "matched_year": 2026,
+  "ids": [
+   "doi:10.1145/3770855.3818493"
+  ],
+  "papers": [
+   {
+    "name": "TmallGS",
+    "count": 2,
+    "source": "OpenAlex",
+    "source_url": "https://openalex.org/W7169620714",
+    "matched_title": "TMallGS: Scaling Unified Feature and Sequence Modeling for Generative E-commerce Search",
+    "matched_year": 2026,
+    "ids": [
+     "doi:10.1145/3770855.3818493"
+    ]
+   }
+  ]
+ },
+ "tubi-tubifm-2026": {
+  "count": 0,
+  "source": "OpenAlex",
+  "source_url": "https://openalex.org/W7162333104",
+  "fetched_on": "2026-12-27",
+  "matched_title": "TubiFM: Unified Item, Carousel, and Search Ranking for Streaming Discovery",
+  "matched_year": 2026,
+  "ids": [
+   "doi:10.1145/3773078.3831899"
+  ],
+  "papers": [
+   {
+    "name": "TubiFM",
+    "count": 0,
+    "source": "OpenAlex",
+    "source_url": "https://openalex.org/W7162333104",
+    "matched_title": "TubiFM: Unified Item, Carousel, and Search Ranking for Streaming Discovery",
+    "matched_year": 2026,
+    "ids": [
+     "doi:10.1145/3773078.3831899"
     ]
    }
   ]
@@ -2905,6 +3841,54 @@
     "matched_year": 2016,
     "ids": [
      "doi:10.1145/2959100.2959190"
+    ]
+   }
+  ]
+ },
+ "youtube-dpp-2018": {
+  "count": 209,
+  "source": "OpenAlex",
+  "source_url": "https://openalex.org/W2897429051",
+  "fetched_on": "2026-12-27",
+  "matched_title": "Practical Diversified Recommendations on YouTube with Determinantal Point Processes",
+  "matched_year": 2018,
+  "ids": [
+   "doi:10.1145/3269206.3272018"
+  ],
+  "papers": [
+   {
+    "name": "YouTube DPP",
+    "count": 209,
+    "source": "OpenAlex",
+    "source_url": "https://openalex.org/W2897429051",
+    "matched_title": "Practical Diversified Recommendations on YouTube with Determinantal Point Processes",
+    "matched_year": 2018,
+    "ids": [
+     "doi:10.1145/3269206.3272018"
+    ]
+   }
+  ]
+ },
+ "youtube-ndr-two-tower-2019": {
+  "count": 467,
+  "source": "OpenAlex",
+  "source_url": "https://openalex.org/W2972801466",
+  "fetched_on": "2026-12-27",
+  "matched_title": "Sampling-bias-corrected neural modeling for large corpus item recommendations",
+  "matched_year": 2019,
+  "ids": [
+   "doi:10.1145/3298689.3346996"
+  ],
+  "papers": [
+   {
+    "name": "YouTube Neural Deep Retrieval",
+    "count": 467,
+    "source": "OpenAlex",
+    "source_url": "https://openalex.org/W2972801466",
+    "matched_title": "Sampling-bias-corrected neural modeling for large corpus item recommendations",
+    "matched_year": 2019,
+    "ids": [
+     "doi:10.1145/3298689.3346996"
     ]
    }
   ]

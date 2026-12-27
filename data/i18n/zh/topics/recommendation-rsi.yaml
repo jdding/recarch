@@ -37,6 +37,8 @@ members:
     approach: 在业务沙箱中为模型改动保留现网基线、直接父版本和已有证据。
   - id: pinterest-weight-coding-2026
     approach: 直接修改已有权重，用缓存数据评估每次尝试，再把选出的权重送到图片搜索线上测试。
+  - id: alibaba-evorec-2026
+    approach: 阿里 EvoRec 同时更新模型和后续改模指导，线上运行的是选出的 MGUI 变体。
 differences:
   - heading: 哪些历史结果决定下一个试验
     text: RecHarness 在线下比较试验分配策略，由多臂老虎机根据验证分数选择下一轮的改动方向。NOVA 把语义检查发现的错误转换为约束。AgentX 把模型谱系和评估记录放在一起。
@@ -53,6 +55,9 @@ differences:
   - heading: 被修改的通道挤占其他通道曝光时
     text: Pinterest 统计归因到一路召回的人均收藏。A2 组人均收藏提升 10.7%，人均长点击却下降 24.9%，其他通道还损失了曝光。要判断全站净收益，需要另看全部通道合计的人均收藏。和 RecHarness 一样，这次线上实验评估的是入选模型，无法回答研发效率提高了多少。
     cards: [pinterest-weight-coding-2026, kuaishou-recharness-2026]
+  - heading: 什么证据能说明下一轮改模更有效
+    text: 阿里 EvoRec 选出的模型相对现网 MGUI 提升广告收入 1.85%。RecHarness 也把研发流程与线上受测模型分开。要衡量经验复用的价值，可以让两次研发从同一模型出发，使用相同试验预算，只让其中一次读取过去的指导。
+    cards: [alibaba-evorec-2026, kuaishou-recharness-2026]
 readings:
   - Huang 等用短训后的排序表现筛选代码改动，实验对齐的是完整重训次数。
   - Gan 等围绕机制假设组织试验，让结果决定下一轮要验证什么。

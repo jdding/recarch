@@ -1,0 +1,33 @@
+surface|支付宝推荐排序
+era_reason|ReLand 让语言模型为部分用户生成推荐理由，再将这些理由复用于相似请求。
+tldr|ReLand 让语言模型为部分用户生成推荐理由，再将这些理由复用于相似请求。
+summary|离线为种子用户生成推荐理由并汇集到推理池，通过检索为其他用户匹配相关证据。排序器在原有服务集群上融合检索信号与用户、物品特征。
+core_idea|检索已有推荐理由，在多个用户之间分摊语言模型的推理开销。
+deployed_in|支付宝推荐排序
+scale_short|每组 10% 用户，5 天
+key_result|整个实验期间 CTR 提升 3.19%，CVR 提升 1.08%。
+results_reported|表 4。ReLand 的对照为基于 MaskNet 的生产模型。每组 10% 用户，5 天。CTR +3.19%、CVR +1.08%。
+version_note|已核对 RecSys 2024 出版全文。
+serving_infra|排序器在原有服务集群上融合检索信号与用户、物品特征。
+stages.0.model_family|推理池
+stages.0.details|离线为种子用户生成推荐理由并汇集到推理池，通过检索为其他用户匹配相关证据。
+stages.1.model_family|增强预测
+stages.1.details|排序器在原有服务集群上融合检索信号与用户、物品特征。
+features_signals.0|行为序列、画像和检索得到的推荐理由
+training.mode|增强模型和基线使用相同训练数据
+scale.0.metric|线上评估
+scale.0.value|每组 10% 用户，5 天
+results_table.note|线上对照见 表 4。
+results_table.online.0.setting|支付宝推荐排序
+results_table.online.0.versus|基于 MaskNet 的生产模型
+results_table.online.1.setting|支付宝推荐排序
+results_table.online.1.versus|基于 MaskNet 的生产模型
+caveats.0|汇总结果覆盖整个实验期间，逐日 CVR 有涨有跌。
+unknown_fields.0|每次生产请求的成本
+code.note|所引资料未找到线上系统的实现代码。
+deployment.scenario|支付宝推荐排序
+deployment.ab_traffic|每组 10% 用户
+deployment.ab_duration|5 天
+deployment.baseline|基于 MaskNet 的生产模型
+deployment.notes.0|汇总结果覆盖整个实验期间，逐日 CVR 有涨有跌。
+deployment.inference_cost|离线为约 75,000 名种子用户推理，用 4 张 NVIDIA A100 约需 3 小时。

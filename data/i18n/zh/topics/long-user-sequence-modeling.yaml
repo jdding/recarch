@@ -51,6 +51,14 @@ members:
   approach: UI-MixFormer 将排序器拆成用户侧和物品侧计算。用户侧的计算头与序列注意力每次请求只算一次，供请求内的多个候选共用。
 - id: alibaba-lazunirec-2026
   approach: 召回和排序共享用户历史的键和值，还可跨请求复用。
+- id: huawei-ubr-2020
+  approach: UBR 针对当前广告请求，从一年的应用行为中检索记录再预测点击。
+- id: meta-dv365-2025
+  approach: DV365 在离线阶段汇总历史，多个召回与排序模型复用同一向量。
+- id: linkedin-transx-2026
+  approach: TransX 缓存近线历史表示，打分时通过交叉注意力读取。
+- id: kuaishou-glass-2026
+  approach: GLASS 先用长期摘要生成首个语义词元，再按前缀搜索历史以生成后续词元。
 differences:
 - heading: 输入多少历史
   text: PinnerFormer 最多读取 256 个行为。TransAct V2 围绕每个候选在约 10,000 个终身行为中检索，给模型保留 192 个 token。SequenceO1 把 100K 个事件变成摘要，同时直接读取最近 10K 个事件。LinkedIn Feed SR 最多读取 1000 条曝光帖子及其行为，LONGER 最多读取 10,000 个行为，PinFM 最多读取 16,000 个。SIM 先检索相关行为，处理范围可达 54,000 个行为。各个上限对应不同的服务和建模设计。
@@ -67,4 +75,7 @@ differences:
 - heading: 同一段历史能否跨阶段复用？
   text: MixFormer 让一次请求中的多个候选共享历史计算。LazUnirec 进一步把复用范围扩到召回和排序。无触发和有触发场景的订单量分别增加 5.75% 和 4.64%，但实验同时替换了 MIMA 召回和 LazFormer 排序。单独检验缓存的贡献时，需要固定两阶段模型。
   cards: [bytedance-mixformer-2026, alibaba-lazunirec-2026]
+- heading: 何时才知道该读哪段历史
+  text: DV365 在请求前生成通用摘要。TransX 可以缓存编码，但要等候选到达才能做交叉注意力。UBR 拿到当前广告后才能筛选行为。GLASS 还要等到生成前缀才能进一步缩小搜索范围。评估耗时时要从各自检索键可用的时点开始计量。
+  cards: [huawei-ubr-2020, meta-dv365-2025, linkedin-transx-2026, kuaishou-glass-2026]
 scope: 资料覆盖 2020 年至 2026 年 11 月的工业界论文与工程报告，关注如何在排序延迟预算内利用超长用户行为序列。

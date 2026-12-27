@@ -1,0 +1,39 @@
+surface|淘宝冷启动曝光分配
+era_reason|AliBoost V2 估计多一次曝光会怎样改变新品后续的自然流量，据此选择触达的用户。
+tldr|AliBoost V2 估计多一次曝光会怎样改变新品后续的自然流量，据此选择触达的用户。
+summary|反事实模型估计一次扶持机会可能给商品带来的自然曝光增量。分配器在商品曝光预算内，随商品年龄变化平衡预期点击与成长潜力。
+core_idea|根据早期曝光带来的预期成长增量选择触达人群。
+deployed_in|淘宝冷启动曝光分配
+scale_short|分别按用户和商品哈希分桶，比例未披露
+key_result|上市 3 天内商品的 GMV 较 V1 提升 4.58%。
+results_reported|§4, 页码 7885–7887。AliBoost V2 的对照为上市 3 天内商品的 AliBoost V1 策略。分别按用户和商品哈希分桶，比例未披露。早期浏览量 +4.16%、早期 GMV +4.58%。典型响应在 20 ms 内。
+version_note|已核对 WWW 2026 出版全文。
+serving_infra|分配器在商品曝光预算内，随商品年龄变化平衡预期点击与成长潜力。
+stages.0.model_family|成长预测
+stages.0.details|反事实模型估计一次扶持机会可能给商品带来的自然曝光增量。
+stages.1.model_family|预算约束分配
+stages.1.details|分配器在商品曝光预算内，随商品年龄变化平衡预期点击与成长潜力。
+features_signals.0|商品年龄、曝光历史与用户交互
+training.mode|同时学习增量成长与点击倾向
+scale.0.metric|线上评估
+scale.0.value|分别按用户和商品哈希分桶，比例未披露
+results_table.note|线上对照见 §4, 页码 7885–7887。
+results_table.online.0.setting|淘宝冷启动曝光分配
+results_table.online.0.metric|早期浏览量
+results_table.online.0.versus|上市 3 天内商品的 AliBoost V1 策略
+results_table.online.1.setting|淘宝冷启动曝光分配
+results_table.online.1.metric|早期 GMV
+results_table.online.1.versus|上市 3 天内商品的 AliBoost V1 策略
+caveats.0|窗口指商品年龄。论文另有不做扶持的自然推荐对照。
+unknown_fields.0|每次生产请求的成本
+versions.0.note|为新品分配曝光。
+versions.1.note|同时估计点击与额外曝光带来的成长潜力。
+code.note|所引资料未找到线上系统的实现代码。
+deployment.scenario|淘宝冷启动曝光分配
+deployment.ab_traffic|分别按用户和商品哈希分桶，比例未披露
+deployment.baseline|上市 3 天内商品的 AliBoost V1 策略
+deployment.serving_latency|典型响应在 20 ms 内。
+deployment.serving_qps|峰值处理能力 120,000 QPS
+deployment.notes.0|窗口指商品年龄。论文另有不做扶持的自然推荐对照。
+deployment.online_lifts.0.metric|早期浏览量
+deployment.online_lifts.1.metric|早期 GMV

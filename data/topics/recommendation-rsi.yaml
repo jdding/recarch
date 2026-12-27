@@ -37,6 +37,8 @@ members:
     approach: Keep each model change in a business sandbox with its production baseline, direct parent and accumulated evidence.
   - id: pinterest-weight-coding-2026
     approach: Edit trained weights directly. Score each proposal on cached data before testing selected weights in Image Search.
+  - id: alibaba-evorec-2026
+    approach: Alibaba EvoRec updates the model and the guidance used for future edits. The live trial runs the selected MGUI variant.
 differences:
   - heading: Which earlier results steer the next trial
     text: RecHarness compares trial-allocation policies offline. Its bandit uses validation scores to choose the next edit direction. NOVA converts semantic failures into constraints. AgentX preserves model ancestry alongside evaluation results.
@@ -53,6 +55,9 @@ differences:
   - heading: When the edited source takes exposure from its neighbors
     text: Pinterest measured saves per user attributed to one retrieval source. In A2, saves rose 10.7% while long clicks fell 24.9%. Other sources lost exposure. A separate experiment would need to measure total saves per user across all sources. As with RecHarness, the live test evaluates the chosen model, leaving the productivity of the search process open.
     cards: [pinterest-weight-coding-2026, kuaishou-recharness-2026]
+  - heading: What evidence supports the next round of edits?
+    text: Alibaba EvoRec recorded 1.85% higher ad revenue for the selected model against production MGUI. RecHarness also separates the development loop from the model tested online. To measure the value of reusable guidance, give both research runs the same initial model and trial budget and withhold past guidance from one run.
+    cards: [alibaba-evorec-2026, kuaishou-recharness-2026]
 readings:
   - title: 'Try Before You Evolve: Ranking-Scored Trials for Recursive Self-Improvement of Recommender Systems'
     url: https://arxiv.org/html/2610.39352v1

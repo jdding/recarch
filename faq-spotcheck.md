@@ -4,199 +4,43 @@
 请看三件事：答案是否忠实于卡片，读起来是否自然，有没有把未报告说成已报告。
 确认没问题后，把对应 data/faq/<id>.yaml 的 reviewed 改成 true，卡片页才会显示问答。
 
-## 1. meta-andromeda-2024 / online
+## 1. pinterest-itemsage-2022 / what
 
-- 英文问：Does Meta Andromeda have online evidence, and how long was the A/B?
-- 英文答：Online evidence: Online numbers. A/B duration: not reported. A/B traffic: not reported.
-- 中文问：Meta Andromeda 有线上证据吗，A/B 做了多久？
-- 中文答：线上证据：有线上数据。A/B 时长：未报告。A/B 流量：未报告。
-- 引用字段：deployment.online_evidence, deployment.ab_duration, deployment.ab_traffic
+- 英文问：What is ItemSage, in one sentence?
+- 英文答：ItemSage shares one product representation across recommendations seeded by a user, an image or a search query.
+- 中文问：如何用一句话介绍 ItemSage？
+- 中文答：ItemSage 让用户、图片和搜索词触发的推荐共用一份商品表示。
+- 引用字段：tldr
 - 抽查结论：[ ] 通过  [ ] 有问题
 
-## 2. jd-gcrank-2026 / results
+## 2. jd-gcrank-2026 / unknown
 
-- 英文问：What results does GCRank report?
-- 英文答：Online 7-day A/B with a 20% traffic allocation against the production DLRM, all p < 0.0001: CTR +5.07%, CVR +4.71%, RPM +6.42%, with TP99 latency up about 2 ms; daily gains stay stable across the 7 days, and the model was then rolled out to all platform traffic. Offline AUC on the industrial set is 0.7679 for CTR and 0.7053 for CVR for GCRank against 0.7513 and 0.6619 for the production DLRM and 0.7545 and 0.6659 for HSTU.
-- 中文问：GCRank 报告了哪些结果？
-- 中文答：线上 7 天 A/B，分配 20% 流量，对比线上 DLRM，全部 p < 0.0001：CTR +5.07%，CVR +4.71%，RPM +6.42%，TP99 延迟增加约 2 ms；7 天内每日收益保持稳定，随后模型推到平台全量流量。工业数据集上的离线 AUC：GCRank 的 CTR 为 0.7679，CVR 为 0.7053；线上 DLRM 分别为 0.7513 和 0.6619；HSTU 分别为 0.7545 和 0.6659。
-- 引用字段：results_reported
+- 英文问：What does the source of GCRank not report?
+- 英文答：The source does not report: LLM serving hardware; knowledge base cache hit rate; model parameter count; user and request volume.
+- 中文问：GCRank 的原文有哪些没有报告？
+- 中文答：原文没有报告：大模型在线服务硬件；知识库缓存命中率；模型参数量；用户和请求量。
+- 引用字段：unknown_fields.0, unknown_fields.1, unknown_fields.2, unknown_fields.3
 - 抽查结论：[ ] 通过  [ ] 有问题
 
-## 3. tencent-lfm4ads-2025 / core
+## 3. tencent-gpr-2025 / online
 
-- 英文问：What is the core idea of LFM4Ads?
-- 英文答：Transfer all three representations from a large ads foundation model into downstream tasks at feature, module and model level.
-- 中文问：LFM4Ads 的核心思路是什么？
-- 中文答：把大型广告基础模型的三类表示按特征、模块和模型三个层级迁移进下游任务。
+- 英文问：What live evidence, control, duration and traffic split are reported for GPR?
+- 英文答：Online numbers. Control: The first launch compared GPR with the production cascade. Each later launch compared with the preceding version. Duration: At least 14 days per version. Traffic: 20% of total platform traffic for each version.
+- 中文问：GPR 有哪些线上证据？对照、时长和分流如何？
+- 中文答：有线上数据。对照：首轮与线上级联系统比较，后四轮分别与紧邻的上一版比较。实验时长：每版至少 14 天。分流：每版使用全平台流量的 20%。
+- 引用字段：deployment.online_evidence, deployment.baseline, deployment.ab_duration, deployment.ab_traffic
+- 抽查结论：[ ] 通过  [ ] 有问题
+
+## 4. dien-taobao-2018 / core
+
+- 英文问：What is the core idea of DIEN?
+- 英文答：Model how user interest evolves with an auxiliary loss and an attentional GRU.
+- 中文问：DIEN 的核心思路是什么？
+- 中文答：用辅助损失和带注意力的 GRU 建模用户兴趣如何演化。
 - 引用字段：core_idea
 - 抽查结论：[ ] 通过  [ ] 有问题
 
-## 4. doordash-homepage-2022 / caveats
-
-- 英文问：What should I keep in mind when reading the results of DoorDash homepage ranking?
-- 英文答：In the 2022 account, exploration applied to vertical ordering. Exploration within carousels is discussed as future work.
-- 中文问：读 DoorDash homepage ranking 的结果时要注意什么？
-- 中文答：2022 年上线的探索针对页面纵向排序。轮播内部的探索仍是文章提出的后续方向。
-- 引用字段：caveats.0
-- 抽查结论：[ ] 通过  [ ] 有问题
-
-
-## 5. facebook-search-ebr-2020 / what
-
-- 英文问：What is Embedding-based Retrieval in Facebook Search, in one sentence?
-- 英文答：Facebook Search retrieves with a unified two-tower embedding that matches searcher, query and context against the document, trained with triplet loss and hard negatives.
-- 中文问：Embedding-based Retrieval in Facebook Search 一句话是什么？
-- 中文答：Facebook 搜索 用统一的双塔 embedding 做召回，把搜索者、query 和上下文与文档匹配，用 triplet 损失和 hard 负样本训练。
-- 引用字段：tldr
-- 抽查结论：[ ] 通过  [ ] 有问题
-
-## 6. bytedance-mixformer-2026 / results
-
-- 英文问：What results does MixFormer report?
-- 英文答：Offline (Table 1, relative to TA to DLRM baseline AUC 0.8554 Finish / 0.8124 Skip): MixFormer-medium +1.28% Finish AUC, +1.60% Finish UAUC, +1.60% Skip AUC, +2.46% Skip UAUC with 1,226M dense params and 3,503 GFLOPs/batch; STCA to RankMixer +1.12% / +1.40% / +1.43% / +2.14% with 1,255M and 6,736 GFLOPs; UI-MixFormer-medium has the same accuracy at 2,242 GFLOPs (about 36% fewer FLOPs). Online A/B for two weeks vs the deployed STCA to RankMixer baseline per Table 2: Douyin overall Active Day +0.0415%, Duration +0.2799%, Like +0.1766%, Finish +0.3897%, Comment +0.7035%; Douyin Lite overall Active Day +0.0252%, Duration +0.4105%, Like +0.2125%, Finish +0.2924%, Comment +1.9097%. Paper states all are significant and not yet converged.
-- 中文问：MixFormer 报告了哪些结果？
-- 中文答：离线见表 1，相对 TA to DLRM 基线，基线的 AUC 为 Finish 0.8554、Skip 0.8124：MixFormer-medium 的 Finish AUC +1.28%，Finish UAUC +1.60%，Skip AUC +1.60%，Skip UAUC +2.46%，稠密参数 1,226M，每个 batch 3,503 GFLOPs；STCA to RankMixer 为 +1.12%、+1.40%、+1.43%、+2.14%，参数 1,255M，6,736 GFLOPs；UI-MixFormer-medium 精度相同，只需 2,242 GFLOPs，FLOPs 约减少 36%。两周线上 A/B，对比线上的 STCA to RankMixer 基线，见表 2：抖音整体活跃天数 +0.0415%，时长 +0.2799%，点赞 +0.1766%，完播 +0.3897%，评论 +0.7035%；抖音极速版整体活跃天数 +0.0252%，时长 +0.4105%，点赞 +0.2125%，完播 +0.2924%，评论 +1.9097%。论文称所有指标都显著，且尚未收敛。
-- 引用字段：results_reported
-- 抽查结论：[ ] 通过  [ ] 有问题
-
-## 7. alibaba-hisac-2026 / caveats
-
-- 英文问：What should I keep in mind when reading the results of HiSAC?
-- 英文答：The online baseline is described only as the strongest prior compression method in production; the paper does not name it. The paper reports no traffic share, bucket counts or user counts for the two-week A/B test.
-- 中文问：读 HiSAC 的结果时要注意什么？
-- 中文答：线上基线只被描述为线上最强前代压缩方法，论文未给名字。 论文未报告两周 A/B 的流量占比、分桶数或用户数。
-- 引用字段：caveats.0, caveats.1
-- 抽查结论：[ ] 通过  [ ] 有问题
-
-## 8. meituan-mtgr-2025 / what
-
-- 英文问：What is MTGR, in one sentence?
-- 英文答：HSTU-based generative ranker that keeps DLRM cross features; vs a years-optimized DLRM, conversion volume +1.22% and CTR +1.31% with 12% cheaper inference.
-- 中文问：MTGR 一句话是什么？
-- 中文答：基于 HSTU 的生成式排序器，保留 DLRM 的交叉特征；对比优化多年的 DLRM，转化量 +1.22%，CTR +1.31%，推理成本降低 12%。
-- 引用字段：tldr
-- 抽查结论：[ ] 通过  [ ] 有问题
-
-## 9. alibaba-degre-2026 / caveats
-
-- 英文问：What should I keep in mind when reading the results of DeGRe?
-- 英文答：The online control is a base point-wise strategy, and the only generative or list-wise online baseline is PRM, a discriminative reranker; no other generative reranker was tested online. Offline hit rate is measured by a learned external evaluator on sampled permutations, so it is a model-based proxy, not logged user behavior.
-- 中文问：读 DeGRe 的结果时要注意什么？
-- 中文答：线上对照组是基础 point-wise 策略，而线上唯一的生成式或 list-wise 基线是判别式重排模型 PRM；没有在线上测试其他生成式重排模型。 离线命中率由一个学习得到的外部评估器在采样排列上测得，因此是基于模型的代理指标，不是真实的用户行为日志。
-- 引用字段：caveats.0, caveats.1
-- 抽查结论：[ ] 通过  [ ] 有问题
-
-## 10. related-pins-pinterest-2017 / online
-
-- 英文问：Does Related Pins at Pinterest have online evidence, and how long was the A/B?
-- 英文答：Online evidence: Online numbers. A/B duration: not reported. A/B traffic: not reported.
-- 中文问：Related Pins at Pinterest 有线上证据吗，A/B 做了多久？
-- 中文答：线上证据：有线上数据。A/B 时长：未报告。A/B 流量：未报告。
-- 引用字段：deployment.online_evidence, deployment.ab_duration, deployment.ab_traffic
-- 抽查结论：[ ] 通过  [ ] 有问题
-
-## 11. sim-alibaba-2020 / who
-
-- 英文问：Who built SIM and where does it run?
-- 英文答：SIM comes from Alibaba, 2020. Deployed in: Alibaba display advertising CTR prediction since 2019, serving the main traffic.
-- 中文问：SIM 是谁做的，用在哪里？
-- 中文答：SIM 来自 阿里巴巴，2020 年。上线位置：自 2019 年起用于阿里巴巴展示广告的 CTR 预测，承接主流量。
-- 引用字段：company, year, deployed_in
-- 抽查结论：[ ] 通过  [ ] 有问题
-
-
-## 12. meta-rankgraph2-2026 / code
-
-- 英文问：Is there code for RankGraph-2?
-- 英文答：Code status: No code found.
-- 中文问：RankGraph-2 有代码吗？
-- 中文答：代码状态：未发现公开代码。
-- 引用字段：code.status
-- 抽查结论：[ ] 通过  [ ] 有问题
-
-## 13. youtube-dnn-2016 / online
-
-- 英文问：Does Deep Neural Networks for YouTube Recommendations have online evidence, and how long was the A/B?
-- 英文答：Online evidence: Deployed, no online results. A/B duration: not reported. A/B traffic: not reported.
-- 中文问：Deep Neural Networks for YouTube Recommendations 有线上证据吗，A/B 做了多久？
-- 中文答：线上证据：已部署，无线上结果。A/B 时长：未报告。A/B 流量：未报告。
-- 引用字段：deployment.online_evidence, deployment.ab_duration, deployment.ab_traffic
-- 抽查结论：[ ] 通过  [ ] 有问题
-
-## 14. alibaba-mgoe-2025 / training
-
-- 英文问：How is MGOE trained?
-- 英文答：Training mode: Offline. Objectives: Weighted sum of per-task binary cross-entropy with L1 and L2 regularization.
-- 中文问：MGOE 是怎么训练的？
-- 中文答：训练方式：离线。 训练目标：按任务二元交叉熵加权求和，加 L1 与 L2 正则。
-- 引用字段：training.mode, training.objectives
-- 抽查结论：[ ] 通过  [ ] 有问题
-
-## 15. alibaba-urm-2025 / what
-
-- 英文问：What is URM, in one sentence?
-- 英文答：URM turns a fine-tuned Qwen-7B LLM into a universal generative retriever driven by text objectives; an online A/B lifted advertising revenue +3.01%.
-- 中文问：URM 一句话是什么？
-- 中文答：URM 把微调后的 Qwen-7B LLM 变成由文本目标驱动的通用生成式检索器；线上 A/B 广告收入 +3.01%。
-- 引用字段：tldr
-- 抽查结论：[ ] 通过  [ ] 有问题
-
-## 16. x-for-you / unknown
-
-- 英文问：What does the source of X For You not report?
-- 英文答：The source does not report: Production A/B design, metrics, latency and throughput.
-- 中文问：X For You 的原文有哪些没有报告？
-- 中文答：原文没有报告：生产 A/B 设计、指标、延迟与吞吐。
-- 引用字段：unknown_fields.0
-- 抽查结论：[ ] 通过  [ ] 有问题
-
-
-## 17. kuaishou-oneloc-2025 / inputs
-
-- 英文问：What inputs does OneLoc use?
-- 英文答：IDs and tokenization: Geo-aware semantic IDs from residual quantization with 3 codebooks of 8192 clusters. Input signals: Watch, click and pay behavior sequences with location IDs and location context embeddings; User real-time location as a gate and as the decoder query, with surrounding locations as keys and values; Geographic reward by user-store distance and GMV reward for DPO preference pairs.
-- 中文问：OneLoc 用了哪些输入？
-- 中文答：ID 与 token 化：残差量化 3 个 8192 聚类码本的地理感知语义 ID。 输入特征：带位置 ID 与位置上下文嵌入的观看、点击、支付行为序列；用户实时位置作为门控与解码器 Query，周边位置作为 Key 和 Value；按用户门店距离的地理奖励与 GMV 奖励，用于 DPO 偏好对。
-- 引用字段：id_tokenization.approach, features_signals.0, features_signals.1, features_signals.2
-- 抽查结论：[ ] 通过  [ ] 有问题
-
-## 18. kuaishou-rqreg-2026 / caveats
-
-- 英文问：What should I keep in mind when reading the results of RQ-Reg?
-- 英文答：The paper reports relative lifts over the production baseline; absolute AUC and ADVV values are not published. The A/B allocates 10% of traffic to each arm, matching arms at about 40 million users; bucket construction beyond that is not described.
-- 中文问：读 RQ-Reg 的结果时要注意什么？
-- 中文答：论文报告相对生产基线的提升；绝对 AUC 与 ADVV 值未公布。 A/B 每臂 10% 流量，两臂各约 4000 万用户；此之外的桶构造未描述。
-- 引用字段：caveats.0, caveats.1
-- 抽查结论：[ ] 通过  [ ] 有问题
-
-## 19. netflix-recsys-2015 / inputs
-
-- 英文问：What inputs does Netflix Recommender System use?
-- 英文答：IDs and tokenization: Video IDs. Input signals: Viewing history; Ratings and other member interactions (as discussed generally); Time of day / device (contextual); Video popularity.
-- 中文问：Netflix Recommender System 用了哪些输入？
-- 中文答：ID 与 token 化：Video IDs。 输入特征：观看历史；评分和其他成员交互，按一般性的讨论；一天中的时间和设备，上下文特征；视频热度。
-- 引用字段：id_tokenization.approach, features_signals.0, features_signals.1, features_signals.2, features_signals.3
-- 抽查结论：[ ] 通过  [ ] 有问题
-
-## 20. tiger-google-2023 / online
-
-- 英文问：Does TIGER have online evidence, and how long was the A/B?
-- 英文答：Online evidence: No online claim. A/B duration: not reported. A/B traffic: not reported.
-- 中文问：TIGER 有线上证据吗，A/B 做了多久？
-- 中文答：线上证据：未声称线上效果。A/B 时长：未报告。A/B 流量：未报告。
-- 引用字段：deployment.online_evidence, deployment.ab_duration, deployment.ab_traffic
-- 抽查结论：[ ] 通过  [ ] 有问题
-
-## 21. kuaishou-quasid-2026 / serving
-
-- 英文问：What serving latency, QPS, cost or hardware does QuaSID report?
-- 英文答：Serving latency: not reported. Serving QPS: not reported. Inference cost: not reported. Hardware: not reported.
-- 中文问：QuaSID 报告了怎样的服务延迟、QPS、成本和硬件？
-- 中文答：服务延迟：未报告。 服务 QPS：未报告。 推理成本：未报告。 硬件：未报告。
-- 引用字段：deployment.serving_latency, deployment.serving_qps, deployment.inference_cost, deployment.hardware
-- 抽查结论：[ ] 通过  [ ] 有问题
-
-## 22. mmoe-google-2018 / what
+## 5. mmoe-google-2018 / what
 
 - 英文问：What is MMoE, in one sentence?
 - 英文答：Multi-gate Mixture-of-Experts gives each task its own gate over shared experts, learning task relationships from data; tested at Google, shared-bottom was the one in production.
@@ -205,52 +49,196 @@
 - 引用字段：tldr
 - 抽查结论：[ ] 通过  [ ] 有问题
 
-## 23. linkedin-lirank-2024 / online
+## 6. tencent-moira-2026 / stage
 
-- 英文问：Does LiRank have online evidence, and how long was the A/B?
-- 英文答：Online evidence: Online numbers. A/B duration: not reported. A/B traffic: not reported.
-- 中文问：LiRank 有线上证据吗，A/B 做了多久？
-- 中文答：线上证据：有线上数据。A/B 时长：未报告。A/B 流量：未报告。
-- 引用字段：deployment.online_evidence, deployment.ab_duration, deployment.ab_traffic
+- 英文问：Which pipeline stages does Moira describe?
+- 英文答：Ranking.
+- 中文问：Moira 介绍了哪些处理阶段？
+- 中文答：精排。
+- 引用字段：stages.0.stage
 - 抽查结论：[ ] 通过  [ ] 有问题
 
-## 24. alibaba-mmq-2025 / who
+## 7. meta-kunlun-2026 / who
 
-- 英文问：Who built MMQ and where does it run?
-- 英文答：MMQ comes from Alibaba, 2025. Deployed in: Generative retrieval of a Southeast Asian e-commerce advertising platform.
-- 中文问：MMQ 是谁做的，用在哪里？
-- 中文答：MMQ 来自 阿里巴巴，2025 年。上线位置：东南亚电商广告平台的生成式检索。
+- 英文问：Who built Kunlun and where does it run?
+- 英文答：Kunlun comes from Meta, 2026. Deployed in: Major Meta Ads models for CTR and conversion prediction.
+- 中文问：Kunlun 是谁做的，用在哪里？
+- 中文答：Kunlun 来自 Meta，2026 年。上线位置：Meta 主要的广告模型，用于 CTR 和转化预估。
 - 引用字段：company, year, deployed_in
 - 抽查结论：[ ] 通过  [ ] 有问题
 
-## 25. meta-andromeda-2024 / core
+## 8. alibaba-mmq-2025 / who
 
-- 英文问：What is the core idea of Meta Andromeda?
-- 英文答：A deep neural network co-designed with Grace Hopper hardware and a hierarchical index, trained jointly with retrieval.
-- 中文问：Meta Andromeda 的核心思路是什么？
-- 中文答：与 Grace Hopper 硬件协同设计的深度神经网络，加与召回联合训练的层级索引。
+- 英文问：Who developed MMQ and for which task?
+- 英文答：Alibaba · Generative retrieval of a Southeast Asian e-commerce advertising platform.
+- 中文问：MMQ 由谁开发，用于什么场景？
+- 中文答：开发团队 · 阿里巴巴。东南亚电商广告平台的生成式检索。
+- 引用字段：company, deployed_in
+- 抽查结论：[ ] 通过  [ ] 有问题
+
+## 9. eleme-dte-2026 / results
+
+- 英文问：What is a key reported result for DTE?
+- 英文答：Three-week A/B at 20% buckets: CTR +1.8% and RPM +3.0% versus the production baseline, average serving latency +0.3% from 15.4 ms to 15.5 ms.
+- 中文问：DTE 报告了哪些主要结果？
+- 中文答：20% 桶位的三周 A/B：CTR +1.8%、RPM +3.0%，对比生产基线，平均服务延迟 +0.3%，从 15.4 ms 到 15.5 ms。
+- 引用字段：key_result
+- 抽查结论：[ ] 通过  [ ] 有问题
+
+## 10. alibaba-tdm-2018 / core
+
+- 英文问：What is the core idea of TDM?
+- 英文答：Score subtrees before spending computation on individual leaves.
+- 中文问：TDM 的核心思路是什么？
+- 中文答：先评估整个子树，再把计算留给入选分支的叶子。
 - 引用字段：core_idea
 - 抽查结论：[ ] 通过  [ ] 有问题
 
-## 26. dssm-microsoft-2013 / core
+## 11. kuaishou-rqreg-2026 / scale
 
-- 英文问：What is the core idea of DSSM?
-- 英文答：Project query and document into one semantic space with DNNs over letter-trigram word hashing, and train on clickthrough data to rank clicked documents highest.
-- 中文问：DSSM 的核心思路是什么？
-- 中文答：用基于字母 trigram 词哈希的 DNN 把查询和文档投影到同一个语义空间，并在点击数据上训练，让被点击的文档排在最前。
-- 引用字段：core_idea
+- 英文问：What scale does RQ-Reg report?
+- 英文答：Platform: Kuaishou short-video platform, over 400 million DAU, billions of daily impressions. A/B scale: 10% of traffic per arm, about 40 million unique users per model, seven days. Codebook: 3 RQ levels of 32 codes in the deployed configuration.
+- 中文问：RQ-Reg 报告了哪些规模信息？
+- 中文答：平台：快手短视频平台，超 4 亿日活，日数十亿曝光。 A/B 规模：每臂 10% 流量，每模型约 4000 万独立用户，七天。 码本：部署配置为 3 层 RQ 每层 32 码。
+- 引用字段：scale.0, scale.1, scale.2
 - 抽查结论：[ ] 通过  [ ] 有问题
 
-## 27. alibaba-nezha-2025 / caveats
+## 12. bytedance-longer-2025 / caveats
 
-- 英文问：What should I keep in mind when reading the results of NEZHA?
-- 英文答：The paper states that the 7-day online test was a reverse A/B test on 10% of traffic; no further bucket detail is given, and the production training setup is not described beyond the semantic-ID configuration shared with the public experiments. Serving latencies in Table 1 are normalized by the 0.6B prefill time for confidentiality, so absolute milliseconds are not published.
-- 中文问：读 NEZHA 的结果时要注意什么？
-- 中文答：论文说明 7 天线上测试是占 10% 流量的反向 A/B；没有更多分桶细节，生产训练设置除与公开实验共享的语义 ID 配置外未作描述。 表 1 服务延迟按 0.6B 预填充时间归一化以保密，绝对毫秒数未公开。
+- 英文问：What should I keep in mind when reading the results of LONGER?
+- 英文答：Offline benchmark is the paper's own Douyin Ads CVR dataset; baselines include DIN, TWIN, HSTU and a vanilla Transformer. The 'dozens of scenarios' deployment count is a paper claim without per-scenario breakdown.
+- 中文问：读 LONGER 的结果时要注意什么？
+- 中文答：离线基准是论文自己的抖音广告 CVR 数据集；基线包括 DIN、TWIN、HSTU 和普通 Transformer。 「dozens of scenarios」的部署数量是论文的说法，没有按场景拆分。
 - 引用字段：caveats.0, caveats.1
 - 抽查结论：[ ] 通过  [ ] 有问题
 
-## 28. meta-lattice-2025 / training
+## 13. linkedin-lignn-2024 / what
+
+- 英文问：What is LiGNN, in one sentence?
+- 英文答：LinkedIn’s GraphSAGE embeddings raised ads CTR by about 2%. In a separate jobs experiment, the share of applications receiving a positive response within seven days rose 1.0%.
+- 中文问：如何用一句话介绍 LiGNN？
+- 中文答：LinkedIn 的广告模型加入 GraphSAGE 表征后，线上 CTR 相对提高约 2%。在另一项职位推荐实验中，求职申请在七天内收到积极回复的比例相对提高了 1.0%。
+- 引用字段：tldr
+- 抽查结论：[ ] 通过  [ ] 有问题
+
+## 14. alibaba-sdm-2019 / serving
+
+- 英文问：What serving latency, QPS, cost or hardware does SDM report?
+- 英文答：Serving latency: About 15 ms to retrieve the top 300 items. Serving QPS: not reported. Inference cost: not reported. Hardware: not reported.
+- 中文问：SDM 报告了怎样的服务延迟、QPS、成本和硬件？
+- 中文答：服务延迟：召回前 300 个商品约需 15 ms。 服务 QPS：未报告。 推理成本：未报告。 硬件：未报告。
+- 引用字段：deployment.serving_latency, deployment.serving_qps, deployment.inference_cost, deployment.hardware
+- 抽查结论：[ ] 通过  [ ] 有问题
+
+## 15. pinterest-pinfm-2025 / online
+
+- 英文问：What live evidence, control, duration and traffic split are reported for PinFM?
+- 英文答：Online numbers. Control: Existing surface-specific rankers, which already used smaller sequence Transformers. Duration: not reported. Traffic: not reported.
+- 中文问：PinFM 有哪些线上证据？对照、时长和分流如何？
+- 中文答：有线上数据。对照：各页面既有的排序器，已经用较小的 Transformer 编码行为序列。实验时长：未报告。分流：未报告。
+- 引用字段：deployment.online_evidence, deployment.baseline, deployment.ab_duration, deployment.ab_traffic
+- 抽查结论：[ ] 通过  [ ] 有问题
+
+## 16. mashang-racot-2026 / core
+
+- 英文问：What is the core idea of RA-CoT?
+- 英文答：Bound the adjustment from cached reasoning and retain a fallback when the cache misses.
+- 中文问：RA-CoT 的核心思路是什么？
+- 中文答：限制缓存推理对分数的修正幅度，为缓存未命中保留回退路径。
+- 引用字段：core_idea
+- 抽查结论：[ ] 通过  [ ] 有问题
+
+## 17. huawei-ubr-2020 / who
+
+- 英文问：Who developed UBR and for which task?
+- 英文答：Huawei · Huawei AppGallery homepage ad ranking.
+- 中文问：UBR 由谁开发，用于什么场景？
+- 中文答：开发团队 · 华为。华为应用市场首页广告排序。
+- 引用字段：company, deployed_in
+- 抽查结论：[ ] 通过  [ ] 有问题
+
+## 18. taobao-pailitao-mmsearch-2026 / caveats
+
+- 英文问：What should I keep in mind when reading the results of PailitaoMMSearch 2.0?
+- 英文答：These numbers cover the multimodal search application. The authors report a subsequent full rollout in the corresponding scenarios.
+- 中文问：读 PailitaoMMSearch 2.0 的结果时要注意什么？
+- 中文答：这些数字对应多模态搜索应用，作者报告随后已在相关场景全量上线。
+- 引用字段：caveats.0
+- 抽查结论：[ ] 通过  [ ] 有问题
+
+## 19. twitter-wtf-2013 / what
+
+- 英文问：What is WTF, in one sentence?
+- 英文答：Twitter's Who-To-Follow runs on one in-memory server, Cassovary, with personalized PageRank and SALSA random walks; in production since 2010.
+- 中文问：WTF 一句话是什么？
+- 中文答：Twitter 的 Who-To-Follow 运行在一台内存服务器 Cassovary 上，使用个性化 PageRank 和 SALSA 随机游走；自 2010 年起上线。
+- 引用字段：tldr
+- 抽查结论：[ ] 通过  [ ] 有问题
+
+## 20. x-for-you / who
+
+- 英文问：Who developed X For You and for which task?
+- 英文答：X / Twitter · X For You home feed, as documented by X.
+- 中文问：X For You 由谁开发，用于什么场景？
+- 中文答：开发团队 · X / Twitter。X 官方文档描述的 For You 首页信息流。
+- 引用字段：company, deployed_in
+- 抽查结论：[ ] 通过  [ ] 有问题
+
+## 21. alibaba-lum-2025 / core
+
+- 英文问：What is the core idea of LUM?
+- 英文答：Pre-train a transformer on user behavior, then feed its output as features to existing ranking models.
+- 中文问：LUM 的核心思路是什么？
+- 中文答：在用户行为上预训练一个 Transformer，再把它的输出作为特征提供给现有的排序模型。
+- 引用字段：core_idea
+- 抽查结论：[ ] 通过  [ ] 有问题
+
+## 22. doordash-homepage-2022 / caveats
+
+- 英文问：What should I keep in mind when reading the results of DoorDash homepage ranking?
+- 英文答：In the 2022 account, exploration applied to vertical ordering. Exploration within carousels is discussed as future work.
+- 中文问：读 DoorDash homepage ranking 的结果时要注意什么？
+- 中文答：2022 年上线的探索针对页面纵向排序。轮播内部的探索仍是文章提出的后续方向。
+- 引用字段：caveats.0
+- 抽查结论：[ ] 通过  [ ] 有问题
+
+## 23. pinterest-omnisage-2025 / core
+
+- 英文问：What is the core idea of OmniSage?
+- 英文答：Learn Pin and board embeddings from a graph, content and user sequences with three contrastive tasks.
+- 中文问：OmniSage 的核心思路是什么？
+- 中文答：通过三个对比任务，从图、内容和用户序列学习 Pin 和 board 的 embedding。
+- 引用字段：core_idea
+- 抽查结论：[ ] 通过  [ ] 有问题
+
+## 24. ple-tencent-2020 / caveats
+
+- 英文问：What should I keep in mind when reading the results of PLE?
+- 英文答：The online table uses single-task models as the reference for every row, including MMOE.
+- 中文问：读 PLE 的结果时要注意什么？
+- 中文答：线上表格中包括 MMOE 在内的各行都以单任务模型为参照。
+- 引用字段：caveats.0
+- 抽查结论：[ ] 通过  [ ] 有问题
+
+## 25. linkedin-transx-2026 / serving
+
+- 英文问：What serving latency, QPS, cost or hardware does TransX report?
+- 英文答：Serving latency: With KV caching, model P99 ranged from 43 ms to 74 ms across candidate buckets. Serving QPS: not reported. Inference cost: not reported. Hardware: not reported.
+- 中文问：TransX 报告了怎样的服务延迟、QPS、成本和硬件？
+- 中文答：服务延迟：启用 KV 缓存后，各候选规模分桶的模型 P99 为 43 ms 至 74 ms。 服务 QPS：未报告。 推理成本：未报告。 硬件：未报告。
+- 引用字段：deployment.serving_latency, deployment.serving_qps, deployment.inference_cost, deployment.hardware
+- 抽查结论：[ ] 通过  [ ] 有问题
+
+## 26. kuaishou-rqreg-2026 / what
+
+- 英文问：What is RQ-Reg, in one sentence?
+- 英文答：RQ-Reg turns GMV prediction into coarse-to-fine code generation; a 7-day 10% A/B on Kuaishou ads lifted advertiser value +4.19% and long-tail +4.76%.
+- 中文问：如何用一句话介绍 RQ-Reg？
+- 中文答：RQ-Reg 把 GMV 预测变成粗到细码生成；快手广告 7 天 10% A/B 广告主价值 +4.19%、长尾 +4.76%。
+- 引用字段：tldr
+- 抽查结论：[ ] 通过  [ ] 有问题
+
+## 27. meta-lattice-2025 / training
 
 - 英文问：How is Meta Lattice trained?
 - 英文答：Training mode: Offline with distillation.
@@ -259,20 +247,29 @@
 - 引用字段：training.mode
 - 抽查结论：[ ] 通过  [ ] 有问题
 
-## 29. alibaba-bar-2025 / online
+## 28. deepfm-huawei-2017 / serving
 
-- 英文问：Does BAR have online evidence, and how long was the A/B?
-- 英文答：Online evidence: Online numbers. A/B duration: One month. A/B traffic: 10% of online traffic randomly partitioned into two groups; corroborated over the same month by a 50% scaled comparison and a 5% reverse holdout.
-- 中文问：BAR 有线上证据吗，A/B 做了多久？
-- 中文答：线上证据：有线上数据。A/B 时长：一个月。A/B 流量：10% 线上流量随机分成两组；同周期以 50% 放量对比与 5% 反向留出实验相互印证。
-- 引用字段：deployment.online_evidence, deployment.ab_duration, deployment.ab_traffic
+- 英文问：What serving latency, QPS, cost or hardware does DeepFM report?
+- 英文答：Serving latency: not reported. Serving QPS: not reported. Inference cost: not reported. Hardware: not reported.
+- 中文问：DeepFM 报告了怎样的服务延迟、QPS、成本和硬件？
+- 中文答：服务延迟：未报告。 服务 QPS：未报告。 推理成本：未报告。 硬件：未报告。
+- 引用字段：deployment.serving_latency, deployment.serving_qps, deployment.inference_cost, deployment.hardware
 - 抽查结论：[ ] 通过  [ ] 有问题
 
-## 30. dssm-microsoft-2013 / caveats
+## 29. kuaishou-dimerec-2024 / core
 
-- 英文问：What should I keep in mind when reading the results of DSSM?
-- 英文答：Offline evaluation only: the paper reports no A/B test and makes no production deployment claim, and the authors name a commercial search engine without saying whether DSSM served traffic; it is admitted through the exemption for papers cited 500 or more times. Documents are represented by their titles only, and the evaluation set is assumed to contain only new or tail URLs without click information, so the setting is narrower than full web ranking.
-- 中文问：读 DSSM 的结果时要注意什么？
-- 中文答：只有离线评估：论文没有 A/B 测试，也没有生产部署声明，作者只写了某个商业搜索引擎，没有说 DSSM 是否承接过流量；它是靠被引 500 次以上的例外准入的。 文档只用标题表示，而且评估集假设只含没有点击信息的新 URL 或长尾 URL，所以设定比完整的网页排序窄。
-- 引用字段：caveats.0, caveats.1
+- 英文问：What is the core idea of DimeRec?
+- 英文答：Guide each denoising step with interests extracted from the interaction history.
+- 中文问：DimeRec 的核心思路是什么？
+- 中文答：用历史交互中提取的兴趣引导各步去噪。
+- 引用字段：core_idea
+- 抽查结论：[ ] 通过  [ ] 有问题
+
+## 30. bytedance-fluid-2026 / who
+
+- 英文问：Who built FLUID and where does it run?
+- 英文答：FLUID comes from ByteDance, 2026. Deployed in: ByteDance livestreaming ranking, over one billion combined users.
+- 中文问：FLUID 是谁做的，用在哪里？
+- 中文答：FLUID 来自 字节跳动，2026 年。上线位置：字节跳动直播排序，合计用户超过 10 亿。
+- 引用字段：company, year, deployed_in
 - 抽查结论：[ ] 通过  [ ] 有问题

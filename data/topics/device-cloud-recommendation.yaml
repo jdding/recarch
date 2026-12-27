@@ -47,6 +47,9 @@ differences:
   - heading: When does a cached replacement help?
     text: Kuaishou compared mobile reranking with the cloud order alone for one week. Effective views rose 1.277% in Table 6. Kwai Playback assigned 10% of traffic to each of three arms. Against no GRF, the full system raised watch time 0.839% overall and 44.45% under poor network conditions. Table 5 averages the final seven days. Both tests used videos already available on the device, so neither measures the value of retrieving extra candidates.
     cards: [kuaishou-on-device-video-2022, kuaishou-playback-grf-2024]
+  - heading: Can the phone act before the next response?
+    text: Playback GRF can pick a replacement from the local cache. RecGPT-Mobile sends a query and needs a cloud result to add a new product. For the former, inspect cache availability when playback is at risk. For the latter, check whether the result arrives in time to enter the current candidate pool.
+    cards: [kuaishou-playback-grf-2024, taobao-recgpt-mobile]
 readings:
   - title: Device-cloud Collaborative Recommendation via Meta Controller
     url: https://arxiv.org/html/2207.03066

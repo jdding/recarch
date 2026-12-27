@@ -1,0 +1,109 @@
+id: shopee-onerank-2026
+name: OneRank
+company: Shopee
+surface: Shopee multi-task product ranking
+year: 2026
+era: deep
+era_reason: OneRank moves task-specific reasoning into the Transformer so the score for each candidate can depend on the rest of the request.
+first_public: 2026-06
+venue: KDD 2026
+venue_year: 2026
+published_version_checked: true
+primary_source: https://doi.org/10.1145/3770855.3818457
+added_on: '2026-12-27'
+last_verified: '2026-12-27'
+updates: []
+system_type: recommendation
+evidence_level: production_described
+tldr: OneRank moves task-specific reasoning into the Transformer so the score for each candidate can depend on the rest of the request.
+summary: Separate task representations exchange context inside the encoder. Selective gradient detachment limits interference between objectives. A matching score replaces static task heads. The production pipeline still fuses scores for experience and business objectives.
+paradigms:
+- sequential-transformer
+- multi-task
+stages:
+- stage: rank
+  model_family: Task pathways
+  details: Separate task representations exchange context inside the encoder. Selective gradient detachment limits interference between objectives.
+- stage: rank
+  model_family: Dynamic matching
+  details: A matching score replaces static task heads. The production pipeline still fuses scores for experience and business objectives.
+id_tokenization:
+  approach: null
+  details: null
+features_signals:
+- User behavior, candidate groups and task context
+training:
+  mode: Joint optimization of multiple ranking targets
+  objectives: []
+serving_infra: A matching score replaces static task heads. The production pipeline still fuses scores for experience and business objectives.
+scale:
+- metric: Online evaluation
+  value: 10% of traffic per arm, 7 days
+results_reported: 'Table 3, Appendix B.2 · OneRank vs. Production Transformer encoder and multi-task predictor. 10% of traffic per arm, 7 days. GMV/UU +1.01%, Paid GMV/UU +1.17%, Bad query rate -2.29%. '
+caveats:
+- The comparison changes the ranker within a multi-stage pipeline. The downstream fusion step remains in use.
+unknown_fields:
+- Production cost per request
+sources:
+- title: 'OneRank: unified transformer-native ranking architecture for multi-task recommendation'
+  url: https://doi.org/10.1145/3770855.3818457
+  type: paper
+- title: Author manuscript · arXiv 2606.16838
+  url: https://arxiv.org/pdf/2606.16838
+  type: paper
+version_note: Checked against the KDD 2026 publication.
+fulltext:
+  pdf_url: https://dl.acm.org/doi/pdf/10.1145/3770855.3818457
+  sections_read: Architecture and serving, Table 3, Appendix B.2
+  verified_on: '2026-12-27'
+code:
+  status: none
+  checked_on: '2026-12-27'
+  repos: []
+  note: No implementation of the deployed system was identified in the cited material.
+core_idea: Match each candidate against task-specific context inside the ranking network.
+deployed_in: Shopee multi-task product ranking
+scale_short: 10% of traffic per arm, 7 days
+key_result: GMV per user rose 1.01% while the bad query rate fell 2.29%.
+results_table:
+  note: Online comparison in Table 3, Appendix B.2.
+  online:
+  - setting: Shopee multi-task product ranking
+    method: OneRank
+    metric: GMV/UU
+    result: +1.01%
+    versus: Production Transformer encoder and multi-task predictor
+  - setting: Shopee multi-task product ranking
+    method: OneRank
+    metric: Paid GMV/UU
+    result: +1.17%
+    versus: Production Transformer encoder and multi-task predictor
+  - setting: Shopee multi-task product ranking
+    method: OneRank
+    metric: Bad query rate
+    result: -2.29%
+    versus: Production Transformer encoder and multi-task predictor
+deployment:
+  online_evidence: online_numbers
+  scenario: Shopee multi-task product ranking
+  ab_traffic: 10% of traffic per arm
+  ab_duration: 7 days
+  baseline: Production Transformer encoder and multi-task predictor
+  online_lifts:
+  - metric: GMV/UU
+    value: +1.01%
+  - metric: Paid GMV/UU
+    value: +1.17%
+  - metric: Bad query rate
+    value: -2.29%
+  training_compute: not_reported
+  serving_latency: not_reported
+  serving_qps: not_reported
+  inference_cost: not_reported
+  hardware: not_reported
+  notes:
+  - The comparison changes the ranker within a multi-stage pipeline. The downstream fusion step remains in use.
+  fulltext_refs:
+  - Table 3, Appendix B.2 10% of traffic per arm, 7 days
+  basis: full_text
+  checked_on: '2026-12-27'

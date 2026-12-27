@@ -1,0 +1,101 @@
+id: alibaba-nann-2022
+name: NANN
+company: Alibaba
+surface: Taobao display advertising, including Guess What You Like
+year: 2022
+era: deep
+era_reason: NANN searches an item graph using a learned user–item score, allowing richer interactions during retrieval than a fixed vector distance can express.
+first_public: 2022-02
+venue: CIKM 2022
+venue_year: 2022
+published_version_checked: false
+primary_source: https://doi.org/10.1145/3511808.3557098
+added_on: '2026-12-27'
+last_verified: '2026-12-27'
+updates: []
+system_type: ads
+evidence_level: production_described
+tldr: NANN searches an item graph using a learned user–item score, allowing richer interactions during retrieval than a fixed vector distance can express.
+summary: A similarity graph connects items. Adversarial training reduces the mismatch between graph construction and the neural scoring function. The matching network scores neighbors during traversal. The channel sends the same candidate count to ranking as the tree baseline.
+paradigms:
+- embedding-based-retrieval
+stages:
+- stage: other
+  model_family: Graph alignment
+  details: A similarity graph connects items. Adversarial training reduces the mismatch between graph construction and the neural scoring function.
+- stage: retrieval
+  model_family: Greedy graph search
+  details: The matching network scores neighbors during traversal. The channel sends the same candidate count to ranking as the tree baseline.
+id_tokenization:
+  approach: null
+  details: null
+features_signals:
+- User histories, candidate attributes and graph neighbors
+training:
+  mode: Neural matching with an auxiliary adversarial objective
+  objectives: []
+serving_infra: The matching network scores neighbors during traversal. The channel sends the same candidate count to ranking as the tree baseline.
+scale:
+- metric: Online evaluation
+  value: Over 1 month
+results_reported: '§5.3 · NANN vs. Production TDM with beam search. Over 1 month. CTR up to +2.4%, RPM up to +3.1%. '
+caveats:
+- The reported lifts are maxima across the evaluation. The experiment held the downstream candidate budget fixed.
+unknown_fields:
+- Production cost per request
+sources:
+- title: Approximate nearest neighbor search under neural similarity metric for large-scale recommendation
+  url: https://doi.org/10.1145/3511808.3557098
+  type: paper
+- title: Author manuscript · arXiv 2202.10226v2
+  url: https://arxiv.org/pdf/2202.10226v2
+  type: paper
+version_note: The DOI identifies the CIKM 2022 paper. Results follow the author manuscript, arXiv 2202.10226v2.
+fulltext:
+  pdf_url: https://arxiv.org/pdf/2202.10226v2
+  sections_read: Architecture and serving, §5.3
+  verified_on: '2026-12-27'
+code:
+  status: none
+  checked_on: '2026-12-27'
+  repos: []
+  note: No implementation of the deployed system was identified in the cited material.
+core_idea: Use a neural relevance score to choose each hop through an item graph.
+deployed_in: Taobao display advertising, including Guess What You Like
+scale_short: Over 1 month
+key_result: Against TDM, CTR rose by up to 2.4% and RPM by up to 3.1%.
+results_table:
+  note: Online comparison in §5.3.
+  online:
+  - setting: Taobao display advertising, including Guess What You Like
+    method: NANN
+    metric: CTR
+    result: up to +2.4%
+    versus: Production TDM with beam search
+  - setting: Taobao display advertising, including Guess What You Like
+    method: NANN
+    metric: RPM
+    result: up to +3.1%
+    versus: Production TDM with beam search
+deployment:
+  online_evidence: online_numbers
+  scenario: Taobao display advertising, including Guess What You Like
+  ab_traffic: not_reported
+  ab_duration: Over 1 month
+  baseline: Production TDM with beam search
+  online_lifts:
+  - metric: CTR
+    value: up to +2.4%
+  - metric: RPM
+    value: up to +3.1%
+  training_compute: not_reported
+  serving_latency: not_reported
+  serving_qps: not_reported
+  inference_cost: not_reported
+  hardware: not_reported
+  notes:
+  - The reported lifts are maxima across the evaluation. The experiment held the downstream candidate budget fixed.
+  fulltext_refs:
+  - §5.3 Over 1 month
+  basis: full_text
+  checked_on: '2026-12-27'

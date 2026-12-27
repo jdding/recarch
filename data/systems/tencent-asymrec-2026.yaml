@@ -1,0 +1,99 @@
+id: tencent-asymrec-2026
+name: AsymRec
+company: Tencent
+surface: Industrial advertising post-click conversion prediction
+year: 2026
+era: generative
+era_reason: AsymRec turns multimodal item vectors into discrete targets while retaining continuous inputs for conversion ranking.
+first_public: 2026-05
+venue: null
+venue_year: null
+published_version_checked: null
+primary_source: https://arxiv.org/pdf/2605.14512v2
+added_on: '2026-12-27'
+last_verified: '2026-12-27'
+updates: []
+system_type: ads
+evidence_level: production_described
+tldr: AsymRec turns multimodal item vectors into discrete targets while retaining continuous inputs for conversion ranking.
+summary: The bridge uses cross-domain and multimodal item embeddings to produce semantic IDs for the advertising model. The serving path maps predicted codes back through the codebook and scores the resulting user representation against the target item.
+paradigms:
+- semantic-id
+- generative-retrieval
+stages:
+- stage: other
+  model_family: Kronecker residual bridge
+  details: The bridge uses cross-domain and multimodal item embeddings to produce semantic IDs for the advertising model.
+- stage: rank
+  model_family: Continuous scoring
+  details: The serving path maps predicted codes back through the codebook and scores the resulting user representation against the target item.
+id_tokenization:
+  approach: Semantic ID
+  details: Multi-faceted hierarchical quantization produces discrete output targets.
+features_signals:
+- Cross-domain latent factors and multimodal features
+training:
+  mode: Asymmetric continuous inputs and quantized generation targets
+  objectives: []
+serving_infra: The serving path maps predicted codes back through the codebook and scores the resulting user representation against the target item.
+scale:
+- metric: Online evaluation
+  value: 1% traffic slice, 7 consecutive days
+results_reported: '§4.4 · AsymRec vs. Production conversion prediction pipeline. 1% traffic slice, 7 consecutive days. Total consumption +1.4%, GMV +1.9%. '
+caveats:
+- The v2 architecture changes the projection and describes similarity scoring. The paper does not name the advertising product.
+unknown_fields:
+- Production cost per request
+sources:
+- title: Asymmetric Generative Recommendation via Kronecker Residual Bridge and Multi-Faceted Hierarchical Quantization
+  url: https://arxiv.org/pdf/2605.14512v2
+  type: paper
+version_note: Observation period. Evidence from arXiv 2605.14512v2.
+fulltext:
+  pdf_url: https://arxiv.org/pdf/2605.14512v2
+  sections_read: Architecture and serving, §4.4
+  verified_on: '2026-12-27'
+code:
+  status: none
+  checked_on: '2026-12-27'
+  repos: []
+  note: No implementation of the deployed system was identified in the cited material.
+core_idea: Preserve continuous item inputs while learning discrete generation targets.
+deployed_in: Industrial advertising post-click conversion prediction
+scale_short: 1% traffic slice, 7 consecutive days
+key_result: The conversion pipeline reported 1.4% higher consumption and 1.9% higher GMV.
+results_table:
+  note: Online comparison in §4.4.
+  online:
+  - setting: Industrial advertising post-click conversion prediction
+    method: AsymRec
+    metric: Total consumption
+    result: +1.4%
+    versus: Production conversion prediction pipeline
+  - setting: Industrial advertising post-click conversion prediction
+    method: AsymRec
+    metric: GMV
+    result: +1.9%
+    versus: Production conversion prediction pipeline
+deployment:
+  online_evidence: online_numbers
+  scenario: Industrial advertising post-click conversion prediction
+  ab_traffic: 1% traffic slice
+  ab_duration: 7 consecutive days
+  baseline: Production conversion prediction pipeline
+  online_lifts:
+  - metric: Total consumption
+    value: +1.4%
+  - metric: GMV
+    value: +1.9%
+  training_compute: not_reported
+  serving_latency: not_reported
+  serving_qps: not_reported
+  inference_cost: not_reported
+  hardware: not_reported
+  notes:
+  - The v2 architecture changes the projection and describes similarity scoring. The paper does not name the advertising product.
+  fulltext_refs:
+  - §4.4 1% traffic slice, 7 consecutive days
+  basis: full_text
+  checked_on: '2026-12-27'

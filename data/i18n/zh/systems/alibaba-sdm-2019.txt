@@ -1,0 +1,36 @@
+surface|手机淘宝商品召回
+era_reason|SDM 学习当前会话和长期购物偏好在召回中各占多大权重。
+tldr|SDM 学习当前会话和长期购物偏好在召回中各占多大权重。
+summary|循环网络编码当前会话，注意力从长期历史中选择相关信号，再通过门控融合两种向量。融合后的用户向量直接检索候选，取代按触发商品查找相邻商品再给邻居排序的流程。
+core_idea|匹配前用会话上下文筛选长期历史。
+deployed_in|手机淘宝商品召回
+scale_short|连续 7 天
+key_result|联合使用长短期历史后，pCTR 提升 7.04%，pGMV 提升 4.50%。
+results_reported|图 3。SDM 的对照为物品协同过滤加梯度提升树重排。连续 7 天。pCTR +7.04%、pGMV +4.50%、探索指标 +24.37%。召回前 300 个商品约需 15 ms。
+version_note|已核对 CIKM 2019 出版全文。
+serving_infra|融合后的用户向量直接检索候选，取代按触发商品查找相邻商品再给邻居排序的流程。
+stages.0.model_family|兴趣门控
+stages.0.details|循环网络编码当前会话，注意力从长期历史中选择相关信号，再通过门控融合两种向量。
+stages.1.model_family|向量召回
+stages.1.details|融合后的用户向量直接检索候选，取代按触发商品查找相邻商品再给邻居排序的流程。
+features_signals.0|短期会话和商品属性维度的长期行为
+training.mode|根据行为序列预测下一件商品
+scale.0.metric|线上评估
+scale.0.value|连续 7 天
+results_table.note|线上对照见 图 3。
+results_table.online.0.setting|手机淘宝商品召回
+results_table.online.0.versus|物品协同过滤加梯度提升树重排
+results_table.online.1.setting|手机淘宝商品召回
+results_table.online.1.versus|物品协同过滤加梯度提升树重排
+results_table.online.2.setting|手机淘宝商品召回
+results_table.online.2.metric|探索指标
+results_table.online.2.versus|物品协同过滤加梯度提升树重排
+caveats.0|这些均值对应同时使用长短期历史的模型，仅使用会话的实验组有独立曲线。
+unknown_fields.0|每次生产请求的成本
+code.note|所引资料未找到线上系统的实现代码。
+deployment.scenario|手机淘宝商品召回
+deployment.ab_duration|连续 7 天
+deployment.baseline|物品协同过滤加梯度提升树重排
+deployment.serving_latency|召回前 300 个商品约需 15 ms。
+deployment.notes.0|这些均值对应同时使用长短期历史的模型，仅使用会话的实验组有独立曲线。
+deployment.online_lifts.2.metric|探索指标

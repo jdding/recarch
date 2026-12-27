@@ -1,0 +1,100 @@
+id: kuaishou-rolegen-2026
+name: RoleGen
+company: Kuaishou
+surface: Kuaishou e-commerce retrieval for dormant shoppers
+year: 2026
+era: generative
+era_reason: RoleGen infers shopping needs near-line and lets a streaming retrieval model combine them with the latest user actions.
+first_public: 2026-02
+venue: null
+venue_year: null
+published_version_checked: null
+primary_source: https://arxiv.org/pdf/2602.13134v1
+added_on: '2026-12-27'
+last_verified: '2026-12-27'
+updates: []
+system_type: recommendation
+evidence_level: production_described
+tldr: RoleGen infers shopping needs near-line and lets a streaming retrieval model combine them with the latest user actions.
+summary: A weekly reasoning pass estimates which roles products might play in a purchase trajectory and caches the results. The retriever reads the cached features and the latest interactions to predict the next item as one channel in the live stack.
+paradigms:
+- llm-based
+- generative-retrieval
+stages:
+- stage: other
+  model_family: Role reasoning
+  details: A weekly reasoning pass estimates which roles products might play in a purchase trajectory and caches the results.
+- stage: retrieval
+  model_family: Behavioral backbone
+  details: The retriever reads the cached features and the latest interactions to predict the next item as one channel in the live stack.
+id_tokenization:
+  approach: null
+  details: null
+features_signals:
+- Prior shopping behavior, inferred roles and current context
+training:
+  mode: Train a trajectory reasoner alongside a streaming behavioral model
+  objectives: []
+serving_infra: The retriever reads the cached features and the latest interactions to predict the next item as one channel in the live stack.
+scale:
+- metric: Online evaluation
+  value: 10% of traffic, per-arm shares undisclosed, Several weeks
+results_reported: '§5.5, Table 4, Appendix B.2 · RoleGen vs. Production recommendation for dormant users. 10% of traffic, per-arm shares undisclosed, several weeks. Daily active customers +5.57%, CTCVR +5.38%. '
+caveats:
+- Order volume differs between the abstract and Table 4. The abstract gives +7.3% while the table and online section give +6.71%. No single order lift is used here.
+unknown_fields:
+- Production cost per request
+sources:
+- title: 'Awakening dormant users: generative recommendation with counterfactual functional role reasoning'
+  url: https://arxiv.org/pdf/2602.13134v1
+  type: paper
+version_note: Observation period. Evidence from arXiv 2602.13134v1.
+fulltext:
+  pdf_url: https://arxiv.org/pdf/2602.13134v1
+  sections_read: Architecture and serving, §5.5, Table 4, Appendix B.2
+  verified_on: '2026-12-27'
+code:
+  status: none
+  checked_on: '2026-12-27'
+  repos: []
+  note: No implementation of the deployed system was identified in the cited material.
+core_idea: Let slow reasoning and fast behavior updates run on separate schedules.
+deployed_in: Kuaishou e-commerce retrieval for dormant shoppers
+scale_short: 10% of traffic, per-arm shares undisclosed, Several weeks
+key_result: Table 4 reports a 5.57% lift in daily active customers for dormant users.
+results_table:
+  note: Online comparison in §5.5, Table 4, Appendix B.2.
+  online:
+  - setting: Kuaishou e-commerce retrieval for dormant shoppers
+    method: RoleGen
+    metric: Daily active customers
+    result: +5.57%
+    versus: Production recommendation for dormant users
+  - setting: Kuaishou e-commerce retrieval for dormant shoppers
+    method: RoleGen
+    metric: CTCVR
+    result: +5.38%
+    versus: Production recommendation for dormant users
+deployment:
+  online_evidence: online_numbers
+  scenario: Kuaishou e-commerce retrieval for dormant shoppers
+  ab_traffic: 10% of traffic, per-arm shares undisclosed
+  ab_duration: Several weeks
+  baseline: Production recommendation for dormant users
+  online_lifts:
+  - metric: Daily active customers
+    value: +5.57%
+  - metric: CTCVR
+    value: +5.38%
+  training_compute: The conversion trajectory reasoner was fine-tuned on 32 NVIDIA A800 GPUs.
+  serving_latency: not_reported
+  serving_qps: not_reported
+  inference_cost: not_reported
+  hardware: not_reported
+  notes:
+  - Order volume differs between the abstract and Table 4. The abstract gives +7.3% while the table and online section give +6.71%. No single order lift is used here.
+  fulltext_refs:
+  - §5.5, Table 4, Appendix B.2 10% of traffic, per-arm shares undisclosed, Several weeks
+  - Appendix, Conversion Trajectory Reasoner · The conversion trajectory reasoner was fine-tuned on 32 NVIDIA A800 GPUs.
+  basis: full_text
+  checked_on: '2026-12-27'

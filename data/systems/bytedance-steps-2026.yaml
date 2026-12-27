@@ -1,0 +1,109 @@
+id: bytedance-steps-2026
+name: STEPS
+company: ByteDance
+surface: Douyin push notifications
+year: 2026
+era: generative
+era_reason: STEPS chooses when to wake up for the next notification decision as well as whether to send the current message.
+first_public: 2026-08
+venue: RecSys 2026
+venue_year: 2026
+published_version_checked: false
+primary_source: https://doi.org/10.1145/3773078.3831932
+added_on: '2026-12-27'
+last_verified: '2026-12-27'
+updates: []
+system_type: recommendation
+evidence_level: production_described
+tldr: STEPS chooses when to wake up for the next notification decision as well as whether to send the current message.
+summary: The planner predicts the next invocation time. A filter rejects opportunities that do not warrant a full recommendation request. At the selected time, the executor uses current context and ranked candidates to decide whether to send or drop the message.
+paradigms:
+- rl-alignment
+- sequential-transformer
+stages:
+- stage: other
+  model_family: Planning and filtering
+  details: The planner predicts the next invocation time. A filter rejects opportunities that do not warrant a full recommendation request.
+- stage: rank
+  model_family: Execution agent
+  details: At the selected time, the executor uses current context and ranked candidates to decide whether to send or drop the message.
+id_tokenization:
+  approach: null
+  details: null
+features_signals:
+- Device history, past sends, candidate features and responses
+training:
+  mode: Decision Transformers learn scheduling and execution policies from push histories
+  objectives: []
+serving_infra: At the selected time, the executor uses current context and ranked candidates to decide whether to send or drop the message.
+scale:
+- metric: Online evaluation
+  value: Randomized by user device, shares undisclosed, 14 days
+results_reported: '§4, Tables 1–2 · STEPS vs. Production frequency planned before the day starts. Randomized by user device, shares undisclosed, 14 days. User active days +0.2843%, Users revoking permission -1.9089%, Resource use -79.42%. '
+caveats:
+- Resource use covers the push system. Fixed-interval polling is a second treatment in the same table.
+unknown_fields:
+- Production cost per request
+sources:
+- title: A self-triggered agentic push recommendation system
+  url: https://doi.org/10.1145/3773078.3831932
+  type: paper
+- title: Author manuscript · arXiv 2608.01949v1
+  url: https://arxiv.org/pdf/2608.01949v1
+  type: paper
+version_note: The DOI identifies the RecSys 2026 paper. Results follow the author manuscript, arXiv 2608.01949v1.
+fulltext:
+  pdf_url: https://arxiv.org/pdf/2608.01949v1
+  sections_read: Architecture and serving, §4, Tables 1–2
+  verified_on: '2026-12-27'
+code:
+  status: none
+  checked_on: '2026-12-27'
+  repos: []
+  note: No implementation of the deployed system was identified in the cited material.
+core_idea: Learn the time of the next decision to avoid polling inactive devices repeatedly.
+deployed_in: Douyin push notifications
+scale_short: Randomized by user device, shares undisclosed, 14 days
+key_result: Active days rose 0.2843% while system resource use fell 79.42%.
+results_table:
+  note: Online comparison in §4, Tables 1–2.
+  online:
+  - setting: Douyin push notifications
+    method: STEPS
+    metric: User active days
+    result: +0.2843%
+    versus: Production frequency planned before the day starts
+  - setting: Douyin push notifications
+    method: STEPS
+    metric: Users revoking permission
+    result: -1.9089%
+    versus: Production frequency planned before the day starts
+  - setting: Douyin push notifications
+    method: STEPS
+    metric: Resource use
+    result: -79.42%
+    versus: Production frequency planned before the day starts
+deployment:
+  online_evidence: online_numbers
+  scenario: Douyin push notifications
+  ab_traffic: Randomized by user device, shares undisclosed
+  ab_duration: 14 days
+  baseline: Production frequency planned before the day starts
+  online_lifts:
+  - metric: User active days
+    value: +0.2843%
+  - metric: Users revoking permission
+    value: -1.9089%
+  - metric: Resource use
+    value: -79.42%
+  training_compute: not_reported
+  serving_latency: not_reported
+  serving_qps: not_reported
+  inference_cost: The system consumed 79.42% fewer resources than pre-planning. Cost per inference was not disclosed.
+  hardware: not_reported
+  notes:
+  - Resource use covers the push system. Fixed-interval polling is a second treatment in the same table.
+  fulltext_refs:
+  - §4, Tables 1–2 Randomized by user device, shares undisclosed, 14 days
+  basis: full_text
+  checked_on: '2026-12-27'

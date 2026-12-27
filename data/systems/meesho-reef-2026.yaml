@@ -1,0 +1,98 @@
+id: meesho-reef-2026
+name: REEF
+company: Meesho
+surface: Meesho shopping feed
+year: 2026
+era: deep
+era_reason: REEF assigns exploration and follow-up recommendations to different rankers. A click on a discovery can redirect the next refresh.
+first_public: 2026-09
+venue: RecSys 2026
+venue_year: 2026
+published_version_checked: true
+primary_source: https://doi.org/10.1145/3773078.3831934
+added_on: '2026-12-27'
+last_verified: '2026-12-27'
+updates: []
+system_type: recommendation
+evidence_level: production_described
+tldr: REEF assigns exploration and follow-up recommendations to different rankers. A click on a discovery can redirect the next refresh.
+summary: The explore ranker finds new interests. The exploit ranker learns which items fit an interest after the user reveals it. An intent-aware controller interleaves results and can pass a clicked discovery to the exploit ranker as an anchor.
+paradigms:
+- learning-to-rank
+stages:
+- stage: rank
+  model_family: Conditional labeling
+  details: The explore ranker finds new interests. The exploit ranker learns which items fit an interest after the user reveals it.
+- stage: re-rank
+  model_family: HandShake
+  details: An intent-aware controller interleaves results and can pass a clicked discovery to the exploit ranker as an anchor.
+id_tokenization:
+  approach: null
+  details: null
+features_signals:
+- Session clicks and interactions since refresh
+training:
+  mode: Train specialized rankers on conditional interaction labels
+  objectives: []
+serving_infra: An intent-aware controller interleaves results and can pass a clicked discovery to the exploit ranker as an anchor.
+scale:
+- metric: Online evaluation
+  value: 2% of users per variant and 2% for control, 2 months
+results_reported: §5.4, Table 3 · REEF vs. Single production ranker without conditional labels. 2% of users per variant and 2% for control, 2 months. CTR at 3 interactions +1.5%, CTR at 20 interactions +1%. The service targets about 50 ms under peak load.
+caveats:
+- Four separate treatment arms test different refresh thresholds. The latency target is a service constraint.
+unknown_fields:
+- Production cost per request
+sources:
+- title: 'REEF: real-time end-to-end explore-exploit framework for e-commerce feeds'
+  url: https://doi.org/10.1145/3773078.3831934
+  type: paper
+version_note: Checked against the RecSys 2026 publication.
+fulltext:
+  pdf_url: https://dl.acm.org/doi/pdf/10.1145/3773078.3831934
+  sections_read: Architecture and serving, §5.4, Table 3
+  verified_on: '2026-12-27'
+code:
+  status: none
+  checked_on: '2026-12-27'
+  repos: []
+  note: No implementation of the deployed system was identified in the cited material.
+core_idea: Turn an exploratory click into the starting point for the next set of recommendations.
+deployed_in: Meesho shopping feed
+scale_short: 2% of users per variant and 2% for control, 2 months
+key_result: Refreshing after 3 interactions raised CTR by 1.5% over the single ranker.
+results_table:
+  note: Online comparison in §5.4, Table 3.
+  online:
+  - setting: Meesho shopping feed
+    method: REEF
+    metric: CTR at 3 interactions
+    result: +1.5%
+    versus: Single production ranker without conditional labels
+  - setting: Meesho shopping feed
+    method: REEF
+    metric: CTR at 20 interactions
+    result: +1%
+    versus: Single production ranker without conditional labels
+deployment:
+  online_evidence: online_numbers
+  scenario: Meesho shopping feed
+  ab_traffic: 2% of users per variant and 2% for control
+  ab_duration: 2 months
+  baseline: Single production ranker without conditional labels
+  online_lifts:
+  - metric: CTR at 3 interactions
+    value: +1.5%
+  - metric: CTR at 20 interactions
+    value: +1%
+  training_compute: not_reported
+  serving_latency: The service targets about 50 ms under peak load.
+  serving_qps: not_reported
+  inference_cost: not_reported
+  hardware: not_reported
+  notes:
+  - Four separate treatment arms test different refresh thresholds. The latency target is a service constraint.
+  fulltext_refs:
+  - §5.4, Table 3 2% of users per variant and 2% for control, 2 months, The service targets about 50 ms under peak load.
+  basis: full_text
+  checked_on: '2026-12-27'

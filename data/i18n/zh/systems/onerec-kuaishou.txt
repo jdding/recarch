@@ -7,7 +7,7 @@ deployed_in|快手和快手极速版的短视频信息流，A/B 用 5% 的流量
 scale_short|线上模型 1B 参数，实验中扩展到 8B
 key_result|相比 OneRec-V1，在 5% 流量上为期一周的 A/B 中，快手的 App 停留时长 +0.467%，快手极速版 +0.741%
 results_reported|表 8 对比 OneRec-V2 和 OneRec-V1，持续一周。实验组占 5% 流量，使用 10 亿参数模型，只采用用户反馈。快手与快手极速版应用停留时长分别提升 0.467% 和 0.741%，LT7 分别提升 0.069% 和 0.034%。四亿日活是平台规模。图 1 和表 7 在 10 亿参数下比较模型。
-version_note|这张卡片展示 OneRec-V2，它是同一系统 3 个版本中的一个。OneRec-V1 是第一个版本，OneRec-Think 是最新的；它们只作为来源和出现在版本列表中。
+version_note|主结果比较 OneRec-V2 和 OneRec-V1。巴西试验固定排序器、改变召回，并使用独立的设备级对照。
 serving_infra|线上 A/B 模型在 L20 GPU 上，延迟 36 ms，MFU 62%，beam 大小 512，见第 4 节；未说明 QPS。
 stages.0.model_family|Lazy decoder-only 生成式推荐，端到端生成 Semantic ID
 stages.0.details|OneRec-V1 有 97.66% 的计算用于上下文编码。新版解码器沿用初代分词器，将 3 个词元的损失从求和改为取平均。训练输入为 [BOS, s1, s2]。线上 10 亿参数模型用约 3000 个上下文词元编码静态特征与长短期历史，架构消融则约为 512 个。
@@ -37,9 +37,10 @@ caveats.2|在所读章节中没有给出服务的 QPS 和成本。
 caveats.3|扩展定律的结论来自快手内部数据。
 unknown_fields.0|服务 QPS
 unknown_fields.1|除引用 V1 之外的 item tokenizer 细节
-versions.0.note|技术报告：单阶段 encoder-decoder 生成式推荐，带 RQ-KMeans Semantic ID 和 RL 后训练。
-versions.1.note|在 Semantic ID 上的 lazy decoder-only 生成器，带真实反馈的 RL 后训练。本卡片展示的版本。
-versions.2.note|文本内推理：一个把对话、推理和推荐统一在 item token 上的 LLM。
+versions.0.note|最初论文介绍了结合偏好对齐的召回与排序联合生成方案。
+versions.1.note|技术报告：单阶段 encoder-decoder 生成式推荐，带 RQ-KMeans Semantic ID 和 RL 后训练。
+versions.2.note|在 Semantic ID 上的 lazy decoder-only 生成器，带真实反馈的 RL 后训练。本卡片展示的版本。
+versions.3.note|文本内推理：一个把对话、推理和推荐统一在 item token 上的 LLM。
 updates.0.note|把 OneRec、OneRec-V2 和 OneRec-Think 合并为一张卡片，展示选为主版本的 OneRec-V2。OneRec-Think 是最新版本，OneRec 是第一个；两者都保留在版本列表和来源中。
 code.repos.0.owner|快手，OneRec 团队的组织
 code.repos.0.note|该团队的开源发布：基于 Qwen3 的 OneRec-Foundation 1.7B/8B 模型、RecIF-Bench 基准和一条训练流水线。与本文的线上 OneRec 相关，但不是同一个东西。
@@ -51,3 +52,5 @@ deployment.ab_duration|一周
 deployment.serving_latency|线上延迟 36 ms，上下文长度 3000，beam 大小 512
 deployment.hardware|L20 GPU，模型 FLOPs 利用率 62%
 deployment.notes.0|OneRec-V2 在 L20 上使用 10 亿参数、长度 3000 的上下文和 512 的束宽，只采用用户反馈信号，报告延迟为 36 毫秒。5% 是对比 OneRec-V1 的实验组流量，持续一周。
+versions.4.note|Kwai 巴西在固定下游排序的条件下增加时长、分享与冷启动解码器。实验持续 7 天，实验组占设备标识的 7.32%，单解码器 OneRec 对照组占 14.64%，每台设备使用时长提升 0.37%。
+updates.1.note|在版本历史中补入最初的偏好对齐论文与巴西多解码器召回试验。

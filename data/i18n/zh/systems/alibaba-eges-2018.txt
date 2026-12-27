@@ -1,0 +1,28 @@
+surface|手机淘宝首页相似商品召回
+era_reason|EGES 为每件商品学习自身标识与辅助属性的权重，改善行为图稀疏时的商品表示。
+tldr|EGES 为每件商品学习自身标识与辅助属性的权重，改善行为图稀疏时的商品表示。
+summary|在商品转移图上随机游走得到训练对，学习权重后融合商品和属性向量。系统根据种子商品召回相邻商品，各实验通道共用同一个下游神经排序模型。
+core_idea|让行为图中的每件商品分别学习各辅助属性的权重。
+deployed_in|手机淘宝首页相似商品召回
+scale_short|7 天
+key_result|EGES 的 CTR 持续高于调优后的协同过滤，基础图嵌入则低于该对照。
+results_reported|图 4 比较了共用神经排序器的各方法在 7 天中的表现。EGES 的 CTR 持续高于调优后的协同过滤，基础图嵌入则低于该对照。
+version_note|已核对 KDD 2018 出版全文。
+serving_infra|系统根据种子商品召回相邻商品，各实验通道共用同一个下游神经排序模型。
+stages.0.model_family|加权图嵌入
+stages.0.details|在商品转移图上随机游走得到训练对，学习权重后融合商品和属性向量。
+stages.1.model_family|相似商品检索
+stages.1.details|系统根据种子商品召回相邻商品，各实验通道共用同一个下游神经排序模型。
+features_signals.0|商品序列、品牌、店铺与类目
+training.mode|利用加权表示预测图中上下文
+scale.0.metric|线上评估
+scale.0.value|7 天
+results_table.note|EGES 的 CTR 持续高于调优后的协同过滤，基础图嵌入则低于该对照。
+caveats.0|图 4 给出每日曲线，论文没有列出汇总百分比增幅。
+unknown_fields.0|每次生产请求的成本
+code.note|所引资料未找到线上系统的实现代码。
+deployment.scenario|手机淘宝首页相似商品召回
+deployment.ab_duration|7 天
+deployment.baseline|经过调优的物品协同过滤
+deployment.notes.0|图 4 给出每日曲线，论文没有列出汇总百分比增幅。
+deployment.training_compute|嵌入训练使用 100 张 GPU。完整离线流程在 6 小时内处理了 1500 亿个样本。

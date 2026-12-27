@@ -1,0 +1,34 @@
+surface|YouTube 视频候选召回
+era_reason|YouTube 新增神经网络召回通道，训练时校正热门视频更常被采作负例造成的偏差。
+tldr|YouTube 新增神经网络召回通道，训练时校正热门视频更常被采作负例造成的偏差。
+summary|系统在训练流中估计视频出现频率，用它校正批内候选的打分。查询塔和视频塔分别生成向量，召回阶段把匹配的视频加入已有候选池。
+core_idea|在线估计采样概率，减轻高频物品对批内采样分母的影响。
+deployed_in|YouTube 视频候选召回
+scale_short|线上对照
+key_result|采用采样校正的召回通道使参与度较现网提升 0.37%。
+results_reported|§6.3, 表 3。YouTube Neural Deep Retrieval 的对照为未增加该召回通道的生产系统。线上对照。校正后的参与度 +0.37%、未校正的参与度 +0.20%。
+version_note|已核对 RecSys 2019 出版全文。
+serving_infra|查询塔和视频塔分别生成向量，召回阶段把匹配的视频加入已有候选池。
+stages.0.model_family|流式频率估计
+stages.0.details|系统在训练流中估计视频出现频率，用它校正批内候选的打分。
+stages.1.model_family|双塔召回
+stages.1.details|查询塔和视频塔分别生成向量，召回阶段把匹配的视频加入已有候选池。
+features_signals.0|查询特征、视频特征和点击后的参与度
+training.mode|使用批内负例和参与度奖励加权的采样 softmax
+scale.0.metric|线上评估
+scale.0.value|线上对照
+results_table.note|线上对照见 §6.3, 表 3。
+results_table.online.0.setting|YouTube 视频候选召回
+results_table.online.0.metric|校正后的参与度
+results_table.online.0.versus|未增加该召回通道的生产系统
+results_table.online.1.setting|YouTube 视频候选召回
+results_table.online.1.metric|未校正的参与度
+results_table.online.1.versus|未增加该召回通道的生产系统
+caveats.0|两项增幅共用同一个现网对照，较大的数值也包含新增通道的效果。
+unknown_fields.0|每次生产请求的成本
+code.note|所引资料未找到线上系统的实现代码。
+deployment.scenario|YouTube 视频候选召回
+deployment.baseline|未增加该召回通道的生产系统
+deployment.notes.0|两项增幅共用同一个现网对照，较大的数值也包含新增通道的效果。
+deployment.online_lifts.0.metric|校正后的参与度
+deployment.online_lifts.1.metric|未校正的参与度

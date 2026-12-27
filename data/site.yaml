@@ -118,3 +118,10 @@ events:
     note_zh: "ReuseGR 让每千次请求收入上升，每次点击的订单量却下降。Weight Coding 区分单路召回归因与全站收益。淘宝 RecGPT 的服务端模型与手机端查询分别建卡，方便对照两条路径。"
     cards: [alibaba-reusegr-2026, pinterest-weight-coding-2026, taobao-recgpt-2025, kuaishou-onesearch-2025, alibaba-omniprerank-2026]
     topics: [generative-retrieval, pre-ranking, generative-reranking, semantic-id-tokenization, long-user-sequence-modeling, recommendation-rsi, agentic-recommendation, device-cloud-recommendation]
+  - date: "2026-12-28"
+    title: "39 new systems, a new OneRec trial and 8 updated topics"
+    title_zh: "新增 39 张系统卡，补充 OneRec 巴西试验，更新 8 个专题"
+    note: "Which parts of a ranking pipeline can generation replace? TSGR sends candidates straight to final ranking. UniRec also takes over ranking but keeps eligibility rules. In Brazil, Kwai tested multiple OneRec decoders with downstream ranking fixed."
+    note_zh: "生成模型能接管推荐链路的哪些环节？淘宝 TSGR 把候选直接送入精排。Shopee UniRec 连排序也一并接管，保留商品资格规则。Kwai 巴西则固定下游排序，只在召回阶段测试 OneRec 的多个解码器。"
+    cards: [taobao-tsgr-2026, shopee-unirec-2026, onerec-kuaishou, kuaishou-rolegen-2026, taobao-pi2i-2026, meta-dv365-2025]
+    topics: [generative-retrieval, pre-ranking, generative-reranking, semantic-id-tokenization, long-user-sequence-modeling, recommendation-rsi, agentic-recommendation, device-cloud-recommendation]

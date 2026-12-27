@@ -1,0 +1,36 @@
+surface|阿里展示广告召回
+era_reason|TransRetrieval 压缩候选特征，让共享 Transformer 能跨业务域给广告打分。
+tldr|TransRetrieval 压缩候选特征，让共享 Transformer 能跨业务域给广告打分。
+summary|加权聚合对齐各特征组，域嵌入在联合训练时区分样本来源。压缩后的目标词元查询用户历史，实验只替换召回模型，下游系统保持不变。
+core_idea|先压缩每个目标的表示，再让它读取共享历史。
+deployed_in|阿里展示广告召回
+scale_short|5% 生产流量，1 个月
+key_result|收入提升 2.53%，服务在 230 QPS 下 P99 低于 40 ms。
+results_reported|表 7。TransRetrieval 的对照为现网广告召回模型。5% 生产流量，1 个月。平台收入 +2.53%、RPM +1.28%。在 230 QPS 下 P99 低于 40 ms，与现网基线相同。
+version_note|正式来源为 CIKM 2026，实验数据依据作者稿 arXiv 2608.25528v1，尚未逐项比对出版版。
+serving_infra|压缩后的目标词元查询用户历史，实验只替换召回模型，下游系统保持不变。
+stages.0.model_family|目标压缩
+stages.0.details|加权聚合对齐各特征组，域嵌入在联合训练时区分样本来源。
+stages.1.model_family|交叉注意力召回
+stages.1.details|压缩后的目标词元查询用户历史，实验只替换召回模型，下游系统保持不变。
+features_signals.0|候选特征、用户历史与业务域标记
+training.mode|多个广告域联合训练
+scale.0.metric|线上评估
+scale.0.value|5% 生产流量，1 个月
+results_table.note|线上对照见 表 7。
+results_table.online.0.setting|阿里展示广告召回
+results_table.online.0.metric|平台收入
+results_table.online.0.versus|现网广告召回模型
+results_table.online.1.setting|阿里展示广告召回
+results_table.online.1.versus|现网广告召回模型
+caveats.0|汇总收益与各业务域增幅的分母不同，时延对应受测服务负载。
+unknown_fields.0|每次生产请求的成本
+code.note|所引资料未找到线上系统的实现代码。
+deployment.scenario|阿里展示广告召回
+deployment.ab_traffic|5% 生产流量
+deployment.ab_duration|1 个月
+deployment.baseline|现网广告召回模型
+deployment.serving_latency|在 230 QPS 下 P99 低于 40 ms，与现网基线相同。
+deployment.serving_qps|=
+deployment.notes.0|汇总收益与各业务域增幅的分母不同，时延对应受测服务负载。
+deployment.online_lifts.0.metric|平台收入

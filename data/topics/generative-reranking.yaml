@@ -1,5 +1,5 @@
 title: Generative reranking
-summary: How five production systems arrange an existing candidate pool under latency and diversity constraints.
+summary: How production systems generate candidate lists and choose which list to show under latency and diversity constraints.
 problem: Choosing an item changes the value of every remaining position. A page still has to fit the request budget and respect eligibility rules.
 question: How should a generator select from an existing pool, and which decisions can move off the request path?
 framing:
@@ -31,6 +31,8 @@ members:
     approach: Distill offline lookahead into a generator that makes greedy selections online.
   - id: kuaishou-sgeture-2026
     approach: Select a target user state and use guided diffusion to arrange the entire list of candidate videos.
+  - id: taobao-ice-2026
+    approach: ICE fixes the list generator and replaces the evaluator. It uses predicted browsing depth to estimate which positions can attract a click.
 differences:
   - heading: How the generator stays inside the pool
     text: NextGen selects a candidate at each step. GloRank emits Semantic IDs, using a request-specific trie to prune invalid prefixes. The trie constrains the search space but supplies no end-to-end latency measurement.
@@ -54,3 +56,6 @@ differences:
   - heading: What changes between devices?
     text: SGeture rearranges the whole list. Mobile watch time rose 0.15% against CLIG. Tablet and TV watch time rose 0.39% and 0.32% against a PRM variant. The three lifts do not rank devices under a shared baseline. The paper reports less than 30 ms across platforms without specifying a percentile.
     cards: [kuaishou-sgeture-2026]
+  - heading: Did the list proposals change?
+    text: DeGRe changes how the serving model chooses a list. Taobao held the generator fixed when testing ICE, and clicks rose 0.70%. To separate proposal quality from evaluation quality, first rescore the same lists and then vary the generator under a fixed evaluator.
+    cards: [taobao-ice-2026, alibaba-degre-2026]

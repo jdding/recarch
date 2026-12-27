@@ -1,0 +1,101 @@
+id: kuaishou-dimerec-2024
+name: DimeRec
+company: Kuaishou
+surface: Short-video multi-interest retrieval
+year: 2024
+era: generative
+era_reason: DimeRec generates a next-interest vector with a diffusion model guided by several stable interests from the user's history.
+first_public: 2024-08
+venue: WSDM 2025
+venue_year: 2025
+published_version_checked: false
+primary_source: https://doi.org/10.1145/3701551.3703555
+added_on: '2026-12-27'
+last_verified: '2026-12-27'
+updates: []
+system_type: recommendation
+evidence_level: production_described
+tldr: DimeRec generates a next-interest vector with a diffusion model guided by several stable interests from the user's history.
+summary: A guidance module summarizes distinct recurring interests from changing interaction sequences. Guided denoising produces a retrieval vector. Its matches augment existing retrieval sources before ranking.
+paradigms:
+- embedding-based-retrieval
+stages:
+- stage: other
+  model_family: Guidance extraction
+  details: A guidance module summarizes distinct recurring interests from changing interaction sequences.
+- stage: retrieval
+  model_family: Diffusion aggregation
+  details: Guided denoising produces a retrieval vector. Its matches augment existing retrieval sources before ranking.
+id_tokenization:
+  approach: null
+  details: null
+features_signals:
+- Historical interactions and item embeddings
+training:
+  mode: Train the interest extractor and guided denoiser
+  objectives: []
+serving_infra: Guided denoising produces a retrieval vector. Its matches augment existing retrieval sources before ranking.
+scale:
+- metric: Online evaluation
+  value: 10% traffic reported for the compared groups, 7 days
+results_reported: Table 6 · DimeRec vs. ComiRec, collaborative filtering and neural retrieval without DimeRec. 10% traffic reported for the compared groups, 7 days. Time spent +0.110%, Watched category count +0.139%. The authors report at most 1 ms for the query inference path containing DimeRec.
+caveats:
+- The gains measure adding a source. Inference timing excludes the downstream ranking pipeline.
+unknown_fields:
+- Production cost per request
+sources:
+- title: 'DimeRec: a unified framework for enhanced sequential recommendation via generative diffusion models'
+  url: https://doi.org/10.1145/3701551.3703555
+  type: paper
+- title: Author manuscript · arXiv 2408.12153v1
+  url: https://arxiv.org/pdf/2408.12153v1
+  type: paper
+version_note: The DOI identifies the WSDM 2025 paper. Results follow the author manuscript, arXiv 2408.12153v1.
+fulltext:
+  pdf_url: https://arxiv.org/pdf/2408.12153v1
+  sections_read: Architecture and serving, Table 6
+  verified_on: '2026-12-27'
+code:
+  status: none
+  checked_on: '2026-12-27'
+  repos: []
+  note: The anonymous repository cited in the paper required authorization. Its contents could not be verified.
+core_idea: Guide each denoising step with interests extracted from the interaction history.
+deployed_in: Short-video multi-interest retrieval
+scale_short: 10% traffic reported for the compared groups, 7 days
+key_result: Time spent rose 0.110% and watched category count rose 0.139%.
+results_table:
+  note: Online comparison in Table 6.
+  online:
+  - setting: Short-video multi-interest retrieval
+    method: DimeRec
+    metric: Time spent
+    result: +0.110%
+    versus: ComiRec, collaborative filtering and neural retrieval without DimeRec
+  - setting: Short-video multi-interest retrieval
+    method: DimeRec
+    metric: Watched category count
+    result: +0.139%
+    versus: ComiRec, collaborative filtering and neural retrieval without DimeRec
+deployment:
+  online_evidence: online_numbers
+  scenario: Short-video multi-interest retrieval
+  ab_traffic: 10% traffic reported for the compared groups
+  ab_duration: 7 days
+  baseline: ComiRec, collaborative filtering and neural retrieval without DimeRec
+  online_lifts:
+  - metric: Time spent
+    value: +0.110%
+  - metric: Watched category count
+    value: +0.139%
+  training_compute: not_reported
+  serving_latency: The authors report at most 1 ms for the query inference path containing DimeRec.
+  serving_qps: not_reported
+  inference_cost: not_reported
+  hardware: not_reported
+  notes:
+  - The gains measure adding a source. Inference timing excludes the downstream ranking pipeline.
+  fulltext_refs:
+  - Table 6 10% traffic reported for the compared groups, 7 days, The authors report at most 1 ms for the query inference path containing DimeRec.
+  basis: full_text
+  checked_on: '2026-12-27'

@@ -1,0 +1,32 @@
+surface|天猫应用内搜索精排
+era_reason|TmallGS 用同一排序主干处理特征组和长历史，把更多线上计算预算用于序列长度。
+tldr|TmallGS 用同一排序主干处理特征组和长历史，把更多线上计算预算用于序列长度。
+summary|模型校准特征组，先冻结历史嵌入预热，再进行联合训练。线上配置使用 4 层网络和长度为 1500 的序列，融合上下文与长期兴趣。
+core_idea|复用成熟特征嵌入，先对齐序列主干再联合微调。
+deployed_in|天猫应用内搜索精排
+scale_short|30 天
+key_result|GMV 提升 1.52%，平均时延增加 6 ms。
+results_reported|§5.5.2, 表 4。TmallGS 的对照为天猫搜索现网对照，线上模型版本未明确。30 天。UCTCVR +1.38%、GMV +1.52%。平均时延增加 6 ms。
+version_note|正式来源为 KDD 2026，实验数据依据作者稿 arXiv 2607.13398v1，尚未逐项比对出版版。
+serving_infra|线上配置使用 4 层网络和长度为 1500 的序列，融合上下文与长期兴趣。
+stages.0.model_family|表示对齐
+stages.0.details|模型校准特征组，先冻结历史嵌入预热，再进行联合训练。
+stages.1.model_family|浅层序列排序器
+stages.1.details|线上配置使用 4 层网络和长度为 1500 的序列，融合上下文与长期兴趣。
+features_signals.0|查询上下文、商品字段和行为序列
+training.mode|两阶段预热与联合微调
+scale.0.metric|线上评估
+scale.0.value|30 天
+results_table.note|线上对照见 §5.5.2, 表 4。
+results_table.online.0.setting|天猫应用内搜索精排
+results_table.online.0.versus|天猫搜索现网对照，线上模型版本未明确
+results_table.online.1.setting|天猫应用内搜索精排
+results_table.online.1.versus|天猫搜索现网对照，线上模型版本未明确
+caveats.0|扩展实验使用 DIN，文中还描述了配合 RankMixer 的 DNN，线上表格没有指明确切对照。
+unknown_fields.0|每次生产请求的成本
+code.note|所引资料未找到线上系统的实现代码。
+deployment.scenario|天猫应用内搜索精排
+deployment.ab_duration|30 天
+deployment.baseline|天猫搜索现网对照，线上模型版本未明确
+deployment.serving_latency|平均时延增加 6 ms。
+deployment.notes.0|扩展实验使用 DIN，文中还描述了配合 RankMixer 的 DNN，线上表格没有指明确切对照。

@@ -1,0 +1,32 @@
+surface|Disney+ 首页排序
+era_reason|DRanker 复用观看历史为 Disney+ 首页内容排序，同时校正用户实际获得的曝光机会。
+tldr|DRanker 复用观看历史为 Disney+ 首页内容排序，同时校正用户实际获得的曝光机会。
+summary|纯编码器 Transformer 读取补充上下文的互动事件，独立预测塔帮助校正多任务中的曝光偏差。服务缓存向量并统一输入形状，用 TensorRT 在一次请求中给多部影片打分。
+core_idea|共享观看序列编码器，单独学习曝光因素。
+deployed_in|Disney+ 首页排序
+scale_short|覆盖支持的设备和地区，未披露各组占比
+key_result|组合塔在首页实验中使核心互动指标提升 0.48%。
+results_reported|§5.6, 表 3。DRanker 的对照为原来负责大部分首页内容的排序模型。覆盖支持的设备和地区，未披露各组占比。组合塔核心互动指标 +0.48%。TensorRT 服务报告推理耗时低于 25 ms。
+version_note|已核对 RecSys 2026 出版全文。
+serving_infra|服务缓存向量并统一输入形状，用 TensorRT 在一次请求中给多部影片打分。
+stages.0.model_family|历史编码器
+stages.0.details|纯编码器 Transformer 读取补充上下文的互动事件，独立预测塔帮助校正多任务中的曝光偏差。
+stages.1.model_family|批量打分
+stages.1.details|服务缓存向量并统一输入形状，用 TensorRT 在一次请求中给多部影片打分。
+features_signals.0|观看历史、交互与影片特征
+training.mode|联合预测互动目标并校正曝光偏差
+scale.0.metric|线上评估
+scale.0.value|覆盖支持的设备和地区，未披露各组占比
+results_table.note|线上对照见 §5.6, 表 3。
+results_table.online.0.setting|Disney+ 首页排序
+results_table.online.0.metric|组合塔核心互动指标
+results_table.online.0.versus|原来负责大部分首页内容的排序模型
+caveats.0|之后的留出实验覆盖更多入口，对照模型也发生了变化。作者未给出核心互动指标的具体名称。
+unknown_fields.0|每次生产请求的成本
+code.note|所引资料未找到线上系统的实现代码。
+deployment.scenario|Disney+ 首页排序
+deployment.ab_traffic|覆盖支持的设备和地区，未披露各组占比
+deployment.baseline|原来负责大部分首页内容的排序模型
+deployment.serving_latency|TensorRT 服务报告推理耗时低于 25 ms。
+deployment.notes.0|之后的留出实验覆盖更多入口，对照模型也发生了变化。作者未给出核心互动指标的具体名称。
+deployment.online_lifts.0.metric|组合塔核心互动指标

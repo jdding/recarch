@@ -1,0 +1,119 @@
+id: jd-oxygenrec
+name: OxygenREC
+company: JD.com
+surface: JD.com homepage, channel and checkout recommendations
+year: 2025
+era: generative
+era_reason: OxygenREC V2 uses future actions to teach a generator which candidates to prefer during training.
+first_public: 2025-12
+venue: null
+venue_year: null
+published_version_checked: null
+primary_source: https://arxiv.org/pdf/2607.24255v1
+added_on: '2026-12-27'
+last_verified: '2026-12-27'
+updates: []
+system_type: recommendation
+evidence_level: production_described
+tldr: OxygenREC V2 uses future actions to teach a generator which candidates to prefer during training.
+summary: A behavior instruction steers generation toward a target action. Self-distillation uses future interactions as privileged training information. The model serves several product surfaces with different incumbents. The serving path does not require a separate reward model.
+paradigms:
+- generative-retrieval
+stages:
+- stage: other
+  model_family: Behavior-conditioned training
+  details: A behavior instruction steers generation toward a target action. Self-distillation uses future interactions as privileged training information.
+- stage: retrieval
+  model_family: Unified generator
+  details: The model serves several product surfaces with different incumbents. The serving path does not require a separate reward model.
+id_tokenization:
+  approach: null
+  details: null
+features_signals:
+- Logged behaviors, instructions and item sequences
+training:
+  mode: Behavior-conditioned pretraining and entropy-aware self-distillation
+  objectives: []
+serving_infra: The model serves several product surfaces with different incumbents. The serving path does not require a separate reward model.
+scale:
+- metric: Online evaluation
+  value: Bucketed by surface, shares undisclosed
+results_reported: '§6, Table 6 · OxygenREC V2 vs. The incumbent model on each respective surface. Bucketed by surface, shares undisclosed. Homepage floor UCTCVR +3.62%, Homepage floor GMV +21.21%, Cart overlay GMV -2.34%. '
+caveats:
+- The cart overlay GMV change lacks a significance marker. The homepage effect should not be generalized to checkout.
+unknown_fields:
+- Production cost per request
+sources:
+- title: 'OxygenREC-v2: internalizing discrimination into generative recommendation'
+  url: https://arxiv.org/pdf/2607.24255v1
+  type: paper
+- title: 'OxygenREC: an instruction-following generative framework for E-commerce recommendation'
+  url: https://doi.org/10.1145/3805712.3808404
+  type: paper
+version_note: The first publication predates the current observation window. The SIGIR paper spans five pages. Eligibility for the combined lineage is unresolved.
+fulltext:
+  pdf_url: https://arxiv.org/pdf/2607.24255v1
+  sections_read: Architecture and serving, §6, Table 6
+  verified_on: '2026-12-27'
+code:
+  status: none
+  checked_on: '2026-12-27'
+  repos: []
+  note: No implementation of the deployed system was identified in the cited material.
+core_idea: Use future feedback as privileged information during self-distillation.
+deployed_in: JD.com homepage, channel and checkout recommendations
+scale_short: Bucketed by surface, shares undisclosed
+key_result: Homepage floor GMV rose 21.21%. The cart overlay had a different outcome.
+results_table:
+  note: Online comparison in §6, Table 6.
+  online:
+  - setting: JD.com homepage, channel and checkout recommendations
+    method: OxygenREC V2
+    metric: Homepage floor UCTCVR
+    result: +3.62%
+    versus: The incumbent model on each respective surface
+  - setting: JD.com homepage, channel and checkout recommendations
+    method: OxygenREC V2
+    metric: Homepage floor GMV
+    result: +21.21%
+    versus: The incumbent model on each respective surface
+  - setting: JD.com homepage, channel and checkout recommendations
+    method: OxygenREC V2
+    metric: Cart overlay GMV
+    result: -2.34%
+    versus: The incumbent model on each respective surface
+deployment:
+  online_evidence: online_numbers
+  scenario: JD.com homepage, channel and checkout recommendations
+  ab_traffic: Bucketed by surface, shares undisclosed
+  ab_duration: not_reported
+  baseline: The incumbent model on each respective surface
+  online_lifts:
+  - metric: Homepage floor UCTCVR
+    value: +3.62%
+  - metric: Homepage floor GMV
+    value: +21.21%
+  - metric: Cart overlay GMV
+    value: -2.34%
+  training_compute: not_reported
+  serving_latency: not_reported
+  serving_qps: not_reported
+  inference_cost: not_reported
+  hardware: not_reported
+  notes:
+  - The cart overlay GMV change lacks a significance marker. The homepage effect should not be generalized to checkout.
+  fulltext_refs:
+  - §6, Table 6 Bucketed by surface, shares undisclosed
+  basis: full_text
+  checked_on: '2026-12-27'
+version: OxygenREC V2
+versions:
+- name: OxygenREC
+  first_public: 2025-12
+  source: https://doi.org/10.1145/3805712.3808404
+  venue: SIGIR 2026 short paper
+  note: Instruction-conditioned recommendation.
+- name: OxygenREC V2
+  first_public: 2026-07
+  source: https://arxiv.org/pdf/2607.24255v1
+  note: Internalizes reward signals during training.

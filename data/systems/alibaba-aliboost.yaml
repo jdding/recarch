@@ -1,0 +1,114 @@
+id: alibaba-aliboost
+name: AliBoost
+company: Alibaba
+surface: Taobao cold-start exposure allocation
+year: 2025
+era: deep
+era_reason: AliBoost V2 chooses which users should see a new product by estimating how an extra impression could change its later organic traffic.
+first_public: 2025-06
+venue: WWW 2026
+venue_year: 2026
+published_version_checked: true
+primary_source: https://doi.org/10.1145/3774904.3792800
+added_on: '2026-12-27'
+last_verified: '2026-12-27'
+updates: []
+system_type: recommendation
+evidence_level: production_described
+tldr: AliBoost V2 chooses which users should see a new product by estimating how an extra impression could change its later organic traffic.
+summary: A counterfactual model estimates the organic exposure an item could gain from a particular boosting opportunity. The allocator balances predicted clicks and growth under the item's exposure budget as its age changes.
+paradigms:
+- learning-to-rank
+- multi-task
+stages:
+- stage: rank
+  model_family: Growth prediction
+  details: A counterfactual model estimates the organic exposure an item could gain from a particular boosting opportunity.
+- stage: re-rank
+  model_family: Budgeted allocation
+  details: The allocator balances predicted clicks and growth under the item's exposure budget as its age changes.
+id_tokenization:
+  approach: null
+  details: null
+features_signals:
+- Item age, exposure history and user interactions
+training:
+  mode: Learn incremental growth alongside click propensity
+  objectives: []
+serving_infra: The allocator balances predicted clicks and growth under the item's exposure budget as its age changes.
+scale:
+- metric: Online evaluation
+  value: Separate user and item hash buckets, shares undisclosed
+results_reported: §4, pp. 7885–7887 · AliBoost V2 vs. AliBoost V1 for items within 3 days of launch. Separate user and item hash buckets, shares undisclosed. Early PV +4.16%, Early GMV +4.58%. Typical response within 20 ms.
+caveats:
+- The window measures item age. A separate comparison uses natural distribution without boosting.
+unknown_fields:
+- Production cost per request
+sources:
+- title: 'AliBoostV2: CTR-growth balanced boosting framework in billion-scale recommendation platform'
+  url: https://doi.org/10.1145/3774904.3792800
+  type: paper
+- title: 'AliBoost: ecological boosting framework in Alibaba platform'
+  url: https://doi.org/10.1145/3711896.3737188
+  type: paper
+version_note: Checked against the WWW 2026 publication.
+fulltext:
+  pdf_url: https://dl.acm.org/doi/pdf/10.1145/3774904.3792800
+  sections_read: Architecture and serving, §4, pp. 7885–7887
+  verified_on: '2026-12-27'
+code:
+  status: none
+  checked_on: '2026-12-27'
+  repos: []
+  note: No implementation of the deployed system was identified in the cited material.
+core_idea: Select audiences by how much an early exposure is expected to help an item grow.
+deployed_in: Taobao cold-start exposure allocation
+scale_short: Separate user and item hash buckets, shares undisclosed
+key_result: For items within 3 days of launch, GMV rose 4.58% relative to V1.
+results_table:
+  note: Online comparison in §4, pp. 7885–7887.
+  online:
+  - setting: Taobao cold-start exposure allocation
+    method: AliBoost V2
+    metric: Early PV
+    result: +4.16%
+    versus: AliBoost V1 for items within 3 days of launch
+  - setting: Taobao cold-start exposure allocation
+    method: AliBoost V2
+    metric: Early GMV
+    result: +4.58%
+    versus: AliBoost V1 for items within 3 days of launch
+deployment:
+  online_evidence: online_numbers
+  scenario: Taobao cold-start exposure allocation
+  ab_traffic: Separate user and item hash buckets, shares undisclosed
+  ab_duration: not_reported
+  baseline: AliBoost V1 for items within 3 days of launch
+  online_lifts:
+  - metric: Early PV
+    value: +4.16%
+  - metric: Early GMV
+    value: +4.58%
+  training_compute: not_reported
+  serving_latency: Typical response within 20 ms.
+  serving_qps: Peak capacity of 120,000 QPS
+  inference_cost: not_reported
+  hardware: not_reported
+  notes:
+  - The window measures item age. A separate comparison uses natural distribution without boosting.
+  fulltext_refs:
+  - §4, pp. 7885–7887 Separate user and item hash buckets, shares undisclosed, Typical response within 20 ms. Peak capacity of 120,000 QPS
+  basis: full_text
+  checked_on: '2026-12-27'
+version: AliBoost V2
+versions:
+- name: AliBoost
+  first_public: 2025-06
+  source: https://doi.org/10.1145/3711896.3737188
+  venue: KDD 2025
+  note: Allocates exposure to new items.
+- name: AliBoost V2
+  first_public: 2026-04
+  source: https://doi.org/10.1145/3774904.3792800
+  venue: WWW 2026
+  note: Estimates the growth potential of additional exposure alongside clicks.

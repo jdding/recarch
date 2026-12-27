@@ -2,7 +2,7 @@
 id: alibaba-resid-2026
 reviewed: true
 generated_by: templates over card fields
-content_hash: eb608f60a247ee3d
+content_hash: 789a5e94b267a4d8
 drop: []
 items:
 - key: what
@@ -16,7 +16,7 @@ items:
   q_en: Who developed ReSID and for which task?
   a_en: Alibaba International · Generative recall for an unnamed e-commerce advertising platform, fully deployed since July 2026.
   q_zh: ReSID 由谁开发，用于什么场景？
-  a_zh: 开发团队 · Alibaba International。某未公开名称的电商广告平台生成式召回，自 2026 年七月起全面上线。
+  a_zh: 开发团队 · 阿里国际。某未公开名称的电商广告平台生成式召回，自 2026 年七月起全面上线。
   fields:
   - company
   - deployed_in

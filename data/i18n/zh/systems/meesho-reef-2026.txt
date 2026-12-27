@@ -1,0 +1,37 @@
+surface|Meesho 购物信息流
+era_reason|REEF 分别排序探索与兴趣延续候选，用户点开的新商品会影响下一次刷新。
+tldr|REEF 分别排序探索与兴趣延续候选，用户点开的新商品会影响下一次刷新。
+summary|探索排序器寻找新兴趣，利用排序器学习用户表达兴趣之后适合继续展示哪些商品。控制器根据意图交错编排两路结果，把探索阶段获得的点击传给利用排序器作为兴趣锚点。
+core_idea|把探索带来的点击变成下一批推荐的起点。
+deployed_in|Meesho 购物信息流
+scale_short|每个变体和对照组各占 2% 用户，2 个月
+key_result|每 3 次交互刷新时，CTR 比单排序器提高 1.5%。
+results_reported|§5.4, 表 3。REEF 的对照为没有条件标注的现网单排序器。每个变体和对照组各占 2% 用户，2 个月。每 3 次交互刷新时的 CTR +1.5%、每 20 次交互刷新时的 CTR +1%。高峰期的服务时延目标约为 50 ms。
+version_note|已核对 RecSys 2026 出版全文。
+serving_infra|控制器根据意图交错编排两路结果，把探索阶段获得的点击传给利用排序器作为兴趣锚点。
+stages.0.model_family|条件标注
+stages.0.details|探索排序器寻找新兴趣，利用排序器学习用户表达兴趣之后适合继续展示哪些商品。
+stages.1.model_family|兴趣交接
+stages.1.details|控制器根据意图交错编排两路结果，把探索阶段获得的点击传给利用排序器作为兴趣锚点。
+features_signals.0|会话内点击与刷新后的交互
+training.mode|用条件交互标签训练分工不同的排序器
+scale.0.metric|线上评估
+scale.0.value|每个变体和对照组各占 2% 用户，2 个月
+results_table.note|线上对照见 §5.4, 表 3。
+results_table.online.0.setting|Meesho 购物信息流
+results_table.online.0.metric|每 3 次交互刷新时的 CTR
+results_table.online.0.versus|没有条件标注的现网单排序器
+results_table.online.1.setting|Meesho 购物信息流
+results_table.online.1.metric|每 20 次交互刷新时的 CTR
+results_table.online.1.versus|没有条件标注的现网单排序器
+caveats.0|实验分四个处理组测试刷新阈值，时延目标属于服务约束。
+unknown_fields.0|每次生产请求的成本
+code.note|所引资料未找到线上系统的实现代码。
+deployment.scenario|Meesho 购物信息流
+deployment.ab_traffic|每个变体和对照组各占 2% 用户
+deployment.ab_duration|2 个月
+deployment.baseline|没有条件标注的现网单排序器
+deployment.serving_latency|高峰期的服务时延目标约为 50 ms。
+deployment.notes.0|实验分四个处理组测试刷新阈值，时延目标属于服务约束。
+deployment.online_lifts.0.metric|每 3 次交互刷新时的 CTR
+deployment.online_lifts.1.metric|每 20 次交互刷新时的 CTR

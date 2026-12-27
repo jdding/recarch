@@ -1,0 +1,41 @@
+surface|京东首页、频道与结算链路推荐
+era_reason|OxygenREC V2 在训练时利用后续行为，指导生成器学习候选间的偏好。
+tldr|OxygenREC V2 在训练时利用后续行为，指导生成器学习候选间的偏好。
+summary|行为指令把生成引向指定动作，自蒸馏将未来交互用作训练期的额外信息。生成模型服务多个入口，各入口的现网对照不同，线上无需独立奖励模型。
+core_idea|在自蒸馏中将未来反馈用作训练期的额外信息。
+deployed_in|京东首页、频道与结算链路推荐
+scale_short|按场景分桶，比例未披露
+key_result|首页楼层 GMV 提升 21.21%，加购浮层的表现不同。
+results_reported|§6, 表 6。OxygenREC V2 的对照为各个入口当时使用的线上模型。按场景分桶，比例未披露。首页楼层 UCTCVR +3.62%、首页楼层 GMV +21.21%、加购浮层 GMV -2.34%。
+version_note|初代已满一年，SIGIR 论文共五页，整条谱系的准入资格待确认。
+serving_infra|生成模型服务多个入口，各入口的现网对照不同，线上无需独立奖励模型。
+stages.0.model_family|行为条件训练
+stages.0.details|行为指令把生成引向指定动作，自蒸馏将未来交互用作训练期的额外信息。
+stages.1.model_family|统一生成器
+stages.1.details|生成模型服务多个入口，各入口的现网对照不同，线上无需独立奖励模型。
+features_signals.0|行为日志、指令与物品序列
+training.mode|行为条件预训练和熵感知自蒸馏
+scale.0.metric|线上评估
+scale.0.value|按场景分桶，比例未披露
+results_table.note|线上对照见 §6, 表 6。
+results_table.online.0.setting|京东首页、频道与结算链路推荐
+results_table.online.0.metric|首页楼层 UCTCVR
+results_table.online.0.versus|各个入口当时使用的线上模型
+results_table.online.1.setting|京东首页、频道与结算链路推荐
+results_table.online.1.metric|首页楼层 GMV
+results_table.online.1.versus|各个入口当时使用的线上模型
+results_table.online.2.setting|京东首页、频道与结算链路推荐
+results_table.online.2.metric|加购浮层 GMV
+results_table.online.2.versus|各个入口当时使用的线上模型
+caveats.0|加购浮层的 GMV 变化未标显著性，首页结果不能外推到结算链路。
+unknown_fields.0|每次生产请求的成本
+versions.0.note|按指令生成推荐。
+versions.1.note|训练时把奖励信号学进生成模型。
+code.note|所引资料未找到线上系统的实现代码。
+deployment.scenario|京东首页、频道与结算链路推荐
+deployment.ab_traffic|按场景分桶，比例未披露
+deployment.baseline|各个入口当时使用的线上模型
+deployment.notes.0|加购浮层的 GMV 变化未标显著性，首页结果不能外推到结算链路。
+deployment.online_lifts.0.metric|首页楼层 UCTCVR
+deployment.online_lifts.1.metric|首页楼层 GMV
+deployment.online_lifts.2.metric|加购浮层 GMV

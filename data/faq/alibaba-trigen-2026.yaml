@@ -2,7 +2,7 @@
 id: alibaba-trigen-2026
 reviewed: true
 generated_by: templates and editorial questions over card fields
-content_hash: c626caa5a45c7f10
+content_hash: bddeff0286d279d4
 drop: []
 items:
 - a_en: The production control already appended the clicked item to the history. TriGen changed how the trigger interacts with history and guides decoding. Revenue rose 3.27% across the six markets after traffic weighting.
@@ -23,7 +23,7 @@ items:
   q_en: Who developed TriGen and for which task?
   a_en: Alibaba International · Product detail page recommendations on an unnamed e-commerce platform, fully deployed since July 2026.
   q_zh: TriGen 由谁开发，用于什么场景？
-  a_zh: 开发团队 · Alibaba International。某未公开名称的电商平台商品详情页，自 2026 年七月起全面上线。
+  a_zh: 开发团队 · 阿里国际。某未公开名称的电商平台商品详情页，自 2026 年七月起全面上线。
   fields:
   - company
   - deployed_in

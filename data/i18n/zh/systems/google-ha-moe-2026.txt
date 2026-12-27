@@ -1,0 +1,34 @@
+surface|Google Discover 信息流排序
+era_reason|HA-MoE 让门控和专家同时适应 Discover 中不同类型的内容。
+tldr|HA-MoE 让门控和专家同时适应 Discover 中不同类型的内容。
+summary|内容上下文同时影响各专家计算的表示和分配到的权重。不同反馈任务分别组合专家输出，预测多种内容上的正负反馈。
+core_idea|同时向任务路由和专家网络输入内容上下文。
+deployed_in|Google Discover 信息流排序
+scale_short|每次实验覆盖 1% 线上流量，多轮实验，每轮 7 天
+key_result|Discover 的 DAU 提升 0.22%，实际浏览曝光提升 0.48%。
+results_reported|§4.4, 表 3。HA-MoE 的对照为共享 MLP 多任务预测器。每次实验覆盖 1% 线上流量，多轮实验，每轮 7 天。DAU +0.22%、实际浏览曝光 +0.48%。
+version_note|正式来源为 RecSys 2026，实验数据依据作者稿 arXiv 2607.27577v1，尚未逐项比对出版版。
+serving_infra|不同反馈任务分别组合专家输出，预测多种内容上的正负反馈。
+stages.0.model_family|上下文专家
+stages.0.details|内容上下文同时影响各专家计算的表示和分配到的权重。
+stages.1.model_family|任务门控
+stages.1.details|不同反馈任务分别组合专家输出，预测多种内容上的正负反馈。
+features_signals.0|内容类型、用户上下文和交互标签
+training.mode|显式引入内容上下文的多任务预测
+scale.0.metric|线上评估
+scale.0.value|每次实验覆盖 1% 线上流量，多轮实验，每轮 7 天
+results_table.note|线上对照见 §4.4, 表 3。
+results_table.online.0.setting|Google Discover 信息流排序
+results_table.online.0.versus|共享 MLP 多任务预测器
+results_table.online.1.setting|Google Discover 信息流排序
+results_table.online.1.metric|实际浏览曝光
+results_table.online.1.versus|共享 MLP 多任务预测器
+caveats.0|流量比例对应每次测试，原文未逐组披露占比。
+unknown_fields.0|每次生产请求的成本
+code.note|所引资料未找到线上系统的实现代码。
+deployment.scenario|Google Discover 信息流排序
+deployment.ab_traffic|每次实验覆盖 1% 线上流量
+deployment.ab_duration|多轮实验，每轮 7 天
+deployment.baseline|共享 MLP 多任务预测器
+deployment.notes.0|流量比例对应每次测试，原文未逐组披露占比。
+deployment.online_lifts.1.metric|实际浏览曝光

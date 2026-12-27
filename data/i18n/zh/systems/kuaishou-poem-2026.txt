@@ -1,0 +1,36 @@
+surface|快手单列与极速版召回
+era_reason|POEM 从先前排序分数形成的偏序关系中更新兴趣，无需等到更多点击发生。
+tldr|POEM 从先前排序分数形成的偏序关系中更新兴趣，无需等到更多点击发生。
+summary|针对点击和观看时长的分数在近期请求的物品间形成不同次序。召回模型结合偏序序列和用户历史，选出更可能通过下游排序的候选。
+core_idea|把排序器的相对偏好转换成召回可读的额外序列。
+deployed_in|快手单列与极速版召回
+scale_short|每组 5% 流量，7 天
+key_result|单列和极速版的人均使用时长分别提升 0.249% 和 0.213%。
+results_reported|表 5。POEM 的对照为现网 KuaiFormer。每组 5% 流量，7 天。单列人均使用时长 +0.249%、极速版人均使用时长 +0.213%。
+version_note|已核对 RecSys 2026 出版全文。
+serving_infra|召回模型结合偏序序列和用户历史，选出更可能通过下游排序的候选。
+stages.0.model_family|偏序构造
+stages.0.details|针对点击和观看时长的分数在近期请求的物品间形成不同次序。
+stages.1.model_family|序列召回
+stages.1.details|召回模型结合偏序序列和用户历史，选出更可能通过下游排序的候选。
+features_signals.0|近期候选得分与历史行为
+training.mode|联合使用多任务排序信号与行为训练召回模型
+scale.0.metric|线上评估
+scale.0.value|每组 5% 流量，7 天
+results_table.note|线上对照见 表 5。
+results_table.online.0.setting|快手单列与极速版召回
+results_table.online.0.metric|单列人均使用时长
+results_table.online.0.versus|现网 KuaiFormer
+results_table.online.1.setting|快手单列与极速版召回
+results_table.online.1.metric|极速版人均使用时长
+results_table.online.1.versus|现网 KuaiFormer
+caveats.0|同一表格另列应用总时长，分母与人均使用时长不同。
+unknown_fields.0|每次生产请求的成本
+code.note|所引资料未找到线上系统的实现代码。
+deployment.scenario|快手单列与极速版召回
+deployment.ab_traffic|每组 5% 流量
+deployment.ab_duration|7 天
+deployment.baseline|现网 KuaiFormer
+deployment.notes.0|同一表格另列应用总时长，分母与人均使用时长不同。
+deployment.online_lifts.0.metric|单列人均使用时长
+deployment.online_lifts.1.metric|极速版人均使用时长

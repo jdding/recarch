@@ -1,0 +1,40 @@
+surface|淘宝搜索召回与预排
+era_reason|TSGR 用同一个模型生成候选并估计业务价值，将短名单直接交给排序器。
+tldr|TSGR 用同一个模型生成候选并估计业务价值，将短名单直接交给排序器。
+summary|束搜索沿前缀树生成前两层码字，末层补齐商品码。价值预测头在生成时给候选打分，实验取前 1500 个直接送精排，跳过传统预排。
+core_idea|利用解码状态给候选估值，再送入精排。
+deployed_in|淘宝搜索召回与预排
+scale_short|线上流量的 1%，38 天
+key_result|替换两个环节后，成交笔数提升 1.12%，GMV 提升 1.64%。
+results_reported|§4.4。TSGR 的对照为现网搜索召回与预排。线上流量的 1%，38 天。IPV +0.43%、成交笔数 +1.12%、GMV +1.64%。v2 报告给出的时延预算为 65 ms。
+version_note|观察期，依据 arXiv 2607.18796v2 全文。
+serving_infra|价值预测头在生成时给候选打分，实验取前 1500 个直接送精排，跳过传统预排。
+stages.0.model_family|约束解码
+stages.0.details|束搜索沿前缀树生成前两层码字，末层补齐商品码。
+stages.1.model_family|价值感知打分
+stages.1.details|价值预测头在生成时给候选打分，实验取前 1500 个直接送精排，跳过传统预排。
+id_tokenization.approach|=
+id_tokenization.details|前缀约束限制部分码字沿合法路径生成。
+features_signals.0|搜索词、上下文和商品码
+training.mode|多正样本监督与价值联合学习
+scale.0.metric|线上评估
+scale.0.value|线上流量的 1%，38 天
+results_table.note|线上对照见 §4.4。
+results_table.online.0.setting|淘宝搜索召回与预排
+results_table.online.0.versus|现网搜索召回与预排
+results_table.online.1.setting|淘宝搜索召回与预排
+results_table.online.1.metric|成交笔数
+results_table.online.1.versus|现网搜索召回与预排
+results_table.online.2.setting|淘宝搜索召回与预排
+results_table.online.2.versus|现网搜索召回与预排
+caveats.0|论文还描述了并行增补通道用法。A/B 段落明确写的是环节替换，时延数字属于预算。
+unknown_fields.0|每次生产请求的成本
+code.note|所引资料未找到线上系统的实现代码。
+deployment.scenario|淘宝搜索召回与预排
+deployment.ab_traffic|线上流量的 1%
+deployment.ab_duration|38 天
+deployment.baseline|现网搜索召回与预排
+deployment.serving_latency|v2 报告给出的时延预算为 65 ms。
+deployment.hardware|线上使用 NVIDIA H20
+deployment.notes.0|论文还描述了并行增补通道用法。A/B 段落明确写的是环节替换，时延数字属于预算。
+deployment.online_lifts.1.metric|成交笔数

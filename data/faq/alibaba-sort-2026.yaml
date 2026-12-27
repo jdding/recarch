@@ -2,7 +2,7 @@
 id: alibaba-sort-2026
 reviewed: true
 generated_by: templates over card fields
-content_hash: 8b6bce5a5a3f0207
+content_hash: a15c7d203f183b58
 drop: []
 items:
 - key: what
@@ -16,7 +16,7 @@ items:
   q_en: Who developed SORT and for which task?
   a_en: Alibaba International · AliExpress, all users, four main recommendation scenarios.
   q_zh: SORT 由谁开发，用于什么场景？
-  a_zh: 开发团队 · Alibaba International。AliExpress，全部用户，四个主要推荐场景。
+  a_zh: 开发团队 · 阿里国际。AliExpress，全部用户，四个主要推荐场景。
   fields:
   - company
   - deployed_in

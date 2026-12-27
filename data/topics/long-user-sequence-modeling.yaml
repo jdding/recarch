@@ -51,6 +51,14 @@ members:
     approach: UI-MixFormer splits the ranker into user and item computations. It runs user-side heads and sequence attention once per request and shares the result across candidates.
   - id: alibaba-lazunirec-2026
     approach: Reuse the keys and values of user history between retrieval and ranking, including across requests.
+  - id: huawei-ubr-2020
+    approach: UBR retrieves behaviors from a year of app history for the current ad request before click scoring.
+  - id: meta-dv365-2025
+    approach: DV365 summarizes history offline. Multiple retrieval and ranking models reuse the embedding.
+  - id: linkedin-transx-2026
+    approach: TransX caches near-line history representations and uses cross-attention when scoring current candidates.
+  - id: kuaishou-glass-2026
+    approach: GLASS summarizes long history for the initial semantic token, then searches by the prefix for subsequent tokens.
 differences:
   - heading: How much history goes in
     text: PinnerFormer reads up to 256 actions. TransAct V2 searches a lifelong sequence on the order of 10,000 actions around each candidate and passes 192 tokens to the model. SequenceO1 turns 100K events into a sketch while reading the latest 10K directly. LinkedIn Feed SR reads up to 1000 impressed posts with their actions, LONGER up to 10,000 behaviors and PinFM up to 16,000 actions. SIM searches first and reaches up to 54,000 behaviors. Each limit reflects a different serving and modeling design.
@@ -73,4 +81,7 @@ differences:
   - heading: Can another stage use the same history?
     text: MixFormer shares history computation among candidates in a request. LazUnirec shares it between stages as well. Orders rose 5.75% without a trigger and 4.64% with one, but the test replaced MIMA retrieval and LazFormer ranking together. A cache-only comparison would need to keep both models fixed.
     cards: [bytedance-mixformer-2026, alibaba-lazunirec-2026]
+  - heading: When does the history query become available?
+    text: DV365 builds a reusable summary before the request. TransX can cache the encoding but must wait for candidates to attend to it. UBR needs the current ad to select behaviors. GLASS can narrow the lookup further only after it emits a prefix. Measure the cost of each lookup at the point where its key becomes available.
+    cards: [huawei-ubr-2020, meta-dv365-2025, linkedin-transx-2026, kuaishou-glass-2026]
 scope: Covers industrial papers and engineering reports from 2020 through November 2026 on serving long user behavior sequences inside ranking latency budgets.

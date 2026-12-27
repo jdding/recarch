@@ -2,7 +2,7 @@
 id: alibaba-reusegr-2026
 reviewed: true
 generated_by: templates and editorial questions over card fields
-content_hash: de46281abced175b
+content_hash: fcb5a2a19d3839ce
 drop: []
 items:
 - a_en: The 71.45 ms mean applies to AE-PV queries with prepared prefixes. On a miss, the original 0.5B model decodes the whole ID immediately. Requests never wait for the offline planner.
@@ -23,7 +23,7 @@ items:
   q_en: Who developed ReuseGR and for which task?
   a_en: Alibaba International · Production e-commerce search advertising.
   q_zh: ReuseGR 由谁开发，用于什么场景？
-  a_zh: 开发团队 · Alibaba International。电商搜索广告线上召回。
+  a_zh: 开发团队 · 阿里国际。电商搜索广告线上召回。
   fields:
   - company
   - deployed_in

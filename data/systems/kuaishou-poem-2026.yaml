@@ -1,0 +1,98 @@
+id: kuaishou-poem-2026
+name: POEM
+company: Kuaishou
+surface: Kuaishou single-column feed and Lite retrieval
+year: 2026
+era: deep
+era_reason: POEM uses the order implied by earlier ranking scores to refresh a user's interests before more clicks arrive.
+first_public: 2026-09
+venue: RecSys 2026
+venue_year: 2026
+published_version_checked: true
+primary_source: https://doi.org/10.1145/3773078.3831872
+added_on: '2026-12-27'
+last_verified: '2026-12-27'
+updates: []
+system_type: recommendation
+evidence_level: production_described
+tldr: POEM uses the order implied by earlier ranking scores to refresh a user's interests before more clicks arrive.
+summary: Scores for clicks and watch time induce different orderings over items from recent requests. The retrieval model reads these sequences with user history and selects items likely to survive downstream ranking.
+paradigms:
+- sequential-transformer
+stages:
+- stage: other
+  model_family: Partial orders
+  details: Scores for clicks and watch time induce different orderings over items from recent requests.
+- stage: retrieval
+  model_family: Sequence retrieval
+  details: The retrieval model reads these sequences with user history and selects items likely to survive downstream ranking.
+id_tokenization:
+  approach: null
+  details: null
+features_signals:
+- Recent candidate scores and historical actions
+training:
+  mode: Learn retrieval from multi-task ranking signals and behavior
+  objectives: []
+serving_infra: The retrieval model reads these sequences with user history and selects items likely to survive downstream ranking.
+scale:
+- metric: Online evaluation
+  value: 5% of traffic per arm, 7 days
+results_reported: 'Table 5 · POEM vs. Production KuaiFormer. 5% of traffic per arm, 7 days. Single page time per user +0.249%, Lite time per user +0.213%. '
+caveats:
+- The same table reports total app time separately from time per user.
+unknown_fields:
+- Production cost per request
+sources:
+- title: 'POEM: partial-order enhanced real-time sequential modeling for recommendation'
+  url: https://doi.org/10.1145/3773078.3831872
+  type: paper
+version_note: Checked against the RecSys 2026 publication.
+fulltext:
+  pdf_url: https://dl.acm.org/doi/pdf/10.1145/3773078.3831872
+  sections_read: Architecture and serving, Table 5
+  verified_on: '2026-12-27'
+code:
+  status: none
+  checked_on: '2026-12-27'
+  repos: []
+  note: No implementation of the deployed system was identified in the cited material.
+core_idea: Read the relative preferences of the ranker as an extra sequence for retrieval.
+deployed_in: Kuaishou single-column feed and Lite retrieval
+scale_short: 5% of traffic per arm, 7 days
+key_result: Time per user rose 0.249% on the single page and 0.213% on Lite.
+results_table:
+  note: Online comparison in Table 5.
+  online:
+  - setting: Kuaishou single-column feed and Lite retrieval
+    method: POEM
+    metric: Single page time per user
+    result: +0.249%
+    versus: Production KuaiFormer
+  - setting: Kuaishou single-column feed and Lite retrieval
+    method: POEM
+    metric: Lite time per user
+    result: +0.213%
+    versus: Production KuaiFormer
+deployment:
+  online_evidence: online_numbers
+  scenario: Kuaishou single-column feed and Lite retrieval
+  ab_traffic: 5% of traffic per arm
+  ab_duration: 7 days
+  baseline: Production KuaiFormer
+  online_lifts:
+  - metric: Single page time per user
+    value: +0.249%
+  - metric: Lite time per user
+    value: +0.213%
+  training_compute: not_reported
+  serving_latency: not_reported
+  serving_qps: not_reported
+  inference_cost: not_reported
+  hardware: not_reported
+  notes:
+  - The same table reports total app time separately from time per user.
+  fulltext_refs:
+  - Table 5 5% of traffic per arm, 7 days
+  basis: full_text
+  checked_on: '2026-12-27'

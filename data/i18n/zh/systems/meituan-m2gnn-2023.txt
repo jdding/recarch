@@ -1,0 +1,38 @@
+surface|大众点评首页评价推荐
+era_reason|M2GNN 利用标签将评价与用户兴趣连接起来，帮助首页跨业务类目召回内容。
+tldr|M2GNN 利用标签将评价与用户兴趣连接起来，帮助首页跨业务类目召回内容。
+summary|异构图连接用户、物品和标签，不同元路径分别提取跨域关系。多种兴趣驱动新增召回通道，向已有排序器提供 200 条评价。
+core_idea|借助标签和带类型的图路径跨品类迁移兴趣。
+deployed_in|大众点评首页评价推荐
+scale_short|北京 340 万名参与用户，2 周
+key_result|非活跃及冷启动用户的收藏率提升 1.1986%。
+results_reported|表 4。M2GNN 的对照为未接入该通道的大众点评首页。北京 340 万名参与用户，2 周。活跃用户收藏率 +0.4663%、非活跃与冷启动用户收藏率 +1.1986%。
+version_note|正式来源为 SIGIR 2023，实验数据依据作者稿 arXiv 2304.07911v1，尚未逐项比对出版版。
+serving_infra|多种兴趣驱动新增召回通道，向已有排序器提供 200 条评价。
+stages.0.model_family|元路径聚合
+stages.0.details|异构图连接用户、物品和标签，不同元路径分别提取跨域关系。
+stages.1.model_family|多兴趣匹配
+stages.1.details|多种兴趣驱动新增召回通道，向已有排序器提供 200 条评价。
+features_signals.0|用户行为、评价标签与跨域关联
+training.mode|沿不同类型的图路径学习兴趣表示
+scale.0.metric|线上评估
+scale.0.value|北京 340 万名参与用户，2 周
+results_table.note|线上对照见 表 4。
+results_table.online.0.setting|大众点评首页评价推荐
+results_table.online.0.metric|活跃用户收藏率
+results_table.online.0.versus|未接入该通道的大众点评首页
+results_table.online.1.setting|大众点评首页评价推荐
+results_table.online.1.metric|非活跃与冷启动用户收藏率
+results_table.online.1.versus|未接入该通道的大众点评首页
+caveats.0|收藏率以曝光评价为分母，两类用户的基线不同。
+unknown_fields.0|每次生产请求的成本
+code.note|代码仓库提供研究实现，未说明线上召回服务的完整配置。
+deployment.scenario|大众点评首页评价推荐
+deployment.ab_traffic|北京 340 万名参与用户
+deployment.ab_duration|2 周
+deployment.baseline|未接入该通道的大众点评首页
+deployment.notes.0|收藏率以曝光评价为分母，两类用户的基线不同。
+deployment.online_lifts.0.metric|活跃用户收藏率
+deployment.online_lifts.1.metric|非活跃与冷启动用户收藏率
+code.repos.0.owner|=
+code.repos.0.note|论文脚注 8 所列研究实现。

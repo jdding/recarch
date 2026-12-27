@@ -1,0 +1,108 @@
+id: linkedin-transx-2026
+name: TransX
+company: LinkedIn
+surface: LinkedIn social recommendation
+year: 2026
+era: deep
+era_reason: TransX reuses a near-line encoding of member behavior while decoding candidate actions from the current request.
+first_public: 2026-07
+venue: KDD 2026
+venue_year: 2026
+published_version_checked: false
+primary_source: https://doi.org/10.1145/3770855.3818497
+added_on: '2026-12-27'
+last_verified: '2026-12-27'
+updates: []
+system_type: recommendation
+evidence_level: production_described
+tldr: TransX reuses a near-line encoding of member behavior while decoding candidate actions from the current request.
+summary: The encoder summarizes past interactions outside the scoring loop and caches attention keys and values. Candidate events query the shared history by cross-attention. This separates the cost of encoding user behavior from scoring candidates.
+paradigms:
+- sequential-transformer
+stages:
+- stage: other
+  model_family: Behavior encoder
+  details: The encoder summarizes past interactions outside the scoring loop and caches attention keys and values.
+- stage: rank
+  model_family: Serving decoder
+  details: Candidate events query the shared history by cross-attention. This separates the cost of encoding user behavior from scoring candidates.
+id_tokenization:
+  approach: null
+  details: null
+features_signals:
+- Member events and live candidate context
+training:
+  mode: Predict actions from paired behavior and serving streams
+  objectives: []
+serving_infra: Candidate events query the shared history by cross-attention. This separates the cost of encoding user behavior from scoring candidates.
+scale:
+- metric: Online evaluation
+  value: 50% per arm
+results_reported: Tables 4 and 9 · TransX vs. Production DLRM. 50% per arm. CTR +6.0%, Conversion +4.4%, DAU +0.26%. With KV caching, model P99 ranged from 43 ms to 74 ms across candidate buckets.
+caveats:
+- Model timing excludes retrieval, network transport and processing after scoring.
+unknown_fields:
+- Production cost per request
+sources:
+- title: 'TransX: scaling transformer-based recommendation via behavioral and serving stream crossings'
+  url: https://doi.org/10.1145/3770855.3818497
+  type: paper
+- title: Author manuscript · arXiv 2607.28940v1
+  url: https://arxiv.org/pdf/2607.28940v1
+  type: paper
+version_note: The DOI identifies the KDD 2026 paper. Results follow the author manuscript, arXiv 2607.28940v1.
+fulltext:
+  pdf_url: https://arxiv.org/pdf/2607.28940v1
+  sections_read: Architecture and serving, Tables 4 and 9
+  verified_on: '2026-12-27'
+code:
+  status: none
+  checked_on: '2026-12-27'
+  repos: []
+  note: No implementation of the deployed system was identified in the cited material.
+core_idea: Separate reusable history computation from request-specific candidate scoring.
+deployed_in: LinkedIn social recommendation
+scale_short: 50% per arm
+key_result: CTR improved 6.0% and conversion improved 4.4% over DLRM.
+results_table:
+  note: Online comparison in Tables 4 and 9.
+  online:
+  - setting: LinkedIn social recommendation
+    method: TransX
+    metric: CTR
+    result: +6.0%
+    versus: Production DLRM
+  - setting: LinkedIn social recommendation
+    method: TransX
+    metric: Conversion
+    result: +4.4%
+    versus: Production DLRM
+  - setting: LinkedIn social recommendation
+    method: TransX
+    metric: DAU
+    result: +0.26%
+    versus: Production DLRM
+deployment:
+  online_evidence: online_numbers
+  scenario: LinkedIn social recommendation
+  ab_traffic: 50% per arm
+  ab_duration: not_reported
+  baseline: Production DLRM
+  online_lifts:
+  - metric: CTR
+    value: +6.0%
+  - metric: Conversion
+    value: +4.4%
+  - metric: DAU
+    value: +0.26%
+  training_compute: not_reported
+  serving_latency: With KV caching, model P99 ranged from 43 ms to 74 ms across candidate buckets.
+  serving_qps: not_reported
+  inference_cost: not_reported
+  hardware: not_reported
+  notes:
+  - Model timing excludes retrieval, network transport and processing after scoring.
+  fulltext_refs:
+  - Tables 4 and 9 50% per arm, With KV caching, model P99 ranged from 43 ms to 74 ms across candidate buckets.
+  basis: full_text
+  checked_on: '2026-12-27'

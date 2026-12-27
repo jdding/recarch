@@ -1,0 +1,35 @@
+surface|YouTube 首页多样性重排
+era_reason|YouTube 根据列表里已经选中的视频，判断下一个视频能给用户带来多少额外价值。
+tldr|YouTube 根据列表里已经选中的视频，判断下一个视频能给用户带来多少额外价值。
+summary|视频质量得分和向量相似度共同定义候选集合上的行列式点过程。贪心选取时考虑最近入选的视频，用滑动窗口限制每次比较的开销。
+core_idea|每填入一个位置，同时衡量内容质量与组合多样性。
+deployed_in|YouTube 首页多样性重排
+scale_short|短期实验约 1 周
+key_result|DPP 与 Deep DPP 两组的首页满意观看指标分别提升 0.63% 和 1.72%。
+results_reported|表 1, 图 6。YouTube DPP 的对照为未加多样性重排的首页排序。短期实验约 1 周。首页满意观看指标，DPP +0.63%、首页满意观看指标，Deep DPP +1.72%。
+version_note|已核对 CIKM 2018 出版全文。
+serving_infra|贪心选取时考虑最近入选的视频，用滑动窗口限制每次比较的开销。
+stages.0.model_family|质量与相似度
+stages.0.details|视频质量得分和向量相似度共同定义候选集合上的行列式点过程。
+stages.1.model_family|窗口内选取
+stages.1.details|贪心选取时考虑最近入选的视频，用滑动窗口限制每次比较的开销。
+features_signals.0|候选质量、两两相似度和观看会话
+training.mode|根据用户反馈估计质量与多样性的权衡
+scale.0.metric|线上评估
+scale.0.value|短期实验约 1 周
+results_table.note|线上对照见 表 1, 图 6。
+results_table.online.0.setting|YouTube 首页多样性重排
+results_table.online.0.metric|首页满意观看指标，DPP
+results_table.online.0.versus|未加多样性重排的首页排序
+results_table.online.1.setting|YouTube 首页多样性重排
+results_table.online.1.metric|首页满意观看指标，Deep DPP
+results_table.online.1.versus|未加多样性重排的首页排序
+caveats.0|深层模型也改变了其他业务指标，长期留出实验跟踪的结果另有定义。
+unknown_fields.0|每次生产请求的成本
+code.note|所引资料未找到线上系统的实现代码。
+deployment.scenario|YouTube 首页多样性重排
+deployment.ab_duration|短期实验约 1 周
+deployment.baseline|未加多样性重排的首页排序
+deployment.notes.0|深层模型也改变了其他业务指标，长期留出实验跟踪的结果另有定义。
+deployment.online_lifts.0.metric|首页满意观看指标，DPP
+deployment.online_lifts.1.metric|首页满意观看指标，Deep DPP

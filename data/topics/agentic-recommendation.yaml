@@ -29,6 +29,8 @@ members:
     approach: Write feedback to a semantic profile and use it with production engagement scores to filter and re-rank the feed.
   - id: taobao-recgpt-2025
     approach: A planner delegates inferred interests to experts. They send tags and product identifiers to a retriever that selects items for the feed.
+  - id: bytedance-steps-2026
+    approach: STEPS schedules the next opportunity to call the recommender. A filter can skip the call, and the executor may decline to send even after seeing candidates.
 differences:
   - heading: What the agent passes to the recommender
     text: RecBot passes typed constraints and preferences. Spotify uses the request and the current listening session to choose the next operation. Meta retains a semantic interest profile. EvoRec produces a retrieval plan and candidate queries.
@@ -45,6 +47,9 @@ differences:
   - heading: What can an agent pass to a product retriever?
     text: RecBot starts with the user’s words. The Taobao RecGPT planner instead reads a memory of behavior. Experts turn an inferred need into both text tags and item identifiers. A retriever combines those signals. Feed GMV rose 3.97% over the prior RecGPT generation. That comparison also changes memory and reasoning, so it cannot isolate the benefit of sending both signals.
     cards: [alibaba-recbot-2025, taobao-recgpt-2025]
+  - heading: Who triggers a recommendation request?
+    text: RecBot acts on a shopper’s request. STEPS chooses when to check again without waiting for a new message. Douyin randomized devices for 14 days and tracked permission revocations alongside active days. A push policy needs to account for the cost of interrupting the user even if the candidate itself is relevant.
+    cards: [bytedance-steps-2026, alibaba-recbot-2025]
 readings:
   - title: 'Recommender AI Agent: Integrating Large Language Models for Interactive Recommendations'
     url: https://doi.org/10.1145/3731446
@@ -82,4 +87,4 @@ readings:
   - title: MARS Technical Report
     url: https://arxiv.org/html/2611.24006v1
     note: An agent selects recommendation stages and settings for each user nearline. Online requests read the cached configuration and fall back to the scenario's default when needed.
-scope: Covers papers and product documentation from January 2023 through November 2026 on agents that clarify user goals, request catalog candidates and use recommendations to complete a task.
+scope: Covers agents that call recommendation tools, interpret constraints, select candidates or decide when to request and deliver a recommendation.

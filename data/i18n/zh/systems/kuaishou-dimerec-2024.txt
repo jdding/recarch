@@ -1,0 +1,37 @@
+surface|短视频多兴趣召回
+era_reason|DimeRec 从历史行为提取多个稳定兴趣，引导扩散模型生成下一兴趣向量。
+tldr|DimeRec 从历史行为提取多个稳定兴趣，引导扩散模型生成下一兴趣向量。
+summary|引导模块从持续变化的交互序列中提取多种反复出现的兴趣。引导去噪得到召回向量，匹配结果在排序前补入已有候选。
+core_idea|用历史交互中提取的兴趣引导各步去噪。
+deployed_in|短视频多兴趣召回
+scale_short|论文对两组报告 10% 流量，7 天
+key_result|使用时长提升 0.110%，有效观看类目数提升 0.139%。
+results_reported|表 6。DimeRec 的对照为原有 ComiRec、协同过滤与神经召回组合。论文对两组报告 10% 流量，7 天。使用时长 +0.110%、有效观看类目数 +0.139%。作者报告包含 DimeRec 的查询推理环节不超过 1 ms。
+version_note|正式来源为 WSDM 2025，实验数据依据作者稿 arXiv 2408.12153v1，尚未逐项比对出版版。
+serving_infra|引导去噪得到召回向量，匹配结果在排序前补入已有候选。
+stages.0.model_family|引导信号提取
+stages.0.details|引导模块从持续变化的交互序列中提取多种反复出现的兴趣。
+stages.1.model_family|扩散聚合
+stages.1.details|引导去噪得到召回向量，匹配结果在排序前补入已有候选。
+features_signals.0|历史交互与物品向量
+training.mode|训练兴趣提取器与条件去噪模型
+scale.0.metric|线上评估
+scale.0.value|论文对两组报告 10% 流量，7 天
+results_table.note|线上对照见 表 6。
+results_table.online.0.setting|短视频多兴趣召回
+results_table.online.0.metric|使用时长
+results_table.online.0.versus|原有 ComiRec、协同过滤与神经召回组合
+results_table.online.1.setting|短视频多兴趣召回
+results_table.online.1.metric|有效观看类目数
+results_table.online.1.versus|原有 ComiRec、协同过滤与神经召回组合
+caveats.0|收益对应新增一路召回，推理耗时不代表后续排序链路。
+unknown_fields.0|每次生产请求的成本
+code.note|论文所引匿名仓库需要授权，代码内容未能核实。
+deployment.scenario|短视频多兴趣召回
+deployment.ab_traffic|论文对两组报告 10% 流量
+deployment.ab_duration|7 天
+deployment.baseline|原有 ComiRec、协同过滤与神经召回组合
+deployment.serving_latency|作者报告包含 DimeRec 的查询推理环节不超过 1 ms。
+deployment.notes.0|收益对应新增一路召回，推理耗时不代表后续排序链路。
+deployment.online_lifts.0.metric|使用时长
+deployment.online_lifts.1.metric|有效观看类目数

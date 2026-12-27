@@ -1,0 +1,95 @@
+id: meta-dv365-2025
+name: DV365
+company: Meta
+surface: Instagram and Threads user representations
+year: 2025
+era: deep
+era_reason: DV365 encodes up to 70,000 past events offline. Retrieval and ranking models can reuse the same long-term representation.
+first_public: 2025-06
+venue: KDD 2025
+venue_year: 2025
+published_version_checked: false
+primary_source: https://doi.org/10.1145/3711896.3737209
+added_on: '2026-12-27'
+last_verified: '2026-12-27'
+updates: []
+system_type: recommendation
+evidence_level: production_described
+tldr: DV365 encodes up to 70,000 past events offline. Retrieval and ranking models can reuse the same long-term representation.
+summary: The upstream model learns from several slices of a long history and summarizes stable interests in a user embedding. The embedding supplements existing sequence features. The paper reports launches across 15 product models, including retrieval and ranking.
+paradigms:
+- embedding-based-retrieval
+stages:
+- stage: other
+  model_family: Multi-slice summarization
+  details: The upstream model learns from several slices of a long history and summarizes stable interests in a user embedding.
+- stage: rank
+  model_family: Downstream feature reuse
+  details: The embedding supplements existing sequence features. The paper reports launches across 15 product models, including retrieval and ranking.
+id_tokenization:
+  approach: null
+  details: null
+features_signals:
+- Historical engagement across Instagram surfaces
+training:
+  mode: Offline user representation learning across history slices
+  objectives: []
+serving_infra: The embedding supplements existing sequence features. The paper reports launches across 15 product models, including retrieval and ranking.
+scale:
+- metric: Online evaluation
+  value: Live comparison
+results_reported: 'pp. 7–8, Appendix · DV365 vs. Each downstream model before adding DV365. Instagram app time spent +0.7%. '
+caveats:
+- The paper accumulates gains across launches. A single Reels model cannot claim the aggregate effect.
+unknown_fields:
+- Production cost per request
+sources:
+- title: 'DV365: extremely long user history modeling at Instagram'
+  url: https://doi.org/10.1145/3711896.3737209
+  type: paper
+- title: Author manuscript · arXiv 2506.00450v1
+  url: https://arxiv.org/pdf/2506.00450v1
+  type: paper
+version_note: The DOI identifies the KDD 2025 paper. Results follow the author manuscript, arXiv 2506.00450v1.
+fulltext:
+  pdf_url: https://arxiv.org/pdf/2506.00450v1
+  sections_read: Architecture and serving, pp. 7–8, Appendix
+  verified_on: '2026-12-27'
+code:
+  status: none
+  checked_on: '2026-12-27'
+  repos: []
+  note: No implementation of the deployed system was identified in the cited material.
+core_idea: Share the expense of encoding a long history across downstream models.
+deployed_in: Instagram and Threads user representations
+scale_short: Live comparison
+key_result: Instagram app time spent rose 0.7% across the reported launches.
+results_table:
+  note: Online comparison in pp. 7–8, Appendix.
+  online:
+  - setting: Instagram and Threads user representations
+    method: DV365
+    metric: Instagram app time spent
+    result: +0.7%
+    versus: Each downstream model before adding DV365
+deployment:
+  online_evidence: online_numbers
+  scenario: Instagram and Threads user representations
+  ab_traffic: not_reported
+  ab_duration: not_reported
+  baseline: Each downstream model before adding DV365
+  online_lifts:
+  - metric: Instagram app time spent
+    value: +0.7%
+  training_compute: The IG Reels comparison estimates an extra reservation of 338 A100 GPUs for end-to-end training. The estimate across products uses a factor of 10.
+  serving_latency: not_reported
+  serving_qps: not_reported
+  inference_cost: not_reported
+  hardware: not_reported
+  notes:
+  - The paper accumulates gains across launches. A single Reels model cannot claim the aggregate effect.
+  fulltext_refs:
+  - 'pp. 7–8, Appendix '
+  - §4.2 · The IG Reels comparison estimates an extra reservation of 338 A100 GPUs for end-to-end training. The estimate across products uses a factor of 10.
+  basis: full_text
+  checked_on: '2026-12-27'

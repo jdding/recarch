@@ -1,0 +1,132 @@
+id: huawei-ubr-2020
+name: UBR
+company: Huawei
+surface: Huawei AppGallery homepage ad ranking
+year: 2020
+era: deep
+era_reason: UBR retrieves a small history for each ad request so the click model can use relevant behavior from a much longer time window.
+first_public: 2020-05
+venue: ACM TOIS 2023
+venue_year: 2023
+published_version_checked: true
+primary_source: https://doi.org/10.1145/3579354
+added_on: '2026-12-27'
+last_verified: '2026-12-27'
+updates: []
+system_type: ads
+evidence_level: production_described
+tldr: UBR retrieves a small history for each ad request so the click model can use relevant behavior from a much longer time window.
+summary: UBR-R ranks events from the user's past year against the current request using an inverted index stored in Redis. The existing click model consumes the selected history alongside its original features. The authors report a subsequent rollout to all traffic on this surface.
+paradigms:
+- learning-to-rank
+- attention-ctr
+stages:
+- stage: retrieval
+  model_family: Behavior retrieval
+  details: UBR-R ranks events from the user's past year against the current request using an inverted index stored in Redis.
+- stage: rank
+  model_family: CTR estimation
+  details: The existing click model consumes the selected history alongside its original features. The authors report a subsequent rollout to all traffic on this surface.
+id_tokenization:
+  approach: null
+  details: null
+features_signals:
+- App interactions, user context and the target ad
+training:
+  mode: Learn to rank behaviors for the downstream click prediction task
+  objectives: []
+serving_infra: The existing click model consumes the selected history alongside its original features. The authors report a subsequent rollout to all traffic on this surface.
+scale:
+- metric: Online evaluation
+  value: 20% of users in phase one, equally split. Phase two covered 50% of users. Each phase ran 5 days of A/A then 7 days of A/B
+results_reported: '§8, pp. 98:26–27 · UBR-R vs. The same CTR model without the retrieved history. 20% of users in phase one, equally split. Phase two covered 50% of users. Each phase ran 5 days of A/A then 7 days of A/B. First phase eCPM +4.5%, First phase CTR +6.6%, Second phase eCPM +6.6%, Second phase CTR +11.1%. '
+caveats:
+- The reported 24 days include both A/A periods. The online model used UBR-R.
+unknown_fields:
+- Production cost per request
+sources:
+- title: Learning to retrieve user behaviors for click-through rate estimation
+  url: https://doi.org/10.1145/3579354
+  type: paper
+- title: User behavior retrieval for click-through rate prediction
+  url: https://doi.org/10.1145/3397271.3401440
+  type: paper
+version_note: Checked against the ACM TOIS 2023 publication.
+fulltext:
+  pdf_url: https://dl.acm.org/doi/pdf/10.1145/3579354
+  sections_read: Architecture and serving, §8, pp. 98:26–27
+  verified_on: '2026-12-27'
+code:
+  status: official_partial
+  checked_on: '2026-12-27'
+  repos:
+  - owner: qinjr
+    official: true
+    url: https://github.com/qinjr/UBR4CTR
+    note: Research code for the earlier conference model.
+  note: The public code does not establish the production configuration.
+core_idea: Turn the current ad request into a query over the user's own history.
+deployed_in: Huawei AppGallery homepage ad ranking
+scale_short: 20% of users in phase one, equally split. Phase two covered 50% of users. Each phase ran 5 days of A/A then 7 days of A/B
+key_result: CTR rose 6.6% in the first A/B phase and 11.1% in the second.
+results_table:
+  note: Online comparison in §8, pp. 98:26–27.
+  online:
+  - setting: Huawei AppGallery homepage ad ranking
+    method: UBR-R
+    metric: First phase eCPM
+    result: +4.5%
+    versus: The same CTR model without the retrieved history
+  - setting: Huawei AppGallery homepage ad ranking
+    method: UBR-R
+    metric: First phase CTR
+    result: +6.6%
+    versus: The same CTR model without the retrieved history
+  - setting: Huawei AppGallery homepage ad ranking
+    method: UBR-R
+    metric: Second phase eCPM
+    result: +6.6%
+    versus: The same CTR model without the retrieved history
+  - setting: Huawei AppGallery homepage ad ranking
+    method: UBR-R
+    metric: Second phase CTR
+    result: +11.1%
+    versus: The same CTR model without the retrieved history
+deployment:
+  online_evidence: online_numbers
+  scenario: Huawei AppGallery homepage ad ranking
+  ab_traffic: 20% of users in phase one, equally split. Phase two covered 50% of users.
+  ab_duration: Each phase ran 5 days of A/A then 7 days of A/B
+  baseline: The same CTR model without the retrieved history
+  online_lifts:
+  - metric: First phase eCPM
+    value: +4.5%
+  - metric: First phase CTR
+    value: +6.6%
+  - metric: Second phase eCPM
+    value: +6.6%
+  - metric: Second phase CTR
+    value: +11.1%
+  training_compute: not_reported
+  serving_latency: not_reported
+  serving_qps: not_reported
+  inference_cost: not_reported
+  hardware: not_reported
+  notes:
+  - The reported 24 days include both A/A periods. The online model used UBR-R.
+  fulltext_refs:
+  - §8, pp. 98:26–27 20% of users in phase one, equally split. Phase two covered 50% of users. Each phase ran 5 days of A/A then 7 days of A/B
+  basis: full_text
+  checked_on: '2026-12-27'
+version: UBR-R
+versions:
+- name: UBR
+  first_public: 2020-05
+  source: https://doi.org/10.1145/3397271.3401440
+  venue: SIGIR 2020
+  note: Retrieves past behavior for each ad request.
+- name: UBR-R
+  first_public: 2023-04
+  source: https://doi.org/10.1145/3579354
+  venue: ACM TOIS 2023
+  note: Adds learned behavior ranking and evaluates the system on Huawei AppGallery.

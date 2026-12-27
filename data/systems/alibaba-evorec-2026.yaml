@@ -1,0 +1,100 @@
+id: alibaba-evorec-2026
+name: Alibaba EvoRec
+company: Alibaba International
+surface: Advertising recommendation on a Southeast Asian marketplace
+year: 2026
+era: generative
+era_reason: Alibaba EvoRec learns how to revise a recommender from past experiments. The online test evaluates the MGUI model produced by that process.
+first_public: 2026-06
+venue: null
+venue_year: null
+published_version_checked: null
+primary_source: https://arxiv.org/pdf/2606.28368v1
+added_on: '2026-12-27'
+last_verified: '2026-12-27'
+updates: []
+system_type: ads
+evidence_level: production_described
+tldr: Alibaba EvoRec learns how to revise a recommender from past experiments. The online test evaluates the MGUI model produced by that process.
+summary: Agents propose and implement model changes. A skill evolver periodically turns experiment history into reusable guidance. The selected variant replaces MGUI in ad recommendation. The agents operate during model development.
+paradigms:
+- llm-based
+- learning-to-rank
+stages:
+- stage: other
+  model_family: Research and code agents
+  details: Agents propose and implement model changes. A skill evolver periodically turns experiment history into reusable guidance.
+- stage: rank
+  model_family: Selected predictor
+  details: The selected variant replaces MGUI in ad recommendation. The agents operate during model development.
+id_tokenization:
+  approach: null
+  details: null
+features_signals:
+- Recorded candidate experiments and industrial ad interactions
+training:
+  mode: Iterative offline model search with persistent experiment memory
+  objectives: []
+serving_infra: The selected variant replaces MGUI in ad recommendation. The agents operate during model development.
+scale:
+- metric: Online evaluation
+  value: 20% of users per arm, randomly sampled, 7 days
+results_reported: '§3.5 · Alibaba EvoRec vs. Production MGUI. 20% of users per arm, randomly sampled, 7 days. Advertising revenue +1.85%, CTR +1.02%. '
+caveats:
+- The test supports the selected predictor. A lasting rollout and the separate contribution of skill updates remain unconfirmed.
+unknown_fields:
+- Production cost per request
+sources:
+- title: 'EvoRec: self evolving agentic recommender systems'
+  url: https://arxiv.org/pdf/2606.28368v1
+  type: paper
+version_note: Observation period. Evidence from arXiv 2606.28368v1.
+fulltext:
+  pdf_url: https://arxiv.org/pdf/2606.28368v1
+  sections_read: Architecture and serving, §3.5
+  verified_on: '2026-12-27'
+code:
+  status: none
+  checked_on: '2026-12-27'
+  repos: []
+  note: No implementation of the deployed system was identified in the cited material.
+core_idea: Feed experience from past model edits back into the next research cycle.
+deployed_in: Advertising recommendation on a Southeast Asian marketplace
+scale_short: 20% of users per arm, randomly sampled, 7 days
+key_result: EvoRec-MGUI raised ad revenue 1.85% and CTR 1.02% over MGUI.
+results_table:
+  note: Online comparison in §3.5.
+  online:
+  - setting: Advertising recommendation on a Southeast Asian marketplace
+    method: Alibaba EvoRec
+    metric: Advertising revenue
+    result: +1.85%
+    versus: Production MGUI
+  - setting: Advertising recommendation on a Southeast Asian marketplace
+    method: Alibaba EvoRec
+    metric: CTR
+    result: +1.02%
+    versus: Production MGUI
+deployment:
+  online_evidence: online_numbers
+  scenario: Advertising recommendation on a Southeast Asian marketplace
+  ab_traffic: 20% of users per arm, randomly sampled
+  ab_duration: 7 days
+  baseline: Production MGUI
+  online_lifts:
+  - metric: Advertising revenue
+    value: +1.85%
+  - metric: CTR
+    value: +1.02%
+  training_compute: Research models trained on 4 NVIDIA A100 GPUs
+  serving_latency: not_reported
+  serving_qps: not_reported
+  inference_cost: not_reported
+  hardware: not_reported
+  notes:
+  - The test supports the selected predictor. A lasting rollout and the separate contribution of skill updates remain unconfirmed.
+  fulltext_refs:
+  - §3.5 20% of users per arm, randomly sampled, 7 days
+  - §3.1.3 · Research models trained on 4 NVIDIA A100 GPUs
+  basis: full_text
+  checked_on: '2026-12-27'

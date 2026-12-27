@@ -1,0 +1,121 @@
+id: aliexpress-gpsd-2025
+name: GPSD
+company: Alibaba / AliExpress
+surface: AliExpress product ranking
+year: 2025
+era: deep
+era_reason: GPSD transfers sparse parameters from a generative model into a discriminative ranker and keeps them fixed during each ranking update.
+first_public: 2025-06
+venue: KDD 2025
+venue_year: 2025
+published_version_checked: false
+primary_source: https://doi.org/10.1145/3711896.3737117
+added_on: '2026-12-27'
+last_verified: '2026-12-27'
+updates: []
+system_type: recommendation
+evidence_level: production_described
+tldr: GPSD transfers sparse parameters from a generative model into a discriminative ranker and keeps them fixed during each ranking update.
+summary: A sequence model learns item representations from behavioral histories and passes its sparse parameters to the ranker. The ranker updates dense weights with transferred embeddings frozen. The online experiment uses a small L3H160A4 Transformer in place of target attention.
+paradigms:
+- sequential-transformer
+- multi-task
+stages:
+- stage: other
+  model_family: Generative pretraining
+  details: A sequence model learns item representations from behavioral histories and passes its sparse parameters to the ranker.
+- stage: rank
+  model_family: Incremental transfer
+  details: The ranker updates dense weights with transferred embeddings frozen. The online experiment uses a small L3H160A4 Transformer in place of target attention.
+id_tokenization:
+  approach: null
+  details: null
+features_signals:
+- Behavior sequences and multi-task ranking features
+training:
+  mode: Alternate incremental pretraining and sparse transfer with freezing
+  objectives: []
+serving_infra: The ranker updates dense weights with transferred embeddings frozen. The online experiment uses a small L3H160A4 Transformer in place of target attention.
+scale:
+- metric: Online evaluation
+  value: 30 days
+results_reported: '§3.9, Figure 7, Table 7 · GPSD vs. Feature-rich production multi-task ranker. 30 days. GMV +7.03%, Orders +2.11%, Buyers +1.86%, CTR +3.78%. '
+caveats:
+- Offline scaling curves also cover much larger configurations. The online table measures the integrated update.
+unknown_fields:
+- Production cost per request
+sources:
+- title: Scaling transformers for discriminative recommendation via generative pretraining
+  url: https://doi.org/10.1145/3711896.3737117
+  type: paper
+- title: Author manuscript · arXiv 2506.03699v2
+  url: https://arxiv.org/pdf/2506.03699v2
+  type: paper
+version_note: The DOI identifies the KDD 2025 paper. Results follow the author manuscript, arXiv 2506.03699v2.
+fulltext:
+  pdf_url: https://arxiv.org/pdf/2506.03699v2
+  sections_read: Architecture and serving, §3.9, Figure 7, Table 7
+  verified_on: '2026-12-27'
+code:
+  status: official_partial
+  checked_on: '2026-12-27'
+  repos:
+  - owner: chqiwang
+    official: true
+    url: https://github.com/chqiwang/gpsd-rec
+    note: Research implementation of GPSD.
+  note: The public code does not establish the production configuration.
+core_idea: Freeze transferred embeddings while training dense ranking weights.
+deployed_in: AliExpress product ranking
+scale_short: 30 days
+key_result: GMV rose 7.03% and orders rose 2.11% over the production ranker.
+results_table:
+  note: Online comparison in §3.9, Figure 7, Table 7.
+  online:
+  - setting: AliExpress product ranking
+    method: GPSD
+    metric: GMV
+    result: +7.03%
+    versus: Feature-rich production multi-task ranker
+  - setting: AliExpress product ranking
+    method: GPSD
+    metric: Orders
+    result: +2.11%
+    versus: Feature-rich production multi-task ranker
+  - setting: AliExpress product ranking
+    method: GPSD
+    metric: Buyers
+    result: +1.86%
+    versus: Feature-rich production multi-task ranker
+  - setting: AliExpress product ranking
+    method: GPSD
+    metric: CTR
+    result: +3.78%
+    versus: Feature-rich production multi-task ranker
+deployment:
+  online_evidence: online_numbers
+  scenario: AliExpress product ranking
+  ab_traffic: not_reported
+  ab_duration: 30 days
+  baseline: Feature-rich production multi-task ranker
+  online_lifts:
+  - metric: GMV
+    value: +7.03%
+  - metric: Orders
+    value: +2.11%
+  - metric: Buyers
+    value: +1.86%
+  - metric: CTR
+    value: +3.78%
+  training_compute: One or more A100 GPUs per training configuration
+  serving_latency: not_reported
+  serving_qps: not_reported
+  inference_cost: not_reported
+  hardware: not_reported
+  notes:
+  - Offline scaling curves also cover much larger configurations. The online table measures the integrated update.
+  fulltext_refs:
+  - §3.9, Figure 7, Table 7 30 days
+  - p. 4, Hardware · One or more A100 GPUs per training configuration
+  basis: full_text
+  checked_on: '2026-12-27'

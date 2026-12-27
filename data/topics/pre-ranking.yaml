@@ -33,6 +33,10 @@ members:
     approach: Filter superseded stories and items whose relevance has faded before ranking.
   - id: alibaba-omniprerank-2026
     approach: Carry shallow states across bidding and continue deep scoring only for the shortlisted ads.
+  - id: taobao-tsgr-2026
+    approach: TSGR uses a value head while decoding. The evaluated search route passes its shortlist straight to the ranker.
+  - id: shopee-unirec-2026
+    approach: UniRec jointly replaces the candidate-generation and ranking path, keeping eligibility and exposure constraints.
 differences:
   - heading: Where the additional signal comes from
     text: Explore learns which candidates the next ranker would keep. HIT learns user–ad interactions during training. In the five-day test against MVKE, both arms used identical downstream modules. The abstract and Table 4 agree on GMV up 1.66% and ROI up 1.55%. A sentence in the results section assigns 1.55% to GMV. The labeled columns resolve the discrepancy.
@@ -52,3 +56,6 @@ differences:
   - heading: What survives the first pass?
     text: HAP routes about 30% of each request to a stronger model. OmniPreRank also keeps the computation already done on the survivors. Deep scoring narrows the pool from 2,000 to 400. Compared with separate production models, RPM rose 2.14% and P99 went from 40 to 45 ms. The estimate of 36.7% fewer machines assumes the same request load.
     cards: [bytedance-hap-2026, alibaba-omniprerank-2026]
+  - heading: Which computation survives a stage change?
+    text: OmniPreRank reuses shallow states for the surviving candidates. TSGR bypasses a separate pre-ranker but retains final ranking. UniRec replaces both. Compare shortlist size, downstream calls and the endpoint used to time the request before treating any of these changes as a latency saving.
+    cards: [taobao-tsgr-2026, shopee-unirec-2026, alibaba-omniprerank-2026]

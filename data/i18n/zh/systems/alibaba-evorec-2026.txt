@@ -1,0 +1,35 @@
+surface|东南亚电商平台广告推荐
+era_reason|阿里 EvoRec 从历史实验中学习怎样改进推荐模型，线上测试的是这套流程产出的 MGUI 改进版。
+tldr|阿里 EvoRec 从历史实验中学习怎样改进推荐模型，线上测试的是这套流程产出的 MGUI 改进版。
+summary|智能体提出并实现模型改动，技能更新模块定期把历史实验提炼成可复用的指导。入选模型在广告推荐中替换 MGUI，智能体参与的是模型研发流程。
+core_idea|把过去修改模型的经验用于下一轮研究。
+deployed_in|东南亚电商平台广告推荐
+scale_short|各组随机抽取 20% 用户，7 天
+key_result|EvoRec-MGUI 相对 MGUI 的广告收入提升 1.85%，CTR 提升 1.02%。
+results_reported|§3.5。Alibaba EvoRec 的对照为现网 MGUI。各组随机抽取 20% 用户，7 天。广告收入 +1.85%、CTR +1.02%。
+version_note|观察期，依据 arXiv 2606.28368v1 全文。
+serving_infra|入选模型在广告推荐中替换 MGUI，智能体参与的是模型研发流程。
+stages.0.model_family|研究与编程智能体
+stages.0.details|智能体提出并实现模型改动，技能更新模块定期把历史实验提炼成可复用的指导。
+stages.1.model_family|入选预测模型
+stages.1.details|入选模型在广告推荐中替换 MGUI，智能体参与的是模型研发流程。
+features_signals.0|候选实验记录与工业广告交互
+training.mode|使用持续积累的实验记忆迭代搜索模型
+scale.0.metric|线上评估
+scale.0.value|各组随机抽取 20% 用户，7 天
+results_table.note|线上对照见 §3.5。
+results_table.online.0.setting|东南亚电商平台广告推荐
+results_table.online.0.metric|广告收入
+results_table.online.0.versus|现网 MGUI
+results_table.online.1.setting|东南亚电商平台广告推荐
+results_table.online.1.versus|现网 MGUI
+caveats.0|实验验证了入选模型，持续部署情况和技能更新的独立贡献尚未确认。
+unknown_fields.0|每次生产请求的成本
+code.note|所引资料未找到线上系统的实现代码。
+deployment.scenario|东南亚电商平台广告推荐
+deployment.ab_traffic|各组随机抽取 20% 用户
+deployment.ab_duration|7 天
+deployment.baseline|现网 MGUI
+deployment.notes.0|实验验证了入选模型，持续部署情况和技能更新的独立贡献尚未确认。
+deployment.online_lifts.0.metric|广告收入
+deployment.training_compute|论文实验模型使用 4 张 NVIDIA A100 训练

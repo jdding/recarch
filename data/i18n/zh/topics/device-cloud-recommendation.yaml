@@ -47,6 +47,9 @@ differences:
   - heading: 缓存替换的收益集中在哪里
     text: 快手短视频用一周时间比较端侧重排与直接沿用云端顺序，表 6 的有效播放量提升 1.277%。Kwai Playback 的三个实验组各占 10% 流量。与关闭 GRF 相比，完整方案使整体观看时长提升 0.839%，弱网下提升 44.45%。表 5 取最后七天的平均值。两项实验都从端上已有的视频中选择，无法据此估计端侧新增召回的收益。
     cards: [kuaishou-on-device-video-2022, kuaishou-playback-grf-2024]
+  - heading: 手机能在下一次云端响应前完成决策吗
+    text: Playback GRF 可以直接从本机缓存选择替代视频。RecGPT-Mobile 需要发出查询并等云端返回，才能补入新商品。前者要检查出现播放风险时缓存中是否有可用内容，后者要检查结果能否赶上本次候选合流。
+    cards: [kuaishou-playback-grf-2024, taobao-recgpt-mobile]
 readings:
   - 在请求预算下选择沿用列表、端侧重排或云侧刷新。论文用公开数据和支付宝日志比较调度策略。
   - 华为与高校团队建模混排列表中各来源的行为。实验包含华为 Celia Suggestions 日志和单独的推理耗时对比。

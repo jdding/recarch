@@ -1,0 +1,110 @@
+id: tubi-tubifm-2026
+name: TubiFM
+company: Tubi
+surface: Tubi title, carousel and search ranking
+year: 2026
+era: deep
+era_reason: TubiFM reads browsing and search as one sequence and scores candidates directly across three discovery surfaces.
+first_public: 2026-05
+venue: RecSys 2026
+venue_year: 2026
+published_version_checked: false
+primary_source: https://doi.org/10.1145/3773078.3831899
+added_on: '2026-12-27'
+last_verified: '2026-12-27'
+updates: []
+system_type: recommendation
+evidence_level: production_described
+tldr: TubiFM reads browsing and search as one sequence and scores candidates directly across three discovery surfaces.
+summary: The serializer interleaves language tokens with viewing, search and carousel events, preserving the surface behind each interaction. A single ranker replaces several recall and scoring components. Search and carousel adopted the model after testing. Title ranking remained an experiment.
+paradigms:
+- foundation-model
+- sequential-transformer
+stages:
+- stage: other
+  model_family: User story
+  details: The serializer interleaves language tokens with viewing, search and carousel events, preserving the surface behind each interaction.
+- stage: single-stage
+  model_family: Shared sequence ranker
+  details: A single ranker replaces several recall and scoring components. Search and carousel adopted the model after testing. Title ranking remained an experiment.
+id_tokenization:
+  approach: null
+  details: null
+features_signals:
+- Viewing sessions, surface context, search text and attributes
+training:
+  mode: Daily retraining on recent interaction windows
+  objectives: []
+serving_infra: A single ranker replaces several recall and scoring components. Search and carousel adopted the model after testing. Title ranking remained an experiment.
+scale:
+- metric: Online evaluation
+  value: Live comparison
+results_reported: Table 6 · TubiFM vs. Separate production systems for each surface. Search TVT +3.9%, Carousel TVT +0.30%, Item TVT +0.14%. Request to ranked list P99 fell from about 500 ms to 200 ms.
+caveats:
+- The authors describe item TVT as neutral. The timing covers the path from request to ranked list.
+unknown_fields:
+- Production cost per request
+sources:
+- title: 'TubiFM: unified item, carousel, and search ranking for streaming discovery'
+  url: https://doi.org/10.1145/3773078.3831899
+  type: paper
+- title: Author manuscript · arXiv 2605.23702v1
+  url: https://arxiv.org/pdf/2605.23702v1
+  type: paper
+version_note: The DOI identifies the RecSys 2026 paper. Results follow the author manuscript, arXiv 2605.23702v1.
+fulltext:
+  pdf_url: https://arxiv.org/pdf/2605.23702v1
+  sections_read: Architecture and serving, Table 6
+  verified_on: '2026-12-27'
+code:
+  status: none
+  checked_on: '2026-12-27'
+  repos: []
+  note: No implementation of the deployed system was identified in the cited material.
+core_idea: Serialize what the viewer did and where it happened in the same token sequence.
+deployed_in: Tubi title, carousel and search ranking
+scale_short: Live comparison
+key_result: Search TVT rose 3.9%. Request-to-list P99 went from about 500 ms to 200 ms.
+results_table:
+  note: Online comparison in Table 6.
+  online:
+  - setting: Tubi title, carousel and search ranking
+    method: TubiFM
+    metric: Search TVT
+    result: +3.9%
+    versus: Separate production systems for each surface
+  - setting: Tubi title, carousel and search ranking
+    method: TubiFM
+    metric: Carousel TVT
+    result: +0.30%
+    versus: Separate production systems for each surface
+  - setting: Tubi title, carousel and search ranking
+    method: TubiFM
+    metric: Item TVT
+    result: +0.14%
+    versus: Separate production systems for each surface
+deployment:
+  online_evidence: online_numbers
+  scenario: Tubi title, carousel and search ranking
+  ab_traffic: not_reported
+  ab_duration: not_reported
+  baseline: Separate production systems for each surface
+  online_lifts:
+  - metric: Search TVT
+    value: +3.9%
+  - metric: Carousel TVT
+    value: +0.30%
+  - metric: Item TVT
+    value: +0.14%
+  training_compute: About 22 hours for 120,000 macro-steps on 8 H100 GPUs
+  serving_latency: Request to ranked list P99 fell from about 500 ms to 200 ms.
+  serving_qps: not_reported
+  inference_cost: not_reported
+  hardware: NVIDIA L40S for serving
+  notes:
+  - The authors describe item TVT as neutral. The timing covers the path from request to ranked list.
+  fulltext_refs:
+  - Table 6 Request to ranked list P99 fell from about 500 ms to 200 ms. NVIDIA L40S for serving
+  - §5.3 · About 22 hours for 120,000 macro-steps on 8 H100 GPUs
+  basis: full_text
+  checked_on: '2026-12-27'

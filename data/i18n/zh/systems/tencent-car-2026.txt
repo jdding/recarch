@@ -1,0 +1,41 @@
+surface|QQ 音乐与全民 K 歌召回
+era_reason|CAR 从多个未来时段的行为学习，让召回服务按目标选择要侧重的动作。
+tldr|CAR 从多个未来时段的行为学习，让召回服务按目标选择要侧重的动作。
+summary|辅助预测头学习听歌或观看之后的行为，把信息传给召回模型。动作词元引导生成器寻找更可能被收藏的歌曲等候选，结果与其他召回通道合流。
+core_idea|把期望用户完成的动作作为召回序列的条件。
+deployed_in|QQ 音乐与全民 K 歌召回
+scale_short|各产品内随机分组，每组占用户的 30%，1 周
+key_result|QQ 音乐歌曲收藏量提升 2.93%，全民 K 歌观看时长提升 2.16%。
+results_reported|表 3。CAR 的对照为现网 HSTU。各产品内随机分组，每组占用户的 30%，1 周。QQ 音乐收听时长 +0.57%、QQ 音乐歌曲收藏量 +2.93%、全民 K 歌观看时长 +2.16%。线上推理 P90 低于 20 ms。
+version_note|已核对 CIKM 2026 出版全文。
+serving_infra|动作词元引导生成器寻找更可能被收藏的歌曲等候选，结果与其他召回通道合流。
+stages.0.model_family|长期行为预测
+stages.0.details|辅助预测头学习听歌或观看之后的行为，把信息传给召回模型。
+stages.1.model_family|动作条件解码
+stages.1.details|动作词元引导生成器寻找更可能被收藏的歌曲等候选，结果与其他召回通道合流。
+features_signals.0|行为序列与目标动作
+training.mode|共享或级联的未来动作预测头
+scale.0.metric|线上评估
+scale.0.value|各产品内随机分组，每组占用户的 30%，1 周
+results_table.note|线上对照见 表 3。
+results_table.online.0.setting|QQ 音乐与全民 K 歌召回
+results_table.online.0.metric|QQ 音乐收听时长
+results_table.online.0.versus|现网 HSTU
+results_table.online.1.setting|QQ 音乐与全民 K 歌召回
+results_table.online.1.metric|QQ 音乐歌曲收藏量
+results_table.online.1.versus|现网 HSTU
+results_table.online.2.setting|QQ 音乐与全民 K 歌召回
+results_table.online.2.metric|全民 K 歌观看时长
+results_table.online.2.versus|现网 HSTU
+caveats.0|两个产品分别使用自己的业务指标，单动作变体另有对照。
+unknown_fields.0|每次生产请求的成本
+code.note|所引资料未找到线上系统的实现代码。
+deployment.scenario|QQ 音乐与全民 K 歌召回
+deployment.ab_traffic|各产品内随机分组，每组占用户的 30%
+deployment.ab_duration|1 周
+deployment.baseline|现网 HSTU
+deployment.serving_latency|线上推理 P90 低于 20 ms。
+deployment.notes.0|两个产品分别使用自己的业务指标，单动作变体另有对照。
+deployment.online_lifts.0.metric|QQ 音乐收听时长
+deployment.online_lifts.1.metric|QQ 音乐歌曲收藏量
+deployment.online_lifts.2.metric|全民 K 歌观看时长

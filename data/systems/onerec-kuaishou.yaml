@@ -5,7 +5,7 @@ surface: Short-video recommendation in the Kuaishou app
 year: 2025
 era: generative
 era_reason: End-to-end generative recommender with semantic IDs
-first_public: 2025-06
+first_public: 2025-02
 venue: null
 venue_year: null
 published_version_checked: null
@@ -70,6 +70,12 @@ sources:
 - title: 'OneRec-Think: In-Text Reasoning for Generative Recommendation, arXiv 2510.11639'
   url: https://arxiv.org/abs/2510.11639
   type: paper
+- title: OneRec preference alignment paper, February 2025
+  url: https://arxiv.org/abs/2502.18965v1
+  type: paper
+- title: Multi-Decoder OneRec, Section 5.4 and Table 4
+  url: https://arxiv.org/abs/2607.26500v1
+  type: paper
 needs_fulltext: false
 fulltext:
   pdf_url: https://arxiv.org/pdf/2508.20900
@@ -115,6 +121,10 @@ results_table:
     versus: OneRec-V1
 version: OneRec-V2
 versions:
+- name: OneRec preference alignment
+  first_public: 2025-02
+  source: https://arxiv.org/abs/2502.18965v1
+  note: The initial paper describes joint retrieval and ranking with preference alignment.
 - name: OneRec
   first_public: 2025-06
   source: https://arxiv.org/abs/2506.13695
@@ -127,10 +137,16 @@ versions:
   first_public: 2025-10
   source: https://arxiv.org/abs/2510.11639
   note: 'In-text reasoning: an LLM that unifies dialogue, reasoning and recommendation over item tokens.'
+- name: Multi-Decoder OneRec
+  first_public: 2026-07
+  source: https://arxiv.org/abs/2607.26500v1
+  note: Kwai Brazil added watch-time, share and cold-start decoders under fixed downstream ranking. Over 7 days, 7.32% of device IDs received the treatment and 14.64% used single-decoder OneRec. Usage time per device rose 0.37%.
 updates:
 - date: '2026-10-30'
   note: Merged OneRec, OneRec-V2 and OneRec-Think into one card presenting OneRec-V2, the version chosen as the main one. OneRec-Think is the latest version and OneRec the first; both stay in the version list and sources.
-version_note: This card presents OneRec-V2, one of 3 versions of one system. OneRec-V1 is the first version and OneRec-Think the latest; they are kept only as sources and in the version list.
+- date: '2026-12-27'
+  note: Included the original preference alignment paper and the Brazil multi-decoder retrieval trial in the version history.
+version_note: The main results compare OneRec-V2 with OneRec-V1. The Brazil trial changed retrieval under a fixed ranker and has its own device-level control.
 deployment:
   online_evidence: online_numbers
   scenario: Kuaishou and Kuaishou Lite short-video feeds

@@ -1,0 +1,102 @@
+id: alibaba-transretrieval-2026
+name: TransRetrieval
+company: Alibaba
+surface: Alibaba display ad retrieval
+year: 2026
+era: deep
+era_reason: TransRetrieval compresses candidate features into a small target representation so a shared Transformer can score ads across domains.
+first_public: 2026-08
+venue: CIKM 2026
+venue_year: 2026
+published_version_checked: false
+primary_source: https://doi.org/10.1145/3799682.3840118
+added_on: '2026-12-27'
+last_verified: '2026-12-27'
+updates: []
+system_type: ads
+evidence_level: production_described
+tldr: TransRetrieval compresses candidate features into a small target representation so a shared Transformer can score ads across domains.
+summary: Weighted aggregation aligns feature groups. Domain embeddings distinguish the source of each example during joint training. Compressed target tokens query the history. The test replaces only the retrieval model and keeps the downstream system fixed.
+paradigms:
+- sequential-transformer
+- embedding-based-retrieval
+stages:
+- stage: other
+  model_family: Target compression
+  details: Weighted aggregation aligns feature groups. Domain embeddings distinguish the source of each example during joint training.
+- stage: retrieval
+  model_family: Cross-attention retrieval
+  details: Compressed target tokens query the history. The test replaces only the retrieval model and keeps the downstream system fixed.
+id_tokenization:
+  approach: null
+  details: null
+features_signals:
+- Candidate features, user histories and domain indicators
+training:
+  mode: Joint training on multiple advertising domains
+  objectives: []
+serving_infra: Compressed target tokens query the history. The test replaces only the retrieval model and keeps the downstream system fixed.
+scale:
+- metric: Online evaluation
+  value: 5% of production traffic, 1 month
+results_reported: Table 7 · TransRetrieval vs. Existing production ad retriever. 5% of production traffic, 1 month. Platform revenue +2.53%, RPM +1.28%. At 230 QPS, P99 below 40 ms, matching the production baseline.
+caveats:
+- The aggregate lift and each domain's lift have different denominators. Timing applies to the tested serving load.
+unknown_fields:
+- Production cost per request
+sources:
+- title: 'TransRetrieval: scaling up transformer-based retrieval for industrial recommendation'
+  url: https://doi.org/10.1145/3799682.3840118
+  type: paper
+- title: Author manuscript · arXiv 2608.25528v1
+  url: https://arxiv.org/pdf/2608.25528v1
+  type: paper
+version_note: The DOI identifies the CIKM 2026 paper. Results follow the author manuscript, arXiv 2608.25528v1.
+fulltext:
+  pdf_url: https://arxiv.org/pdf/2608.25528v1
+  sections_read: Architecture and serving, Table 7
+  verified_on: '2026-12-27'
+code:
+  status: none
+  checked_on: '2026-12-27'
+  repos: []
+  note: No implementation of the deployed system was identified in the cited material.
+core_idea: Compress each target before letting it attend to a shared history.
+deployed_in: Alibaba display ad retrieval
+scale_short: 5% of production traffic, 1 month
+key_result: Revenue rose 2.53% at 230 QPS with P99 below 40 ms.
+results_table:
+  note: Online comparison in Table 7.
+  online:
+  - setting: Alibaba display ad retrieval
+    method: TransRetrieval
+    metric: Platform revenue
+    result: +2.53%
+    versus: Existing production ad retriever
+  - setting: Alibaba display ad retrieval
+    method: TransRetrieval
+    metric: RPM
+    result: +1.28%
+    versus: Existing production ad retriever
+deployment:
+  online_evidence: online_numbers
+  scenario: Alibaba display ad retrieval
+  ab_traffic: 5% of production traffic
+  ab_duration: 1 month
+  baseline: Existing production ad retriever
+  online_lifts:
+  - metric: Platform revenue
+    value: +2.53%
+  - metric: RPM
+    value: +1.28%
+  training_compute: not_reported
+  serving_latency: At 230 QPS, P99 below 40 ms, matching the production baseline.
+  serving_qps: 230 QPS
+  inference_cost: not_reported
+  hardware: not_reported
+  notes:
+  - The aggregate lift and each domain's lift have different denominators. Timing applies to the tested serving load.
+  fulltext_refs:
+  - Table 7 5% of production traffic, 1 month, At 230 QPS, P99 below 40 ms, matching the production baseline. 230 QPS
+  basis: full_text
+  checked_on: '2026-12-27'

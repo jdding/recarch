@@ -1,0 +1,41 @@
+surface|抖音消息推送
+era_reason|STEPS 既决定当前是否推送，也决定下次何时再次调用推送链路。
+tldr|STEPS 既决定当前是否推送，也决定下次何时再次调用推送链路。
+summary|规划器预测下次调用时刻，过滤器提前剔除不值得运行完整推荐链路的机会。到了选定时刻，执行智能体结合最新上下文和排序候选，决定发送还是放弃消息。
+core_idea|学习下次决策的时间，减少对不活跃设备的重复轮询。
+deployed_in|抖音消息推送
+scale_short|按用户设备随机分组，未披露占比，14 天
+key_result|用户活跃天数增加 0.2843%，系统资源消耗下降 79.42%。
+results_reported|§4, 表 1–2。STEPS 的对照为现网在当天开始前预先规划推送频率的策略。按用户设备随机分组，未披露占比，14 天。用户活跃天数 +0.2843%、撤销推送权限的用户数 -1.9089%、资源消耗 -79.42%。
+version_note|正式来源为 RecSys 2026，实验数据依据作者稿 arXiv 2608.01949v1，尚未逐项比对出版版。
+serving_infra|到了选定时刻，执行智能体结合最新上下文和排序候选，决定发送还是放弃消息。
+stages.0.model_family|规划与过滤
+stages.0.details|规划器预测下次调用时刻，过滤器提前剔除不值得运行完整推荐链路的机会。
+stages.1.model_family|执行智能体
+stages.1.details|到了选定时刻，执行智能体结合最新上下文和排序候选，决定发送还是放弃消息。
+features_signals.0|设备历史、过去的推送、候选特征与用户反馈
+training.mode|决策 Transformer 从历史推送中学习调度和执行策略
+scale.0.metric|线上评估
+scale.0.value|按用户设备随机分组，未披露占比，14 天
+results_table.note|线上对照见 §4, 表 1–2。
+results_table.online.0.setting|抖音消息推送
+results_table.online.0.metric|用户活跃天数
+results_table.online.0.versus|现网在当天开始前预先规划推送频率的策略
+results_table.online.1.setting|抖音消息推送
+results_table.online.1.metric|撤销推送权限的用户数
+results_table.online.1.versus|现网在当天开始前预先规划推送频率的策略
+results_table.online.2.setting|抖音消息推送
+results_table.online.2.metric|资源消耗
+results_table.online.2.versus|现网在当天开始前预先规划推送频率的策略
+caveats.0|资源消耗覆盖推送系统。固定间隔轮询是表中的另一实验组。
+unknown_fields.0|每次生产请求的成本
+code.note|所引资料未找到线上系统的实现代码。
+deployment.scenario|抖音消息推送
+deployment.ab_traffic|按用户设备随机分组，未披露占比
+deployment.ab_duration|14 天
+deployment.baseline|现网在当天开始前预先规划推送频率的策略
+deployment.inference_cost|系统资源消耗比预先规划策略低 79.42%，单次推理成本未披露。
+deployment.notes.0|资源消耗覆盖推送系统。固定间隔轮询是表中的另一实验组。
+deployment.online_lifts.0.metric|用户活跃天数
+deployment.online_lifts.1.metric|撤销推送权限的用户数
+deployment.online_lifts.2.metric|资源消耗

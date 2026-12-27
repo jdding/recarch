@@ -1,0 +1,34 @@
+surface|抖音和抖音极速版召回
+era_reason|Streaming VQ 随模型更新实时分配索引桶，让新变化无需等待整库重建就能参与检索。
+tldr|Streaming VQ 随模型更新实时分配索引桶，让新变化无需等待整库重建就能参与检索。
+summary|向量量化把物品映射到索引，利用均衡和修复机制应对表示漂移。双塔版本用于测试索引变化，另一组实验在 VQ 系统中进一步改变打分模型。
+core_idea|在数据流中持续更新物品的量化分桶。
+deployed_in|抖音和抖音极速版召回
+scale_short|线上对照
+key_result|VQ 双塔组在抖音与极速版的观看时长分别提升 0.0755% 和 0.0612%。
+results_reported|§5.3, 表 2。Streaming VQ 的对照为ST 目标实验中的 HNSW 索引。线上对照。抖音观看时长 +0.0755%、极速版观看时长 +0.0612%。
+version_note|正式来源为 KDD 2025，实验数据依据作者稿 arXiv 2501.08695v1，尚未逐项比对出版版。
+serving_infra|双塔版本用于测试索引变化，另一组实验在 VQ 系统中进一步改变打分模型。
+stages.0.model_family|流式分桶
+stages.0.details|向量量化把物品映射到索引，利用均衡和修复机制应对表示漂移。
+stages.1.model_family|分桶召回
+stages.1.details|双塔版本用于测试索引变化，另一组实验在 VQ 系统中进一步改变打分模型。
+features_signals.0|物品向量、观看历史和时长目标
+training.mode|联合学习量化分配与匹配
+scale.0.metric|线上评估
+scale.0.value|线上对照
+results_table.note|线上对照见 §5.3, 表 2。
+results_table.online.0.setting|抖音和抖音极速版召回
+results_table.online.0.metric|抖音观看时长
+results_table.online.0.versus|ST 目标实验中的 HNSW 索引
+results_table.online.1.setting|抖音和抖音极速版召回
+results_table.online.1.metric|极速版观看时长
+results_table.online.1.versus|ST 目标实验中的 HNSW 索引
+caveats.0|这里只列 ST 目标，其他训练目标与打分器变更分别使用不同对照。
+unknown_fields.0|每次生产请求的成本
+code.note|所引资料未找到线上系统的实现代码。
+deployment.scenario|抖音和抖音极速版召回
+deployment.baseline|ST 目标实验中的 HNSW 索引
+deployment.notes.0|这里只列 ST 目标，其他训练目标与打分器变更分别使用不同对照。
+deployment.online_lifts.0.metric|抖音观看时长
+deployment.online_lifts.1.metric|极速版观看时长

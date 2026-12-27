@@ -2,7 +2,7 @@
 id: alibaba-lazunirec-2026
 reviewed: true
 generated_by: templates and editorial questions over card fields
-content_hash: ac441218c255de44
+content_hash: a756de26309707dc
 drop: []
 items:
 - a_en: The experiment replaced MIMA retrieval and LazFormer ranking together. The order gains of 5.75% and 4.64% measure the combined change in different scenarios. Neither isolates retrieval.
@@ -23,7 +23,7 @@ items:
   q_en: Who developed LazUnirec and for which task?
   a_en: Alibaba International · E-commerce recommendations with and without a triggering item.
   q_zh: LazUnirec 由谁开发，用于什么场景？
-  a_zh: 开发团队 · Alibaba International。电商有触发商品和无触发商品的推荐场景。
+  a_zh: 开发团队 · 阿里国际。电商有触发商品和无触发商品的推荐场景。
   fields:
   - company
   - deployed_in

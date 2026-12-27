@@ -1,0 +1,36 @@
+surface|工业广告点击后转化率预测
+era_reason|AsymRec 把多模态物品向量编码为离散目标，同时为转化排序保留连续输入。
+tldr|AsymRec 把多模态物品向量编码为离散目标，同时为转化排序保留连续输入。
+summary|桥接模块从跨域和多模态物品嵌入生成广告模型使用的语义码。线上通过码本把预测码映射回连续空间，再用得到的用户表示与目标物品计算匹配分数。
+core_idea|保留连续物品输入，同时学习离散生成目标。
+deployed_in|工业广告点击后转化率预测
+scale_short|1% 流量，连续 7 天
+key_result|转化链路报告总消耗提升 1.4%，GMV 提升 1.9%。
+results_reported|§4.4。AsymRec 的对照为生产转化预测链路。1% 流量，连续 7 天。总消耗 +1.4%、GMV +1.9%。
+version_note|观察期，依据 arXiv 2605.14512v2 全文。
+serving_infra|线上通过码本把预测码映射回连续空间，再用得到的用户表示与目标物品计算匹配分数。
+stages.0.model_family|克罗内克残差桥接
+stages.0.details|桥接模块从跨域和多模态物品嵌入生成广告模型使用的语义码。
+stages.1.model_family|连续向量打分
+stages.1.details|线上通过码本把预测码映射回连续空间，再用得到的用户表示与目标物品计算匹配分数。
+id_tokenization.approach|=
+id_tokenization.details|多侧面层次量化生成离散输出目标。
+features_signals.0|跨域隐因子与多模态特征
+training.mode|连续输入与量化生成目标的不对称训练
+scale.0.metric|线上评估
+scale.0.value|1% 流量，连续 7 天
+results_table.note|线上对照见 §4.4。
+results_table.online.0.setting|工业广告点击后转化率预测
+results_table.online.0.metric|总消耗
+results_table.online.0.versus|生产转化预测链路
+results_table.online.1.setting|工业广告点击后转化率预测
+results_table.online.1.versus|生产转化预测链路
+caveats.0|v2 改写了投影结构并描述了相似度打分，原文未给出广告产品名称。
+unknown_fields.0|每次生产请求的成本
+code.note|所引资料未找到线上系统的实现代码。
+deployment.scenario|工业广告点击后转化率预测
+deployment.ab_traffic|1% 流量
+deployment.ab_duration|连续 7 天
+deployment.baseline|生产转化预测链路
+deployment.notes.0|v2 改写了投影结构并描述了相似度打分，原文未给出广告产品名称。
+deployment.online_lifts.0.metric|总消耗
